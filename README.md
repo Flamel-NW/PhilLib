@@ -111,7 +111,7 @@ The second proof turns a three-way conflict into a binary one. Combining ability
 
 ## Build and test
 
-With Elan and a Git client that supports SHA-256 repositories installed, check out the release and run the following commands. [lean-toolchain](lean-toolchain) pins Lean 4.37.1. If you downloaded the [source archive](https://github.com/Flamel-NW/PhilLib/releases/tag/0.3.0), open the extracted project directory and start at `lake build`.
+With Elan and Git installed, check out the release and run the following commands. [lean-toolchain](lean-toolchain) pins Lean 4.37.1. If you downloaded the [source archive](https://github.com/Flamel-NW/PhilLib/releases/tag/0.3.0), open the extracted project directory and start at `lake build`.
 
 ```sh
 git clone --branch 0.3.0 --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib
@@ -140,17 +140,16 @@ git = "https://github.com/Flamel-NW/PhilLib.git"
 rev = "0.3.0"
 ```
 
-PhilLib uses Git's SHA-256 object format. Lake 4.37.1 can initialize new dependencies as SHA-1, causing a `mismatched algorithms` error. **Before the first fetch in each fresh downstream checkout**, initialize only PhilLib's package directory. With the default Lake package layout, run these commands from the downstream project root.
+Run the standard Lake commands in the downstream project. With Git's default SHA-1 object format, Lake creates the dependency checkout automatically.
 
 ```sh
-git init --quiet --object-format=sha256 .lake/packages/PhilLib
 lake update
 lake build
 ```
 
-Repeat the initialization step in fresh CI workspaces before Lake fetches dependencies. If a failed attempt already created a SHA-1 directory, move that directory aside first to preserve its contents. This setup leaves the Git format of other dependencies unchanged.
+**Upgrading from the original SHA-256 repository?** Keep any local changes and move the old `.lake/packages/PhilLib` checkout aside. Remove the earlier Git initialization step from your setup and CI. Run `lake update PhilLib` to refresh the pinned revision in `lake-manifest.json`, then `lake build`. Check the resulting manifest into your project if you track it. For a standalone clone, keep your old checkout and clone the new repository in a fresh directory. See the [migration record](CHANGELOG.md#repository-migration).
 
-For an extracted source archive or adjacent checkout named `PhilLib`, skip the Git initialization and use the following block instead of the Git dependency. Adjust the path to your checkout if necessary.
+For an extracted source archive or adjacent checkout named `PhilLib`, use the following block instead of the Git dependency. Adjust the path to your checkout if necessary.
 
 ```toml
 [[require]]

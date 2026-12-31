@@ -4,6 +4,10 @@
 
 This early version brings the [theory register](docs/Theories.md), [reusable Lean interfaces](docs/Interfaces.md) and [countermodels](docs/Countermodels.md) together in one source package. Lean has checked all included formal proofs. Development relied extensively on AI assistance. Philosophical interpretations and attributions still await comprehensive independent human review. We welcome [alternative readings, counterexamples and corrections](.github/ISSUE_TEMPLATE/interpretation.md).
 
+### Repository migration
+
+The Git object format changed for Lake compatibility. Refresh existing path and Git dependencies using the [upgrade instructions](README.md#use-phillib-in-another-project). The 0.3.0 core Lean sources and toolchain are unchanged. Rebuild from the current tag and keep the exact revision with each result.
+
 ### Changes since 0.2.0
 
 - Credit [Xiuyuan Zheng](CREDITS.md) as founder and sole first-stage author in the project documentation and [software citation](CITATION.cff).
