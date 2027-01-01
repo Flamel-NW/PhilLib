@@ -7,6 +7,13 @@ A shared interface specifies what information a proof uses. It can apply to seve
 | Import | Question | First declaration to inspect |
 | --- | --- | --- |
 | [PhilLib.Foundations](../PhilLib/Foundations.lean) | Which description preserves a judgment or a relation? | `Determines.predicate_iff`, `Predication.relation_iff` |
+| [PhilLib.Logic.Comparison](../PhilLib/Logic/Comparison.lean) | When does a common witness impose a strictly stronger condition? | `uniform_strict_of_split`, `uniform_strict_iff` |
+| [PhilLib.Logic.SelectionMaps](../PhilLib/Logic/SelectionMaps.lean) | Which new tests can distinguish tied closest worlds? | `Counterfactual.closest_refinement_iff`, `Counterfactual.closest_single_iff` |
+| [PhilLib.Epistemology.Conditionalization](../PhilLib/Epistemology/Conditionalization.lean) | Can different evidence support exactly the same posterior? | `Credence.Update.change_iff`, `Credence.cell_agree_iff` |
+| [PhilLib.Epistemology.Jeffrey](../PhilLib/Epistemology/Jeffrey.lean) | Which price identities survive when one cell loses all posterior mass? | `Credence.Rigid.mixture`, `Credence.Mixture.stableCells` |
+| [PhilLib.Metaphysics.Mereology](../PhilLib/Metaphysics/Mereology.lean) | When does inclusion of overlap profiles recover parthood? | `Mereology.overlap_recovery_iff` |
+| [PhilLib.Metaphysics.Mereology](../PhilLib/Metaphysics/Mereology.lean) | When does a least upper bound witness a fusion? | `Mereology.exists_fusion_iff_covered` |
+| [PhilLib.Language.PartialDesignation](../PhilLib/Language/PartialDesignation.lean) | Does a missing name block translation of a report? | `Language.PartialDesignation.guarded_transfer_iff`, `Language.PartialDesignation.required_transfer_iff` |
 | [PhilLib.Logic.Time](../PhilLib/Logic/Time.lean) | What happened within the observed interval or history? | `Time.during_map_iff`, `Time.during_next_iff` |
 | [PhilLib.Epistemology.Gettier](../PhilLib/Epistemology/Gettier.lean) | Which alternatives does a knowledge claim test? | `Gettier.knows_iff_box`, `Gettier.relevance_alone_iff` |
 | [PhilLib.Epistemology.Basing](../PhilLib/Epistemology/Basing.lean) | What follows if total evidence equals knowledge? | `Evidence.support_evidentialist_iff`, `Evidence.based_of_known_iff` |
@@ -58,4 +65,4 @@ The theorem supplies a conflict for that information restriction. It leaves the 
 
 The [import map](Imports.md) is extracted from compiled module headers. The twelve foundation topics import only one another and the bundled library. Topic modules import individual topics. Area files and the root collect imports. An area file may expose a theory without adopting any of its premises.
 
-The [earlier release baseline](../catalog/api-0.2.0.json) and the [development foundation contract](../catalog/foundation-contract.json) are checked independently. They overlap. A new signature can be added without replacing either baseline. Preserve a compatible name at the old import when moving a declaration, document the replacement and test the old client. Review changes in proof assumptions and examples even when types still print identically. See [contributing](../CONTRIBUTING.md#preserve-imports-and-attribution) and [maturity](../FORMALIZATION_GUIDELINES.md#5-assign-maturity).
+The [0.3.0 public surface](Compatibility.md), [earlier release baseline](../catalog/api-0.2.0.json) and [development foundation contract](../catalog/foundation-contract.json) are checked independently. They overlap. A new signature can be added without replacing any baseline. Preserve a compatible name at the old import when moving a declaration, document the replacement and [test the old client](Downstream.md). Review changes in proof assumptions and examples even when types still print identically. See [contributing](../CONTRIBUTING.md#preserve-imports-and-attribution) and [maturity](../FORMALIZATION_GUIDELINES.md#5-assign-maturity).

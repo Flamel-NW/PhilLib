@@ -314,7 +314,7 @@ PhilLib.ChineseRoom.rules_strict :
 
 [Interpretation and limits](Audit.md#phillibchineseroomrules_strict) · [The Chinese room](CaseFidelity.md#case-chinese-room) · [Attribution · local](Derivations.md#origin-phillibchineseroomrules_strict) · [Module guide](CaseFidelity.md)
 
-### [`PhilLib.Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L45)
+### [`PhilLib.Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L47)
 
 A common ground suffices. Citizens can instead rely on their own distinct grounds.
 
@@ -360,7 +360,7 @@ PhilLib.Civic.equal_strict {C L : Type} (i : C) (l : L) :
 
 [Interpretation and limits](Audit.md#phillibcivicscheme_iff) · [Common guarantees and independent personal decisions](Countermodels.md#counter-liberty-schedule) · [Attribution · local](Derivations.md#origin-phillibcivicscheme_iff) · [Module guide](Institutions.md)
 
-### [`PhilLib.Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L60)
+### [`PhilLib.Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L59)
 
 Even pairwise agreement on some ground need not yield a single
 ground everyone endorses. Each of three citizens rejects just one ground.
@@ -734,7 +734,7 @@ PhilLib.Counterfactual.ThreeWorlds.strict_to_ranked :
 
 [Interpretation and limits](Audit.md#phillibcounterfactualthreeworldscentered) · [Attribution · local](Derivations.md#origin-phillibcounterfactualthreeworldscentered) · [Module guide](Interactions.md)
 
-### [`PhilLib.Counterfactual.cemFor_strict`](../PhilLib/Logic/SelectionMaps.lean#L49)
+### [`PhilLib.Counterfactual.cemFor_strict`](../PhilLib/Logic/SelectionMaps.lean#L120)
 
 If distinct worlds satisfy exactly the same tests, selecting that pair refutes
 the converse at any fixed input. The selectors need not respect success.
@@ -840,7 +840,7 @@ PhilLib.Counterpart.possibility_strict {W D : Type} {a : PhilLib.Worlds.Atlas W 
 
 [Interpretation and limits](Audit.md#phillibcounterpartpossibility_strict) · [Attribution · local](Derivations.md#origin-phillibcounterpartpossibility_strict) · [Module guide](MetaphysicsCompletion.md)
 
-### [`PhilLib.Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L102)
+### [`PhilLib.Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L142)
 
 Increasing the probability of the news from two thirds to four fifths
 preserves both within-cell distributions without producing certainty.
@@ -874,7 +874,7 @@ PhilLib.Credence.sharp_strict :
 
 [Interpretation and limits](Audit.md#phillibcredencesharp_strict) · [Conditional distributions under uncertain evidence](Countermodels.md#counter-uncertain-answer) · [Attribution · local](Derivations.md#origin-phillibcredencesharp_strict) · [Module guide](KnowledgeDepth.md)
 
-### [`PhilLib.Credence.update_strict`](../PhilLib/Epistemology/Conditionalization.lean#L198)
+### [`PhilLib.Credence.update_strict`](../PhilLib/Epistemology/Conditionalization.lean#L281)
 
 A coherent posterior certain of the evidence can still violate the prior ratios.
 
@@ -3031,7 +3031,7 @@ PhilLib.Language.PartialDesignation.disappearance :
 
 [Interpretation and limits](Audit.md#philliblanguagepartialdesignationrequired_iff) · [A bearer that disappears without changing identity](Countermodels.md#counter-absent-bearer) · [Attribution · adapted](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff) · [Module guide](MeaningReview.md)
 
-### [`PhilLib.Language.PartialDesignation.local_strict`](../PhilLib/Language/PartialDesignation.lean#L108)
+### [`PhilLib.Language.PartialDesignation.local_strict`](../PhilLib/Language/PartialDesignation.lean#L110)
 
 Restricting access to identity hides the variation of a total bearer.
 
@@ -3839,7 +3839,7 @@ PhilLib.Mereology.Regions.wellFounded_strict_atomic :
 
 ### [`PhilLib.Mereology.fusion_strict`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L48)
 
-In an equality order, every nonempty collection has at most one fusion,
+In an equality order, every collection has at most one fusion,
 yet the collection of both atoms lacks one.
 
 **Compared over** `Bool → Prop` · [Diagram](Graph.html#PhilLib.Mereology.fusion_strict)
@@ -4149,7 +4149,7 @@ PhilLib.Modal.kt_s4 {A : Type} (a : A) :
 
 [Interpretation and limits](Audit.md#phillibmodalk_kd) · [Attribution · adapted](Derivations.md#origin-phillibmodalk_kd) · [Module guide](LogicP2.md)
 
-### [`PhilLib.Modal.local_strict`](../PhilLib/Logic/SelectionMaps.lean#L72)
+### [`PhilLib.Modal.local_strict`](../PhilLib/Logic/SelectionMaps.lean#L143)
 
 From an atomic premise, local consequence is strictly stronger on a two-world carrier.
 
@@ -4180,7 +4180,7 @@ PhilLib.Modal.local_strict {A : Type} (a : A) :
 
 [Interpretation and limits](Audit.md#phillibmodallocal_strict) · [Attribution · local](Derivations.md#origin-phillibmodallocal_strict) · [Module guide](CoreRelations.md)
 
-### [`PhilLib.Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L96)
+### [`PhilLib.Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L167)
 
 All target truths transfer, but a missed component can block reflection.
 
@@ -4232,7 +4232,7 @@ PhilLib.Modal.s4_s5 {A : Type} (a : A) :
 
 [Interpretation and limits](Audit.md#phillibmodalk_kd) · [Attribution · adapted](Derivations.md#origin-phillibmodalk_kd) · [Module guide](LogicP2.md)
 
-### [`PhilLib.Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L90)
+### [`PhilLib.Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L161)
 
 A single formula failing outside the image certifies a strict difference.
 
@@ -7434,7 +7434,7 @@ PhilLib.Character.coverage {C : Type} :
 
 [Interpretation and limits](Audit.md#phillibcharactercoverage) · [Reliable conduct and the unobserved motive of an opportunist](Countermodels.md#counter-unseen-motives) · [Attribution · local](Derivations.md#origin-phillibcharactercoverage) · [Module guide](Agency.md)
 
-### [`PhilLib.Civic.acceptance_iff`](../PhilLib/Politics/Liberties.lean#L52)
+### [`PhilLib.Civic.acceptance_iff`](../PhilLib/Politics/Liberties.lean#L51)
 
 A profile of citizen-specific grounds represents overlapping support.
 
@@ -8189,7 +8189,7 @@ PhilLib.Cosmological.psr_iff {D : Type} :
 
 [Interpretation and limits](Audit.md#phillibcosmologicalpsr_iff) · [A regress of contingent existents and a simultaneous two-root network](Countermodels.md#counter-contingent-chain) · [Attribution · local](Derivations.md#origin-phillibcosmologicalpsr_iff) · [Module guide](Empirical.md)
 
-### [`PhilLib.Counterfactual.cemFor_equivalent`](../PhilLib/Logic/SelectionMaps.lean#L42)
+### [`PhilLib.Counterfactual.cemFor_equivalent`](../PhilLib/Logic/SelectionMaps.lean#L113)
 
 On unrestricted selectors at this input, separating tests recover full
 conditional excluded middle, without any assumption that a world is selected.
@@ -8496,10 +8496,11 @@ PhilLib.Credence.dutch_iff {W : Type} [DecidableEq W] (Ω : PhilLib.Credence.Spa
 
 [Interpretation and limits](Audit.md#phillibcredencedutch_iff) · [Sure loss and weak sure loss](Countermodels.md#counter-dutch) · [Attribution · adapted](Derivations.md#origin-phillibcredencedutch_iff) · [Module guide](EpistemologyCompletion.md)
 
-### [`PhilLib.Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L45)
+### [`PhilLib.Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L99)
 
 On coherent posteriors the two cell constraints are necessary and sufficient
-for the entire mixture equation, including zero posterior weights.
+for the mixture equation, including zero posterior weights. Coherence
+supplies the posterior split and the prior empty-event law.
 
 **Compared over** `{ x // PhilLib.Credence.Coherent x }` · [Diagram](Graph.html#PhilLib.Credence.mixture_iff)
 
@@ -8534,7 +8535,7 @@ PhilLib.Credence.mixture_iff {W : Type} (b : PhilLib.Credence.Book W) (e : PhilL
 
 [Interpretation and limits](Audit.md#phillibcredencemixture_iff) · [Conditional distributions under uncertain evidence](Countermodels.md#counter-uncertain-answer) · [Attribution · adapted](Derivations.md#origin-phillibcredencemixture_iff) · [Module guide](KnowledgeDepth.md)
 
-### [`PhilLib.Credence.posterior_iff`](../PhilLib/Epistemology/Conditionalization.lean#L169)
+### [`PhilLib.Credence.posterior_iff`](../PhilLib/Epistemology/Conditionalization.lean#L220)
 
 Conditioning the prior on a signal cell gives precisely the agent's
 posterior report in the agreement model.
@@ -8601,7 +8602,7 @@ PhilLib.Credence.ratios_iff {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLi
 
 [Interpretation and limits](Audit.md#phillibcredencecertain_meet) · [Attribution · adapted](Derivations.md#origin-phillibcredencecertain_meet) · [Module guide](EpistemologyCompletion.md)
 
-### [`PhilLib.Credence.sharp_iff`](../PhilLib/Epistemology/Jeffrey.lean#L80)
+### [`PhilLib.Credence.sharp_iff`](../PhilLib/Epistemology/Jeffrey.lean#L120)
 
 Ordinary conditionalization is precisely rigidity plus certainty of one answer.
 
@@ -13364,7 +13365,7 @@ PhilLib.Language.PartialDesignation.required_iff {W D : Type} (r : PhilLib.Relat
 
 [Interpretation and limits](Audit.md#philliblanguagepartialdesignationrequired_iff) · [A bearer that disappears without changing identity](Countermodels.md#counter-absent-bearer) · [Attribution · local](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff) · [Module guide](MeaningReview.md)
 
-### [`PhilLib.Language.PartialDesignation.total_iff`](../PhilLib/Language/PartialDesignation.lean#L97)
+### [`PhilLib.Language.PartialDesignation.total_iff`](../PhilLib/Language/PartialDesignation.lean#L99)
 
 With total bearers and universal access we recover the existing
 de dicto and de re comparison.
@@ -14841,7 +14842,7 @@ PhilLib.Mereology.gunk_iff_no_atom {A : Type} (P : PhilLib.Relation A) :
 
 ### [`PhilLib.Mereology.recover_iff`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L41)
 
-Overlap profiles recover parthood just under strong supplementation.
+On partial orders, overlap profiles recover parthood exactly under strong supplementation.
 
 **Compared over** `{ x // PhilLib.Mereology.Parthood x }` · [Diagram](Graph.html#PhilLib.Mereology.recover_iff)
 
@@ -15189,7 +15190,7 @@ PhilLib.Modal.atom_correspondence {A W : Type} (a : A) (s : PhilLib.Modal.Schema
 
 [Interpretation and limits](Audit.md#phillibmodalpossible_iff) · [Attribution · adapted](Derivations.md#origin-phillibmodalpossible_iff) · [Module guide](LogicP2.md)
 
-### [`PhilLib.Modal.fresh_iff`](../PhilLib/Logic/SelectionMaps.lean#L66)
+### [`PhilLib.Modal.fresh_iff`](../PhilLib/Logic/SelectionMaps.lean#L137)
 
 A fresh propositional letter preserves and reflects all old-language global consequences.
 
@@ -15226,7 +15227,7 @@ PhilLib.Modal.fresh_iff {A : Type} (W : Type) (Γ : PhilLib.Semantics.Theory (Ph
 
 [Interpretation and limits](Audit.md#phillibmodalfresh_iff) · [Attribution · adapted](Derivations.md#origin-phillibmodalfresh_iff) · [Module guide](CoreRelations.md)
 
-### [`PhilLib.Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L80)
+### [`PhilLib.Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L151)
 
 Truth throughout the source corresponds precisely to truth on the image.
 
@@ -21099,7 +21100,7 @@ PhilLib.BeliefRevision.monotonicity_decisiveness_conflict :
 
 [Interpretation and limits](Audit.md#phillibbeliefrevisionmonotone_iff_flat) · [Attribution · local](Derivations.md#origin-phillibbeliefrevisionmonotone_iff_flat) · [Module guide](BeliefChange.md)
 
-### [`PhilLib.Civic.both_rights_conflict`](../PhilLib/Politics/Liberties.lean#L85)
+### [`PhilLib.Civic.both_rights_conflict`](../PhilLib/Politics/Liberties.lean#L84)
 
 Even with the guarantee fixed, imposing both pairwise rights conflicts with unanimity.
 
@@ -21341,7 +21342,7 @@ PhilLib.Constitution.temporal_conflict :
 
 [Interpretation and limits](Audit.md#phillibconstitutionscenario_at_issue) · [Attribution · local](Derivations.md#origin-phillibconstitutionscenario_at_issue) · [Module guide](MetaphysP2.md)
 
-### [`PhilLib.Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L210)
+### [`PhilLib.Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L293)
 
 A positive posterior for a formerly null possibility is individually
 coherent, but conflicts with conditioning that same prior on positive evidence.
@@ -24547,7 +24548,7 @@ PhilLib.Character.episode_independent :
 
 [Interpretation and limits](Audit.md#phillibcharactermotive_strict) · [Reliable conduct and the unobserved motive of an opportunist](Countermodels.md#counter-unseen-motives) · [Attribution · local](Derivations.md#origin-phillibcharactermotive_strict) · [Module guide](Agency.md)
 
-### [`PhilLib.Civic.decisive_independent`](../PhilLib/Politics/Liberties.lean#L75)
+### [`PhilLib.Civic.decisive_independent`](../PhilLib/Politics/Liberties.lean#L74)
 
 The basic guarantee and Lewd's decisiveness admit all four combinations.
 

@@ -1616,9 +1616,12 @@
     "theorem": "PhilLib.Civic.common_strict",
     "kind": "model",
     "term": "PhilLib.Civic.Common",
-    "analysis": "A shared reason always gives each citizen one. Strictness uses at least two possible reasons so that the individual witnesses may diverge.",
+    "analysis": "Strictness on all tables requires two citizens and two reasons. In a restricted class both a common-ground profile and a pointwise-only profile must remain. The singleton reason case tests recovery of the converse.",
     "probes": [
       "hp_reason"
+    ],
+    "lemmas": [
+      "PhilLib.Comparison.uniform_strict_iff"
     ]
   },
   {

@@ -381,7 +381,7 @@ New Advent credits the English translation to the Fathers of the English Dominic
 
 **Passage notes**  [Aggregating cell posteriors](Audit.md#phillibagreementmass_positive) · [Common knowledge and agreement](Audit.md#phillibagreementcommon_iff_all_levels) · [Dropping shared assumptions](Audit.md#phillibagreementexamplemutual_disagreement) · [Knowledge from exact records](Audit.md#phillibidentificationobservation_s5) · [The original four equiprobable states](Audit.md#phillibagreementoriginalfour_state) · [Signal-cell reports](Audit.md#phillibcredencejoint_mass)
 
-**Background only**  [Refining information](Derivations.md#origin-phillibidentificationrefinement_equivalent_knowledge)
+**Background only**  [Refining information](Derivations.md#origin-phillibidentificationrefinement_equivalent_knowledge) · [Recovering information cells from complete posterior books](Derivations.md#origin-phillibcredencecell_agree_iff)
 
 ## austin-uptake
 
@@ -551,9 +551,11 @@ DEON 2020/2021 proceedings, pp. 57–76. [Edition record](https://iccl.inf.tu-dr
 
 [Mereology](https://isa-afp.org/browser_info/current/AFP/Mereology/outline.pdf) · Ben Blumson · 2021
 
-[PhilLib.Metaphysics.FoundationsAndParts](Audit.md#phillibmetaphysicsfoundationsandparts) · [PhilLib.Metaphysics.Identity](Audit.md#phillibmetaphysicsidentity)
+[PhilLib.Metaphysics.FoundationsAndParts](Audit.md#phillibmetaphysicsfoundationsandparts) · [PhilLib.Metaphysics.Identity](Audit.md#phillibmetaphysicsidentity) · [PhilLib.Metaphysics.Mereology](Audit.md#phillibmetaphysicsmereology)
 
-**Passage notes**  [Existence and uniqueness of fusions](Audit.md#phillibmereologyrecover_iff) · [Invariant tests and overlap tests](Audit.md#phillibidentityinvariant_pii_equivalent_rigidity)
+**Passage notes**  [Existence and uniqueness of fusions](Audit.md#phillibmereologyrecover_iff) · [Invariant tests and overlap tests](Audit.md#phillibidentityinvariant_pii_equivalent_rigidity) · [Recovering parthood from overlap](Audit.md#phillibmereologyweak_of_strong)
+
+**Background only**  [Exact conditions for overlap recovery](Derivations.md#origin-phillibmereologyoverlap_recovery_iff) · [Fusion, upper bounds and coverage of parts](Derivations.md#origin-phillibmereologyfusionpart_iff)
 
 ## bonjour-1976
 
@@ -1467,7 +1469,7 @@ The linked teaching excerpt does not identify its translator. The date refers to
 
 **Passage notes**  [Rigidity and scope agreement](Audit.md#philliblanguagedescriptiondicto_iff) · [Identity across worlds](Audit.md#philliblanguagenecessary_identity) · [Unique discovery and mistaken attribution](Audit.md#philliblanguagegodelschmidtdescription_iff) · [Changes in public credit and discovery](Audit.md#philliblanguagegodelschmidtpublic_credit) · [Borrowing through a finite chain](Audit.md#philliblanguagetransmissionpropagation) · [Identification by an associated description](Audit.md#philliblanguagetransmissiondescriptive_agreement) · [Guarding both scopes](Audit.md#philliblanguagepartialdesignationguarded_iff) · [Requiring a local bearer](Audit.md#philliblanguagepartialdesignationrequired_iff)
 
-**Background only**  [Total designators and local access](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff) · [Rooted transmission and converging origins](Derivations.md#origin-philliblanguagetransmissionlocal_iff) · [Rigidity and scope agreement](Derivations.md#origin-philliblanguagedescriptiondicto_iff) · [Guarding both scopes](Derivations.md#origin-philliblanguagepartialdesignationguarded_iff) · [Transmission through a teacher](Derivations.md#origin-philliblanguagegodelschmidtcommon_history) · [Deliberate reference fixing](Derivations.md#origin-philliblanguagegodelschmidtfresh_naming_iff) · [Displacement versus designation](Derivations.md#origin-philliblanguagedesignationstable_iff)
+**Background only**  [Total designators and local access](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff) · [Rooted transmission and converging origins](Derivations.md#origin-philliblanguagetransmissionlocal_iff) · [Rigidity and scope agreement](Derivations.md#origin-philliblanguagedescriptiondicto_iff) · [Guarding both scopes](Derivations.md#origin-philliblanguagepartialdesignationguarded_iff) · [Transmission through a teacher](Derivations.md#origin-philliblanguagegodelschmidtcommon_history) · [Deliberate reference fixing](Derivations.md#origin-philliblanguagegodelschmidtfresh_naming_iff) · [Displacement versus designation](Derivations.md#origin-philliblanguagedesignationstable_iff) · [Translating reports with partial designation](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
 
 ## lackey-2006-words
 
@@ -1539,11 +1541,13 @@ Leibniz composed the text in 1714. The linked English version credits Robert Lat
 
 [Counterfactuals](https://books.google.com/books/about/Counterfactuals.html?id=58uCQgAACAAJ) · David Lewis · 1973
 
-[PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.RankingAgreement](Audit.md#philliblogicrankingagreement) · [PhilLib.Logic.SuccessorTests](Audit.md#philliblogicsuccessortests)
+[Consulted text](https://joelvelasco.net/teaching/4310/Lewis-Counterfactuals_2.pdf#page=15)
+
+[PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.RankingAgreement](Audit.md#philliblogicrankingagreement) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps) · [PhilLib.Logic.SuccessorTests](Audit.md#philliblogicsuccessortests)
 
 **Passage notes**  [Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone)
 
-**Background only**  [Excluded middle and selection size](Derivations.md#origin-phillibcounterfactualcem_iff_atmostone) · [Recovering a selection verdict](Derivations.md#origin-phillibsuccessortestsrecoverscem_of_rows)
+**Background only**  [Excluded middle and selection size](Derivations.md#origin-phillibcounterfactualcem_iff_atmostone) · [Testing tied closest worlds within a region](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor) · [Recovering a selection verdict](Derivations.md#origin-phillibsuccessortestsrecoverscem_of_rows)
 
 ## lewis-1981
 
@@ -1597,15 +1601,15 @@ Australasian Journal of Philosophy 59(1), 1981, pp. 5–30. The publisher’s on
 
 [Counterfactuals and Comparative Possibility](https://doi.org/10.1007/BF00262950) · David Lewis · 1973
 
-Journal of Philosophical Logic 2(4), October 1973, pp. 418–446. The reading link leads to a third-party copy. Check pagination against the journal article. [Edition record](https://link.springer.com/article/10.1007/BF00262950)
+Journal of Philosophical Logic 2(4), October 1973, pp. 418–446. The linked scan preserves the journal pagination. Section 2.6 of this article corresponds to the discussion of set selection in section 2.7 of the book. [Edition record](https://link.springer.com/article/10.1007/BF00262950)
 
-[Consulted text](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility)
+[Consulted text](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf)
 
 [PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.Limit](Audit.md#philliblogiclimit) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps)
 
 **Passage notes**  [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties)
 
-**Background only**  [Existence at a selected input](Derivations.md#origin-phillibcounterfactualsingle_iff) · [Three levels of implication](Derivations.md#origin-phillibcounterfactualthreeworldscentered) · [No ties without conditional excluded middle](Derivations.md#origin-phillibclosenessno_ties) · [Limits and ties](Derivations.md#origin-phillibcounterfactualclosest_nonempty)
+**Background only**  [Three levels of implication](Derivations.md#origin-phillibcounterfactualthreeworldscentered) · [No ties without conditional excluded middle](Derivations.md#origin-phillibclosenessno_ties) · [Limits and ties](Derivations.md#origin-phillibcounterfactualclosest_nonempty)
 
 ## lewis-experience-1988
 
@@ -2329,6 +2333,8 @@ Language in Society 5(1), April 1976, pp. 1–23. The reading link leads to a th
 
 [PhilLib.Epistemology.Conditionalization](Audit.md#phillibepistemologyconditionalization) · [PhilLib.Epistemology.Credence](Audit.md#phillibepistemologycredence) · [PhilLib.Epistemology.DutchBook](Audit.md#phillibepistemologydutchbook)
 
+**Background only**  [Replacing evidence while preserving a posterior](Derivations.md#origin-phillibcredenceupdateagree_iff)
+
 ## sep-epistemology-virtue
 
 [Virtue Epistemology](https://plato.stanford.edu/entries/epistemology-virtue/) · John Turri, Mark Alfano and John Greco · 2021
@@ -2931,9 +2937,7 @@ Language in Society 5(1), April 1976, pp. 1–23. The reading link leads to a th
 
 [PhilLib.Metaphysics.Mereology](Audit.md#phillibmetaphysicsmereology)
 
-**Passage notes**  [Recovering parthood from overlap](Audit.md#phillibmereologyweak_of_strong) · [Uniqueness of wholes](Audit.md#phillibmereologyextensionality)
-
-**Background only**  [Recovering parthood from overlap](Derivations.md#origin-phillibmereologyweak_of_strong)
+**Passage notes**  [Uniqueness of wholes](Audit.md#phillibmereologyextensionality)
 
 ## sober-2004
 
@@ -2967,11 +2971,17 @@ Undated Oxford handout. Locators refer to this four-page document. The date of t
 
 ## stalnaker-1968
 
-[A Theory of Conditionals](https://philpapers.org/rec/STAATO-10) · Robert C. Stalnaker · 1968
+[A Theory of Conditionals](https://philosophy.mit.edu/stalnaker/pub/) · Robert C. Stalnaker · 1968
+
+In Nicholas Rescher (ed.), Studies in Logical Theory, Blackwell, Oxford, 1968, pp. 98–112. The author's bibliography lists the original as item 2. Page references follow this edition. [Edition record](https://philpapers.org/rec/RESSIL)
+
+[Consulted text](https://fitelson.org/269/Stalnaker_ATOC.pdf)
 
 [PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps)
 
 **Passage notes**  [Testing centering and flatness](Audit.md#phillibcounterfactualuniversal_implies_ranked)
+
+**Background only**  [Existence at a selected input](Derivations.md#origin-phillibcounterfactualsingle_iff)
 
 ## standefer-2025
 

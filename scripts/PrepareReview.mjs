@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {dirname,join,posix} from 'node:path';
 import {reviewContext,sourceCitation} from './ReviewPacket.mjs';
-import {manifest} from './Snapshot.mjs';
+import {selectedFiles} from './Snapshot.mjs';
 
 const usage = [
   'Usage from the project root',
@@ -72,7 +72,7 @@ async function prepare(names,check) {
   // loading so --help and missing-index diagnostics work in a clean checkout.
   const {db,packet}=await reviewContext();
   const index=new Map(db.rows.map(r=>[r.name,r]));
-  const tree=manifest(process.cwd());
+  const tree=selectedFiles(process.cwd(),'preview');
   const source=hash(JSON.stringify(tree));
   const version=db.version+' · '+tick(db.toolchain);
   const files=new Map([['LICENSE',readFileSync('LICENSE')]]);

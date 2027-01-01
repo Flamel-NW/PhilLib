@@ -69,5 +69,5 @@ for(const command of downstream)run('Client',command);
 for(const command of downstream)run(workshop,command);
 const record=receipt(root,stage,files,checks,mode);
 writeFileSync(join(stage,'receipt.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
-console.log('Clean build, %d reproducible views, the README client and the independent workshop passed.',views.length);
+console.log('Clean build, %d reproducible views, isolated downstream checks, README client and workshop passed.',views.length);
 console.log('Source SHA-256',record.sha256);

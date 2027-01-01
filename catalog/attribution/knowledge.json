@@ -339,7 +339,7 @@
     "key": "PhilLib.Credence.mixture_iff",
     "source": "jeffrey-2004",
     "locator": "Chapter 3, §§3.1–3.2, pp. 52–54, invariant odds and the two-answer probability kinematics formula.",
-    "assessment": "Jeffrey obtains the mixture from invariance. The finite biconditional also reconstructs stability from the mixture by testing intersections. The second equivalence translates invariant odds to one-cell rigidity with positive prior cell mass.",
+    "assessment": "Jeffrey states equivalence with invariance immediately after the general equation. The proof here specializes to a binary partition and tests intersections. On a discarded posterior cell its cleared equality reduces to zero on both sides. The odds test for one cell also uses multiplication in place of division.",
     "results": [
       {
         "name": "PhilLib.Credence.mixture_iff",
@@ -371,7 +371,7 @@
     "key": "PhilLib.Credence.sharp_strict",
     "source": "jeffrey-2004",
     "locator": "Chapter 3, §§3.1–3.2, pp. 51–54, certainty, invariance and generalized conditioning.",
-    "assessment": "The sharp rule follows the certainty and invariance argument with rigidity phrased on both cells. The three-state instance with a posterior news probability of four fifths tests failure of the converse if certainty is dropped.",
+    "assessment": "Certainty plus invariance specializes the update to one live answer. A zero posterior weight on the other answer makes the cross-product constraint automatic by coherence. The three-state table with a four-fifths posterior and the separate model satisfying certainty are local strictness witnesses.",
     "results": [
       {
         "name": "PhilLib.Credence.sharp_strict",

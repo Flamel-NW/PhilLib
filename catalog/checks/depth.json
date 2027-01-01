@@ -188,9 +188,9 @@
     "key": "PhilLib.Credence.mixture_iff",
     "basis": "primary",
     "source": "jeffrey-2004",
-    "locator": "Chapter 3, §3.2, p. 54, the two-answer formula and invariance.",
-    "scope": "Jeffrey derives the mixture. Intersecting each event with either cell proves the converse in this finite-price implementation.",
-    "action": "retain",
+    "locator": "Chapter 3, §3.2, pp. 53–54, two answers and the sentence following Probability Kinematics.",
+    "scope": "Jeffrey derives the mixture and states the equivalence with invariance. The Lean formulation uses two cells and integer cross products. It continues to make sense for a discarded posterior cell without defining any conditional on it.",
+    "action": "qualify",
     "members": [
       "PhilLib.Credence.mixture_iff",
       "PhilLib.Credence.stable_ratios"

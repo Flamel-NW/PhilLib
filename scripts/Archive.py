@@ -34,7 +34,7 @@ def safe_names(files: list) -> None:
         parts = path.split("/")
         if (PurePosixPath(path).is_absolute() or PureWindowsPath(path).drive
                 or "\\" in path or ":" in path
-                or any(p in {"", ".", "..", ".git", ".lake", ".tools"}
+                or any(p.casefold() in {"", ".", "..", ".git", ".lake", ".tools", "private", ".private"}
                        or p.endswith((" ", ".")) for p in parts)
                 or path.casefold() in seen):
             raise ValueError(f"Unusable archive path {path!r}")
@@ -44,7 +44,8 @@ def safe_names(files: list) -> None:
 def member(path: str) -> zipfile.ZipInfo:
     info = zipfile.ZipInfo("PhilLib/" + path, (1980, 1, 1, 0, 0, 0))
     info.create_system = 3
-    info.external_attr = 0o100644 << 16
+    hook = path in {".githooks/pre-commit", ".githooks/pre-push"}
+    info.external_attr = (0o100755 if hook else 0o100644) << 16
     info.compress_type = zipfile.ZIP_DEFLATED
     return info
 

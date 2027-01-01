@@ -3,6 +3,7 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {currentSignature,oldWorlds} from './Worlds.mjs';
+import {baselinePath,checkSurface,surface,tag,verifyFrozen} from './Compatibility.mjs';
 import {readPanels} from './Matrix.mjs';
 import {readCounters,validateCounters} from './Countermodels.mjs';
 import {caseTests,validateStudies} from './CaseStudies.mjs';
@@ -14,6 +15,8 @@ import {validateImplicit} from './Implicit.mjs';
 import {validateAssumptions} from './Assumptions.mjs';
 import {validateBoundaries} from './SemanticAudit.mjs';
 import {validateOrigins} from './Origins.mjs';
+import {checkReviewRegister} from './ReviewEvidence.mjs';
+import {leanImports} from './ClientChecks.mjs';
 
 export const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 export const load = path => JSON.parse(read(path));
@@ -46,7 +49,8 @@ export function validateAPI(rows, baseline) {
   for (const [name, [mod, kind, signature]] of Object.entries(baseline.public)) {
     const r = byName.get(name);
     assert.ok(r, 'Missing baseline declaration '+name);
-    assert.deepEqual([r.mod,r.category,normalize(r.explicitSig)], [mod,kind,currentSignature(name,mod,kind,signature)],
+    const expected = baseline.tag===tag ? signature : currentSignature(name,mod,kind,signature);
+    assert.deepEqual([r.mod,r.category,normalize(r.explicitSig)], [mod,kind,expected],
       'Public API changed since '+baseline.tag+' at '+name);
   }
 }
@@ -68,38 +72,28 @@ export function matchReadings(groups, rows) {
 }
 
 // The content hash includes imported local modules, so dependencies can invalidate a review.
-const tree = new Map();
-function sourceDigest(mod) {
-  if (tree.has(mod)) return tree.get(mod);
-  const src = read(sourcePath(mod));
-  const imports = [...src.matchAll(/^import (PhilLib(?:Test)?\.[\w.]+)/gm)].map(m=>m[1]);
-  const hash = digest(JSON.stringify([src,...imports.map(sourceDigest)]));
-  tree.set(mod,hash);
-  return hash;
+export function sourceDigests(readSource) {
+  const tree = new Map();
+  function visit(path) {
+    if (tree.has(path)) return tree.get(path);
+    const src = readSource(path);
+    const hash = digest(JSON.stringify([src,...[...leanImports(path,src)].map(visit)]));
+    tree.set(path,hash);
+    return hash;
+  }
+  return mod=>visit(sourcePath(mod));
 }
 
 export function maturity(record, fingerprint, label, documented) {
-  if (!record) return documented ? 'Documented' : 'Verified';
-  assert.ok(Object.keys(record).every(k=>['experimental','technical','philosophical','stable'].includes(k)),
-    'Unknown review field for '+label);
+  if (record===undefined) return documented ? 'Documented' : 'Verified';
+  checkReviewRegister({[label]:record});
   for (const role of ['technical','philosophical']) {
     const sign = record[role];
-    if (!sign) continue;
-    assert.equal(sign.fingerprint, fingerprint, 'Stale '+role+' review of '+label);
-    assert.ok(nonempty(sign.reviewer) && sign.independent===true && sign.decision==='approve',
-      'Independent approval required for '+label);
-    assert.ok(/^\d{4}-\d\d-\d\d$/.test(sign.date) &&
-      new Date(sign.date).toISOString().slice(0,10)===sign.date,'Invalid review date for '+label);
-    assert.ok(/^docs\/reviews\/[\w-]+\.md$/.test(sign.evidence) &&
-      !/\/readme\.md$/i.test(sign.evidence) && existsSync(sign.evidence), 'Missing review evidence for '+label);
-    const report = read(sign.evidence);
-    assert.ok(report.includes(label) && report.includes(fingerprint) && report.toLowerCase().includes(role),
-      'Review report must identify the topic, fingerprint and role for '+label);
+    if (sign) assert.equal(sign.fingerprint, fingerprint, 'Stale '+role+' review of '+label);
   }
   const reviewed = documented && record.technical && record.philosophical;
   if (record.stable) {
-    assert.ok(reviewed && !record.experimental && nonempty(record.stable.version) &&
-      nonempty(record.stable.rationale),'Stability requires two reviews and a release decision for '+label);
+    assert.ok(reviewed,'Stability requires a documented and reviewed module for '+label);
     return 'Stable';
   }
   if (record.experimental) return 'Experimental';
@@ -107,15 +101,20 @@ export function maturity(record, fingerprint, label, documented) {
 }
 
 export function catalog() {
+  const sourceDigest = sourceDigests(read);
   const rows = load('.lake/phillib-api.json');
   const inputs=topicInputs(load,read,rows);
   const {modules,groups}=inputs;
   const sources = load('catalog/sources.json');
-  const reviews = load('catalog/reviews.json');
-  const baseline = load('catalog/api-0.2.0.json');
+  const reviews = checkReviewRegister(read('catalog/reviews.json'));
+  const legacy = load('catalog/api-0.2.0.json');
+  const baseline = load(baselinePath);
   const toolchain = read('lean-toolchain').trim();
   const version = read('lakefile.toml').match(/^version = "([^"]+)"/m)[1];
-  validateAPI(rows,baseline);
+  verifyFrozen(baseline);
+  const compiled = surface(rows,load('.lake/phillib-generated.json'),load('.lake/phillib-imports.json'),toolchain);
+  checkSurface(compiled,baseline);
+  validateAPI(rows,legacy);
   validateAPI(rows,oldWorlds);
   const linked = matchReadings(groups,rows);
   const register = validateRegister(inputs.register,groups,modules,sources,rows);
@@ -133,7 +132,7 @@ export function catalog() {
   const topics = files.filter(f=>f.includes('/')).map(f=>'PhilLib.'+f.slice(0,-5).replaceAll('/','.'));
   assert.deepEqual(names,sorted(topics),'Catalog and topic files disagree');
   assert.deepEqual(names,sorted(new Set(rows.map(r=>r.mod))),'Missing umbrella import or undocumented module');
-  for (const name of Object.keys(reviews)) assert.ok(names.includes(name),'Unknown review target '+name);
+  for (const name of Object.keys(reviews)) assert.ok(names.includes(name),'Unknown review target');
   const cited = new Set();
   const states = new Map(), texts = new Map();
   for (const m of names) {
@@ -206,6 +205,6 @@ export function catalog() {
   }
   assert.ok(comparisons.length,'No checked comparisons');
   const panels=readPanels(read,load,comparisons,theorems);
-  return {inputs,panels,studies,counters,rows,modules,sources,groups,baseline,toolchain,version,linked,names,states,reviews,register,fidelity,reassessments,
+  return {inputs,panels,studies,counters,rows,modules,sources,groups,baseline,legacy,compiled,toolchain,version,linked,names,states,reviews,register,fidelity,reassessments,
     limits,implicit,boundaries,origins,originByName,comparisons,theorems,facades:sorted(files.filter(f=>!f.includes('/')).map(f=>'PhilLib.'+f.slice(0,-5)))};
 }

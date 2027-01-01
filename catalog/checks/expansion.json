@@ -1026,8 +1026,8 @@
     "key": "PhilLib.Civic.common_strict",
     "basis": "primary",
     "source": "rawls-1985",
-    "locator": "pp. 225–226, description of overlapping consensus.",
-    "scope": "Agreement on a political conception can have different doctrinal grounds. Common support, support for each citizen and pairwise sharing separate under the modeled quantifiers. These tests all keep the political object fixed.",
+    "locator": "pp. 225–226 and 246–248, support by different doctrines and the contrast with a modus vivendi.",
+    "scope": "Rawls allows different doctrines to endorse a shared political conception. The support relation abstracts from their content. A reason per citizen, one shared reason, and reasons shared pairwise are distinct quantifier tests. Bare support can also model a strategic bargain.",
     "action": "qualify",
     "members": [
       "PhilLib.Civic.common_strict",

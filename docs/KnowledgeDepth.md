@@ -39,7 +39,7 @@ A path alone does not establish temporal priority. Suppose each of two speakers 
 
 ## What if an answer remains uncertain?
 
-[Jeffrey, Subjective Probability, chapter 3](https://fitelson.org/probability/jeffrey_subjective_probability_the_real_thing.pdf#page=68) distinguishes conditioning on a settled answer from revising weights under invariance of the conditional distributions. [Jeffrey](../PhilLib/Epistemology/Jeffrey.lean) represents the two-answer calculation with integer prices.
+[Jeffrey, *Subjective Probability* (2004), §§3.1–3.2, pp. 52–54](https://fitelson.org/probability/jeffrey_subjective_probability_the_real_thing.pdf#page=71) distinguishes conditioning on a settled answer from revising weights under invariance of the conditional distributions. Page 54 states the equivalence with the mixture formula. The [Lean adaptation](../PhilLib/Epistemology/Jeffrey.lean) works with two answers and natural-number quotes.
 
 For an event A, let E and its complement both have positive prior probability. Under rigidity the new price is
 
@@ -47,7 +47,14 @@ For an event A, let E and its complement both have positive prior probability. U
 Q(A) = P(A | E) Q(E) + P(A | ¬E) Q(¬E).
 ```
 
-The forward proof splits A into disjoint parts. For the converse, apply the same equation to each part separately. This recovers the two conditional constraints, even when the posterior gives one part of the partition zero total weight. Only **prior** cell probabilities are denominators.
+For coherent prior and posterior books, `mixture_iff` proves the equivalence with the denominators cleared. Only **prior** cell probabilities are denominators. When the posterior discards a cell, the corresponding cross product still holds. It assigns no conditional probability given that null cell.
+
+Two local deductions separate the algebra from the probability interpretation.
+
+- `Rigid.mixture` uses only the two stability equations and a split of each posterior quote across this partition. Full additivity is stronger than the split used here.
+- `Mixture.stableCells` tests the equation on each whole cell to remove the cross terms. To recover stability inside E, cancel the old price of its **complement**. Recovering stability outside E instead needs the old price of E. A zero factor can hide a failure of the corresponding equation. See the [two cancellation tests](../PhilLibTest/EpistemicLimits.lean).
+
+Ordinary conditioning on E alone needs no positive prior mass outside E. The single-cell ratio test `stable_ratios` also needs only a positive old price for the cell being tested.
 
 | State | Prior | Uncertain evidence | Certain evidence |
 | --- | --- | --- | --- |

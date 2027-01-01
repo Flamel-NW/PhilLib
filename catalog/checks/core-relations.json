@@ -38,8 +38,8 @@
     "key": "PhilLib.Counterfactual.single_iff",
     "basis": "internal",
     "source": null,
-    "locator": "Derivation from the stated model and the cited Lean premises.",
-    "scope": "The extra existence conjunct is indispensable for arbitrary selections. Universal testing of consequents detects any two different selected points, yet admits an empty selection. The strict comparison uses this empty case and a singleton at the evaluation point. Neither comparison assumes success.",
+    "locator": "PhilLib.Logic.SelectionMaps, single_iff and single_strict, using Counterfactual.cem_iff_unique.",
+    "scope": "A singleton supplies a witness and decides every consequent. A witness together with full conditional excluded middle forces a singleton. For strictness the empty selector separates the two tests and selecting the evaluation world alone realizes the stronger one, even when the antecedent is false there. Success would invalidate that last witness on such an input.",
     "action": "retain",
     "members": [
       "PhilLib.Counterfactual.single_iff",

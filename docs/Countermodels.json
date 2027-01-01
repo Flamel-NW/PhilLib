@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "countermodels": [
     {
       "id": "announcement",
@@ -1583,12 +1583,12 @@
         {
           "source": "lewis-comparative-1973",
           "access": "passage",
-          "locator": "pp. 421–422, Analysis 1 and the exception for impossible antecedents.",
-          "reading": "Lewis distinguishes the unique closest-world proposal for a possible antecedent from the impossible case. The unrestricted selector in Lean can also return nothing at a possible input.",
+          "locator": "Pages 420–422, Analyses 1 and 2, and section 2.6, p. 431, set selection.",
+          "reading": "Lewis contrasts selecting a single world with taking every closest accessible antecedent world. If no accessible world satisfies the antecedent, the latter set is empty. In Lean even a successful selector may choose nothing for a live antecedent.",
           "title": "Counterfactuals and Comparative Possibility",
           "authors": "David Lewis",
           "year": 1973,
-          "url": "https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility"
+          "url": "https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf"
         }
       ],
       "proofs": [
@@ -1655,17 +1655,17 @@
         },
         {
           "name": "PhilLib.Modal.image_iff",
-          "url": "../PhilLib/Logic/SelectionMaps.lean#L80",
+          "url": "../PhilLib/Logic/SelectionMaps.lean#L151",
           "kind": "Equivalent"
         },
         {
           "name": "PhilLib.Modal.strict_of_missed",
-          "url": "../PhilLib/Logic/SelectionMaps.lean#L90",
+          "url": "../PhilLib/Logic/SelectionMaps.lean#L161",
           "kind": "Strict"
         },
         {
           "name": "PhilLib.Modal.missing_strict",
-          "url": "../PhilLib/Logic/SelectionMaps.lean#L96",
+          "url": "../PhilLib/Logic/SelectionMaps.lean#L167",
           "kind": "Strict"
         }
       ],
@@ -1708,7 +1708,7 @@
           "title": "Counterfactuals and Comparative Possibility",
           "authors": "David Lewis",
           "year": 1973,
-          "url": "https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility"
+          "url": "https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf"
         }
       ],
       "proofs": [
@@ -3716,7 +3716,7 @@
         },
         {
           "name": "PhilLib.Mereology.fusion_unique",
-          "url": "../PhilLib/Metaphysics/Mereology.lean#L71"
+          "url": "../PhilLib/Metaphysics/Mereology.lean#L89"
         },
         {
           "name": "PhilLib.Mereology.recover_iff",
@@ -5460,12 +5460,12 @@
         },
         {
           "name": "PhilLib.Civic.decisive_independent",
-          "url": "../PhilLib/Politics/Liberties.lean#L75",
+          "url": "../PhilLib/Politics/Liberties.lean#L74",
           "kind": "Independent"
         },
         {
           "name": "PhilLib.Civic.both_rights_conflict",
-          "url": "../PhilLib/Politics/Liberties.lean#L85",
+          "url": "../PhilLib/Politics/Liberties.lean#L84",
           "kind": "Conflict"
         }
       ],
@@ -6224,12 +6224,12 @@
         },
         {
           "name": "PhilLib.Credence.update_strict",
-          "url": "../PhilLib/Epistemology/Conditionalization.lean#L198",
+          "url": "../PhilLib/Epistemology/Conditionalization.lean#L281",
           "kind": "Strict"
         },
         {
           "name": "PhilLib.Credence.dogmatic_conflict",
-          "url": "../PhilLib/Epistemology/Conditionalization.lean#L210",
+          "url": "../PhilLib/Epistemology/Conditionalization.lean#L293",
           "kind": "Conflict"
         }
       ],
@@ -7460,17 +7460,17 @@
       "proofs": [
         {
           "name": "PhilLib.Credence.mixture_iff",
-          "url": "../PhilLib/Epistemology/Jeffrey.lean#L45",
+          "url": "../PhilLib/Epistemology/Jeffrey.lean#L99",
           "kind": "Equivalent"
         },
         {
           "name": "PhilLib.Credence.sharp_iff",
-          "url": "../PhilLib/Epistemology/Jeffrey.lean#L80",
+          "url": "../PhilLib/Epistemology/Jeffrey.lean#L120",
           "kind": "Equivalent"
         },
         {
           "name": "PhilLib.Credence.sharp_strict",
-          "url": "../PhilLib/Epistemology/Jeffrey.lean#L102",
+          "url": "../PhilLib/Epistemology/Jeffrey.lean#L142",
           "kind": "Strict"
         }
       ],

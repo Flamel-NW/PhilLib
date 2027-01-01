@@ -80,7 +80,9 @@ Three further results compare validity on the same underlying relation. Weak exc
 
 `FO.eval` ranges over the whole carrier. Use a nonempty carrier for the standard convention. Empty domains remain available to signatures that admit a model there. A constant already precludes such a model. The [language bridge](../PhilLib/Language/FirstOrderBridge.lean) adds binary relations to the monadic fragment and preserves the [Russellian analysis](../PhilLib/Language/DescriptionSyntax.lean). Every old interpretation expands by assigning empty binary relations. Consequently the direct image has exactly the old consequences in the original vocabulary.
 
-The new language separates ∃y ∀x Rxy from ∀x ∃y Rxy. A uniform witness works for each x. For the converse take the diagonal on two objects. Each x has itself as witness and no y is shared by both.
+The new language separates ∃y ∀x Rxy from ∀x ∃y Rxy. A uniform witness works for each x. For the converse take the diagonal on two objects. Each x has itself as witness and no y is shared by both. The full relation satisfies both sentences. Every relation can interpret the lone binary symbol, so the [general proof](Reuse.md#one-witness-for-every-case) transfers to these models. Restricting interpretations can lose either example.
+
+[Feferman, p. 2](https://math.stanford.edu/~feferman/papers/hintikka_iia.pdf#page=2) explains the dependence of existential witnesses on earlier universal choices. Here `orders` evaluates ordinary first-order binders. The example uses no independence-friendly syntax or game semantics.
 
 ## Which terms can instantiate a universal?
 

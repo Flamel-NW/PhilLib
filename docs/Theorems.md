@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Finder](Finder.html) · [Theories](Theories.md) · [Concepts](Concepts.md) · [API](API.md) · [Imports](Imports.md) · [Theorems](Theorems.md) · [Comparisons](Comparisons.md) · [Audit](Audit.md) · [Bibliography](Bibliography.md)
 
-0.3.0 · 216 topic modules · 2072 theorems · 1103 comparisons
+0.4.0 · 216 topic modules · 2091 theorems · 1103 comparisons
 
 Each item links to its source, scope review and logical dependencies. Expand the explicit signature before generalizing over an implicit carrier. A module guide provides context for interpretation.
 
@@ -6734,9 +6734,9 @@ PhilLib.Coherence.rival_systems :
 
 ## PhilLib.Epistemology.Conditionalization
 
-[Source](../PhilLib/Epistemology/Conditionalization.lean) · [Guide](EpistemologyCompletion.md) · [PhilLib.Epistemology.Conditionalization](Audit.md#phillibepistemologyconditionalization) · 15 entries
+[Source](../PhilLib/Epistemology/Conditionalization.lean) · [Guide](EpistemologyCompletion.md) · [PhilLib.Epistemology.Conditionalization](Audit.md#phillibepistemologyconditionalization) · 19 entries
 
-Update changes a book on receiving exhaustive evidence with positive prior probability. Ratios are exact cross products.
+Update conditions on exhaustive evidence of positive prior price. Compare replacement events through cross products and distinguish agreement on one reported rate from equality of all posterior prices.
 
 ### [`PhilLib.Credence.update_iff`](../PhilLib/Epistemology/Conditionalization.lean#L40)
 
@@ -7003,7 +7003,92 @@ PhilLib.Credence.order_independent {W : Type} {b c d : PhilLib.Credence.Book W} 
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredencesuccessive) · [Attribution · local](Derivations.md#origin-phillibcredencesuccessive)
 
-### [`PhilLib.Credence.joint_mass`](../PhilLib/Epistemology/Conditionalization.lean#L159)
+### [`PhilLib.Credence.Update.agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L160)
+
+Two coherent updates of the same book agree on every event exactly
+when each makes the other's evidence certain. No knowledge operator enters
+this test. The two evidence events need not be identical.
+
+```lean
+PhilLib.Credence.Update.agree_iff {W : Type} {b c d : PhilLib.Credence.Book W}
+  {e f : PhilLib.Credence.Event W} (u : PhilLib.Credence.Update b e c)
+  (v : PhilLib.Credence.Update b f d) (hc : PhilLib.Credence.Coherent c)
+  (hd : PhilLib.Credence.Coherent d) :
+  PhilLib.Credence.Agree c d ↔ PhilLib.Credence.Certain f c ∧ PhilLib.Credence.Certain e d
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Credence.Update.agree_iff {W : Type} {b c d : PhilLib.Credence.Book W} {e f : PhilLib.Credence.Event W}
+  (u : @PhilLib.Credence.Update W b e c) (v : @PhilLib.Credence.Update W b f d)
+  (hc : @PhilLib.Credence.Coherent W c) (hd : @PhilLib.Credence.Coherent W d) :
+  Iff (@PhilLib.Credence.Agree W c d) (And (@PhilLib.Credence.Certain W f c) (@PhilLib.Credence.Certain W e d))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredenceupdateagree_iff) · [Attribution · local](Derivations.md#origin-phillibcredenceupdateagree_iff)
+
+### [`PhilLib.Credence.Update.certain_iff`](../PhilLib/Epistemology/Conditionalization.lean#L179)
+
+An update makes a second observation certain exactly when intersecting
+with that observation preserves the old price of the evidence.
+
+```lean
+PhilLib.Credence.Update.certain_iff {W : Type} {b c : PhilLib.Credence.Book W}
+  {e : PhilLib.Credence.Event W} (u : PhilLib.Credence.Update b e c)
+  (f : PhilLib.Credence.Event W) :
+  PhilLib.Credence.Certain f c ↔ b.quote (PhilLib.Credence.meet f e) = b.quote e
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Credence.Update.certain_iff {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W}
+  (u : @PhilLib.Credence.Update W b e c) (f : PhilLib.Credence.Event W) :
+  Iff (@PhilLib.Credence.Certain W f c)
+    (@Eq Nat (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.meet W f e))
+      (@PhilLib.Credence.Book.quote W b e))
+```
+
+</details>
+
+**Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibcredenceupdateagree_iff) · [Attribution · local](Derivations.md#origin-phillibcredenceupdateagree_iff)
+
+### [`PhilLib.Credence.Update.change_iff`](../PhilLib/Epistemology/Conditionalization.lean#L192)
+
+Replacing the evidence preserves a given update iff its intersection
+with the old evidence has the full prior price of each. Positivity of the
+replacement follows, so null alternatives are covered by the test.
+
+```lean
+PhilLib.Credence.Update.change_iff {W : Type} {b c : PhilLib.Credence.Book W}
+  {e : PhilLib.Credence.Event W} (u : PhilLib.Credence.Update b e c)
+  (hb : PhilLib.Credence.Coherent b) (f : PhilLib.Credence.Event W) :
+  PhilLib.Credence.Update b f c ↔
+    b.quote (PhilLib.Credence.meet f e) = b.quote e ∧
+      b.quote (PhilLib.Credence.meet f e) = b.quote f
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Credence.Update.change_iff {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W}
+  (u : @PhilLib.Credence.Update W b e c) (hb : @PhilLib.Credence.Coherent W b) (f : PhilLib.Credence.Event W) :
+  Iff (@PhilLib.Credence.Update W b f c)
+    (And
+      (@Eq Nat (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.meet W f e))
+        (@PhilLib.Credence.Book.quote W b e))
+      (@Eq Nat (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.meet W f e))
+        (@PhilLib.Credence.Book.quote W b f)))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredenceupdateagree_iff) · [Attribution · local](Derivations.md#origin-phillibcredenceupdateagree_iff)
+
+### [`PhilLib.Credence.joint_mass`](../PhilLib/Epistemology/Conditionalization.lean#L210)
 
 Re-express the mass of an intersection using the event-restricted weights
 in the agreement module.
@@ -7031,7 +7116,7 @@ PhilLib.Credence.joint_mass {W : Type} (w : W → Nat) (a e : PhilLib.Credence.E
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibcredencejoint_mass) · [Attribution · local](Derivations.md#origin-phillibcredencejoint_mass)
 
-### [`PhilLib.Credence.posterior_iff`](../PhilLib/Epistemology/Conditionalization.lean#L169)
+### [`PhilLib.Credence.posterior_iff`](../PhilLib/Epistemology/Conditionalization.lean#L220)
 
 Conditioning the prior on a signal cell gives precisely the agent's
 posterior report in the agreement model.
@@ -7064,7 +7149,39 @@ PhilLib.Credence.posterior_iff {W : Type} (μ : PhilLib.Agreement.Prior W) (A : 
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibcredencejoint_mass) · [Attribution · adapted](Derivations.md#origin-phillibcredencejoint_mass)
 
-### [`PhilLib.Credence.update_strict`](../PhilLib/Epistemology/Conditionalization.lean#L198)
+### [`PhilLib.Credence.cell_agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L232)
+
+With positive weight at every state, the entire posterior book
+determines the observed cell. Equality of a single reported rate is weaker.
+
+```lean
+PhilLib.Credence.cell_agree_iff {W : Type} (μ : PhilLib.Agreement.Prior W)
+  (A B : PhilLib.Agreement.Partition W) (x : W) :
+  PhilLib.Credence.Agree
+      (PhilLib.Credence.condition (PhilLib.Credence.priorBook μ x) (A.cell x) ⋯)
+      (PhilLib.Credence.condition (PhilLib.Credence.priorBook μ x) (B.cell x) ⋯) ↔
+    A.cell x = B.cell x
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Credence.cell_agree_iff {W : Type} (μ : PhilLib.Agreement.Prior W) (A B : PhilLib.Agreement.Partition W)
+  (x : W) :
+  Iff
+    (@PhilLib.Credence.Agree W
+      (@PhilLib.Credence.condition W (@PhilLib.Credence.priorBook W μ x)
+        (@PhilLib.Agreement.Partition.cell W A x) (@PhilLib.Agreement.cell_positive W μ A x))
+      (@PhilLib.Credence.condition W (@PhilLib.Credence.priorBook W μ x)
+        (@PhilLib.Agreement.Partition.cell W B x) (@PhilLib.Agreement.cell_positive W μ B x)))
+    (@Eq (W → Bool) (@PhilLib.Agreement.Partition.cell W A x) (@PhilLib.Agreement.Partition.cell W B x))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredencecell_agree_iff) · [Attribution · local](Derivations.md#origin-phillibcredencecell_agree_iff)
+
+### [`PhilLib.Credence.update_strict`](../PhilLib/Epistemology/Conditionalization.lean#L281)
 
 A coherent posterior certain of the evidence can still violate the prior ratios.
 
@@ -7091,7 +7208,7 @@ PhilLib.Credence.update_strict :
 
 **Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibcredenceupdate_strict) · [Conditionalization, certainty and zero prior mass](Countermodels.md#counter-updating) · [Attribution · adapted](Derivations.md#origin-phillibcredenceupdate_strict)
 
-### [`PhilLib.Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L210)
+### [`PhilLib.Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L293)
 
 A positive posterior for a formerly null possibility is individually
 coherent, but conflicts with conditioning that same prior on positive evidence.
@@ -9499,9 +9616,9 @@ PhilLib.InferenceReliability.perfect_strict :
 
 ## PhilLib.Epistemology.Jeffrey
 
-[Source](../PhilLib/Epistemology/Jeffrey.lean) · [Guide](KnowledgeDepth.md) · [PhilLib.Epistemology.Jeffrey](Audit.md#phillibepistemologyjeffrey) · 4 entries
+[Source](../PhilLib/Epistemology/Jeffrey.lean) · [Guide](KnowledgeDepth.md) · [PhilLib.Epistemology.Jeffrey](Audit.md#phillibepistemologyjeffrey) · 6 entries
 
-Compare learning one certain answer with revising the weights of two answers while retaining both conditional distributions.
+Compare certainty with two-answer revision, retaining conditional distributions on surviving cells and distinguishing algebraic price equalities from conditional probabilities.
 
 ### [`PhilLib.Credence.stable_ratios`](../PhilLib/Epistemology/Jeffrey.lean#L31)
 
@@ -9530,10 +9647,76 @@ PhilLib.Credence.stable_ratios {W : Type} (b : PhilLib.Credence.Book W) (e : Phi
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredencemixture_iff) · [Attribution · adapted](Derivations.md#origin-phillibcredencemixture_iff)
 
-### [`PhilLib.Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L45)
+### [`PhilLib.Credence.Rigid.mixture`](../PhilLib/Epistemology/Jeffrey.lean#L45)
+
+The forward calculation needs a posterior split along this partition
+only. At a null prior cell the cleared identity can lose information.
+
+```lean
+PhilLib.Credence.Rigid.mixture {W : Type} {b c : PhilLib.Credence.Book W}
+  {e : PhilLib.Credence.Event W} (h : PhilLib.Credence.Rigid b e c)
+  (split :
+    ∀ (a : PhilLib.Credence.Event W),
+      c.quote a =
+        c.quote (PhilLib.Credence.meet a e) +
+          c.quote (PhilLib.Credence.meet a (PhilLib.Credence.outside e))) :
+  PhilLib.Credence.Mixture b e c
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Credence.Rigid.mixture {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W}
+  (h : @PhilLib.Credence.Rigid W b e c)
+  (split :
+    ∀ (a : PhilLib.Credence.Event W),
+      @Eq Nat (@PhilLib.Credence.Book.quote W c a)
+        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+          (@PhilLib.Credence.Book.quote W c (@PhilLib.Credence.meet W a e))
+          (@PhilLib.Credence.Book.quote W c (@PhilLib.Credence.meet W a (@PhilLib.Credence.outside W e))))) :
+  @PhilLib.Credence.Mixture W b e c
+```
+
+</details>
+
+**Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibcredencemixturestablecells) · [Attribution · local](Derivations.md#origin-phillibcredencemixturestablecells)
+
+### [`PhilLib.Credence.Mixture.stableCells`](../PhilLib/Epistemology/Jeffrey.lean#L79)
+
+Testing a whole cell kills its cross term even for unnormalized quotes.
+Recovering each cleared cell equation needs cancellation of the opposite
+old weight only. This gives no conditional probability on a null cell.
+
+```lean
+PhilLib.Credence.Mixture.stableCells {W : Type} {b c : PhilLib.Credence.Book W}
+  {e : PhilLib.Credence.Event W} (h : PhilLib.Credence.Mixture b e c) :
+  (0 < b.quote (PhilLib.Credence.outside e) → PhilLib.Credence.StableCell b e c) ∧
+    (0 < b.quote e → PhilLib.Credence.StableCell b (PhilLib.Credence.outside e) c)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Credence.Mixture.stableCells {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W}
+  (h : @PhilLib.Credence.Mixture W b e c) :
+  And
+    (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.outside W e)) →
+      @PhilLib.Credence.StableCell W b e c)
+    (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@PhilLib.Credence.Book.quote W b e) →
+      @PhilLib.Credence.StableCell W b (@PhilLib.Credence.outside W e) c)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibcredencemixturestablecells) · [Attribution · local](Derivations.md#origin-phillibcredencemixturestablecells)
+
+### [`PhilLib.Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L99)
 
 On coherent posteriors the two cell constraints are necessary and sufficient
-for the entire mixture equation, including zero posterior weights.
+for the mixture equation, including zero posterior weights. Coherence
+supplies the posterior split and the prior empty-event law.
 
 **Compared over** `{ x // PhilLib.Credence.Coherent x }` · [Diagram](Graph.html#PhilLib.Credence.mixture_iff)
 
@@ -9568,7 +9751,7 @@ PhilLib.Credence.mixture_iff {W : Type} (b : PhilLib.Credence.Book W) (e : PhilL
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredencemixture_iff) · [Conditional distributions under uncertain evidence](Countermodels.md#counter-uncertain-answer) · [Attribution · adapted](Derivations.md#origin-phillibcredencemixture_iff)
 
-### [`PhilLib.Credence.sharp_iff`](../PhilLib/Epistemology/Jeffrey.lean#L80)
+### [`PhilLib.Credence.sharp_iff`](../PhilLib/Epistemology/Jeffrey.lean#L120)
 
 Ordinary conditionalization is precisely rigidity plus certainty of one answer.
 
@@ -9601,7 +9784,7 @@ PhilLib.Credence.sharp_iff {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcredencesharp_strict) · [Conditional distributions under uncertain evidence](Countermodels.md#counter-uncertain-answer) · [Attribution · adapted](Derivations.md#origin-phillibcredencesharp_strict)
 
-### [`PhilLib.Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L102)
+### [`PhilLib.Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L142)
 
 Increasing the probability of the news from two thirds to four fifths
 preserves both within-cell distributions without producing certainty.
@@ -23108,9 +23291,9 @@ PhilLib.Language.MaterialInference.jointly_strict :
 
 ## PhilLib.Language.PartialDesignation
 
-[Source](../PhilLib/Language/PartialDesignation.lean) · [Guide](MeaningReview.md) · [PhilLib.Language.PartialDesignation](Audit.md#philliblanguagepartialdesignation) · 5 entries
+[Source](../PhilLib/Language/PartialDesignation.lean) · [Guide](MeaningReview.md) · [PhilLib.Language.PartialDesignation](Audit.md#philliblanguagepartialdesignation) · 8 entries
 
-Separate identity, availability and accessibility in the modal scope test for partial designation.
+Separate identity, availability and accessibility in scope tests. Translate guarded and required reports through fixed interpretations into a common domain of report values.
 
 ### [`PhilLib.Language.PartialDesignation.guarded_iff`](../PhilLib/Language/PartialDesignation.lean#L41)
 
@@ -23212,7 +23395,7 @@ PhilLib.Language.PartialDesignation.disappearance :
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#philliblanguagepartialdesignationrequired_iff) · [A bearer that disappears without changing identity](Countermodels.md#counter-absent-bearer) · [Attribution · adapted](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff)
 
-### [`PhilLib.Language.PartialDesignation.total_iff`](../PhilLib/Language/PartialDesignation.lean#L97)
+### [`PhilLib.Language.PartialDesignation.total_iff`](../PhilLib/Language/PartialDesignation.lean#L99)
 
 With total bearers and universal access we recover the existing
 de dicto and de re comparison.
@@ -23244,7 +23427,7 @@ PhilLib.Language.PartialDesignation.total_iff {W D : Type} :
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#philliblanguagepartialdesignationtotal_iff) · [Attribution · local](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff)
 
-### [`PhilLib.Language.PartialDesignation.local_strict`](../PhilLib/Language/PartialDesignation.lean#L108)
+### [`PhilLib.Language.PartialDesignation.local_strict`](../PhilLib/Language/PartialDesignation.lean#L110)
 
 Restricting access to identity hides the variation of a total bearer.
 
@@ -23268,6 +23451,109 @@ PhilLib.Language.PartialDesignation.local_strict :
 </details>
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#philliblanguagepartialdesignationtotal_iff) · [Attribution · local](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff)
+
+### [`PhilLib.Language.PartialDesignation.required_iff_guarded`](../PhilLib/Language/PartialDesignation.lean#L138)
+
+A required report adds exactly local totality to the guarded report.
+
+```lean
+PhilLib.Language.PartialDesignation.required_iff_guarded {W D : Type} (r : PhilLib.Relation W)
+  (b : W → Option D) (w : W) (g : W → D → Prop) :
+  PhilLib.Language.PartialDesignation.Required r b w g ↔
+    PhilLib.Language.PartialDesignation.Guarded r b w g ∧
+      PhilLib.Language.PartialDesignation.TotalAt r b w
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Language.PartialDesignation.required_iff_guarded {W D : Type} (r : PhilLib.Relation W)
+  (b : W → Option D) (w : W) (g : W → D → Prop) :
+  Iff (@PhilLib.Language.PartialDesignation.Required W D r b w g)
+    (And (@PhilLib.Language.PartialDesignation.Guarded W D r b w g)
+      (@PhilLib.Language.PartialDesignation.TotalAt W D r b w))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#philliblanguagepartialdesignationrequired_iff_guarded) · [Attribution · local](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
+
+### [`PhilLib.Language.PartialDesignation.guarded_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L166)
+
+All guarded reports transfer precisely when every target value occurs
+in the source. Exchanging the two interpretations tests reflection.
+
+```lean
+PhilLib.Language.PartialDesignation.guarded_transfer_iff {W D V E I : Type}
+  (r : PhilLib.Relation W) (b : W → Option D) (w : W) (read : W → D → I)
+  (s : PhilLib.Relation V) (c : V → Option E) (u : V) (interpret : V → E → I) :
+  (∀ (p : I → Prop),
+      (PhilLib.Language.PartialDesignation.Guarded r b w fun v d => p (read v d)) →
+        PhilLib.Language.PartialDesignation.Guarded s c u fun v d => p (interpret v d)) ↔
+    ∀ (i : I),
+      PhilLib.Language.PartialDesignation.Realizes s c u interpret i →
+        PhilLib.Language.PartialDesignation.Realizes r b w read i
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Language.PartialDesignation.guarded_transfer_iff {W D V E I : Type} (r : PhilLib.Relation W)
+  (b : W → Option D) (w : W) (read : W → D → I) (s : PhilLib.Relation V) (c : V → Option E) (u : V)
+  (interpret : V → E → I) :
+  Iff
+    (∀ (p : I → Prop),
+      (@PhilLib.Language.PartialDesignation.Guarded W D r b w fun v d => p (read v d)) →
+        @PhilLib.Language.PartialDesignation.Guarded V E s c u fun v d => p (interpret v d))
+    (∀ (i : I),
+      @PhilLib.Language.PartialDesignation.Realizes V E I s c u interpret i →
+        @PhilLib.Language.PartialDesignation.Realizes W D I r b w read i)
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#philliblanguagepartialdesignationrequired_iff_guarded) · [Attribution · local](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
+
+### [`PhilLib.Language.PartialDesignation.required_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L176)
+
+A gap in the source defeats every required report, so transfer then
+imposes no coverage condition. With a total source the target must also
+be total, and guarded coverage is necessary and sufficient.
+
+```lean
+PhilLib.Language.PartialDesignation.required_transfer_iff {W D V E I : Type}
+  (r : PhilLib.Relation W) (b : W → Option D) (w : W) (read : W → D → I)
+  (s : PhilLib.Relation V) (c : V → Option E) (u : V) (interpret : V → E → I) :
+  (∀ (p : I → Prop),
+      (PhilLib.Language.PartialDesignation.Required r b w fun v d => p (read v d)) →
+        PhilLib.Language.PartialDesignation.Required s c u fun v d => p (interpret v d)) ↔
+    PhilLib.Language.PartialDesignation.TotalAt r b w →
+      PhilLib.Language.PartialDesignation.TotalAt s c u ∧
+        ∀ (i : I),
+          PhilLib.Language.PartialDesignation.Realizes s c u interpret i →
+            PhilLib.Language.PartialDesignation.Realizes r b w read i
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Language.PartialDesignation.required_transfer_iff {W D V E I : Type} (r : PhilLib.Relation W)
+  (b : W → Option D) (w : W) (read : W → D → I) (s : PhilLib.Relation V) (c : V → Option E) (u : V)
+  (interpret : V → E → I) :
+  Iff
+    (∀ (p : I → Prop),
+      (@PhilLib.Language.PartialDesignation.Required W D r b w fun v d => p (read v d)) →
+        @PhilLib.Language.PartialDesignation.Required V E s c u fun v d => p (interpret v d))
+    (@PhilLib.Language.PartialDesignation.TotalAt W D r b w →
+      And (@PhilLib.Language.PartialDesignation.TotalAt V E s c u)
+        (∀ (i : I),
+          @PhilLib.Language.PartialDesignation.Realizes V E I s c u interpret i →
+            @PhilLib.Language.PartialDesignation.Realizes W D I r b w read i))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#philliblanguagepartialdesignationrequired_iff_guarded) · [Attribution · local](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
 
 ## PhilLib.Language.Projection
 
@@ -28413,7 +28699,7 @@ PhilLib.box_diamond_return_iff.{u} {W : Type u} (R S : PhilLib.Relation W) :
 
 ## PhilLib.Logic.Comparison
 
-[Source](../PhilLib/Logic/Comparison.lean) · [Guide](Interactions.md) · [PhilLib.Logic.Comparison](Audit.md#philliblogiccomparison) · 28 entries
+[Source](../PhilLib/Logic/Comparison.lean) · [Guide](Interactions.md) · [PhilLib.Logic.Comparison](Audit.md#philliblogiccomparison) · 31 entries
 
 Positions are predicates on a common type of models. The witness requirements distinguish strict implication, incompatibility, independence and three-way conflict. Minimal unsatisfiability provides a related notion for finite clause sets.
 
@@ -29031,6 +29317,79 @@ PhilLib.Comparison.strict_universal_iff.{u} {M : Type u} {P Q : M → Prop}
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcomparisonuniversal_iff_subset) · [Attribution · local](Derivations.md#origin-phillibcomparisonuniversal_iff_subset)
 
+### [`PhilLib.Comparison.uniform_implies_pointwise`](../PhilLib/Logic/Comparison.lean#L244)
+
+One witness works pointwise, even when there are no cases to test.
+
+```lean
+PhilLib.Comparison.uniform_implies_pointwise.{u, v} {I : Type u} {K : Type v} :
+  PhilLib.Comparison.Implies (fun r => ∃ k, ∀ (i : I), r i k) fun r => ∀ (i : I), ∃ k, r i k
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Comparison.uniform_implies_pointwise.{u, v} {I : Type u} {K : Type v} :
+  @PhilLib.Comparison.Implies (I → K → Prop) (fun r => @Exists K fun k => ∀ (i : I), r i k) fun r =>
+    ∀ (i : I), @Exists K fun k => r i k
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcomparisonuniform_implies_pointwise) · [Attribution · local](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
+
+### [`PhilLib.Comparison.uniform_strict_of_split`](../PhilLib/Logic/Comparison.lean#L252)
+
+The graph of a nonconstant assignment separates the two readings.
+The full relation supplies a uniform witness. Both constructions use the
+given data directly, without a choice of representatives.
+
+```lean
+PhilLib.Comparison.uniform_strict_of_split.{u, v} {I : Type u} {K : Type v} (f : I → K)
+  {i j : I} (split : f i ≠ f j) :
+  PhilLib.Comparison.Strict (fun r => ∃ k, ∀ (x : I), r x k) fun r => ∀ (x : I), ∃ k, r x k
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Comparison.uniform_strict_of_split.{u, v} {I : Type u} {K : Type v} (f : I → K) {i j : I}
+  (split : @Ne K (f i) (f j)) :
+  @PhilLib.Comparison.Strict (I → K → Prop) (fun r => @Exists K fun k => ∀ (x : I), r x k) fun r =>
+    ∀ (x : I), @Exists K fun k => r x k
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcomparisonuniform_implies_pointwise) · [Attribution · local](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
+
+### [`PhilLib.Comparison.uniform_strict_iff`](../PhilLib/Logic/Comparison.lean#L265)
+
+Over all binary relations, strictness holds exactly when there are two
+distinct cases and two distinct candidate witnesses. The classical argument
+uses the positive model to rule out an empty witness type. A restriction on
+relations can remove the separating model or the positive model.
+
+```lean
+PhilLib.Comparison.uniform_strict_iff.{u, v} {I : Type u} {K : Type v} :
+  (PhilLib.Comparison.Strict (fun r => ∃ k, ∀ (i : I), r i k) fun r => ∀ (i : I), ∃ k, r i k) ↔
+    (∃ i j, i ≠ j) ∧ ∃ a b, a ≠ b
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Comparison.uniform_strict_iff.{u, v} {I : Type u} {K : Type v} :
+  Iff
+    (@PhilLib.Comparison.Strict (I → K → Prop) (fun r => @Exists K fun k => ∀ (i : I), r i k) fun r =>
+      ∀ (i : I), @Exists K fun k => r i k)
+    (And (@Exists I fun i => @Exists I fun j => @Ne I i j) (@Exists K fun a => @Exists K fun b => @Ne K a b))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcomparisonuniform_implies_pointwise) · [Attribution · local](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
+
 ## PhilLib.Logic.ConditionalCalculus
 
 [Source](../PhilLib/Logic/ConditionalCalculus.lean) · [Guide](LogicCompletion.md) · [PhilLib.Logic.ConditionalCalculus](Audit.md#philliblogicconditionalcalculus) · 12 entries
@@ -29552,7 +29911,7 @@ PhilLib.Counterfactual.ThreeWorlds.strict_to_material :
 
 [Source](../PhilLib/Logic/Counterfactual.lean) · [Guide](Models.md) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · 12 entries
 
-Selection sets can be empty, singletons or tied. Conditional excluded middle tests all consequents. Natural-number ranks ensure attainment for satisfiable antecedents.
+At one world and antecedent, CEM tests all consequent predicates. CEMFor tests an indexed family. Selection may be empty. Natural-number ranks ensure attainment for satisfiable antecedents.
 
 ### [`PhilLib.Counterfactual.cem_iff_atMostOne`](../PhilLib/Logic/Counterfactual.lean#L29)
 
@@ -35917,9 +36276,9 @@ PhilLib.RestrictedFitch.restricted_strict :
 
 ## PhilLib.Logic.SelectionMaps
 
-[Source](../PhilLib/Logic/SelectionMaps.lean) · [Guide](CoreRelations.md) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps) · 9 entries
+[Source](../PhilLib/Logic/SelectionMaps.lean) · [Guide](CoreRelations.md) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps) · 12 entries
 
-Selection size, global modal consequence and the image of a bounded map.
+Selection size at a fixed input, expressibility on equal-rank pairs, global modal consequence and the image of a bounded map.
 
 ### [`PhilLib.Counterfactual.single_iff`](../PhilLib/Logic/SelectionMaps.lean#L22)
 
@@ -35969,7 +36328,115 @@ PhilLib.Counterfactual.single_strict.{u} {W : Type u} (w : W) (p : PhilLib.Inten
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff) · [An empty selection and conditional excluded middle](Countermodels.md#counter-no-selection) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff)
 
-### [`PhilLib.Counterfactual.cemFor_equivalent`](../PhilLib/Logic/SelectionMaps.lean#L42)
+### [`PhilLib.Counterfactual.single_iff_cemFor`](../PhilLib/Logic/SelectionMaps.lean#L42)
+
+Only the worlds selected at this input need to be distinguished.
+Restricted agreement alone cannot supply the existence witness.
+
+```lean
+PhilLib.Counterfactual.single_iff_cemFor.{u, v} {W : Type u} {I : Type v}
+  (test : I → PhilLib.Intension W) (s : PhilLib.Counterfactual.Selection W) (w : W)
+  (p : PhilLib.Intension W)
+  (separate : ∀ (x y : W), s w p x → s w p y → (∀ (i : I), test i x ↔ test i y) → x = y) :
+  PhilLib.Counterfactual.Single w p s ↔ PhilLib.Counterfactual.CEMFor test s w p ∧ ∃ x, s w p x
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.single_iff_cemFor.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W)
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W)
+  (separate : ∀ (x y : W), s w p x → s w p y → (∀ (i : I), Iff (test i x) (test i y)) → @Eq W x y) :
+  Iff (@PhilLib.Counterfactual.Single W w p s)
+    (And (@PhilLib.Counterfactual.CEMFor W I test s w p) (@Exists W fun x => s w p x))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
+
+### [`PhilLib.Counterfactual.closest_refinement_iff`](../PhilLib/Logic/SelectionMaps.lean#L57)
+
+Keep the ranking and evaluation world fixed. Agreement on one vocabulary
+passes to another for every antecedent within a region exactly when the latter
+cannot split any tied pair there that the former leaves indistinguishable.
+Necessity uses two-point antecedents, even for ties above the regional minimum.
+
+```lean
+PhilLib.Counterfactual.closest_refinement_iff.{u, v, z} {W : Type u} {I : Type v} {J : Type z}
+  (test : I → PhilLib.Intension W) (extra : J → PhilLib.Intension W) (rank : W → W → Nat)
+  (w : W) (region : PhilLib.Intension W) :
+  (∀ (p : PhilLib.Intension W),
+      PhilLib.Entails p region →
+        PhilLib.Counterfactual.CEMFor test (PhilLib.Counterfactual.closest rank) w p →
+          PhilLib.Counterfactual.CEMFor extra (PhilLib.Counterfactual.closest rank) w p) ↔
+    ∀ (x y : W),
+      region x →
+        region y →
+          rank w x = rank w y →
+            (∀ (i : I), test i x ↔ test i y) → ∀ (j : J), extra j x ↔ extra j y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.closest_refinement_iff.{u, v, z} {W : Type u} {I : Type v} {J : Type z}
+  (test : I → PhilLib.Intension W) (extra : J → PhilLib.Intension W) (rank : W → W → Nat) (w : W)
+  (region : PhilLib.Intension W) :
+  Iff
+    (∀ (p : PhilLib.Intension W),
+      @PhilLib.Entails W p region →
+        @PhilLib.Counterfactual.CEMFor W I test (@PhilLib.Counterfactual.closest W rank) w p →
+          @PhilLib.Counterfactual.CEMFor W J extra (@PhilLib.Counterfactual.closest W rank) w p)
+    (∀ (x y : W),
+      region x →
+        region y →
+          @Eq Nat (rank w x) (rank w y) →
+            (∀ (i : I), Iff (test i x) (test i y)) → ∀ (j : J), Iff (extra j x) (extra j y))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
+
+### [`PhilLib.Counterfactual.closest_single_iff`](../PhilLib/Logic/SelectionMaps.lean#L89)
+
+Uniform recovery of a single closest world on satisfiable antecedents
+within a region needs separation only within each rank there. The ranking
+supplies existence, independently of what the tests express.
+
+```lean
+PhilLib.Counterfactual.closest_single_iff.{u, v} {W : Type u} {I : Type v}
+  (test : I → PhilLib.Intension W) (rank : W → W → Nat) (w : W) (region : PhilLib.Intension W) :
+  (∀ (p : PhilLib.Intension W),
+      PhilLib.Entails p region →
+        (∃ x, p x) →
+          PhilLib.Counterfactual.CEMFor test (PhilLib.Counterfactual.closest rank) w p →
+            PhilLib.Counterfactual.Single w p (PhilLib.Counterfactual.closest rank)) ↔
+    ∀ (x y : W),
+      region x → region y → rank w x = rank w y → (∀ (i : I), test i x ↔ test i y) → x = y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.closest_single_iff.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W)
+  (rank : W → W → Nat) (w : W) (region : PhilLib.Intension W) :
+  Iff
+    (∀ (p : PhilLib.Intension W),
+      @PhilLib.Entails W p region →
+        (@Exists W fun x => p x) →
+          @PhilLib.Counterfactual.CEMFor W I test (@PhilLib.Counterfactual.closest W rank) w p →
+            @PhilLib.Counterfactual.Single W w p (@PhilLib.Counterfactual.closest W rank))
+    (∀ (x y : W),
+      region x → region y → @Eq Nat (rank w x) (rank w y) → (∀ (i : I), Iff (test i x) (test i y)) → @Eq W x y)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
+
+### [`PhilLib.Counterfactual.cemFor_equivalent`](../PhilLib/Logic/SelectionMaps.lean#L113)
 
 On unrestricted selectors at this input, separating tests recover full
 conditional excluded middle, without any assumption that a world is selected.
@@ -35998,7 +36465,7 @@ PhilLib.Counterfactual.cemFor_equivalent.{u, v} {W : Type u} {I : Type v} (test 
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualcemfor_equivalent) · [Attribution · local](Derivations.md#origin-phillibcounterfactualcemfor_equivalent)
 
-### [`PhilLib.Counterfactual.cemFor_strict`](../PhilLib/Logic/SelectionMaps.lean#L49)
+### [`PhilLib.Counterfactual.cemFor_strict`](../PhilLib/Logic/SelectionMaps.lean#L120)
 
 If distinct worlds satisfy exactly the same tests, selecting that pair refutes
 the converse at any fixed input. The selectors need not respect success.
@@ -36026,7 +36493,7 @@ PhilLib.Counterfactual.cemFor_strict.{u, v} {W : Type u} {I : Type v} (test : I 
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualcemfor_equivalent) · [Attribution · local](Derivations.md#origin-phillibcounterfactualcemfor_equivalent)
 
-### [`PhilLib.Modal.fresh_iff`](../PhilLib/Logic/SelectionMaps.lean#L66)
+### [`PhilLib.Modal.fresh_iff`](../PhilLib/Logic/SelectionMaps.lean#L137)
 
 A fresh propositional letter preserves and reflects all old-language global consequences.
 
@@ -36063,7 +36530,7 @@ PhilLib.Modal.fresh_iff {A : Type} (W : Type) (Γ : PhilLib.Semantics.Theory (Ph
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibmodalfresh_iff) · [Attribution · adapted](Derivations.md#origin-phillibmodalfresh_iff)
 
-### [`PhilLib.Modal.local_strict`](../PhilLib/Logic/SelectionMaps.lean#L72)
+### [`PhilLib.Modal.local_strict`](../PhilLib/Logic/SelectionMaps.lean#L143)
 
 From an atomic premise, local consequence is strictly stronger on a two-world carrier.
 
@@ -36094,7 +36561,7 @@ PhilLib.Modal.local_strict {A : Type} (a : A) :
 
 **Axiom dependencies**  propext, Classical.choice · [Interpretation and limits](Audit.md#phillibmodallocal_strict) · [Attribution · local](Derivations.md#origin-phillibmodallocal_strict)
 
-### [`PhilLib.Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L80)
+### [`PhilLib.Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L151)
 
 Truth throughout the source corresponds precisely to truth on the image.
 
@@ -36122,7 +36589,7 @@ PhilLib.Modal.image_iff {A W V : Type} {m : PhilLib.Modal.Model A W} {n : PhilLi
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibmodalimage_iff) · [A component outside a bounded map’s image](Countermodels.md#counter-omitted-world) · [Attribution · local](Derivations.md#origin-phillibmodalimage_iff)
 
-### [`PhilLib.Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L90)
+### [`PhilLib.Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L161)
 
 A single formula failing outside the image certifies a strict difference.
 
@@ -36150,7 +36617,7 @@ PhilLib.Modal.strict_of_missed {A W V : Type} {m : PhilLib.Modal.Model A W} {n :
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibmodalimage_iff) · [A component outside a bounded map’s image](Countermodels.md#counter-omitted-world) · [Attribution · local](Derivations.md#origin-phillibmodalimage_iff)
 
-### [`PhilLib.Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L96)
+### [`PhilLib.Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L167)
 
 All target truths transfer, but a missed component can block reflection.
 
@@ -42047,7 +42514,7 @@ PhilLib.Grounding.no_base :
 
 ### [`PhilLib.Mereology.recover_iff`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L41)
 
-Overlap profiles recover parthood just under strong supplementation.
+On partial orders, overlap profiles recover parthood exactly under strong supplementation.
 
 **Compared over** `{ x // PhilLib.Mereology.Parthood x }` · [Diagram](Graph.html#PhilLib.Mereology.recover_iff)
 
@@ -42085,7 +42552,7 @@ PhilLib.Mereology.recover_iff {A : Type} :
 
 ### [`PhilLib.Mereology.fusion_strict`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L48)
 
-In an equality order, every nonempty collection has at most one fusion,
+In an equality order, every collection has at most one fusion,
 yet the collection of both atoms lacks one.
 
 **Compared over** `Bool → Prop` · [Diagram](Graph.html#PhilLib.Mereology.fusion_strict)
@@ -42392,7 +42859,7 @@ PhilLib.Identity.invariant_pii_equivalent_rigidity {D : Type} :
 
 ### [`PhilLib.Identity.pii_overlap`](../PhilLib/Metaphysics/Identity.lean#L101)
 
-The family of all overlap tests separates wholes under strong supplementation.
+In a strongly supplemented partial order, all overlap tests together separate wholes.
 These tests allow the probing object as a parameter.
 
 ```lean
@@ -42997,9 +43464,9 @@ PhilLib.Laws.governance_conflict :
 
 ## PhilLib.Metaphysics.Mereology
 
-[Source](../PhilLib/Metaphysics/Mereology.lean) · [Guide](Models.md) · [PhilLib.Metaphysics.Mereology](Audit.md#phillibmetaphysicsmereology) · 5 entries
+[Source](../PhilLib/Metaphysics/Mereology.lean) · [Guide](Models.md) · [PhilLib.Metaphysics.Mereology](Audit.md#phillibmetaphysicsmereology) · 9 entries
 
-Parthood is reflexive, transitive and antisymmetric. Overlap means sharing a part. Strong supplementation supports recovery from overlap profiles and uniqueness of any existing fusion.
+Parthood is a partial order. A separate calculation for arbitrary relations identifies exactly when overlap profiles recover the relation. Distinct mutual parts can then be excluded by antisymmetry, which supports uniqueness of any existing fusion. For a given collection, distinguish containment, coverage and existence of a fusion.
 
 ### [`PhilLib.Mereology.weak_of_strong`](../PhilLib/Metaphysics/Mereology.lean#L32)
 
@@ -43020,11 +43487,37 @@ PhilLib.Mereology.weak_of_strong {A : Type} (P : PhilLib.Relation A) (h : @PhilL
 
 </details>
 
-**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibmereologyweak_of_strong) · [Attribution · local](Derivations.md#origin-phillibmereologyweak_of_strong)
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibmereologyweak_of_strong) · [Attribution · adapted](Derivations.md#origin-phillibmereologyweak_of_strong)
 
-### [`PhilLib.Mereology.strong_iff`](../PhilLib/Metaphysics/Mereology.lean#L37)
+### [`PhilLib.Mereology.overlap_recovery_iff`](../PhilLib/Metaphysics/Mereology.lean#L38)
 
-Strong supplementation characterizes parthood by inclusion of overlap profiles.
+Inclusion of full overlap profiles recovers exactly the transitive, strongly
+supplemented relations. Reflexivity follows from recovery. Antisymmetry is independent.
+
+```lean
+PhilLib.Mereology.overlap_recovery_iff {A : Type} (P : PhilLib.Relation A) :
+  (∀ (x y : A),
+      P x y ↔ ∀ (z : A), PhilLib.Mereology.Overlap P z x → PhilLib.Mereology.Overlap P z y) ↔
+    PhilLib.Frame.Transitive P ∧ PhilLib.Mereology.StrongSupplementation P
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Mereology.overlap_recovery_iff {A : Type} (P : PhilLib.Relation A) :
+  Iff
+    (∀ (x y : A),
+      Iff (P x y) (∀ (z : A), @PhilLib.Mereology.Overlap A P z x → @PhilLib.Mereology.Overlap A P z y))
+    (And (@PhilLib.Frame.Transitive A P) (@PhilLib.Mereology.StrongSupplementation A P))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyoverlap_recovery_iff) · [Attribution · local](Derivations.md#origin-phillibmereologyoverlap_recovery_iff)
+
+### [`PhilLib.Mereology.strong_iff`](../PhilLib/Metaphysics/Mereology.lean#L73)
+
+For a partial order, strong supplementation is equivalent to recovery by overlap inclusion.
 
 ```lean
 PhilLib.Mereology.strong_iff {A : Type} (P : PhilLib.Relation A)
@@ -43045,11 +43538,11 @@ PhilLib.Mereology.strong_iff {A : Type} (P : PhilLib.Relation A) (h : @PhilLib.M
 
 </details>
 
-**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyweak_of_strong) · [Attribution · local](Derivations.md#origin-phillibmereologyweak_of_strong)
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyweak_of_strong) · [Attribution · adapted](Derivations.md#origin-phillibmereologyweak_of_strong)
 
-### [`PhilLib.Mereology.extensionality`](../PhilLib/Metaphysics/Mereology.lean#L61)
+### [`PhilLib.Mereology.extensionality`](../PhilLib/Metaphysics/Mereology.lean#L79)
 
-Under strong supplementation, wholes that overlap exactly the same things are identical.
+In a strongly supplemented partial order, equal overlap profiles imply identity.
 
 ```lean
 PhilLib.Mereology.extensionality {A : Type} (P : PhilLib.Relation A)
@@ -43069,9 +43562,9 @@ PhilLib.Mereology.extensionality {A : Type} (P : PhilLib.Relation A) (h : @PhilL
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyextensionality) · [Attribution · adapted](Derivations.md#origin-phillibmereologyextensionality)
 
-### [`PhilLib.Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L71)
+### [`PhilLib.Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L89)
 
-Under strong supplementation, a collection has at most one fusion.
+In a strongly supplemented partial order, a collection has at most one fusion.
 
 ```lean
 PhilLib.Mereology.fusion_unique {A : Type} (P : PhilLib.Relation A)
@@ -43092,7 +43585,84 @@ PhilLib.Mereology.fusion_unique {A : Type} (P : PhilLib.Relation A) (h : @PhilLi
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyextensionality) · [Two atoms without a joint fusion](Countermodels.md#counter-two-atoms) · [Attribution · adapted](Derivations.md#origin-phillibmereologyextensionality)
 
-### [`PhilLib.Mereology.order_alone_insufficient`](../PhilLib/Metaphysics/Mereology.lean#L76)
+### [`PhilLib.Mereology.Fusion.part_iff`](../PhilLib/Metaphysics/Mereology.lean#L95)
+
+A given fusion is part of exactly the upper bounds of its members.
+This uses overlap recovery, with no assumption that other fusions exist.
+
+```lean
+PhilLib.Mereology.Fusion.part_iff {A : Type} (P : PhilLib.Relation A) {F : A → Prop} {x : A}
+  (f : PhilLib.Mereology.Fusion P F x) (tr : PhilLib.Frame.Transitive P)
+  (s : PhilLib.Mereology.StrongSupplementation P) (u : A) : P x u ↔ ∀ (y : A), F y → P y u
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Mereology.Fusion.part_iff {A : Type} (P : PhilLib.Relation A) {F : A → Prop} {x : A}
+  (f : @PhilLib.Mereology.Fusion A P F x) (tr : @PhilLib.Frame.Transitive A P)
+  (s : @PhilLib.Mereology.StrongSupplementation A P) (u : A) : Iff (P x u) (∀ (y : A), F y → P y u)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyfusionpart_iff) · [Attribution · local](Derivations.md#origin-phillibmereologyfusionpart_iff)
+
+### [`PhilLib.Mereology.fusion_iff_covered`](../PhilLib/Metaphysics/Mereology.lean#L111)
+
+Once containment is given, overlap fusion amounts to coverage of
+every part of the proposed whole. This direction of comparison needs
+neither strong supplementation nor antisymmetry.
+
+```lean
+PhilLib.Mereology.fusion_iff_covered {A : Type} (P : PhilLib.Relation A)
+  (refl : PhilLib.Frame.Reflexive P) (tr : PhilLib.Frame.Transitive P) {F : A → Prop} {x : A}
+  (upper : ∀ (y : A), F y → P y x) :
+  PhilLib.Mereology.Fusion P F x ↔ ∀ (z : A), P z x → ∃ y, F y ∧ PhilLib.Mereology.Overlap P z y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Mereology.fusion_iff_covered {A : Type} (P : PhilLib.Relation A) (refl : @PhilLib.Frame.Reflexive A P)
+  (tr : @PhilLib.Frame.Transitive A P) {F : A → Prop} {x : A} (upper : ∀ (y : A), F y → P y x) :
+  Iff (@PhilLib.Mereology.Fusion A P F x)
+    (∀ (z : A), P z x → @Exists A fun y => And (F y) (@PhilLib.Mereology.Overlap A P z y))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibmereologyfusionpart_iff) · [Attribution · local](Derivations.md#origin-phillibmereologyfusionpart_iff)
+
+### [`PhilLib.Mereology.exists_fusion_iff_covered`](../PhilLib/Metaphysics/Mereology.lean#L126)
+
+Given a least upper bound, a fusion exists exactly when each part
+of that bound overlaps a member. Distinct mutual parts are allowed.
+
+```lean
+PhilLib.Mereology.exists_fusion_iff_covered {A : Type} (P : PhilLib.Relation A)
+  (tr : PhilLib.Frame.Transitive P) (s : PhilLib.Mereology.StrongSupplementation P)
+  {F : A → Prop} {u : A} (upper : ∀ (y : A), F y → P y u)
+  (least : ∀ (v : A), (∀ (y : A), F y → P y v) → P u v) :
+  (∃ x, PhilLib.Mereology.Fusion P F x) ↔
+    ∀ (z : A), P z u → ∃ y, F y ∧ PhilLib.Mereology.Overlap P z y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Mereology.exists_fusion_iff_covered {A : Type} (P : PhilLib.Relation A)
+  (tr : @PhilLib.Frame.Transitive A P) (s : @PhilLib.Mereology.StrongSupplementation A P) {F : A → Prop} {u : A}
+  (upper : ∀ (y : A), F y → P y u) (least : ∀ (v : A), (∀ (y : A), F y → P y v) → P u v) :
+  Iff (@Exists A fun x => @PhilLib.Mereology.Fusion A P F x)
+    (∀ (z : A), P z u → @Exists A fun y => And (F y) (@PhilLib.Mereology.Overlap A P z y))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibmereologyfusionpart_iff) · [Attribution · local](Derivations.md#origin-phillibmereologyfusionpart_iff)
+
+### [`PhilLib.Mereology.order_alone_insufficient`](../PhilLib/Metaphysics/Mereology.lean#L139)
 
 A two-element chain violates weak supplementation because its least element overlaps everything.
 
@@ -50158,7 +50728,7 @@ PhilLib.Civic.equal_strict {C L : Type} (i : C) (l : L) :
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcivicscheme_iff) · [Common guarantees and independent personal decisions](Countermodels.md#counter-liberty-schedule) · [Attribution · local](Derivations.md#origin-phillibcivicscheme_iff)
 
-### [`PhilLib.Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L45)
+### [`PhilLib.Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L47)
 
 A common ground suffices. Citizens can instead rely on their own distinct grounds.
 
@@ -50181,7 +50751,7 @@ PhilLib.Civic.common_strict :
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibciviccommon_strict) · [Attribution · local](Derivations.md#origin-phillibciviccommon_strict)
 
-### [`PhilLib.Civic.acceptance_iff`](../PhilLib/Politics/Liberties.lean#L52)
+### [`PhilLib.Civic.acceptance_iff`](../PhilLib/Politics/Liberties.lean#L51)
 
 A profile of citizen-specific grounds represents overlapping support.
 
@@ -50204,7 +50774,7 @@ PhilLib.Civic.acceptance_iff {C R : Type} :
 
 **Axiom dependencies**  Classical.choice · [Interpretation and limits](Audit.md#phillibciviccommon_strict) · [Attribution · local](Derivations.md#origin-phillibciviccommon_strict)
 
-### [`PhilLib.Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L60)
+### [`PhilLib.Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L59)
 
 Even pairwise agreement on some ground need not yield a single
 ground everyone endorses. Each of three citizens rejects just one ground.
@@ -50234,7 +50804,7 @@ PhilLib.Civic.pairwise_strict :
 
 **Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibciviccommon_strict) · [Attribution · local](Derivations.md#origin-phillibciviccommon_strict)
 
-### [`PhilLib.Civic.decisive_independent`](../PhilLib/Politics/Liberties.lean#L75)
+### [`PhilLib.Civic.decisive_independent`](../PhilLib/Politics/Liberties.lean#L74)
 
 The basic guarantee and Lewd's decisiveness admit all four combinations.
 
@@ -50258,7 +50828,7 @@ PhilLib.Civic.decisive_independent :
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibcivicdecisive_independent) · [Common guarantees and independent personal decisions](Countermodels.md#counter-liberty-schedule) · [Attribution · local](Derivations.md#origin-phillibcivicdecisive_independent)
 
-### [`PhilLib.Civic.both_rights_conflict`](../PhilLib/Politics/Liberties.lean#L85)
+### [`PhilLib.Civic.both_rights_conflict`](../PhilLib/Politics/Liberties.lean#L84)
 
 Even with the guarantee fixed, imposing both pairwise rights conflicts with unanimity.
 

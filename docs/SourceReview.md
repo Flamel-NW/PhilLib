@@ -14,7 +14,7 @@ Retain keeps the reading within its stated scope. Qualify records a restriction 
 | [Logic and philosophical logic](#source-logic) | 27 | 27 | 0 | 0 | 10 | 13 | 4 |
 | [Epistemology](#source-epistemology) | 28 | 28 | 0 | 0 | 5 | 18 | 5 |
 | [Philosophy of language](#source-language) | 20 | 20 | 0 | 0 | 4 | 12 | 4 |
-| [Metaphysics](#source-metaphysics) | 25 | 25 | 0 | 0 | 6 | 17 | 2 |
+| [Metaphysics](#source-metaphysics) | 25 | 25 | 0 | 0 | 5 | 18 | 2 |
 | [Philosophy of mind](#source-mind) | 9 | 9 | 0 | 0 | 1 | 6 | 2 |
 | [Philosophy of science](#source-science) | 10 | 10 | 0 | 0 | 2 | 5 | 3 |
 | [Normative and applied ethics](#source-ethics) | 13 | 13 | 0 | 0 | 0 | 11 | 2 |
@@ -27,7 +27,7 @@ Retain keeps the reading within its stated scope. Qualify records a restriction 
 | [Philosophy of action](#source-action) | 6 | 6 | 0 | 0 | 0 | 5 | 1 |
 | [Aesthetics](#source-aesthetics) | 3 | 3 | 0 | 0 | 0 | 1 | 2 |
 | [Philosophy of law](#source-law) | 3 | 3 | 0 | 0 | 0 | 3 | 0 |
-| All | 179 | 178 | 0 | 1 | 33 | 111 | 35 |
+| All | 179 | 178 | 0 | 1 | 32 | 112 | 35 |
 
 <a id="source-tools"></a>
 
@@ -75,7 +75,7 @@ The inclusion test corresponds here to deletion witnesses for three named commit
 
 **primary** · [Alfred Tarski, On the Concept of Logical Consequence (1936, English translation)](https://homepages.uc.edu/~martinj/History_of_Logic/Definition_of_Truth_and_Logical_Consequence/Tarski%20-%20The%20Concept%20of%20Logical%20Consequence.pdf) · p. 417, definition following the model construction, PDF p. 6
 
-**qualify** · [`PhilLib.Modal.local_strict`](../PhilLib/Logic/SelectionMaps.lean#L72) · [Strict](Graph.html#PhilLib.Modal.local_strict) · [Guide](CoreRelations.md)
+**qualify** · [`PhilLib.Modal.local_strict`](../PhilLib/Logic/SelectionMaps.lean#L143) · [Strict](Graph.html#PhilLib.Modal.local_strict) · [Guide](CoreRelations.md)
 
 Truth preservation requires fixing what counts as a model of the premises. Passing from pointed worlds to truth throughout a model changes that class. The strict modal comparison is PhilLib’s instance.
 
@@ -87,7 +87,7 @@ Truth preservation requires fixing what counts as a model of the premises. Passi
 
 **primary** · [Joseph Goguen and Rod Burstall, Institutions: Abstract Model Theory for Specification and Programming (1992)](https://courses.grainger.illinois.edu/cs522/sp2016/InstitutionsAbstractModelTheory.pdf) · Definition 1, satisfaction condition
 
-**qualify** · [`PhilLib.Modal.fresh_iff`](../PhilLib/Logic/SelectionMaps.lean#L66) · [Equivalent](Graph.html#PhilLib.Modal.fresh_iff) · [Guide](CoreRelations.md)
+**qualify** · [`PhilLib.Modal.fresh_iff`](../PhilLib/Logic/SelectionMaps.lean#L137) · [Equivalent](Graph.html#PhilLib.Modal.fresh_iff) · [Guide](CoreRelations.md)
 
 Satisfaction under change of signature motivates the reduct map. The equivalence for adding a fresh letter also uses the ability to extend every source valuation.
 
@@ -125,13 +125,13 @@ Lewis allows the relevant threshold of closeness to depend on the antecedent. Le
 
 ### [Single-selection counterfactuals](Theories.md#topic-stalnaker)
 
-**primary** · [Robert Stalnaker, 2011, Conditional Propositions and Conditional Assertions (earlier draft)](https://fitelson.org/few/few_06/stalnaker.pdf) · Section II, PDF p. 10, selection function and truth clause.
+**primary** · [Robert C. Stalnaker, A Theory of Conditionals, in Studies in Logical Theory (1968), pp. 98–112](https://fitelson.org/269/Stalnaker_ATOC.pdf) · Pages 103–105, the absurd world, the truth clause and selection conditions (1)–(4).
 
 **qualify** · [`PhilLib.Counterfactual.single_iff`](../PhilLib/Logic/SelectionMaps.lean#L22) · [Equivalent](Graph.html#PhilLib.Counterfactual.single_iff) · [Guide](CoreRelations.md)
 
-Stalnaker evaluates a consequent at a selected world. Lean recovers singleton selection from conditional excluded middle over all consequents plus a nonempty selection. This local cardinality criterion does not ensure antecedent success or minimal change.
+Stalnaker selects one world and uses an absurd world for impossible antecedents. His conditions require success, constrain the use of the absurd world, center the selection and relate choices across antecedents. Lean recovers a singleton at one input from unrestricted conditional excluded middle and a selected witness. This cardinality test alone imposes none of those conditions.
 
-**Competing reading**  With consequents confined to an impoverished language, two selected worlds can agree on every expressible test. Conditional excluded middle would then tolerate ties.
+**Competing reading**  On a set-valued interpretation two selected worlds may agree on all available tests. Recovering uniqueness then calls for a separating vocabulary on eligible pairs and an independent existence premise. An empty set makes both disjuncts true without supplying an absurd world.
 
 <a id="review-lewis"></a>
 
@@ -277,7 +277,7 @@ Thomason evaluates future claims along a history and uses all histories through 
 
 **primary** · [Andrew Bacon and Kit Fine, The Logic of Logical Necessity (2022 manuscript)](https://andrew-bacon.github.io/papers/The%20Logic%20of%20Logical%20Necessity.pdf) · Definition 5 and the preservation statement immediately following it, p. 9
 
-**retain** · [`PhilLib.Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L80) · [Equivalent](Graph.html#PhilLib.Modal.image_iff) · [Guide](CoreRelations.md)
+**retain** · [`PhilLib.Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L151) · [Equivalent](Graph.html#PhilLib.Modal.image_iff) · [Guide](CoreRelations.md)
 
 The map preserves truth at corresponding points for formulas built from preserved letters. Lean quantifies over a language whose entire valuation is respected, then lifts pointwise preservation to the image of the original model. The check concerns this formulation of the lemma, leaving historical priority open.
 
@@ -1103,13 +1103,13 @@ Black proposes symmetrical objects matching in qualitative and relational respec
 
 ### [Classical mereology and supplementation](Theories.md#topic-mereology)
 
-**primary** · [A. J. Cotnoir, 2013, Strange Parts: The Metaphysics of Non-Classical Mereologies](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7378/StrangePartsSubmit.pdf?isAllowed=y&sequence=1) · Manuscript pp. 5–6, strong and weak supplementation.
+**primary** · [A. J. Cotnoir, 2013, Strange Parts: The Metaphysics of Non-Classical Mereologies](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7378/StrangePartsSubmit.pdf?isAllowed=y&sequence=1) · Accepted manuscript, §2, p. 5 and note 12 on overlap extensionality, p. 6 on weak supplementation and universalism.
 
-**retain** · [`PhilLib.Mereology.recover_iff`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L41) · [Equivalent](Graph.html#PhilLib.Mereology.recover_iff) · [Guide](CoreRelations.md)
+**qualify** · [`PhilLib.Mereology.recover_iff`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L41) · [Equivalent](Graph.html#PhilLib.Mereology.recover_iff) · [Guide](CoreRelations.md)
 
-Strong supplementation requires a disjoint remainder whenever inclusion fails. With a partial order, overlap neighborhoods therefore recover inclusion in both directions.
+Cotnoir uses strong supplementation to infer parthood from inclusion of the objects that overlap each whole. Antisymmetry then yields identity for equal profiles. Lean separately derives the converse from relation recovery to strong supplementation.
 
-**Competing reading**  Weak supplementation requires a remainder only for a proper part. That condition alone need not separate the overlap neighborhoods of incomparable objects.
+**Competing reading**  Cotnoir’s discussion of weak supplementation and universalism uses a sum containing both objects. In the four-point test, two incomparable wholes share two atoms and agree on every overlap test. Both fuse the pair by the overlap clause alone, yet no object contains them both.
 
 <a id="review-continuity"></a>
 
@@ -1825,11 +1825,11 @@ Geach challenges an account tied solely to acts of assertion. Preserving every c
 
 ### [Political liberalism](Theories.md#topic-liberalism)
 
-**primary** · [John Rawls, Justice as Fairness: Political not Metaphysical (1985)](https://johnjthrasher.com/wp-content/uploads/2013/11/Rawls_1985_Justice_as_fairness_political_not_metaphysical.pdf) · pp. 225–226, overlapping consensus
+**primary** · [John Rawls, Justice as Fairness: Political not Metaphysical (1985)](https://johnjthrasher.com/wp-content/uploads/2013/11/Rawls_1985_Justice_as_fairness_political_not_metaphysical.pdf) · pp. 225–226 and 246–248, support by different doctrines and the contrast with a modus vivendi.
 
-**qualify** · [`PhilLib.Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L45) · [Strict](Graph.html#PhilLib.Civic.common_strict) · [Guide](Institutions.md)
+**qualify** · [`PhilLib.Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L47) · [Strict](Graph.html#PhilLib.Civic.common_strict) · [Guide](Institutions.md)
 
-People may affirm one political conception on different grounds. Existence of an identical ground for all is strictly stronger than separate support in the example. The target conception is held fixed.
+Different doctrines can affirm the same conception. A common ground gives pointwise support in the model. Two citizens with distinct grounds refute the converse on unrestricted profiles. The test alone cannot distinguish principled acceptance from a bargain.
 
 **Competing reading**  An agreement reached from temporary bargaining advantage can meet the bare support test. Stability for moral reasons needs restrictions on admissible grounds.
 

@@ -416,6 +416,18 @@ example {T H D : Type} (c : Time.Cone T H) (e : Quantified.Domain T D) (x : D) :
     obtain ⟨path, onPath⟩ := c.cover t
     exact ⟨path, t, onPath, hx⟩
 
+-- Read the optional answer at just the current register, retaining the mark itself.
+-- vocabulary: Realizes
+example (p : ChineseRoom.Program) (ok : ChineseRoom.Realizes p)
+    (r : ChineseRoom.Register) (m : ChineseRoom.Mark) :
+    Language.PartialDesignation.Realizes Eq (fun v => p.emit v .question) r
+      (fun _ mark => mark) m ↔ ChineseRoom.rules.emit r .question = some m := by
+  rw [← (ok r .question).2]
+  constructor
+  · rintro ⟨_, _, rfl, e, rfl⟩
+    exact e
+  · exact fun h => ⟨r, m, rfl, h, rfl⟩
+
 section Responses
 
 open Language.TruthConditions
@@ -502,3 +514,47 @@ example :
 end WaterReports
 
 end PhilLibTest.MoreMiddle
+
+namespace PhilLibTest.ProgramClient
+open PhilLib.ChineseRoom PhilLib.Language.PartialDesignation
+
+-- A caller opening both namespaces could infer the unqualified term in 0.3.0.
+private abbrev compliance := Realizes
+
+private theorem compliance_eq : compliance = PhilLib.ChineseRoom.Realizes := rfl
+
+end PhilLibTest.ProgramClient
+
+namespace PhilLibTest.ShortNameClients
+
+open PhilLib
+
+-- Opening a topic still leaves the earlier theorem visible. Opening the
+-- nested namespace as well is safe when the new call uses its proof argument.
+open Decision Credence in
+private theorem lottery {X : Type} (u : X → Nat) (x y : X) :
+    EU u (sure x) (sure y) ↔ u y ≤ u x :=
+  certain_iff u (x, y)
+
+open Language.Uptake Credence in
+private theorem recognition {W : Type} (h : Hearing W) (r : Recognized h) :
+    h.live h.intended :=
+  ((certain_iff h).mp r).2
+
+open Decision Credence Credence.Update in
+private theorem posterior {W : Type} {b c : Book W} {e : Event W}
+    (u : Update b e c) (f : Event W) :
+    Certain f c ↔ b.quote (meet f e) = b.quote e :=
+  u.certain_iff f
+
+open CauseMembership Mereology in
+private theorem causalContrast {Z : Type} (s : Case Z) (h : Part s) : Contrast s :=
+  ((part_iff s).mp h).1
+
+open CauseMembership Mereology Mereology.Fusion in
+private theorem upperBound {A : Type} (P : Relation A) {F : A → Prop} {x : A}
+    (f : Fusion P F x) (tr : Frame.Transitive P) (s : StrongSupplementation P) (u : A) :
+    P x u ↔ ∀ y, F y → P y u :=
+  f.part_iff (P := P) tr s u
+
+end PhilLibTest.ShortNameClients

@@ -295,27 +295,246 @@ example :
   exact ⟨fun p => atomic_of_wellFounded _ p.property,
     ⟨⟨Regions.part,Regions.order⟩,Regions.atomic,Regions.not_wellFounded⟩,⟨⟨Eq,d⟩,wf⟩⟩
 
+-- The preorder result needs no separate reflexivity premise.
 -- probe: overlap_preorder
-example {A : Type} (r : Relation A) (refl : Frame.Reflexive r) (tr : Frame.Transitive r) :
-    StrongSupplementation r ↔ ∀ x y, r x y ↔ ∀ z, Overlap r z x → Overlap r z y := by
-  constructor
-  · intro s x y
-    constructor
-    · exact fun p _ ⟨u,a,b⟩ => ⟨u,a,tr _ _ _ b p⟩
-    · intro h
-      apply Classical.byContradiction
-      intro n
-      obtain ⟨z,hz,no⟩ := s x y n
-      exact no (h z ⟨z,refl z,hz⟩)
-  · intro h x y n
-    apply Classical.byContradiction
-    intro no
-    apply n
-    apply (h x y).mpr
-    rintro z ⟨u,a,b⟩
-    have k : Overlap r u y := Classical.byContradiction fun d => no ⟨u,b,d⟩
-    obtain ⟨v,e,f⟩ := k
-    exact ⟨v,tr _ _ _ e a,f⟩
+example {A : Type} (r : Relation A) (tr : Frame.Transitive r) :
+    StrongSupplementation r ↔ ∀ x y, r x y ↔ ∀ z, Overlap r z x → Overlap r z y :=
+  ((overlap_recovery_iff r).trans (and_iff_right tr)).symm
+
+-- The two-cycle supplies supplements but does not recover its edges from overlap.
+-- probe: overlap_cycle
+example : ∃ r : Relation Bool, StrongSupplementation r ∧
+    ¬ (∀ x y, r x y ↔ ∀ z, Overlap r z x → Overlap r z y) := by
+  let r : Relation Bool := fun x y => x ≠ y
+  refine ⟨r, ?_, ?_⟩
+  · intro x y n
+    have e : x = y := Classical.byContradiction n
+    subst y
+    refine ⟨!x, by cases x <;> decide, ?_⟩
+    rintro ⟨z,a,b⟩
+    cases x <;> cases z <;> simp [r] at a b
+  · intro h
+    have tr := ((overlap_recovery_iff r).mp h).1
+    exact tr false true false (by decide) (by decide) rfl
+
+-- Mutual parts can be distinct in a preorder. Both points fuse the same collection.
+-- probe: overlap_mutual
+example : ∃ r : Relation Bool, Frame.Reflexive r ∧ Frame.Transitive r ∧
+    StrongSupplementation r ∧ ¬ WeakSupplementation r ∧
+    ∀ x, Fusion r (fun _ => True) x := by
+  let r : Relation Bool := fun _ _ => True
+  have common (x y : Bool) : Overlap r x y := ⟨x,trivial,trivial⟩
+  refine ⟨r, fun _ => trivial, fun _ _ _ _ _ => trivial,
+    fun _ _ n => (n trivial).elim, ?_, ?_⟩
+  · intro weak
+    obtain ⟨z,_,n⟩ := weak false true trivial Bool.false_ne_true
+    exact n (common z false)
+  · exact fun x z => ⟨fun h => ⟨x,trivial,h⟩, fun _ => common z x⟩
+
+-- Two incomparable wholes have the same two atomic parts. Each atom has a disjoint
+-- remainder in each whole, but neither whole has a supplement against the other.
+-- Each fuses the pair by overlap, though there is no upper bound of the pair.
+-- probe: overlap_weak_only
+example : ∃ r : Relation (Bool × Bool),
+    Parthood r ∧ WeakSupplementation r ∧ ¬ StrongSupplementation r ∧
+    ∃ x y, x ≠ y ∧ Fusion r (fun z => z = x ∨ z = y) x ∧
+      Fusion r (fun z => z = x ∨ z = y) y ∧ ¬ ∃ u, r x u ∧ r y u := by
+  let r : Relation (Bool × Bool) := fun x y => x = y ∨ (x.1 = false ∧ y.1 = true)
+  have order : Parthood r := by
+    refine ⟨fun _ => Or.inl rfl, ?_, ?_⟩
+    · rintro x y z (rfl | ⟨hx,hy⟩) h
+      · exact h
+      · rcases h with rfl | ⟨e,_⟩
+        · exact Or.inr ⟨hx,hy⟩
+        · exact (Bool.false_ne_true (e.symm.trans hy)).elim
+    · rintro x y (h | ⟨_,hy⟩) k
+      · exact h
+      · exact (k.resolve_right (fun e => Bool.false_ne_true (e.1.symm.trans hy))).symm
+  have full (j : Bool) (z : Bool × Bool) : Overlap r z (true,j) := by
+    refine ⟨(false,z.2), ?_, Or.inr ⟨rfl,rfl⟩⟩
+    rcases z with ⟨_|_,i⟩
+    · exact Or.inl rfl
+    · exact Or.inr ⟨rfl,rfl⟩
+  have different : (true,false) ≠ (true,true) := by decide
+  refine ⟨r, order, ?_, ?_, (true,false), (true,true), different, ?_, ?_, ?_⟩
+  · rintro ⟨a,i⟩ y h n
+    obtain ⟨e,b⟩ := h.resolve_left n
+    change a = false at e
+    subst a
+    refine ⟨(false,!i), Or.inr ⟨rfl,b⟩, ?_⟩
+    rintro ⟨u,h₁,h₂⟩
+    have ne : (false,!i) ≠ (false,i) := by cases i <;> decide
+    exact ne ((h₁.resolve_right (fun k => Bool.false_ne_true k.2)).symm.trans
+      (h₂.resolve_right (fun k => Bool.false_ne_true k.2)))
+  · intro s
+    exact different (extensionality r order s fun z => ⟨fun _ => full true z, fun _ => full false z⟩)
+  · exact fun z => ⟨fun h => ⟨_, Or.inl rfl, h⟩, fun _ => full false z⟩
+  · exact fun z => ⟨fun h => ⟨_, Or.inr rfl, h⟩, fun _ => full true z⟩
+  · rintro ⟨u,a,b⟩
+    exact different ((a.resolve_right (fun h => Bool.false_ne_true h.1.symm)).trans
+      (b.resolve_right (fun h => Bool.false_ne_true h.1.symm)).symm)
+
+-- A single test on the equality order misses one direction of noninclusion.
+-- probe: overlap_missing_test
+example : StrongSupplementation (@Eq Bool) ∧
+    (∀ z, z = false → Overlap Eq z true → Overlap Eq z false) ∧ true ≠ false := by
+  refine ⟨(discrete Bool).2.1, ?_, by decide⟩
+  rintro z rfl ⟨u,a,b⟩
+  exact (Bool.false_ne_true (a.symm.trans b)).elim
+
+-- Each leaf lies directly below the root. A different leaf supplies
+-- a supplement when the root fails to be part of a given leaf.
+private def branch {A : Type} (x y : Option A) := x = y ∨ y = none
+
+private theorem leaf_overlap {A : Type} (i : A) (x : Option A) :
+    Overlap branch (some i) x ↔ branch (some i) x := by
+  refine ⟨?_, fun h => ⟨_, Or.inl rfl, h⟩⟩
+  rintro ⟨_, a, b⟩
+  exact (a.resolve_right (by simp)) ▸ b
+
+private theorem leaf_eq {A : Type} {i j : A} (h : Overlap branch (some i) (some j)) : i = j :=
+  Option.some.inj (((leaf_overlap i _).mp h).resolve_right (by simp))
+
+private theorem branches {A : Type} (other : ∀ i : A, ∃ j, j ≠ i) :
+    Parthood (@branch A) ∧ StrongSupplementation (@branch A) ∧
+    ∀ x y, branch x y ↔ ∀ i : A, Overlap branch (some i) x → Overlap branch (some i) y := by
+  let r : Relation (Option A) := branch
+  have order : Parthood r := by
+    refine ⟨fun _ => Or.inl rfl, ?_, ?_⟩
+    · rintro _ _ _ a (rfl | e)
+      · exact a
+      · exact Or.inr e
+    · rintro x y (e | ey) h
+      · exact e
+      · exact h.elim Eq.symm (fun ex => ex.trans ey.symm)
+  have recover : ∀ x y, r x y ↔ ∀ i, Overlap r (some i) x → Overlap r (some i) y := by
+    intro x y
+    refine ⟨fun p i h =>
+      (leaf_overlap i y).mpr (order.trans _ _ _ ((leaf_overlap i x).mp h) p), ?_⟩
+    intro c
+    cases x with
+    | some i => exact (leaf_overlap i y).mp (c i ((leaf_overlap i _).mpr (order.refl _)))
+    | none =>
+      cases y with
+      | none => exact order.refl _
+      | some i =>
+        obtain ⟨j, ne⟩ := other i
+        exact (ne (leaf_eq (c _ ((leaf_overlap j _).mpr (Or.inr rfl))))).elim
+  refine ⟨order, (strong_iff r order).mpr ?_, recover⟩
+  intro x y
+  refine ⟨?_, fun h => (recover x y).mpr (fun i => h (some i))⟩
+  rintro p z ⟨u,a,b⟩
+  exact ⟨u,a,order.trans _ _ _ b p⟩
+
+-- With two atoms and their whole, testing the atoms suffices. The whole is redundant.
+-- probe: overlap_redundant_test
+example : ∃ r : Relation (Option Bool), Parthood r ∧ StrongSupplementation r ∧
+    ∀ x y, r x y ↔ ∀ i, Overlap r (some i) x → Overlap r (some i) y :=
+  ⟨branch, branches (fun i => ⟨!i, by cases i <;> decide⟩)⟩
+
+private theorem thirdLeaf : ∀ i : Option Bool, ∃ j, j ≠ i
+  | none => ⟨some true, by decide⟩
+  | some _ => ⟨none, by simp⟩
+
+-- The root is the least upper bound of two leaves. The third leaf
+-- overlaps neither of them, so even strong supplementation gives no fusion.
+-- probe: fusion_bound_gap
+example :
+    let F : Option (Option Bool) → Prop := fun x => ∃ i, x = some (some i)
+    Parthood (@branch (Option Bool)) ∧ StrongSupplementation (@branch (Option Bool)) ∧
+    (∀ y, F y → branch y none) ∧ (∀ v, (∀ y, F y → branch y v) → branch none v) ∧
+    ¬ ∃ x, Fusion branch F x := by
+  intro F
+  obtain ⟨order, s, _⟩ := branches thirdLeaf
+  have upper : ∀ y, F y → branch y none := fun _ _ => Or.inr rfl
+  have least : ∀ v, (∀ y, F y → branch y v) → branch none v := by
+    intro v h
+    cases v with
+    | none => exact order.refl _
+    | some j =>
+      have held (i : Bool) : some i = j :=
+        Option.some.inj ((h _ ⟨i,rfl⟩).resolve_right (by simp))
+      exact (Bool.false_ne_true (Option.some.inj ((held false).trans (held true).symm))).elim
+  refine ⟨order, s, upper, least, fun f => ?_⟩
+  have cover := (exists_fusion_iff_covered branch order.trans s upper least).mp f
+  obtain ⟨_, ⟨_, rfl⟩, overlap⟩ := cover (some none) (Or.inr rfl)
+  cases leaf_eq overlap
+
+-- On the same order, admitting the third leaf covers even the root.
+-- probe: fusion_covered_bound
+example :
+    let F : Option (Option Bool) → Prop := fun x => ∃ i, x = some i
+    Fusion branch F none ∧ (∀ x, Fusion branch F x → x = none) ∧
+    ∀ v, (∀ y, F y → branch y v) → branch none v := by
+  intro F
+  obtain ⟨order, s, _⟩ := branches thirdLeaf
+  have upper : ∀ y, F y → branch y none := fun _ _ => Or.inr rfl
+  have whole : Fusion branch F none := by
+    apply (fusion_iff_covered branch order.refl order.trans upper).mpr
+    rintro (_ | i) _
+    · exact ⟨some none, ⟨none,rfl⟩, some none, Or.inr rfl, order.refl _⟩
+    · exact ⟨some i, ⟨i,rfl⟩, some i, order.refl _, order.refl _⟩
+  exact ⟨whole, fun _ f => fusion_unique branch order s f whole,
+    fun v => (Fusion.part_iff branch whole order.trans s v).mpr⟩
+
+-- A larger upper bound may fail coverage even though a smaller fusion exists.
+-- probe: fusion_upper_only
+example :
+    let F : Option Bool → Prop := fun x => x = some false
+    Parthood (@branch Bool) ∧ StrongSupplementation (@branch Bool) ∧
+    (∀ y, F y → branch y none) ∧ (∃ x, Fusion branch F x) ∧
+    ¬ ∀ z, branch z none → ∃ y, F y ∧ Overlap branch z y := by
+  intro F
+  obtain ⟨order, s, _⟩ := branches (fun i : Bool => ⟨!i, by cases i <;> decide⟩)
+  refine ⟨order, s, fun _ _ => Or.inr rfl, ⟨some false, fun _ => ⟨fun h => ⟨_,rfl,h⟩, ?_⟩⟩, ?_⟩
+  · rintro ⟨_,rfl,h⟩
+    exact h
+  · intro cover
+    obtain ⟨_, rfl, overlap⟩ := cover (some true) (Or.inr rfl)
+    cases leaf_eq overlap
+
+-- Even where the empty family has a least upper bound it has no fusion.
+-- probe: fusion_empty_join
+example : ¬ ∃ x : Unit, Fusion Eq (fun _ => False) x := by
+  obtain ⟨order, s, _⟩ := discrete Unit
+  have upper : ∀ y : Unit, False → y = () := fun _ h => h.elim
+  have least : ∀ v : Unit, (∀ y, False → y = v) → () = v := fun _ _ => rfl
+  intro f
+  obtain ⟨_, impossible, _⟩ := (exists_fusion_iff_covered Eq order.trans s upper least).mp f () rfl
+  exact impossible
+
+-- Without antisymmetry both least upper bounds can fuse the same singleton.
+-- probe: fusion_mutual
+example :
+    let r : Relation Bool := fun _ _ => True
+    let F : Bool → Prop := fun x => x = true
+    (∃ x, Fusion r F x) ∧ ∀ x, Fusion r F x ∧ (∀ u, r x u ↔ ∀ y, F y → r y u) := by
+  intro r F
+  have tr : Frame.Transitive r := fun _ _ _ _ _ => trivial
+  have s : StrongSupplementation r := fun _ _ n => (n trivial).elim
+  have upper (x : Bool) : ∀ y, F y → r y x := fun _ _ => trivial
+  have covered (x : Bool) : ∀ z, r z x → ∃ y, F y ∧ Overlap r z y :=
+    fun z _ => ⟨true, rfl, z, trivial, trivial⟩
+  refine ⟨(exists_fusion_iff_covered r tr s (u := false) (upper false) (fun _ _ => trivial)).mpr
+    (covered false), fun x => ?_⟩
+  have f := (fusion_iff_covered r (fun _ => trivial) tr (x := x) (upper x)).mpr (covered x)
+  exact ⟨f, Fusion.part_iff r f tr s⟩
+
+-- The empty predicate has no fusion whenever each candidate overlaps itself.
+-- probe: overlap_empty_collection
+example {A : Type} (r : Relation A) (refl : Frame.Reflexive r) :
+    ¬ ∃ x, Fusion r (fun _ => False) x := by
+  rintro ⟨x,h⟩
+  obtain ⟨_,no,_⟩ := (h x).mp ⟨x,refl x,refl x⟩
+  exact no
+
+-- An empty carrier makes every recovery and supplementation test vacuous.
+-- probe: overlap_empty_carrier
+example (r : Relation Empty) :
+    StrongSupplementation r ∧ WeakSupplementation r ∧
+    (∀ x y, r x y ↔ ∀ z, Overlap r z x → Overlap r z y) := by
+  have s : StrongSupplementation r := fun x => Empty.elim x
+  exact ⟨s, fun x => Empty.elim x, (overlap_recovery_iff r).mpr ⟨fun x => Empty.elim x,s⟩⟩
 end Parts
 
 section Resemblance

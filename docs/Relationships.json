@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "toolchain": "leanprover/lean4:v4.37.1",
   "scope": "Topics are search tags only. Arguments are ordered as in the Lean declaration after its carrier. Keep all hypotheses in the signature.",
   "records": [
@@ -828,7 +828,7 @@
         "probes": [
           {
             "id": "ep_armchair_open",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L609"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L709"
           }
         ]
       },
@@ -3117,7 +3117,7 @@
         "note": "Implicit.md#implicit-phillibcivicacceptance_iff",
         "kind": "definition",
         "term": "PhilLib.Civic.Overlap",
-        "termUrl": "../PhilLib/Politics/Liberties.lean#L39",
+        "termUrl": "../PhilLib/Politics/Liberties.lean#L41",
         "path": [
           "PhilLib.Civic.acceptance_iff",
           "PhilLib.Civic.Overlap"
@@ -3136,7 +3136,7 @@
         "liberalism"
       ],
       "reading": "PhilLib.Civic.common_strict",
-      "proof": "PhilLib/Politics/Liberties.lean#L52",
+      "proof": "PhilLib/Politics/Liberties.lean#L51",
       "diagram": "Graph.html#PhilLib.Civic.acceptance_iff",
       "assessments": []
     },
@@ -3169,7 +3169,7 @@
         "note": "Implicit.md#implicit-phillibcivicboth_rights_conflict",
         "kind": "model",
         "term": "PhilLib.Civic.Polity",
-        "termUrl": "../PhilLib/Politics/Liberties.lean#L69",
+        "termUrl": "../PhilLib/Politics/Liberties.lean#L68",
         "path": [
           "PhilLib.Civic.both_rights_conflict",
           "PhilLib.Civic.Polity"
@@ -3189,7 +3189,7 @@
         "liberalism"
       ],
       "reading": "PhilLib.Civic.decisive_independent",
-      "proof": "PhilLib/Politics/Liberties.lean#L85",
+      "proof": "PhilLib/Politics/Liberties.lean#L84",
       "diagram": "Graph.html#PhilLib.Civic.both_rights_conflict",
       "assessments": []
     },
@@ -3222,13 +3222,18 @@
         "note": "Implicit.md#implicit-phillibciviccommon_strict",
         "kind": "model",
         "term": "PhilLib.Civic.Common",
-        "termUrl": "../PhilLib/Politics/Liberties.lean#L42",
+        "termUrl": "../PhilLib/Politics/Liberties.lean#L44",
         "path": [
           "PhilLib.Civic.common_strict",
           "PhilLib.Civic.Common"
         ],
-        "analysis": "A shared reason always gives each citizen one. Strictness uses at least two possible reasons so that the individual witnesses may diverge.",
-        "refinements": [],
+        "analysis": "Strictness on all tables requires two citizens and two reasons. In a restricted class both a common-ground profile and a pointwise-only profile must remain. The singleton reason case tests recovery of the converse.",
+        "refinements": [
+          {
+            "name": "PhilLib.Comparison.uniform_strict_iff",
+            "url": "../PhilLib/Logic/Comparison.lean#L265"
+          }
+        ],
         "probes": [
           {
             "id": "hp_reason",
@@ -3241,7 +3246,7 @@
         "liberalism"
       ],
       "reading": "PhilLib.Civic.common_strict",
-      "proof": "PhilLib/Politics/Liberties.lean#L45",
+      "proof": "PhilLib/Politics/Liberties.lean#L47",
       "diagram": "Graph.html#PhilLib.Civic.common_strict",
       "assessments": [
         {
@@ -3283,7 +3288,7 @@
         "note": "Implicit.md#implicit-phillibcivicdecisive_independent",
         "kind": "model",
         "term": "PhilLib.Civic.Polity",
-        "termUrl": "../PhilLib/Politics/Liberties.lean#L69",
+        "termUrl": "../PhilLib/Politics/Liberties.lean#L68",
         "path": [
           "PhilLib.Civic.decisive_independent",
           "PhilLib.Civic.Polity"
@@ -3303,7 +3308,7 @@
         "liberalism"
       ],
       "reading": "PhilLib.Civic.decisive_independent",
-      "proof": "PhilLib/Politics/Liberties.lean#L75",
+      "proof": "PhilLib/Politics/Liberties.lean#L74",
       "diagram": "Graph.html#PhilLib.Civic.decisive_independent",
       "assessments": []
     },
@@ -3388,7 +3393,7 @@
         "note": "Implicit.md#implicit-phillibcivicpairwise_strict",
         "kind": "model",
         "term": "PhilLib.Civic.Common",
-        "termUrl": "../PhilLib/Politics/Liberties.lean#L42",
+        "termUrl": "../PhilLib/Politics/Liberties.lean#L44",
         "path": [
           "PhilLib.Civic.pairwise_strict",
           "PhilLib.Civic.Common"
@@ -3407,7 +3412,7 @@
         "liberalism"
       ],
       "reading": "PhilLib.Civic.common_strict",
-      "proof": "PhilLib/Politics/Liberties.lean#L60",
+      "proof": "PhilLib/Politics/Liberties.lean#L59",
       "diagram": "Graph.html#PhilLib.Civic.pairwise_strict",
       "assessments": []
     },
@@ -6722,7 +6727,7 @@
       "subtypeCarrier": false,
       "assumptionReview": {
         "note": "Assumptions.md#limit-phillibcounterfactualcemfor_equivalent",
-        "analysis": "The restricted-to-full direction uses separation of worlds by the entire test profile. Full-to-restricted uses only instantiation. A test for each singleton would be stronger than necessary.",
+        "analysis": "The restricted-to-full direction uses separation by the entire test profile. For each distinct pair a different test may suffice. The forward passage from full to restricted only instantiates a universal quantifier. Fixing a ranking and allowing all antecedents inside a region reduces the relevant pairs to those of equal rank there.",
         "test": "A single positive Boolean test succeeds. Replace it by a constant test without changing the input or the selector class and the converse fails.",
         "refinements": [
           {
@@ -6732,6 +6737,14 @@
           {
             "name": "PhilLib.Counterfactual.cemFor_of_cem",
             "url": "../PhilLib/Logic/Counterfactual.lean#L163"
+          },
+          {
+            "name": "PhilLib.Counterfactual.closest_refinement_iff",
+            "url": "../PhilLib/Logic/SelectionMaps.lean#L57"
+          },
+          {
+            "name": "PhilLib.Counterfactual.closest_single_iff",
+            "url": "../PhilLib/Logic/SelectionMaps.lean#L89"
           }
         ],
         "probes": [
@@ -6751,7 +6764,7 @@
         "lewis"
       ],
       "reading": "PhilLib.Counterfactual.cemFor_equivalent",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L42",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L113",
       "diagram": "Graph.html#PhilLib.Counterfactual.cemFor_equivalent",
       "assessments": []
     },
@@ -6815,7 +6828,7 @@
         "lewis"
       ],
       "reading": "PhilLib.Counterfactual.cemFor_equivalent",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L49",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L120",
       "diagram": "Graph.html#PhilLib.Counterfactual.cemFor_strict",
       "assessments": []
     },
@@ -6879,7 +6892,7 @@
         "note": "Derivations.md#origin-phillibcounterfactualsingle_iff",
         "related": [],
         "source": null,
-        "context": "lewis-comparative-1973"
+        "context": "stalnaker-1968"
       },
       "semanticReview": "SemanticAudit.md#scope-philliblogicselectionmaps",
       "premises": [],
@@ -6893,8 +6906,13 @@
           "PhilLib.Counterfactual.single_iff",
           "PhilLib.Counterfactual.Single"
         ],
-        "analysis": "Excluded middle with arbitrary consequents distinguishes two selections, but it supplies no selected world by itself.",
-        "refinements": [],
+        "analysis": "Full conditional excluded middle rules out two distinct worlds within one selection. It supplies no selected world. A witness to the antecedent is weaker than a witness to selection for a successful selector. Separating the worlds in this particular selection suffices to use restricted tests in the presence of a witness.",
+        "refinements": [
+          {
+            "name": "PhilLib.Counterfactual.single_iff_cemFor",
+            "url": "../PhilLib/Logic/SelectionMaps.lean#L42"
+          }
+        ],
         "probes": [
           {
             "id": "hf_double",
@@ -6945,7 +6963,7 @@
         "note": "Derivations.md#origin-phillibcounterfactualsingle_iff",
         "related": [],
         "source": null,
-        "context": "lewis-comparative-1973"
+        "context": "stalnaker-1968"
       },
       "semanticReview": "SemanticAudit.md#scope-philliblogicselectionmaps",
       "premises": [],
@@ -7645,11 +7663,11 @@
         "probes": [
           {
             "id": "ep_dogmatic_unrestricted",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L43"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L94"
           },
           {
             "id": "ep_dogmatic_prior",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L51"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L102"
           }
         ]
       },
@@ -7657,7 +7675,7 @@
         "credence"
       ],
       "reading": "PhilLib.Credence.update_strict",
-      "proof": "PhilLib/Epistemology/Conditionalization.lean#L210",
+      "proof": "PhilLib/Epistemology/Conditionalization.lean#L293",
       "diagram": "Graph.html#PhilLib.Credence.dogmatic_conflict",
       "assessments": []
     },
@@ -7771,17 +7789,42 @@
       "subtypeCarrier": true,
       "assumptionReview": {
         "note": "Assumptions.md#limit-phillibcredencemixture_iff",
-        "analysis": "From rigidity the mixture requires only splitting posterior prices across the partition. In reverse a zero prior price for the empty event removes cross-terms. Each positive cell price cancels when recovering stability on the opposite cell.",
-        "test": "Forward transfer survives without either positivity premise under the splitting equation. Keep both books coherent and set complementary prior mass to zero. The concentrated prior and flat posterior then satisfy the cleared equation while violating rigidity on news.",
-        "refinements": [],
+        "analysis": "Only the posterior split is used in the forward calculation. Prior coherence gives a zero empty price for the reverse proof. Alternatively the mixture evaluated on each whole cell forces the needed cross term to vanish. Each cancellation needs just the opposite prior price to be positive.",
+        "test": "A book that raises only the full-event price preserves cell stability while violating the mixture. With a concentrated prior and a flat posterior, switching the two answers exhibits both possible failed cancellations. A constant-one prior and zero posterior separate the algebra from normalization.",
+        "refinements": [
+          {
+            "name": "PhilLib.Credence.Rigid.mixture",
+            "url": "../PhilLib/Epistemology/Jeffrey.lean#L45"
+          },
+          {
+            "name": "PhilLib.Credence.Mixture.stableCells",
+            "url": "../PhilLib/Epistemology/Jeffrey.lean#L79"
+          }
+        ],
         "probes": [
           {
             "id": "ep_mixture_split",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L101"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L152"
+          },
+          {
+            "id": "ep_mixture_each",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L159"
+          },
+          {
+            "id": "ep_mixture_unscaled",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L167"
+          },
+          {
+            "id": "ep_mixture_no_split",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L177"
           },
           {
             "id": "ep_mixture_cancel",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L109"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L193"
+          },
+          {
+            "id": "ep_mixture_cancel_first",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L209"
           }
         ]
       },
@@ -7789,7 +7832,7 @@
         "credence"
       ],
       "reading": "PhilLib.Credence.mixture_iff",
-      "proof": "PhilLib/Epistemology/Jeffrey.lean#L45",
+      "proof": "PhilLib/Epistemology/Jeffrey.lean#L99",
       "diagram": "Graph.html#PhilLib.Credence.mixture_iff",
       "assessments": []
     },
@@ -7873,8 +7916,13 @@
           "PhilLib.Credence.posterior_iff",
           "PhilLib.Agreement.Prior"
         ],
-        "analysis": "Full support and a reflexive cell secure a positive conditioning denominator. A coherent quote alone can assign zero to a nonempty observation.",
-        "refinements": [],
+        "analysis": "Full support and a reflexive cell secure a positive conditioning denominator. A coherent quote alone can assign zero to a nonempty observation. Equality of all prices under the same full-support prior recovers the actual cell. One common forecast can survive a change of cell.",
+        "refinements": [
+          {
+            "name": "PhilLib.Credence.cell_agree_iff",
+            "url": "../PhilLib/Epistemology/Conditionalization.lean#L232"
+          }
+        ],
         "probes": [
           {
             "id": "hk_null_news",
@@ -7888,7 +7936,7 @@
         "credence"
       ],
       "reading": "PhilLib.Credence.joint_mass",
-      "proof": "PhilLib/Epistemology/Conditionalization.lean#L169",
+      "proof": "PhilLib/Epistemology/Conditionalization.lean#L220",
       "diagram": "Graph.html#PhilLib.Credence.posterior_iff",
       "assessments": []
     },
@@ -7932,11 +7980,11 @@
         "probes": [
           {
             "id": "ep_ratios_support",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L85"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L136"
           },
           {
             "id": "ep_null_event",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L58"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L109"
           }
         ]
       },
@@ -7987,11 +8035,11 @@
         "probes": [
           {
             "id": "ep_ratios_support",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L85"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L136"
           },
           {
             "id": "ep_null_event",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L58"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L109"
           }
         ]
       },
@@ -7999,7 +8047,7 @@
         "credence"
       ],
       "reading": "PhilLib.Credence.sharp_strict",
-      "proof": "PhilLib/Epistemology/Jeffrey.lean#L80",
+      "proof": "PhilLib/Epistemology/Jeffrey.lean#L120",
       "diagram": "Graph.html#PhilLib.Credence.sharp_iff",
       "assessments": []
     },
@@ -8036,7 +8084,7 @@
         "probes": [
           {
             "id": "ep_rigid_unrestricted",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L95"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L146"
           }
         ]
       },
@@ -8044,7 +8092,7 @@
         "credence"
       ],
       "reading": "PhilLib.Credence.sharp_strict",
-      "proof": "PhilLib/Epistemology/Jeffrey.lean#L102",
+      "proof": "PhilLib/Epistemology/Jeffrey.lean#L142",
       "diagram": "Graph.html#PhilLib.Credence.sharp_strict",
       "assessments": []
     },
@@ -8081,11 +8129,11 @@
         "probes": [
           {
             "id": "ep_ratios_reverse",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L79"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L130"
           },
           {
             "id": "ep_ratio_zero",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L657"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L757"
           }
         ]
       },
@@ -8137,13 +8185,46 @@
       "subtypeCarrier": false,
       "assumptionReview": {
         "note": "Assumptions.md#limit-phillibcredenceupdate_iff",
-        "analysis": "The conditional book takes the old evidence price as its positive scale. Agreement then restates the update equation in those units. Positivity is part of the type of that book.",
-        "test": "Without constructing the canonical book, existence of any updating book is equivalent to a positive prior price. A zero denominator prevents every exact update.",
-        "refinements": [],
+        "analysis": "The conditional book takes the old evidence price as its positive scale. Agreement then restates the update equation in those units. Positivity is part of the type of that book. For a coherent prior the same update works on a replacement exactly when their intersection has the full prior price of each.",
+        "test": "Without constructing the canonical book, existence of any updating book is equivalent to a positive prior price. A zero denominator prevents every exact update. Remove a zero-priced state, try a null replacement, swap equally priced states and relabel the same signal. Without additivity, certainty of each other’s evidence can coexist with different posterior prices.",
+        "refinements": [
+          {
+            "name": "PhilLib.Credence.Update.agree_iff",
+            "url": "../PhilLib/Epistemology/Conditionalization.lean#L160"
+          },
+          {
+            "name": "PhilLib.Credence.Update.certain_iff",
+            "url": "../PhilLib/Epistemology/Conditionalization.lean#L179"
+          },
+          {
+            "name": "PhilLib.Credence.Update.change_iff",
+            "url": "../PhilLib/Epistemology/Conditionalization.lean#L192"
+          },
+          {
+            "name": "PhilLib.Credence.cell_agree_iff",
+            "url": "../PhilLib/Epistemology/Conditionalization.lean#L232"
+          }
+        ],
         "probes": [
           {
             "id": "ep_update_domain",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L671"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L771"
+          },
+          {
+            "id": "ep_change_null",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L44"
+          },
+          {
+            "id": "ep_change_equal",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L55"
+          },
+          {
+            "id": "ep_change_nonadditive",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L68"
+          },
+          {
+            "id": "ep_cell_relabel",
+            "url": "../PhilLibTest/EpistemicLimits.lean#L83"
           }
         ]
       },
@@ -8184,7 +8265,7 @@
         "note": "Implicit.md#implicit-phillibcredenceupdate_strict",
         "kind": "model",
         "term": "PhilLib.Credence.news",
-        "termUrl": "../PhilLib/Epistemology/Conditionalization.lean#L191",
+        "termUrl": "../PhilLib/Epistemology/Conditionalization.lean#L274",
         "path": [
           "PhilLib.Credence.update_strict",
           "PhilLib.Credence.news"
@@ -8203,7 +8284,7 @@
         "credence"
       ],
       "reading": "PhilLib.Credence.update_strict",
-      "proof": "PhilLib/Epistemology/Conditionalization.lean#L198",
+      "proof": "PhilLib/Epistemology/Conditionalization.lean#L281",
       "diagram": "Graph.html#PhilLib.Credence.update_strict",
       "assessments": []
     },
@@ -8246,7 +8327,7 @@
         "probes": [
           {
             "id": "ep_weak_empty",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L124"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L224"
           }
         ]
       },
@@ -11710,11 +11791,11 @@
         "probes": [
           {
             "id": "ep_awareness_symmetric",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L192"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L292"
           },
           {
             "id": "ep_awareness_dead",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L200"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L300"
           }
         ]
       },
@@ -11759,11 +11840,11 @@
         "probes": [
           {
             "id": "ep_awareness_dead",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L200"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L300"
           },
           {
             "id": "ep_awareness_symmetric",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L192"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L292"
           }
         ]
       },
@@ -11819,15 +11900,15 @@
         "probes": [
           {
             "id": "ep_definition_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L153"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L253"
           },
           {
             "id": "ep_definition_reflexive",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L172"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L272"
           },
           {
             "id": "ep_definition_inclusion",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L180"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L280"
           }
         ]
       },
@@ -11881,15 +11962,15 @@
         "probes": [
           {
             "id": "ep_expression_depth",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L636"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L736"
           },
           {
             "id": "ep_definition_reflexive",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L172"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L272"
           },
           {
             "id": "ep_definition_inclusion",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L180"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L280"
           }
         ]
       },
@@ -11934,7 +12015,7 @@
         "probes": [
           {
             "id": "ep_cell_dead",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L216"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L316"
           }
         ]
       },
@@ -12000,7 +12081,7 @@
         "probes": [
           {
             "id": "ep_split_necessary",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L626"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L726"
           }
         ]
       },
@@ -12101,11 +12182,11 @@
         "probes": [
           {
             "id": "ep_reversed_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L138"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L238"
           },
           {
             "id": "ep_reversed_dead",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L144"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L244"
           }
         ]
       },
@@ -12150,11 +12231,11 @@
         "probes": [
           {
             "id": "ep_cell_dead",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L216"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L316"
           },
           {
             "id": "ep_awareness_symmetric",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L192"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L292"
           }
         ]
       },
@@ -12205,7 +12286,7 @@
         "probes": [
           {
             "id": "ep_scope_strict",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L616"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L716"
           }
         ]
       },
@@ -12435,11 +12516,11 @@
         "probes": [
           {
             "id": "ep_gap_single",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L252"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L352"
           },
           {
             "id": "ep_closure_rule",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L240"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L340"
           }
         ]
       },
@@ -12489,7 +12570,7 @@
         "probes": [
           {
             "id": "ep_closure_rule",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L240"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L340"
           }
         ]
       },
@@ -12528,7 +12609,7 @@
         "probes": [
           {
             "id": "ep_t_remove",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L676"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L776"
           }
         ]
       },
@@ -12629,11 +12710,11 @@
         "probes": [
           {
             "id": "ep_frame_size",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L230"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L330"
           },
           {
             "id": "ep_t_remove",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L676"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L776"
           }
         ]
       },
@@ -12686,7 +12767,7 @@
         "probes": [
           {
             "id": "ep_frame_size",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L230"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L330"
           }
         ]
       },
@@ -12962,7 +13043,7 @@
         "probes": [
           {
             "id": "ep_fitch_local",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L261"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L361"
           }
         ]
       },
@@ -13546,7 +13627,7 @@
         "probes": [
           {
             "id": "ep_evidence_decoupled",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L274"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L374"
           }
         ]
       },
@@ -13706,7 +13787,7 @@
         "probes": [
           {
             "id": "ep_enrichment_unrestricted",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L288"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L388"
           }
         ]
       },
@@ -13766,7 +13847,7 @@
         "probes": [
           {
             "id": "ep_twin_obstruction",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L297"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L397"
           }
         ]
       },
@@ -13870,7 +13951,7 @@
         "probes": [
           {
             "id": "ep_independent_enlarge",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L315"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L415"
           }
         ]
       },
@@ -16553,7 +16634,7 @@
         "probes": [
           {
             "id": "ep_clean_disjunction",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L322"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L422"
           }
         ]
       },
@@ -16605,7 +16686,7 @@
         "probes": [
           {
             "id": "ep_independent_enlarge",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L315"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L415"
           }
         ]
       },
@@ -20020,7 +20101,7 @@
         "probes": [
           {
             "id": "ep_filter_rates",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L329"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L429"
           }
         ]
       },
@@ -20065,7 +20146,7 @@
         "probes": [
           {
             "id": "ep_independent_enlarge",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L315"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L415"
           }
         ]
       },
@@ -21843,7 +21924,7 @@
         "probes": [
           {
             "id": "range_variation",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L586"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L805"
           },
           {
             "id": "inventory_variants",
@@ -26005,7 +26086,16 @@
           "PhilLib.Language.Monadic.dependent"
         ],
         "analysis": "A separate witness for each input need not be uniform on two individuals. The distinction disappears on a singleton.",
-        "refinements": [],
+        "refinements": [
+          {
+            "name": "PhilLib.Comparison.uniform_strict_of_split",
+            "url": "../PhilLib/Logic/Comparison.lean#L252"
+          },
+          {
+            "name": "PhilLib.Comparison.uniform_strict_iff",
+            "url": "../PhilLib/Logic/Comparison.lean#L265"
+          }
+        ],
         "probes": [
           {
             "id": "hm_dependent",
@@ -26169,7 +26259,7 @@
           "PhilLib.Language.PartialDesignation.disappearance",
           "PhilLib.Language.PartialDesignation.Available"
         ],
-        "analysis": "A single possible individual ensures agreement wherever present while leaving disappearance unconstrained.",
+        "analysis": "One potential bearer ensures agreement whenever present. Persistence can fail at an accessible world. Requiring the same guard at both scopes removes the disputed existence demand.",
         "refinements": [],
         "probes": [
           {
@@ -26232,8 +26322,13 @@
           "PhilLib.Language.PartialDesignation.guarded_iff",
           "PhilLib.Language.PartialDesignation.Guarded"
         ],
-        "analysis": "The fixed reading is guarded by existence too, so a disappearance creates no obligation on either side.",
-        "refinements": [],
+        "analysis": "The fixed reading is guarded by existence too, so a disappearance creates no obligation on either side. Across two presentations a loss of worlds can still preserve all guarded reports if no new report value appears in the target.",
+        "refinements": [
+          {
+            "name": "PhilLib.Language.PartialDesignation.guarded_transfer_iff",
+            "url": "../PhilLib/Language/PartialDesignation.lean#L166"
+          }
+        ],
         "probes": [
           {
             "id": "hm_absent",
@@ -26295,7 +26390,7 @@
         "direct-reference"
       ],
       "reading": "PhilLib.Language.PartialDesignation.total_iff",
-      "proof": "PhilLib/Language/PartialDesignation.lean#L108",
+      "proof": "PhilLib/Language/PartialDesignation.lean#L110",
       "diagram": "Graph.html#PhilLib.Language.PartialDesignation.local_strict",
       "assessments": []
     },
@@ -26333,8 +26428,17 @@
           "PhilLib.Language.PartialDesignation.required_iff",
           "PhilLib.Language.PartialDesignation.Required"
         ],
-        "analysis": "A constant true predicate tests persistence of reference, and identity with the source bearer tests stability.",
-        "refinements": [],
+        "analysis": "A constant true predicate tests persistence of reference, and identity with the source bearer tests stability. At a fixed input the required policy adds totality on the accessible row. If the source has a gap, every required antecedent fails and transfer is vacuous.",
+        "refinements": [
+          {
+            "name": "PhilLib.Language.PartialDesignation.required_iff_guarded",
+            "url": "../PhilLib/Language/PartialDesignation.lean#L138"
+          },
+          {
+            "name": "PhilLib.Language.PartialDesignation.required_transfer_iff",
+            "url": "../PhilLib/Language/PartialDesignation.lean#L176"
+          }
+        ],
         "probes": [
           {
             "id": "hm_absent",
@@ -26406,7 +26510,7 @@
         "direct-reference"
       ],
       "reading": "PhilLib.Language.PartialDesignation.total_iff",
-      "proof": "PhilLib/Language/PartialDesignation.lean#L97",
+      "proof": "PhilLib/Language/PartialDesignation.lean#L99",
       "diagram": "Graph.html#PhilLib.Language.PartialDesignation.total_iff",
       "assessments": []
     },
@@ -32410,7 +32514,7 @@
         "note": "Implicit.md#implicit-phillibmereologyfusion_strict",
         "kind": "definition",
         "term": "PhilLib.Mereology.Fusion",
-        "termUrl": "../PhilLib/Metaphysics/Mereology.lean#L67",
+        "termUrl": "../PhilLib/Metaphysics/Mereology.lean#L85",
         "path": [
           "PhilLib.Mereology.fusion_strict",
           "PhilLib.Mereology.Fusion"
@@ -32521,13 +32625,78 @@
       "subtypeCarrier": true,
       "assumptionReview": {
         "note": "Assumptions.md#limit-phillibmereologyrecover_iff",
-        "analysis": "Transitivity moves shared parts up the relation. Reflexivity turns a supplement into an object overlapping its whole. Antisymmetry is relevant to identity of wholes, a stronger question than recovery of the relation.",
-        "test": "Both directions of the characterization hold for every preorder, even when distinct objects are mutual parts. The reverse uses classical contradiction to obtain a disjoint supplement.",
-        "refinements": [],
+        "analysis": "Full profile inclusion forces transitivity and yields strong supplementation by classical contradiction. In reverse, every supplement has a part, using strong supplementation against itself if necessary. Transitivity lifts that part into the whole. Antisymmetry is needed to turn mutual parthood into identity. For fusion, recovery gives the upper bound criterion. Even a least upper bound needs coverage of all its parts to witness existence.",
+        "test": "The two-cycle supplies supplements but fails transitivity. Distinct mutual parts defeat weak supplementation by nonidentity. Two incomparable wholes can pass that weak test and both fuse their pair by overlap without any common upper bound. Restricting probes can hide a failed inclusion or discard only a redundant test. The empty carrier makes recovery vacuous. On a reflexive carrier no candidate fuses the empty collection. A third atom below the bound defeats coverage for the first two atoms. Adding it to the collection restores coverage. Test a nonleast bound, the empty collection with a least bound, and mutual parts without identity.",
+        "refinements": [
+          {
+            "name": "PhilLib.Mereology.overlap_recovery_iff",
+            "url": "../PhilLib/Metaphysics/Mereology.lean#L38"
+          },
+          {
+            "name": "PhilLib.Mereology.Fusion.part_iff",
+            "url": "../PhilLib/Metaphysics/Mereology.lean#L95"
+          },
+          {
+            "name": "PhilLib.Mereology.fusion_iff_covered",
+            "url": "../PhilLib/Metaphysics/Mereology.lean#L111"
+          },
+          {
+            "name": "PhilLib.Mereology.exists_fusion_iff_covered",
+            "url": "../PhilLib/Metaphysics/Mereology.lean#L126"
+          }
+        ],
         "probes": [
           {
             "id": "overlap_preorder",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L299"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L300"
+          },
+          {
+            "id": "overlap_cycle",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L306"
+          },
+          {
+            "id": "overlap_mutual",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L322"
+          },
+          {
+            "id": "overlap_weak_only",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L338"
+          },
+          {
+            "id": "overlap_missing_test",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L379"
+          },
+          {
+            "id": "overlap_redundant_test",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L431"
+          },
+          {
+            "id": "overlap_empty_collection",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L525"
+          },
+          {
+            "id": "overlap_empty_carrier",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L533"
+          },
+          {
+            "id": "fusion_bound_gap",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L442"
+          },
+          {
+            "id": "fusion_covered_bound",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L465"
+          },
+          {
+            "id": "fusion_upper_only",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L482"
+          },
+          {
+            "id": "fusion_empty_join",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L498"
+          },
+          {
+            "id": "fusion_mutual",
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L508"
           }
         ]
       },
@@ -32542,7 +32711,7 @@
           "topic": "mereology",
           "role": "focal",
           "basis": "primary",
-          "action": "retain",
+          "action": "qualify",
           "review": "SourceReview.md#review-mereology",
           "result": "PhilLib.Mereology.recover_iff"
         }
@@ -34348,7 +34517,7 @@
         "modal-maps"
       ],
       "reading": "PhilLib.Modal.fresh_iff",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L66",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L137",
       "diagram": "Graph.html#PhilLib.Modal.fresh_iff",
       "assessments": [
         {
@@ -34408,7 +34577,7 @@
         "modal-maps"
       ],
       "reading": "PhilLib.Modal.image_iff",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L80",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L151",
       "diagram": "Graph.html#PhilLib.Modal.image_iff",
       "assessments": [
         {
@@ -34752,7 +34921,7 @@
         "modal-maps"
       ],
       "reading": "PhilLib.Modal.local_strict",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L72",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L143",
       "diagram": "Graph.html#PhilLib.Modal.local_strict",
       "assessments": [
         {
@@ -34814,7 +34983,7 @@
         "modal-maps"
       ],
       "reading": "PhilLib.Modal.image_iff",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L96",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L167",
       "diagram": "Graph.html#PhilLib.Modal.missing_strict",
       "assessments": []
     },
@@ -35154,7 +35323,7 @@
         "modal-maps"
       ],
       "reading": "PhilLib.Modal.image_iff",
-      "proof": "PhilLib/Logic/SelectionMaps.lean#L90",
+      "proof": "PhilLib/Logic/SelectionMaps.lean#L161",
       "diagram": "Graph.html#PhilLib.Modal.strict_of_missed",
       "assessments": []
     },
@@ -37003,7 +37172,7 @@
         "probes": [
           {
             "id": "unlinked_clusters",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L325"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L544"
           }
         ]
       },
@@ -37161,7 +37330,7 @@
         "probes": [
           {
             "id": "nesting_local",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L342"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L561"
           }
         ]
       },
@@ -37206,11 +37375,11 @@
         "probes": [
           {
             "id": "indiscernibility_transfer",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L348"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L567"
           },
           {
             "id": "unlinked_clusters",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L325"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L544"
           }
         ]
       },
@@ -38451,11 +38620,11 @@
         "probes": [
           {
             "id": "two_dates",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L380"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L599"
           },
           {
             "id": "one_date",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L387"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L606"
           }
         ]
       },
@@ -38510,11 +38679,11 @@
         "probes": [
           {
             "id": "occupied_once",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L358"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L577"
           },
           {
             "id": "empty_lifetime",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L366"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L585"
           }
         ]
       },
@@ -38560,7 +38729,7 @@
         "probes": [
           {
             "id": "weaker_fusion",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L395"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L614"
           }
         ]
       },
@@ -38605,11 +38774,11 @@
         "probes": [
           {
             "id": "weaker_fusion",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L395"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L614"
           },
           {
             "id": "slice_gap",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L409"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L628"
           }
         ]
       },
@@ -38663,11 +38832,11 @@
         "probes": [
           {
             "id": "slice_gap",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L409"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L628"
           },
           {
             "id": "weaker_fusion",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L395"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L614"
           }
         ]
       },
@@ -38891,7 +39060,7 @@
         "probes": [
           {
             "id": "forward_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L421"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L640"
           }
         ]
       },
@@ -38930,7 +39099,7 @@
         "probes": [
           {
             "id": "forward_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L421"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L640"
           }
         ]
       },
@@ -38969,11 +39138,11 @@
         "probes": [
           {
             "id": "gap_rivals",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L431"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L650"
           },
           {
             "id": "forward_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L421"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L640"
           }
         ]
       },
@@ -39012,11 +39181,11 @@
         "probes": [
           {
             "id": "forward_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L421"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L640"
           },
           {
             "id": "gap_rivals",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L431"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L650"
           }
         ]
       },
@@ -39101,7 +39270,7 @@
         "probes": [
           {
             "id": "two_dates_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L448"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L667"
           }
         ]
       },
@@ -39140,11 +39309,11 @@
         "probes": [
           {
             "id": "injective_links",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L481"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L700"
           },
           {
             "id": "local_forward_only",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L437"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L656"
           }
         ]
       },
@@ -39183,11 +39352,11 @@
         "probes": [
           {
             "id": "gap_rivals",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L431"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L650"
           },
           {
             "id": "injective_links",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L481"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L700"
           }
         ]
       },
@@ -39272,11 +39441,11 @@
         "probes": [
           {
             "id": "rival_dates",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L467"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L686"
           },
           {
             "id": "local_forward_only",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L437"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L656"
           }
         ]
       },
@@ -39505,7 +39674,7 @@
         "probes": [
           {
             "id": "fusion_unrestricted",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L453"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L672"
           }
         ]
       },
@@ -39854,7 +40023,7 @@
         "probes": [
           {
             "id": "simultaneous_fork",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L459"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L678"
           }
         ]
       },
@@ -41201,7 +41370,7 @@
         "probes": [
           {
             "id": "ep_announcement_local",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L352"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L452"
           }
         ]
       },
@@ -41303,19 +41472,19 @@
         "probes": [
           {
             "id": "ep_dynamic_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L384"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L484"
           },
           {
             "id": "ep_static_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L406"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L506"
           },
           {
             "id": "ep_dynamic_empty",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L416"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L516"
           },
           {
             "id": "ep_missing_modality",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L436"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L536"
           }
         ]
       },
@@ -41425,11 +41594,11 @@
         "probes": [
           {
             "id": "ep_static_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L406"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L506"
           },
           {
             "id": "ep_missing_modality",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L436"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L536"
           }
         ]
       },
@@ -41474,11 +41643,11 @@
         "probes": [
           {
             "id": "ep_moore_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L369"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L469"
           },
           {
             "id": "ep_dynamic_empty",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L416"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L516"
           }
         ]
       },
@@ -41798,7 +41967,7 @@
         "probes": [
           {
             "id": "ep_success_unrestricted",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L364"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L464"
           }
         ]
       },
@@ -41844,11 +42013,11 @@
         "probes": [
           {
             "id": "ep_success_unrestricted",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L364"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L464"
           },
           {
             "id": "ep_dynamic_empty",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L416"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L516"
           }
         ]
       },
@@ -41992,7 +42161,7 @@
         "probes": [
           {
             "id": "resembling_replicas",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L525"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L744"
           }
         ]
       },
@@ -42040,7 +42209,7 @@
         "probes": [
           {
             "id": "bare_limit",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L514"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L733"
           }
         ]
       },
@@ -42153,11 +42322,11 @@
         "probes": [
           {
             "id": "pii_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L532"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L751"
           },
           {
             "id": "resembling_replicas",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L525"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L744"
           }
         ]
       },
@@ -42214,7 +42383,7 @@
         "probes": [
           {
             "id": "resembling_replicas",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L525"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L744"
           }
         ]
       },
@@ -42322,11 +42491,11 @@
         "probes": [
           {
             "id": "numerical_sharing",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L503"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L722"
           },
           {
             "id": "resembling_replicas",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L525"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L744"
           }
         ]
       },
@@ -42373,11 +42542,11 @@
         "probes": [
           {
             "id": "numerical_sharing",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L503"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L722"
           },
           {
             "id": "resembling_replicas",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L525"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L744"
           }
         ]
       },
@@ -46149,7 +46318,7 @@
         "probes": [
           {
             "id": "ep_access_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L457"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L557"
           }
         ]
       },
@@ -46403,7 +46572,7 @@
         "probes": [
           {
             "id": "ep_cutoff_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L472"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L572"
           }
         ]
       },
@@ -48376,11 +48545,11 @@
         "probes": [
           {
             "id": "ep_skeptic_link",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L492"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L592"
           },
           {
             "id": "ep_skeptic_without_link",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L498"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L598"
           }
         ]
       },
@@ -48505,11 +48674,11 @@
         "probes": [
           {
             "id": "ep_skeptic_link",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L492"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L592"
           },
           {
             "id": "ep_skeptic_without_link",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L498"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L598"
           }
         ]
       },
@@ -48570,7 +48739,7 @@
         "probes": [
           {
             "id": "ep_expansion_exact",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L481"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L581"
           }
         ]
       },
@@ -51509,7 +51678,7 @@
         "probes": [
           {
             "id": "missing_reidentification",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L540"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L759"
           }
         ]
       },
@@ -51602,7 +51771,7 @@
         "probes": [
           {
             "id": "careers_free",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L555"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L774"
           }
         ]
       },
@@ -51649,7 +51818,7 @@
         "probes": [
           {
             "id": "classification_gap",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L547"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L766"
           }
         ]
       },
@@ -52970,7 +53139,7 @@
         "probes": [
           {
             "id": "chronology_exact",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L603"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L822"
           }
         ]
       },
@@ -53023,7 +53192,7 @@
         "probes": [
           {
             "id": "range_variation",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L586"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L805"
           },
           {
             "id": "inventory_variants",
@@ -53182,11 +53351,11 @@
         "probes": [
           {
             "id": "future_entries",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L580"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L799"
           },
           {
             "id": "temporal_meeting",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L564"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L783"
           }
         ]
       },
@@ -53286,7 +53455,7 @@
         "probes": [
           {
             "id": "growth_exact",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L621"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L840"
           }
         ]
       },
@@ -53379,11 +53548,11 @@
         "probes": [
           {
             "id": "range_predecessor",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L647"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L866"
           },
           {
             "id": "growth_limit",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L639"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L858"
           }
         ]
       },
@@ -53429,11 +53598,11 @@
         "probes": [
           {
             "id": "range_variation",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L586"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L805"
           },
           {
             "id": "temporal_meeting",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L564"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L783"
           }
         ]
       },
@@ -53494,11 +53663,11 @@
         "probes": [
           {
             "id": "past_losses",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L572"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L791"
           },
           {
             "id": "temporal_meeting",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L564"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L783"
           }
         ]
       },
@@ -53538,7 +53707,7 @@
         "probes": [
           {
             "id": "past_without_locality",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L596"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L815"
           }
         ]
       },
@@ -54209,7 +54378,7 @@
         "probes": [
           {
             "id": "ep_reporting_cycles",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L517"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L617"
           }
         ]
       },
@@ -54248,7 +54417,7 @@
         "probes": [
           {
             "id": "ep_independent_enlarge",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L315"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L415"
           }
         ]
       },
@@ -54294,11 +54463,11 @@
         "probes": [
           {
             "id": "ep_reporting_gap",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L558"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L658"
           },
           {
             "id": "ep_prior_justification",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L548"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L648"
           }
         ]
       },
@@ -54509,11 +54678,11 @@
         "probes": [
           {
             "id": "ep_reporting_gap",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L558"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L658"
           },
           {
             "id": "ep_prior_justification",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L548"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L648"
           }
         ]
       },
@@ -54559,11 +54728,11 @@
         "probes": [
           {
             "id": "ep_reporting_gap",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L558"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L658"
           },
           {
             "id": "ep_prior_justification",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L548"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L648"
           }
         ]
       },
@@ -55019,7 +55188,7 @@
         "probes": [
           {
             "id": "ep_reporting_relay",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L527"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L627"
           }
         ]
       },
@@ -55058,7 +55227,7 @@
         "probes": [
           {
             "id": "ep_reporting_sole",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L539"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L639"
           }
         ]
       },
@@ -57387,7 +57556,7 @@
         "probes": [
           {
             "id": "ep_adverse_credit",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L579"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L679"
           }
         ]
       },
@@ -57426,11 +57595,11 @@
         "probes": [
           {
             "id": "ep_abnormal_radius",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L585"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L685"
           },
           {
             "id": "ep_residual_local",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L592"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L692"
           }
         ]
       },
@@ -57531,7 +57700,7 @@
         "probes": [
           {
             "id": "ep_adverse_credit",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L579"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L679"
           }
         ]
       },
@@ -57576,11 +57745,11 @@
         "probes": [
           {
             "id": "ep_independent_enlarge",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L315"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L415"
           },
           {
             "id": "ep_abnormal_radius",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L585"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L685"
           }
         ]
       },
@@ -57630,11 +57799,11 @@
         "probes": [
           {
             "id": "ep_abnormal_radius",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L585"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L685"
           },
           {
             "id": "ep_residual_local",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L592"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L692"
           }
         ]
       },
@@ -57720,7 +57889,7 @@
         "probes": [
           {
             "id": "ep_residual_local",
-            "url": "../PhilLibTest/EpistemicLimits.lean#L592"
+            "url": "../PhilLibTest/EpistemicLimits.lean#L692"
           }
         ]
       },
@@ -58219,7 +58388,7 @@
         "probes": [
           {
             "id": "actual_speaker",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L663"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L882"
           }
         ]
       },
@@ -58330,7 +58499,7 @@
         "probes": [
           {
             "id": "overlapping_worlds",
-            "url": "../PhilLibTest/MetaphysicalLimits.lean#L673"
+            "url": "../PhilLibTest/MetaphysicalLimits.lean#L892"
           }
         ]
       },

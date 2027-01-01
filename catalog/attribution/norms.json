@@ -50,8 +50,8 @@
   {
     "key": "PhilLib.Civic.common_strict",
     "source": "rawls-1985",
-    "locator": "pp. 225–226, description of overlapping consensus.",
-    "assessment": "Rawls allows different comprehensive beliefs to support a shared political conception. Holding the conception fixed, PhilLib tests existence of a single reason, a choice of reasons and reasons shared in pairs. The choice function and finite separating profiles belong to this quantifier analysis.",
+    "locator": "pp. 225–226 and 246–248, support by different doctrines and the contrast with a modus vivendi.",
+    "assessment": "These are local quantifier results about unrestricted support tables. A common ground suffices for pointwise support. The diagonal table defeats the converse and the full table supplies a joint instance. Choosing one ground per citizen uses classical choice. The model leaves the moral basis and stability of support open.",
     "results": [
       {
         "name": "PhilLib.Civic.common_strict",

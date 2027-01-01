@@ -86,10 +86,12 @@ theorem disappearance :
       (Stable (fun _ _ => True)) := by
   have stable (b : Bool → Option Unit) : Stable (fun _ _ => True) b :=
     fun _ _ _ _ _ _ _ => Subsingleton.elim _ _
-  refine ⟨fun _ => And.left,⟨fun w => if w then some () else none,stable _,?_⟩,
-    ⟨fun _ => some (),stable _,fun _ _ _ _ _ => ⟨(),rfl⟩⟩⟩
+  apply (Equivalent.strict_conj_iff (Q := Available (fun _ _ => True))
+    (fun _ => Iff.rfl)).mpr
+  refine ⟨⟨fun w => if w then some () else none, stable _, ?_⟩,
+    fun _ => some (), stable _, fun _ _ _ _ _ => ⟨(), rfl⟩⟩
   intro h
-  obtain ⟨_,e⟩ := h.2 true false trivial () rfl
+  obtain ⟨_,e⟩ := h true false trivial () rfl
   cases e
 
 /-- With total bearers and universal access we recover the existing
@@ -113,5 +115,78 @@ theorem local_strict :
     exact Option.some.inj (e.symm.trans f)
   exact ⟨fun b _ => h b,⟨id,h _,fun k => Bool.false_ne_true (k false true)⟩,
     ⟨fun _ => true,fun _ _ => rfl⟩⟩
+
+/-! ## Translating a report at a fixed context of use
+
+The context has already supplied a partial bearer map. A report tests a
+property of the information retained from a circumstance and its bearer.
+The two interpretations may use different circumstances and objects.
+-/
+
+variable {V E I : Type}
+
+/-- Every accessible circumstance supplies a bearer. This local condition
+does not presuppose designation at the point of evaluation. -/
+def TotalAt (r : Relation W) (b : W → Option D) (w : W) :=
+  ∀ v, r w v → ∃ d, b v = some d
+
+/-- An accessible circumstance with a bearer yields this report value. -/
+protected def Realizes (r : Relation W) (b : W → Option D) (w : W) (read : W → D → I) (i : I) :=
+  ∃ v d, r w v ∧ b v = some d ∧ read v d = i
+
+/-- A required report adds exactly local totality to the guarded report. -/
+theorem required_iff_guarded (r : Relation W) (b : W → Option D) (w : W) (g : W → D → Prop) :
+    Required r b w g ↔ Guarded r b w g ∧ TotalAt r b w := by
+  constructor
+  · intro h
+    constructor
+    · intro v hv d hd
+      obtain ⟨e, he, p⟩ := h v hv
+      exact Option.some.inj (he.symm.trans hd) ▸ p
+    · intro v hv
+      obtain ⟨d, hd, _⟩ := h v hv
+      exact ⟨d, hd⟩
+  · rintro ⟨test, total⟩ v hv
+    obtain ⟨d, hd⟩ := total v hv
+    exact ⟨d, hd, test v hv d hd⟩
+
+private theorem guarded_realizes (r : Relation W) (b : W → Option D) (w : W)
+    (read : W → D → I) (p : I → Prop) :
+    Guarded r b w (fun v d => p (read v d)) ↔ Implies (PartialDesignation.Realizes r b w read) p := by
+  constructor
+  · rintro h _ ⟨v, d, hv, hd, rfl⟩
+    exact h v hv d hd
+  · exact fun h v hv d hd => h _ ⟨v, d, hv, hd, rfl⟩
+
+variable (r : Relation W) (b : W → Option D) (w : W) (read : W → D → I)
+  (s : Relation V) (c : V → Option E) (u : V) (interpret : V → E → I)
+
+/-- All guarded reports transfer precisely when every target value occurs
+in the source. Exchanging the two interpretations tests reflection. -/
+theorem guarded_transfer_iff :
+    (∀ p : I → Prop, Guarded r b w (fun v d => p (read v d)) →
+      Guarded s c u (fun v d => p (interpret v d))) ↔
+    ∀ i, PartialDesignation.Realizes s c u interpret i → PartialDesignation.Realizes r b w read i := by
+  exact (forall_congr' fun p => imp_congr (guarded_realizes r b w read p)
+    (guarded_realizes s c u interpret p)).trans universal_iff_subset
+
+/-- A gap in the source defeats every required report, so transfer then
+imposes no coverage condition. With a total source the target must also
+be total, and guarded coverage is necessary and sufficient. -/
+theorem required_transfer_iff :
+    (∀ p : I → Prop, Required r b w (fun v d => p (read v d)) →
+      Required s c u (fun v d => p (interpret v d))) ↔
+    (TotalAt r b w → TotalAt s c u ∧
+      ∀ i, PartialDesignation.Realizes s c u interpret i → PartialDesignation.Realizes r b w read i) := by
+  refine Iff.trans (forall_congr' fun _ => imp_congr
+    (required_iff_guarded r b w _) (required_iff_guarded s c u _)) ?_
+  constructor
+  · intro transfer total
+    refine ⟨(transfer (fun _ => True) ⟨fun _ _ _ _ => trivial, total⟩).2, ?_⟩
+    exact (guarded_transfer_iff r b w read s c u interpret).mp
+      fun p h => (transfer p ⟨h, total⟩).1
+  · rintro h p ⟨test, total⟩
+    obtain ⟨live, cover⟩ := h total
+    exact ⟨(guarded_transfer_iff r b w read s c u interpret).mpr cover p test, live⟩
 
 end PhilLib.Language.PartialDesignation

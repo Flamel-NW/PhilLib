@@ -262,10 +262,11 @@
   {
     "key": "PhilLib.Counterfactual.single_iff",
     "context": {
-      "source": "lewis-comparative-1973",
-      "locator": "Pp. 421–422, Analyses 1 and 2 and the exception for an impossible antecedent."
+      "source": "stalnaker-1968",
+      "locator": "Pages 103–104, the selected world, the absurd world and conditions (1)–(4)."
     },
-    "passage": "With a unique closest world the consequent or its negation holds there. Ties can defeat both conditionals.",
+    "supplement": "lewis-comparative-1973",
+    "passage": "Stalnaker evaluates the consequent at a world chosen for the antecedent. Lewis contrasts this with evaluating at every closest accessible antecedent world on pp. 420–422. Lean compares cardinality conditions on arbitrary sets of worlds.",
     "results": [
       {
         "name": "PhilLib.Counterfactual.single_iff",

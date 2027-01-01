@@ -98,6 +98,24 @@ example : ¬ Update concentrated (atom (some false)) flat :=
   fun h => (Nat.lt_irrefl 0) h.1
 ```
 
+## When can evidence be replaced?
+
+Fix one prior and a successful update on E. Would the same posterior count as an update on F? For a coherent prior, `Update.change_iff` reduces the question to three quotes.
+
+```text
+price(E ∩ F) = price(E) = price(F)
+```
+
+Equal prices of E and F alone leave out which possibilities survive. On a uniform three-state prior, taking the first two states or taking the first and third gives the same price for the evidence. The posteriors disagree on the second state. Under a prior concentrated on the first state, removing the second from the first pair leaves the posterior unchanged. Keeping only the second would make conditioning undefined. The [tests](../PhilLibTest/EpistemicLimits.lean) check each case.
+
+`Update.certain_iff` gives the first equality by testing F in the update on E. For the reverse direction, both observations have positive price because E does. The update on each makes the other observation certain. Conditioning a coherent posterior on such an observation leaves it unchanged. Order independence now gives agreement on all events, up to scale. This last step is `Update.agree_iff`. An arbitrary table charging one for every nonempty event fails this argument because certainty need not preserve prices under intersection.
+
+### One forecast or a whole distribution?
+
+[Aumann (1976), pp. 1236–1237](https://www.haverford.edu/sites/default/files/Aumann1976.pdf#page=2) assumes a common prior and common knowledge of both posterior rates for a **specified event**. See the [agreement model](Agreement.md) for the finite adaptation. The [independent client](../examples/Downstream/Downstream/Evidence.lean) uses two fair bits. Each observer sees a different bit. Their rates for a match are common knowledge and agree at one half. Only the first observer can rule out a change of the first bit. A separate counterexample shows why mutual knowledge alone cannot guarantee agreement even for a single forecast.
+
+The local result `cell_agree_iff` compares **all** event prices on the actual cells, with no knowledge premise. Under a finite prior with positive mass at every state, complete posterior agreement holds precisely when those cells coincide. A state in only one cell gives positive mass to the complement of the other cell after conditioning. The two observation policies can still differ elsewhere.
+
 ## What can a report transmit?
 
 [Testimony](../PhilLib/Epistemology/Testimony.lean) uses the distinctions in [Epistemological Problems of Testimony, §§1–3](https://plato.stanford.edu/entries/testimony-episprob/). Each network concerns a single content. An edge requires belief by the recipient on the basis of that report. Knowledge requires truth, belief, justification and absence of undefeated defeaters. These necessary conditions leave knowledge as a further judgment.

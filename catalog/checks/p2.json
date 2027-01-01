@@ -93,7 +93,7 @@
     "basis": "internal",
     "source": null,
     "locator": "Language.Monadic.uniform and dependent under expandRelations.",
-    "scope": "PhilLib evaluates two first-order binding orders on one binary predicate. One common witness supplies every individual witness. Equality on two elements refutes the converse. This elementary instance uses neither slashed quantifiers nor general strategies.",
+    "scope": "The first-order formulas bind the same binary symbol in different orders. A uniform object suffices for the dependent reading. Every relation occurs as the interpretation of the sole symbol, so both the diagonal countermodel and the full relation lift back to the syntax. No independence-friendly operator is involved.",
     "action": "retain",
     "members": [
       "PhilLib.Language.Monadic.orders",

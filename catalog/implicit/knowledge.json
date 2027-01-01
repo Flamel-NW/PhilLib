@@ -451,9 +451,12 @@
     "theorem": "PhilLib.Credence.posterior_iff",
     "kind": "field",
     "term": "PhilLib.Agreement.Prior",
-    "analysis": "Full support and a reflexive cell secure a positive conditioning denominator. A coherent quote alone can assign zero to a nonempty observation.",
+    "analysis": "Full support and a reflexive cell secure a positive conditioning denominator. A coherent quote alone can assign zero to a nonempty observation. Equality of all prices under the same full-support prior recovers the actual cell. One common forecast can survive a change of cell.",
     "probes": [
       "hk_null_news"
+    ],
+    "lemmas": [
+      "PhilLib.Credence.cell_agree_iff"
     ]
   },
   {

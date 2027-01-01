@@ -467,6 +467,17 @@
     "fingerprint": "988b64b1550b5c81766bb8ee386cbdc3c471b7110a051754f51f55326c9a4032"
   },
   {
+    "name": "Realizes",
+    "terms": [
+      "PhilLib.ChineseRoom.Realizes",
+      "PhilLib.Language.PartialDesignation.Realizes"
+    ],
+    "policy": "conditional",
+    "distinction": "ChineseRoom requires a program to implement both operations on every input. PartialDesignation asks whether some accessible circumstance with a bearer yields one report value.",
+    "condition": "Take the emitted answer to a question as a partial value, use identity access on registers and preserve the mark itself. Rule compliance then determines the realized marks at that register. This observation alone does not test transitions or other packets.",
+    "fingerprint": "75264f83e7a0aac86bf04c47b7bce48be040b0cc840b55b3b4acb394cc4a622d"
+  },
+  {
     "name": "Record",
     "terms": [
       "PhilLib.Epistemology.Record",

@@ -53,6 +53,26 @@ example {A : Type} (p q : ManyValued.Formula A) :
 
 On one world, selecting nothing validates ID but can falsify MP. Always selecting everything validates MP but can falsify ID. Selecting exactly the antecedent extension gives both, while selecting its complement can violate both. The theorem sets of the two extensions are also independent. Soundness supplies the nonderivability arguments. Completeness is open in this implementation.
 
+## Which tests expose a tie between closest worlds?
+
+Suppose a device changes state. It can change silently or sound an alarm. Both changes are equally close to the unchanged state. Keep the ranking, evaluation world and antecedent fixed. In the [independent client](../examples/Downstream/Downstream/Ties.lean), the antecedent is that a change occurred.
+
+| World | Rank | Change detected | Alarm sounded |
+| --- | ---: | --- | --- |
+| Unchanged | 0 | No | No |
+| Silent change | 1 | Yes | No |
+| Audible change | 1 | Yes | Yes |
+
+Restricted conditional excluded middle (`CEMFor`) asks whether each available test has a uniform answer throughout the selection. The change test passes. Adding the alarm test defeats agreement without altering the two selected worlds. Conversely, a report calculated entirely from the old answers and the rank cannot reveal a new disagreement among closest worlds.
+
+Three [local deductions](../PhilLib/Logic/SelectionMaps.lean) distinguish the relevant scopes.
+
+* **One input.** If the tests distinguish any two distinct selected worlds, `single_iff_cemFor` equates single selection with agreement and existence. An empty selection passes all tests and contains at most one world. Without a witness it cannot contain exactly one.
+* **Every antecedent within a region.** Fix a natural-number ranking and evaluation world. By `closest_refinement_iff`, agreement on the old tests transfers to the new ones exactly when the new tests respect every tie within the region that the old tests fail to distinguish. To see necessity, take the tied pair itself as the antecedent. This can expose a tie above the regional minimum. The argument requires access to such antecedents. A language restricted to the full region can miss the tie.
+* **Every satisfiable antecedent within that region.** By `closest_single_iff`, restricted agreement then guarantees uniqueness exactly when the tests separate distinct worlds of equal rank there. The alarm test alone suffices in the table, although it conflates the first two worlds. Different ranks prevent their joint selection. Satisfiability supplies a witness through `closest_nonempty`.
+
+These are semantic tests over world predicates. A particular object language may express fewer predicates. See the [selection and limit discussion](Models.md#2-stalnaker-lewis-and-conditional-excluded-middle) and [regression examples](../PhilLibTest/CoreRelations.lean) for the scope of the ranking assumption.
+
 ## When can additional information defeat an inference?
 
 [Defeasible](../PhilLib/Logic/Defeasible.lean) fixes the evaluation world. Write s(A) for the chosen set and read A ∼ C as inclusion of s(A) in C. This view lets us compare rules on the same operator as [one-step belief revision](BeliefChange.md). See [Kraus, Lehmann and Magidor, rules (4)–(5) and Definitions 7 and 16](https://arxiv.org/pdf/cs/0202021) and [Lehmann and Magidor, rule (12), Definition 14 and Lemma 15](https://arxiv.org/pdf/cs/0202022).

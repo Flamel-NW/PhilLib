@@ -943,8 +943,9 @@
   {
     "key": "PhilLib.Mereology.extensionality",
     "source": "smid-2021",
-    "locator": "Pp. S4358–S4359, MD4, MA1–MA5, MT1 and the argument by contrapositive of MA4.",
-    "assessment": "Smid’s extensionality discussion uses sameness of proper parts for composites. The proof here adapts the supplementation argument to sameness of overlap profiles, then applies the MD4 test to obtain uniqueness without assuming MA5. The chain showing the weakness of order alone is a library example.",
+    "supplement": "blumson-2021",
+    "locator": "Smid, §2, pp. S4358–S4359, MD4, MA1–MA5, MT1 and note 6. Compare Blumson, AFP outline §5, pp. 8–9, overlap-extensionality.",
+    "assessment": "Smid’s MT1 compares proper parts of composites. Lean adapts the supplementation argument to equal overlap profiles, including those of atoms. This is the identity direction of Blumson’s overlap-extensionality. Applying MD4 gives uniqueness without invoking MA5 for nonempty collections. The two-element chain is a local counterexample to deriving weak supplementation from order alone.",
     "results": [
       {
         "name": "PhilLib.Mereology.extensionality",
@@ -998,17 +999,18 @@
   },
   {
     "key": "PhilLib.Mereology.weak_of_strong",
-    "source": "smid-2021",
-    "locator": "Pp. S4358–S4359, MD1–MD3 and MA1–MA4, especially the contrapositive of MA4.",
-    "assessment": "The definitions of overlap and strong supplementation supply the premises. The weaker remainder condition follows using antisymmetry. Recovering the order from inclusion of whole overlap profiles depends on allowing all objects as tests and uses no claim of unrestricted composition.",
+    "source": "blumson-2021",
+    "supplement": "smid-2021",
+    "locator": "Blumson, AFP outline §§2–3, pp. 2–4, overlap-eq and nip-eq, and §5, p. 8, weak-supplementation and part-overlap-eq. Compare Smid, §2, p. S4358, MD1 and MA1–MA4.",
+    "assessment": "Both forward deductions follow Blumson’s formulation on a partial order. His Isabelle object type is inhabited. Lean also admits empty types. For weak supplementation, antisymmetry converts a distinct part into a part without a reverse edge, matching Smid’s MD1. For strong_iff, part-overlap-eq supplies the forward direction. The converse from recovery to strong supplementation is a local classical deduction.",
     "results": [
       {
         "name": "PhilLib.Mereology.weak_of_strong",
-        "origin": "local"
+        "origin": "adapted"
       },
       {
         "name": "PhilLib.Mereology.strong_iff",
-        "origin": "local"
+        "origin": "adapted"
       }
     ]
   },

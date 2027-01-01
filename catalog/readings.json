@@ -1095,7 +1095,7 @@
   {
     "module": "PhilLib.Logic.Counterfactual",
     "label": "Excluded middle and selection size",
-    "interpretation": "Conditional excluded middle for every consequent bounds the selection by one. An additional existence premise gives exactly one selected world.",
+    "interpretation": "Over all consequent predicates, conditional excluded middle holds at a given input exactly when at most one world is selected. A selected witness then gives a unique selected world.",
     "limit": "Even a satisfiable antecedent may receive an empty set from an arbitrary selector. Both disjuncts then hold vacuously. A separate existence premise is required for a unique selected world.",
     "theorems": [
       "PhilLib.Counterfactual.cem_iff_atMostOne",
@@ -1106,7 +1106,7 @@
     "module": "PhilLib.Logic.Counterfactual",
     "label": "Limits and ties",
     "interpretation": "A satisfiable antecedent reaches a minimum at natural-number ranks. At a fixed point, excluded middle for every input then characterizes absence of equal ranks for distinct worlds.",
-    "limit": "A ranking without attained minima or a language unable to isolate a tied pair falls outside this test.",
+    "limit": "The test quantifies over all antecedents, including entire rank levels. Its conclusion about ties gives no general existence principle for orders beyond natural ranks.",
     "theorems": [
       "PhilLib.Counterfactual.closest_nonempty",
       "PhilLib.Counterfactual.cem_all_iff_noTies"
@@ -1688,7 +1688,7 @@
   {
     "module": "PhilLib.Metaphysics.Identity",
     "label": "Invariant tests and overlap tests",
-    "interpretation": "The full automorphism-invariant unary family separates individuals exactly on rigid structures. Under strong supplementation the family of overlap tests also separates wholes.",
+    "interpretation": "The full automorphism-invariant unary family separates individuals exactly on rigid structures. In a strongly supplemented partial order the family of overlap tests also separates wholes.",
     "limit": "Testing overlap with a chosen object uses that object as a parameter. Its use requires separate justification under a ban on individual parameters.",
     "theorems": [
       "PhilLib.Identity.invariant_pii_equivalent_rigidity",
@@ -1718,9 +1718,18 @@
   },
   {
     "module": "PhilLib.Metaphysics.Mereology",
+    "label": "Exact conditions for overlap recovery",
+    "interpretation": "For any binary relation, inclusion of full overlap profiles recovers the relation exactly when it is transitive and strongly supplemented. Recovery entails reflexivity even when it was not assumed.",
+    "limit": "This is a classical characterization using all objects as tests. Recovery can hold for distinct mutual parts. A separate antisymmetry condition turns mutual parthood into identity.",
+    "theorems": [
+      "PhilLib.Mereology.overlap_recovery_iff"
+    ]
+  },
+  {
+    "module": "PhilLib.Metaphysics.Mereology",
     "label": "Recovering parthood from overlap",
-    "interpretation": "Strong supplementation implies weak supplementation and is equivalent to recovering parthood from inclusion of overlap profiles on a partial order.",
-    "limit": "The criterion uses every object as a possible overlap probe. A restricted test family need not recover the order.",
+    "interpretation": "In a partial order, strong supplementation implies weak supplementation for distinct parts and is equivalent to recovering parthood from inclusion of overlap profiles.",
+    "limit": "Antisymmetry excludes distinct mutual parts. Without it the implication to weak supplementation can fail. A restricted set of tests can recover the order if it still distinguishes each failed inclusion.",
     "theorems": [
       "PhilLib.Mereology.weak_of_strong",
       "PhilLib.Mereology.strong_iff"
@@ -1729,12 +1738,23 @@
   {
     "module": "PhilLib.Metaphysics.Mereology",
     "label": "Uniqueness of wholes",
-    "interpretation": "Strong supplementation yields extensionality by overlap and at most one fusion per collection. A two-element chain shows why order axioms alone cannot assure supplementation.",
-    "limit": "Uniqueness leaves existence open. Even a uniquely determined overlap profile need not be realized by a whole.",
+    "interpretation": "On a strongly supplemented partial order, equal overlap profiles give identity and each collection has at most one fusion. A two-element chain shows why order axioms alone cannot assure supplementation.",
+    "limit": "A claim about shared proper parts of composites uses a different test. A profile can lack a realizing whole even for a nonempty collection. Reflexivity rules out a fusion of the empty collection.",
     "theorems": [
       "PhilLib.Mereology.extensionality",
       "PhilLib.Mereology.fusion_unique",
       "PhilLib.Mereology.order_alone_insufficient"
+    ]
+  },
+  {
+    "module": "PhilLib.Metaphysics.Mereology",
+    "label": "Fusion, upper bounds and coverage of parts",
+    "interpretation": "With transitivity and strong supplementation a given overlap fusion is part of exactly the upper bounds of the members. On a preorder an upper bound is a fusion precisely when each of its parts overlaps a member. Under transitivity and strong supplementation, coverage of a given least upper bound characterizes existence of a fusion.",
+    "limit": "No general fusion axiom is assumed. A least upper bound may have a part disjoint from all members. The existence test does not require antisymmetry, which is needed to infer identity from mutual parthood in general.",
+    "theorems": [
+      "PhilLib.Mereology.Fusion.part_iff",
+      "PhilLib.Mereology.fusion_iff_covered",
+      "PhilLib.Mereology.exists_fusion_iff_covered"
     ]
   },
   {
@@ -3581,6 +3601,26 @@
     ]
   },
   {
+    "module": "PhilLib.Epistemology.Conditionalization",
+    "label": "Replacing evidence while preserving a posterior",
+    "interpretation": "Two coherent updates of one book agree on all event prices up to scale exactly when each makes the other observation certain. Given an update of a coherent prior, it also updates on a replacement precisely when the intersection has the full prior price of each observation.",
+    "limit": "The original update supplies one positive evidence price. Equal prior prices alone allow different survivors. A replacement with zero prior mass cannot work. Differences confined to null states can be invisible. The certainty calculation for a given update uses no coherence premise.",
+    "theorems": [
+      "PhilLib.Credence.Update.agree_iff",
+      "PhilLib.Credence.Update.certain_iff",
+      "PhilLib.Credence.Update.change_iff"
+    ]
+  },
+  {
+    "module": "PhilLib.Epistemology.Conditionalization",
+    "label": "Recovering information cells from complete posterior books",
+    "interpretation": "For a single finite full-support prior and a fixed state, the two cell-conditioned books agree on every event exactly when the actual information cells are equal.",
+    "limit": "All Boolean events are available, including complements of cells. No common knowledge assumption is needed here. Common knowledge of rates for one target can give agreement on those rates while the cells differ.",
+    "theorems": [
+      "PhilLib.Credence.cell_agree_iff"
+    ]
+  },
+  {
     "module": "PhilLib.Epistemology.DutchBook",
     "label": "Portfolios and probability laws",
     "interpretation": "The absence of sure loss forces equal prices for identical payouts and entails normalization and disjoint additivity.",
@@ -4254,8 +4294,8 @@
   {
     "module": "PhilLib.Logic.SelectionMaps",
     "label": "Existence at a selected input",
-    "interpretation": "Given all consequent predicates, conditional excluded middle determines uniqueness only up to possible emptiness.",
-    "limit": "Arbitrary selections may fail success. The empty selection is permitted at the chosen input.",
+    "interpretation": "Over arbitrary selectors at one input, selecting exactly one world amounts to full conditional excluded middle together with the existence of a selected world.",
+    "limit": "Pointwise cardinality says nothing about success, centering or consistency of choices across antecedents. The raw empty selector vacuously satisfies success even at a possible input.",
     "theorems": [
       "PhilLib.Counterfactual.single_iff",
       "PhilLib.Counterfactual.single_strict"
@@ -4304,7 +4344,7 @@
   {
     "module": "PhilLib.Metaphysics.FoundationsAndParts",
     "label": "Existence and uniqueness of fusions",
-    "interpretation": "Overlap inclusion characterizes parthood under strong supplementation. In an equality order fusion existence is strictly stronger than uniqueness in the at-most-one sense.",
+    "interpretation": "On partial orders, overlap inclusion recovers parthood exactly under strong supplementation. In an equality order fusion existence is strictly stronger than uniqueness in the at-most-one sense.",
     "limit": "The two atoms have no joint fusion. The order does not assume unrestricted composition.",
     "theorems": [
       "PhilLib.Mereology.recover_iff",
@@ -5894,6 +5934,17 @@
     ]
   },
   {
+    "module": "PhilLib.Language.PartialDesignation",
+    "label": "Translating reports with partial designation",
+    "interpretation": "A required report adds local totality to the guarded claim. For all predicates of a shared report value, guarded truth transfers exactly when every value realized by the target occurs in the source. Required truth transfers exactly when source totality entails target totality and this coverage.",
+    "limit": "The context and both interpretation maps stay fixed. With a gap in the source, required transfer is vacuous. Necessity of coverage uses the predicate of being realized by the source. Restricted languages can lack this predicate. Identity of values need not identify worlds or bearers.",
+    "theorems": [
+      "PhilLib.Language.PartialDesignation.required_iff_guarded",
+      "PhilLib.Language.PartialDesignation.guarded_transfer_iff",
+      "PhilLib.Language.PartialDesignation.required_transfer_iff"
+    ]
+  },
+  {
     "module": "PhilLib.Language.MaterialInference",
     "label": "Representing joint licenses",
     "interpretation": "Premise inclusion and generalized cut entail monotonicity. The closed sets determine what can be inferred from every body of commitments.",
@@ -6280,10 +6331,20 @@
     "module": "PhilLib.Epistemology.Jeffrey",
     "label": "Two-answer probability kinematics",
     "interpretation": "Preserving the old conditional distribution inside each answer is equivalent to the mixture equation for every event. Agreement inside a single answer matches the ratio test.",
-    "limit": "The old prices of both answers are positive. The posterior is coherent, with zero cell weights interpreted through cross products.",
+    "limit": "The mixture equivalence assumes coherent prior and posterior books, with both old cell prices positive. Zero posterior weights are handled by cross products. The single-cell ratio test needs only that cell's positive old price.",
     "theorems": [
       "PhilLib.Credence.mixture_iff",
       "PhilLib.Credence.stable_ratios"
+    ]
+  },
+  {
+    "module": "PhilLib.Epistemology.Jeffrey",
+    "label": "Cell equations without normalized probabilities",
+    "interpretation": "For natural-number quotes, splitting the posterior price of every event along the fixed partition turns cell stability into a cleared mixture. Testing a whole cell first removes the cross term. A positive old price then recovers stability on the opposite cell.",
+    "limit": "This is an algebraic statement about prices. A single split is weaker than finite additivity. Zero weights can erase one equation, and an unnormalized book need not represent probabilities.",
+    "theorems": [
+      "PhilLib.Credence.Mixture.stableCells",
+      "PhilLib.Credence.Rigid.mixture"
     ]
   },
   {
@@ -7491,6 +7552,17 @@
     ]
   },
   {
+    "module": "PhilLib.Logic.Comparison",
+    "label": "One witness across cases",
+    "interpretation": "A uniform witness supplies a witness in every case. Over all binary relations, strictness is equivalent to having two distinct cases and two distinct candidate witnesses.",
+    "limit": "A given nonconstant assignment supplies a constructive separation. The exact cardinality test uses classical reasoning. Restricting admissible relations can remove the positive example or the countermodel.",
+    "theorems": [
+      "PhilLib.Comparison.uniform_implies_pointwise",
+      "PhilLib.Comparison.uniform_strict_of_split",
+      "PhilLib.Comparison.uniform_strict_iff"
+    ]
+  },
+  {
     "module": "PhilLib.Logic.MinimalConflict",
     "label": "Two indispensable premises",
     "interpretation": "With a fixed background, joint feasibility, sufficiency and one failure of the conclusion per deletion characterize minimal sufficiency. An exact characterization of the goal reduces this to three occupied regions.",
@@ -7667,7 +7739,7 @@
   {
     "module": "PhilLib.Logic.Counterfactual",
     "label": "Restricted consequents and observational agreement",
-    "interpretation": "Selected worlds need only agree on the admitted consequents. Full conditional excluded middle follows uniformly for every selector exactly when the resulting test profiles distinguish worlds.",
+    "interpretation": "Restricted conditional excluded middle says that all selected worlds agree on each admitted test. It implies full conditional excluded middle uniformly over arbitrary selectors exactly when the test profiles distinguish worlds.",
     "limit": "A semantic complement occurs in the second disjunct even if no index names it. The necessity proof allows an arbitrary pair to be selected together. Single-valued selectors alone cannot detect a deficient vocabulary. With success and a fixed antecedent it suffices to separate pairs satisfying that antecedent.",
     "theorems": [
       "PhilLib.Counterfactual.cemFor_iff",
@@ -7685,6 +7757,17 @@
     "theorems": [
       "PhilLib.Counterfactual.cemFor_equivalent",
       "PhilLib.Counterfactual.cemFor_strict"
+    ]
+  },
+  {
+    "module": "PhilLib.Logic.SelectionMaps",
+    "label": "Testing tied closest worlds within a region",
+    "interpretation": "At one input, agreement on locally separating tests together with a selected witness characterizes singleton selection. For a fixed ranking, transfer to a second vocabulary on every subevent is equivalent to preserving agreement on tied pairs in the region. Uniform recovery on inhabited subevents requires separating just those pairs.",
+    "limit": "Natural-number ranks ensure a closest point on inhabited inputs. The necessity proof uses all two-point antecedents within the region. A single fixed antecedent may never select a higher tied pair. Neither agreement nor separation supplies a witness for an empty selection.",
+    "theorems": [
+      "PhilLib.Counterfactual.single_iff_cemFor",
+      "PhilLib.Counterfactual.closest_refinement_iff",
+      "PhilLib.Counterfactual.closest_single_iff"
     ]
   }
 ]

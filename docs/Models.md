@@ -48,7 +48,7 @@ The numbered sections below introduce the original models. The following guides 
 
 ## 2. Stalnaker, Lewis, and conditional excluded middle
 
-In [Counterfactual](../PhilLib/Logic/Counterfactual.lean), `Would s p q w` requires `q` to hold at every world that `s` selects from `w` given antecedent `p`. Consequents range over all predicates, so they can distinguish any two distinct worlds.
+In [Counterfactual](../PhilLib/Logic/Counterfactual.lean), `Would s p q w` requires `q` to hold at every world that `s` selects from `w` given antecedent `p`. Fix that selection. For each consequent `q`, conditional excluded middle (CEM) asks whether all selected worlds satisfy `q` or all satisfy its negation. In classical logic each world individually satisfies one of the two. A uniform answer across worlds is a further demand.
 
 | Selected worlds | Conditional excluded middle | Reason |
 | --- | --- | --- |
@@ -56,9 +56,13 @@ In [Counterfactual](../PhilLib/Logic/Counterfactual.lean), `Would s p q w` requi
 | Exactly one | Holds | In classical logic, that world satisfies either the consequent or its negation |
 | At least two | Fails | A singleton predicate can falsify both disjuncts |
 
-The difference between `cem_iff_atMostOne` and `cem_iff_unique` is an existence assumption. The separate theorem `closest_nonempty` proves that natural-number ranks guarantee a closest world whenever the antecedent is satisfiable. The library covers rankings that attain a minimum. It leaves open cases in which worlds come arbitrarily close without any closest world. An arbitrary selection function need not capture either author's full theory.
+The table assumes all predicates on worlds are available as consequents. Under [restricted tests](Worlds.md), a pair of distinct worlds may agree on every admitted test. The equivalence in `cem_iff_atMostOne` uses a singleton predicate to expose a tie and classical reasoning in the reverse direction. For `cem_iff_unique` we also need a **selected** witness. An arbitrary selector may leave even a true antecedent without one.
 
-See Stalnaker (1968), *A Theory of Conditionals*, Lewis (1973), *Counterfactuals*, and the [SEP discussion of conditional excluded middle](https://plato.stanford.edu/entries/counterfactuals/debates.html).
+[Stalnaker (1968), pp. 103–105](https://fitelson.org/269/Stalnaker_ATOC.pdf), evaluates the consequent at one world. His four conditions include antecedent success, a restriction on selecting the absurd world, centering at a true antecedent and a constraint across choices for different antecedents. An empty set in Lean makes both conditionals vacuously true. It supplies no world at which contradictions hold. [Single selection](CoreRelations.md) tests cardinality alone.
+
+[Lewis (1973), *Counterfactuals*, §2.7, p. 58](https://joelvelasco.net/teaching/4310/Lewis-Counterfactuals_2.pdf#page=15), explains why the set of closest worlds can mislead. If no accessible world satisfies the antecedent, the empty set gives the intended vacuity. If antecedent worlds keep getting closer without a minimum, the same empty set can give the wrong answer. The [threshold analysis](../PhilLib/Logic/Limit.lean) distinguishes these cases. In `Closeness.alternating`, the minima test accepts both an alternating consequent and its negation while the sphere test accepts neither. For natural-number ranks, `closest_nonempty` proves attainment on satisfiable inputs and `Closeness.ranked` recovers agreement.
+
+The [journal article](Bibliography.md#lewis-comparative-1973) distinguishes another possible reading of a tie (pp. 421–423). In Analysis 2 the two closest worlds can split on whether Bizet and Verdi would both have been French. In Analysis 1½ each resolution selects one world. A disjunction can then be true on all resolutions even though each disjunct fails on some resolution. The three-world example here uses Analysis 2. See also the [SEP discussion of conditional excluded middle](https://plato.stanford.edu/entries/counterfactuals/debates.html).
 
 ## 3. Analytic epistemology
 
@@ -101,9 +105,19 @@ See Dretske (1970), *Epistemic Operators*, Nozick (1981), *Philosophical Explana
 
 ## 5. Metaphysics and philosophy of mind
 
-- [Mereology](../PhilLib/Metaphysics/Mereology.lean) studies reflexive parthood and defines overlap as having a common part. Strong supplementation implies extensionality with respect to overlap and uniqueness of fusion. Existence of a fusion for every collection still requires a separate assumption or proof. See [Mereology](https://plato.stanford.edu/entries/mereology/).
+- [Mereology](../PhilLib/Metaphysics/Mereology.lean) defines overlap by a common part. In a strongly supplemented partial order, at most one object fuses a given collection. Existence for all nonempty collections requires a separate assumption or proof. See [Mereology](https://plato.stanford.edu/entries/mereology/).
 - [Grounding](../PhilLib/Metaphysics/Grounding.lean) treats binary partial grounding. Transitivity is an explicit assumption. The reverse order on natural numbers gives a strict relation that fails to be well-founded. With transitivity and well-foundedness, induction traces grounding back to fundamental facts. See [Metaphysical Grounding](https://plato.stanford.edu/entries/grounding/).
 - [Supervenience](../PhilLib/Mind/Supervenience.lean) models weak and strong individual supervenience using a constant domain of individuals and property values. In the counterexample, mental values flip across worlds even though physical values determine them within each world. Supervenience alone establishes neither reduction nor causation. See [Supervenience](https://plato.stanford.edu/entries/supervenience/).
+
+### When do overlap tests recover parthood?
+
+Fix a relation `P`. The profile of an object consists of everything that overlaps it. If `P` is transitive, anything overlapping a part also overlaps its whole. When `P x y` fails, strong supplementation supplies a part `z` of `x` disjoint from `y`. Even without assuming reflexivity, `z` has a part of its own. Either `P z z` holds or strong supplementation applied to the pair `(z, z)` supplies such a part. Transitivity makes that part common to `z` and `x`.
+
+The local theorem `overlap_recovery_iff` also proves necessity. Inclusion of profiles composes, forcing transitivity. If every part of the first object overlapped the second, every probe overlapping the first would overlap the second. Recovery would force inclusion. Classical reasoning gives a disjoint part whenever inclusion fails. The existing `strong_iff` and `recover_iff` interfaces keep their partial order hypotheses.
+
+[Blumson](https://isa-afp.org/browser_info/current/AFP/Mereology/outline.pdf) uses nonidentity for proper parts in §3 and proves weak supplementation and profile recovery under strong supplementation in §5. [Smid](https://pure.uva.nl/ws/files/65727416/Smid2021_Article_ExtensionalityForFusionsAndPlu.pdf), §2, p. S4358, MD1, excludes the reverse parthood edge. These criteria agree on a partial order. Distinct mutual parts in a preorder separate them. Smid’s MT1 concerns proper parts of composites. The library’s `extensionality` uses overlap tests and applies to atoms too.
+
+[Cotnoir](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7378/StrangePartsSubmit.pdf?isAllowed=y&sequence=1), manuscript pp. 5–6, note 12 and the discussion of weak supplementation, distinguishes several extensionality claims. The argument about a sum of two wholes needs that sum to contain both. In the [four-object test](Assumptions.md#limit-phillibmereologyrecover_iff), two incomparable wholes share the same two atoms. Each whole passes the overlap clause for fusion of the pair, yet neither contains the other and no upper bound exists. The same tests show why an empty collection has no fusion on a reflexive carrier. Every candidate overlaps itself.
 
 ## 6. Philosophy of science
 

@@ -306,11 +306,11 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ### PhilLib.Epistemology.Conditionalization
 
-[`Credence.Update`](../PhilLib/Epistemology/Conditionalization.lean#L26) · [`Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L210) · [Attribution](Derivations.md#origin-phillibcredenceupdate_strict) · [Conflict](Graph.html#PhilLib.Credence.dogmatic_conflict)
+[`Credence.Update`](../PhilLib/Epistemology/Conditionalization.lean#L26) · [`Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L293) · [Attribution](Derivations.md#origin-phillibcredenceupdate_strict) · [Conflict](Graph.html#PhilLib.Credence.dogmatic_conflict)
 
 **Model class**  Updating requires positive evidence mass. Clearing denominators without that guard would lose the ordinary meaning of conditioning.
 
-**Probe**  Use a prior concentrated away from a possibility that the new book prices positively. Conditioning on a null event is outside this test.
+**Probe**  Use a prior concentrated away from a possibility that the new book prices positively. Conditioning on a null event is outside this test. Two different evidence events can give the same posterior if only null states differ. Full support prevents this for distinct information cells.
 
 <a id="scope-phillibepistemologycredence"></a>
 
@@ -406,9 +406,9 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ### PhilLib.Epistemology.Jeffrey
 
-[`Credence.Rigid`](../PhilLib/Epistemology/Jeffrey.lean#L21) · [`Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L102) · [Attribution](Derivations.md#origin-phillibcredencesharp_strict) · [Strict](Graph.html#PhilLib.Credence.sharp_strict)
+[`Credence.Rigid`](../PhilLib/Epistemology/Jeffrey.lean#L21) · [`Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L142) · [Attribution](Derivations.md#origin-phillibcredencesharp_strict) · [Strict](Graph.html#PhilLib.Credence.sharp_strict)
 
-**Direction of inference**  Keeping the two within-cell distributions fixed leaves their relative weights free. Learning one cell with certainty imposes a further restriction.
+**Direction of inference**  Cell weights may change. The equations agree with conditional invariance where both prices are positive. For a coherent posterior that discards a cell, both sides on that cell vanish. Certainty of the selected answer adds a constraint.
 
 **Probe**  Increase the news weight from two thirds to four fifths. Check rigidity within each cell before testing whether the other cell has vanished.
 
@@ -948,7 +948,7 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 **Direction of inference**  Stability compares only pairs of successful designations. It leaves the availability of a bearer at another accessible world unspecified.
 
-**Probe**  Give one world a bearer and the other no bearer, with universal access. Stability survives while the availability requirement fails.
+**Probe**  Give one world a bearer and the other no bearer, with universal access. Stability survives while the availability requirement fails. Compare a report that records only a delegate with one that also distinguishes circumstances. A missing designation can destroy reflection for the second vocabulary.
 
 <a id="scope-philliblanguageprojection"></a>
 
@@ -1198,9 +1198,9 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 [`Counterfactual.CEM`](../PhilLib/Logic/Counterfactual.lean#L25) · [`Counterfactual.cem_iff_atMostOne`](../PhilLib/Logic/Counterfactual.lean#L29) · [Attribution](Derivations.md#origin-phillibcounterfactualcem_iff_atmostone)
 
-**Direction of inference**  Universal testing of consequents detects two selected worlds. An empty selection passes every such test by vacuity.
+**Direction of inference**  At a fixed input, the disjunction is outside the universal quantifier over selected worlds. The converse from agreement to a decision for each test uses classical logic.
 
-**Probe**  Choose no worlds and then two worlds separated by a singleton. Existence is essential to conclude exact uniqueness.
+**Probe**  Keep the two closest changed worlds fixed. A constant consequent conceals the tie. A test true at exactly one of them defeats both disjuncts even though each world satisfies the test or its negation.
 
 <a id="scope-philliblogicdefeasible"></a>
 
@@ -1428,9 +1428,9 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 [`Counterfactual.Single`](../PhilLib/Logic/SelectionMaps.lean#L18) · [`Counterfactual.single_strict`](../PhilLib/Logic/SelectionMaps.lean#L31) · [Attribution](Derivations.md#origin-phillibcounterfactualsingle_iff) · [Strict](Graph.html#PhilLib.Counterfactual.single_strict)
 
-**Strength of assumptions**  Exactly one selection includes existence. Excluded middle alone bounds the size from above even on impossible inputs.
+**Strength of assumptions**  A singleton requires a selected witness. Success only requires every selected world to satisfy the antecedent.
 
-**Probe**  Compare the empty selection and a singleton for one fixed antecedent. Neither selection must satisfy the antecedent under the raw interface.
+**Probe**  An empty selector satisfies success even for a live input. Conversely, a singleton can fail success by choosing a world outside the antecedent. Only the latter selector meets the cardinality test. With a fixed ranking, compare a constant observation with a test distinguishing the tied alternatives, then restrict the region to exclude one of them.
 
 <a id="scope-philliblogicsuccessortests"></a>
 
@@ -1668,11 +1668,11 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ### PhilLib.Metaphysics.Mereology
 
-[`Mereology.Fusion`](../PhilLib/Metaphysics/Mereology.lean#L67) · [`Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L71) · [Attribution](Derivations.md#origin-phillibmereologyextensionality)
+[`Mereology.Fusion`](../PhilLib/Metaphysics/Mereology.lean#L85) · [`Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L89) · [Attribution](Derivations.md#origin-phillibmereologyextensionality)
 
-**Direction of inference**  Fusion is characterized by an overlap profile. Strong supplementation permits recovery of identity from that profile, without requiring an object realizing every profile.
+**Direction of inference**  Fusion fixes an overlap profile. Strong supplementation and transitivity recover parthood. Antisymmetry then turns mutual parthood into identity. No existence axiom supplies a whole with the specified profile.
 
-**Probe**  Take equality on two points and request their fusion. No point overlaps both, so uniqueness can hold even where this fusion is absent.
+**Probe**  In the equality order on two points, the pair has no fusion. In the weakly supplemented order with two atoms and two incomparable wholes, both wholes fuse their pair by overlap and the pair has no upper bound. Three atoms below one whole give a least upper bound of two atoms whose third part defeats coverage even under strong supplementation.
 
 <a id="scope-phillibmetaphysicsnominalism"></a>
 
@@ -2016,7 +2016,7 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ### PhilLib.Politics.Liberties
 
-[`Civic.Common`](../PhilLib/Politics/Liberties.lean#L42) · [`Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L60) · [Attribution](Derivations.md#origin-phillibciviccommon_strict) · [Strict](Graph.html#PhilLib.Civic.pairwise_strict)
+[`Civic.Common`](../PhilLib/Politics/Liberties.lean#L44) · [`Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L59) · [Attribution](Derivations.md#origin-phillibciviccommon_strict) · [Strict](Graph.html#PhilLib.Civic.pairwise_strict)
 
 **Language and metalanguage**  One reason shared by all citizens has a different quantifier order from a reason supplied separately for each pair of citizens.
 

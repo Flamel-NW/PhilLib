@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/Flamel-NW/PhilLib/releases/tag/0.4.0) · 2026-12-31
+
+All 216 topic modules have [Documented](FORMALIZATION_GUIDELINES.md#5-assign-maturity) status. Lean checked the proofs under the stated definitions and assumptions. The 19 new theorems are local deductions. Coverage is selective. Development used extensive AI assistance. Philosophical interpretations and source attributions still await comprehensive independent human review. We welcome [competing readings, counterexamples and corrections](.github/ISSUE_TEMPLATE/interpretation.md).
+
+- Added 13 theorems and two definitions for [tied alternatives](docs/LogicCompletion.md#which-tests-expose-a-tie-between-closest-worlds), [replacement evidence](docs/EpistemologyCompletion.md#when-can-evidence-be-replaced), [fusion existence](docs/MetaphysicsCompletion.md#when-is-a-least-upper-bound-a-fusion) and [report translation](docs/LanguageCompletion.md#what-survives-when-a-report-omits-a-name). Added four direct-import clients and 18 regression examples, including a [vocabulary check](docs/Vocabulary.md#name-Realizes).
+- Added six theorems on [uniform witnesses](docs/Reuse.md#one-witness-for-every-case), [two-cell updates](docs/KnowledgeDepth.md) and [overlap recovery](docs/Models.md). The [compatibility notes](docs/Compatibility.md#using-the-additional-results) cover both old and new calls.
+- Checked the readings of [selection and ties](docs/CoreRelations.md), [failed designation](docs/MeaningReview.md) and [political support](docs/Institutions.md) against their sources. Added tests for restricted vocabularies, missing witnesses and null cells.
+- Froze the [0.3.0 public interface](docs/Compatibility.md) alongside the earlier contracts.
+- Preserved the original `Realizes` program predicate when both namespaces are open. Qualify the new [report predicate](docs/Compatibility.md#short-names-and-reduction).
+- Added [independent downstream checks](docs/Downstream.md) for import scope and proof reuse. A separate client also checks the optional adapter's dependencies and reuses the fusion theorem.
+- Added [consent and fingerprint checks](docs/reviews/README.md#public-register) for independent assessments. Completed reports and reviewer identities stay private.
+- Added an [optional Mathlib project](docs/Mathlib.md) for model sets and parthood orders. The default package retains Lean 4.37.1 with no external Lean dependencies. Existing imports and core definitions are unchanged.
+
 ## [0.3.0](https://github.com/Flamel-NW/PhilLib/releases/tag/0.3.0) · 2026-12-30
 
 This early version brings the [theory register](docs/Theories.md), [reusable Lean interfaces](docs/Interfaces.md) and [countermodels](docs/Countermodels.md) together in one source package. Lean has checked all included formal proofs. Development relied extensively on AI assistance. Philosophical interpretations and attributions still await comprehensive independent human review. We welcome [alternative readings, counterexamples and corrections](.github/ISSUE_TEMPLATE/interpretation.md).

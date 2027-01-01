@@ -8,11 +8,11 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 | Discipline | Scoped | Planned | Evidence groups |
 | --- | ---: | ---: | ---: |
-| [Shared concepts and methods](#area-tools) | 5 | 0 | 54 |
-| [Logic and philosophical logic](#area-logic) | 27 | 0 | 119 |
-| [Epistemology](#area-epistemology) | 28 | 0 | 141 |
-| [Philosophy of language](#area-language) | 20 | 0 | 93 |
-| [Metaphysics](#area-metaphysics) | 25 | 0 | 95 |
+| [Shared concepts and methods](#area-tools) | 5 | 0 | 55 |
+| [Logic and philosophical logic](#area-logic) | 27 | 0 | 120 |
+| [Epistemology](#area-epistemology) | 28 | 0 | 144 |
+| [Philosophy of language](#area-language) | 20 | 0 | 94 |
+| [Metaphysics](#area-metaphysics) | 25 | 0 | 97 |
 | [Philosophy of mind](#area-mind) | 9 | 0 | 33 |
 | [Philosophy of science](#area-science) | 10 | 0 | 53 |
 | [Normative and applied ethics](#area-ethics) | 13 | 0 | 43 |
@@ -25,7 +25,7 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 | [Philosophy of action](#area-action) | 6 | 0 | 24 |
 | [Aesthetics](#area-aesthetics) | 3 | 0 | 7 |
 | [Philosophy of law](#area-law) | 3 | 0 | 7 |
-| All, deduplicated | 179 | 0 | 706 |
+| All, deduplicated | 179 | 0 | 714 |
 
 <a id="area-tools"></a>
 
@@ -35,9 +35,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Semantic comparison of positions
 
-[Source and competing reading](SourceReview.md#review-comparisons) · **Scoped** · 73 linked theorems · 3 comparisons
+[Source and competing reading](SourceReview.md#review-comparisons) · **Scoped** · 76 linked theorems · 3 comparisons
 
-[Transport and composition](Audit.md#phillibcomparisonimpliesunder) · [Strictness and surviving witnesses](Audit.md#phillibcomparisonnot_impliesunder_iff) · [Conflicts with fixed assumptions](Audit.md#phillibcomparisonconflictunder_iff) · [Substitution and chaining](Audit.md#phillibcomparisonequivalenteq) · [Changing model representation](Audit.md#phillibcomparisonequivalentpullback) · [Reading validity semantically](Audit.md#phillibcomparisonnot_implies_iff) · [Nonvacuous comparisons](Audit.md#phillibcomparisonstrictcompatible) · [Three requirements of the sorites](Audit.md#phillibvaguenesssorites) · [A representative for each required region](Audit.md#phillibcomparisonseparation_iff_hits) · [A fixed failure and the uniform demand](Audit.md#phillibcomparisonall_separations_iff) · [Transporting indistinguishable pairs](Audit.md#phillibcomparisontransfer_pair) · [Two projections of a comparison](Audit.md#phillibsemanticsalignmentforward_iff) · [Recoverability and uniqueness](Audit.md#phillibsemanticsalignmentrepresentable_iff) · [Recovering ties from strict comparisons](Audit.md#phillibpreferencescomplete_iff) · [The exact information in a comparison](Audit.md#phillibcomparisonmatrix_iff) · [Representation of a pair of verdicts](Audit.md#phillibcomparisonmatrix_transfer) · [Adding a clause to a reading](Audit.md#phillibcomparisoncompatiblecongr) · [Conflict under reinterpretation](Audit.md#phillibcomparisonconflict_iff_of_instances) · [Inclusion and universal tests](Audit.md#phillibcomparisonuniversal_iff_subset) · [Restricting deletion witnesses](Audit.md#phillibcomparisonminimalconflictpullback_iff) · [Coverage and exact agreement on comparisons](Audit.md#phillibcomparisoncoversregionsof_surjective) · [Comparisons across aligned interpretations](Audit.md#phillibsemanticsalignmentcompare)
+[Transport and composition](Audit.md#phillibcomparisonimpliesunder) · [Strictness and surviving witnesses](Audit.md#phillibcomparisonnot_impliesunder_iff) · [Conflicts with fixed assumptions](Audit.md#phillibcomparisonconflictunder_iff) · [Substitution and chaining](Audit.md#phillibcomparisonequivalenteq) · [Changing model representation](Audit.md#phillibcomparisonequivalentpullback) · [Reading validity semantically](Audit.md#phillibcomparisonnot_implies_iff) · [Nonvacuous comparisons](Audit.md#phillibcomparisonstrictcompatible) · [Three requirements of the sorites](Audit.md#phillibvaguenesssorites) · [A representative for each required region](Audit.md#phillibcomparisonseparation_iff_hits) · [A fixed failure and the uniform demand](Audit.md#phillibcomparisonall_separations_iff) · [Transporting indistinguishable pairs](Audit.md#phillibcomparisontransfer_pair) · [Two projections of a comparison](Audit.md#phillibsemanticsalignmentforward_iff) · [Recoverability and uniqueness](Audit.md#phillibsemanticsalignmentrepresentable_iff) · [Recovering ties from strict comparisons](Audit.md#phillibpreferencescomplete_iff) · [The exact information in a comparison](Audit.md#phillibcomparisonmatrix_iff) · [Representation of a pair of verdicts](Audit.md#phillibcomparisonmatrix_transfer) · [Adding a clause to a reading](Audit.md#phillibcomparisoncompatiblecongr) · [Conflict under reinterpretation](Audit.md#phillibcomparisonconflict_iff_of_instances) · [Inclusion and universal tests](Audit.md#phillibcomparisonuniversal_iff_subset) · [One witness across cases](Audit.md#phillibcomparisonuniform_implies_pointwise) · [Restricting deletion witnesses](Audit.md#phillibcomparisonminimalconflictpullback_iff) · [Coverage and exact agreement on comparisons](Audit.md#phillibcomparisoncoversregionsof_surjective) · [Comparisons across aligned interpretations](Audit.md#phillibsemanticsalignmentcompare)
 
 **Passage references**  [fine-1975](Bibliography.md#fine-1975)
 
@@ -165,9 +165,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Strict and variably strict conditionals
 
-[Source and competing reading](SourceReview.md#review-conditional) · **Scoped** · 53 linked theorems · 32 comparisons
+[Source and competing reading](SourceReview.md#review-conditional) · **Scoped** · 56 linked theorems · 32 comparisons
 
-[Testing centering and flatness](Audit.md#phillibcounterfactualuniversal_implies_ranked) · [Three levels of implication](Audit.md#phillibcounterfactualthreeworldscentered) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow) · [Strict hierarchy of strengthening rules](Audit.md#phillibdefeasiblepartial_smooth) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [Rational monotonicity and disjunctive rationality](Audit.md#phillibdefeasiblerational_disjunctive) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent)
+[Testing centering and flatness](Audit.md#phillibcounterfactualuniversal_implies_ranked) · [Three levels of implication](Audit.md#phillibcounterfactualthreeworldscentered) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow) · [Strict hierarchy of strengthening rules](Audit.md#phillibdefeasiblepartial_smooth) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [Rational monotonicity and disjunctive rationality](Audit.md#phillibdefeasiblerational_disjunctive) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor)
 
 **Passage references**  [klm-1990](Bibliography.md#klm-1990) · [lehmann-magidor-1992](Bibliography.md#lehmann-magidor-1992) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973) · [olivetti-2004](Bibliography.md#olivetti-2004) · [stalnaker-1968](Bibliography.md#stalnaker-1968)
 
@@ -214,9 +214,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Single-selection counterfactuals
 
-[Source and competing reading](SourceReview.md#review-stalnaker) · **Scoped** · 22 linked theorems · 7 comparisons
+[Source and competing reading](SourceReview.md#review-stalnaker) · **Scoped** · 25 linked theorems · 7 comparisons
 
-[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Existence at a selected input](Audit.md#phillibcounterfactualsingle_iff) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
+[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Existence at a selected input](Audit.md#phillibcounterfactualsingle_iff) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
 
 **Passage references**  [lewis-1973](Bibliography.md#lewis-1973) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
@@ -238,9 +238,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Closest-set counterfactuals
 
-[Source and competing reading](SourceReview.md#review-lewis) · **Scoped** · 31 linked theorems · 16 comparisons
+[Source and competing reading](SourceReview.md#review-lewis) · **Scoped** · 34 linked theorems · 16 comparisons
 
-[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent)
+[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor)
 
 **Passage references**  [lewis-1973](Bibliography.md#lewis-1973) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
@@ -265,7 +265,7 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 </details>
 
-**Open work**  Model systems of spheres without a limit assumption.
+**Open work**  Compare changes in expressive power under a sphere semantics in which no closest world need exist.
 
 <a id="topic-frames"></a>
 
@@ -975,9 +975,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Aumann agreement
 
-[Source and competing reading](SourceReview.md#review-agreement) · **Scoped** · 18 linked theorems · 3 comparisons
+[Source and competing reading](SourceReview.md#review-agreement) · **Scoped** · 19 linked theorems · 3 comparisons
 
-[Aggregating cell posteriors](Audit.md#phillibagreementmass_positive) · [Common knowledge and agreement](Audit.md#phillibagreementcommon_iff_all_levels) · [Dropping shared assumptions](Audit.md#phillibagreementexamplemutual_disagreement) · [From a finite prior to a coherent book](Audit.md#phillibcredencemass_union) · [Signal-cell reports](Audit.md#phillibcredencejoint_mass) · [The original four equiprobable states](Audit.md#phillibagreementoriginalfour_state) · [Numerical reports and sampled rates](Audit.md#phillibstandardsrate_roundtrip)
+[Aggregating cell posteriors](Audit.md#phillibagreementmass_positive) · [Common knowledge and agreement](Audit.md#phillibagreementcommon_iff_all_levels) · [Dropping shared assumptions](Audit.md#phillibagreementexamplemutual_disagreement) · [From a finite prior to a coherent book](Audit.md#phillibcredencemass_union) · [Signal-cell reports](Audit.md#phillibcredencejoint_mass) · [Recovering information cells from complete posterior books](Audit.md#phillibcredencecell_agree_iff) · [The original four equiprobable states](Audit.md#phillibagreementoriginalfour_state) · [Numerical reports and sampled rates](Audit.md#phillibstandardsrate_roundtrip)
 
 **Passage references**  [aumann-1976](Bibliography.md#aumann-1976)
 
@@ -1589,9 +1589,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Bayesian epistemology
 
-[Source and competing reading](SourceReview.md#review-credence) · **Scoped** · 58 linked theorems · 16 comparisons
+[Source and competing reading](SourceReview.md#review-credence) · **Scoped** · 64 linked theorems · 16 comparisons
 
-[Consequences of coherence](Audit.md#phillibcredencecomplement) · [From a finite prior to a coherent book](Audit.md#phillibcredencemass_union) · [Atomic representation of probabilism](Audit.md#phillibcredencedecomposition) · [Updating a book](Audit.md#phillibcredenceupdate_iff) · [Ratio characterization](Audit.md#phillibcredencecertain_meet) · [Successive sharp observations](Audit.md#phillibcredencesuccessive) · [Signal-cell reports](Audit.md#phillibcredencejoint_mass) · [Certainty without rescaling](Audit.md#phillibcredenceupdate_strict) · [Portfolios and probability laws](Audit.md#phillibcredencesame_price) · [Weighted receipts and obligations](Audit.md#phillibcredencetotal_add) · [Finite Dutch book equivalence](Audit.md#phillibcredencedutch_iff) · [Weak losses and regularity](Audit.md#phillibcredenceweak_iff) · [Two-answer probability kinematics](Audit.md#phillibcredencemixture_iff) · [Conditioning as a boundary case](Audit.md#phillibcredencesharp_strict) · [Trial outcomes and centered conditioning](Audit.md#phillibsleepingbeautywaking_coherent) · [When the Monday announcement raises credence](Audit.md#phillibsleepingbeautymonday_increase_iff) · [Two applications of the fair toss prior](Audit.md#phillibsleepingbeautyfair_weights) · [A half at both stages](Audit.md#phillibsleepingbeautyboth_halves_iff) · [Numerical reports and sampled rates](Audit.md#phillibstandardsrate_roundtrip) · [Updating on a day signal](Audit.md#phillibsleepingbeautyannouncement_specializes) · [Ticket frequency and fair prices](Audit.md#phillibsleepingbeautyschedule_ratio)
+[Consequences of coherence](Audit.md#phillibcredencecomplement) · [From a finite prior to a coherent book](Audit.md#phillibcredencemass_union) · [Atomic representation of probabilism](Audit.md#phillibcredencedecomposition) · [Updating a book](Audit.md#phillibcredenceupdate_iff) · [Ratio characterization](Audit.md#phillibcredencecertain_meet) · [Successive sharp observations](Audit.md#phillibcredencesuccessive) · [Signal-cell reports](Audit.md#phillibcredencejoint_mass) · [Certainty without rescaling](Audit.md#phillibcredenceupdate_strict) · [Replacing evidence while preserving a posterior](Audit.md#phillibcredenceupdateagree_iff) · [Recovering information cells from complete posterior books](Audit.md#phillibcredencecell_agree_iff) · [Portfolios and probability laws](Audit.md#phillibcredencesame_price) · [Weighted receipts and obligations](Audit.md#phillibcredencetotal_add) · [Finite Dutch book equivalence](Audit.md#phillibcredencedutch_iff) · [Weak losses and regularity](Audit.md#phillibcredenceweak_iff) · [Two-answer probability kinematics](Audit.md#phillibcredencemixture_iff) · [Cell equations without normalized probabilities](Audit.md#phillibcredencemixturestablecells) · [Conditioning as a boundary case](Audit.md#phillibcredencesharp_strict) · [Trial outcomes and centered conditioning](Audit.md#phillibsleepingbeautywaking_coherent) · [When the Monday announcement raises credence](Audit.md#phillibsleepingbeautymonday_increase_iff) · [Two applications of the fair toss prior](Audit.md#phillibsleepingbeautyfair_weights) · [A half at both stages](Audit.md#phillibsleepingbeautyboth_halves_iff) · [Numerical reports and sampled rates](Audit.md#phillibstandardsrate_roundtrip) · [Updating on a day signal](Audit.md#phillibsleepingbeautyannouncement_specializes) · [Ticket frequency and fair prices](Audit.md#phillibsleepingbeautyschedule_ratio)
 
 **Passage references**  [aumann-1976](Bibliography.md#aumann-1976) · [jeffrey-2004](Bibliography.md#jeffrey-2004) · [kemeny-1955](Bibliography.md#kemeny-1955)
 
@@ -1616,7 +1616,7 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 </details>
 
-**Open work**  Add Jeffrey updating under uncertain evidence and compare it to sharp conditioning under evidence refinements.
+**Open work**  Compare replacement of sharp evidence with a change in the weights of a partition under uncertain evidence.
 
 <a id="topic-testimony"></a>
 
@@ -1724,9 +1724,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### De re and de dicto descriptions
 
-[Source and competing reading](SourceReview.md#review-scope) · **Scoped** · 11 linked theorems · 8 comparisons
+[Source and competing reading](SourceReview.md#review-scope) · **Scoped** · 14 linked theorems · 8 comparisons
 
-[Rigidity and scope agreement](Audit.md#philliblanguagedescriptiondicto_iff) · [Descriptive scope and contextual rigidity](Audit.md#philliblanguagecharacterdescriptive_scope) · [Guarding both scopes](Audit.md#philliblanguagepartialdesignationguarded_iff) · [Requiring a local bearer](Audit.md#philliblanguagepartialdesignationrequired_iff) · [Total designators and local access](Audit.md#philliblanguagepartialdesignationtotal_iff) · [Testing scope with the description itself](Audit.md#philliblanguagedescriptionsingle_test_iff_rigid)
+[Rigidity and scope agreement](Audit.md#philliblanguagedescriptiondicto_iff) · [Descriptive scope and contextual rigidity](Audit.md#philliblanguagecharacterdescriptive_scope) · [Guarding both scopes](Audit.md#philliblanguagepartialdesignationguarded_iff) · [Requiring a local bearer](Audit.md#philliblanguagepartialdesignationrequired_iff) · [Total designators and local access](Audit.md#philliblanguagepartialdesignationtotal_iff) · [Translating reports with partial designation](Audit.md#philliblanguagepartialdesignationrequired_iff_guarded) · [Testing scope with the description itself](Audit.md#philliblanguagedescriptionsingle_test_iff_rigid)
 
 **Passage references**  [kripke-1980](Bibliography.md#kripke-1980)
 
@@ -1743,15 +1743,15 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 </details>
 
-**Open work**  Allow nonexistence at particular worlds.
+**Open work**  Compare report languages that can express only some tests of the values realized by an interpretation.
 
 <a id="topic-rigid"></a>
 
 ### Rigid designation
 
-[Source and competing reading](SourceReview.md#review-rigid) · **Scoped** · 28 linked theorems · 19 comparisons
+[Source and competing reading](SourceReview.md#review-rigid) · **Scoped** · 31 linked theorems · 19 comparisons
 
-[Rigidity and scope agreement](Audit.md#philliblanguagedescriptiondicto_iff) · [Identity across worlds](Audit.md#philliblanguagenecessary_identity) · [Object contribution at a context](Audit.md#philliblanguagecharacterspeaker_constant) · [What rigidity leaves open](Audit.md#philliblanguagecharacterrigid_descriptive_copy) · [Descriptive scope and contextual rigidity](Audit.md#philliblanguagecharacterdescriptive_scope) · [From designation to content](Audit.md#philliblanguageexternalismrigid_fixes) · [Guarding both scopes](Audit.md#philliblanguagepartialdesignationguarded_iff) · [Requiring a local bearer](Audit.md#philliblanguagepartialdesignationrequired_iff) · [Total designators and local access](Audit.md#philliblanguagepartialdesignationtotal_iff) · [Testing scope with the description itself](Audit.md#philliblanguagedescriptionsingle_test_iff_rigid) · [One term for counterpart predication](Audit.md#philliblanguagedesignationgraph_iff) · [Displacement versus designation](Audit.md#philliblanguagedesignationstable_iff)
+[Rigidity and scope agreement](Audit.md#philliblanguagedescriptiondicto_iff) · [Identity across worlds](Audit.md#philliblanguagenecessary_identity) · [Object contribution at a context](Audit.md#philliblanguagecharacterspeaker_constant) · [What rigidity leaves open](Audit.md#philliblanguagecharacterrigid_descriptive_copy) · [Descriptive scope and contextual rigidity](Audit.md#philliblanguagecharacterdescriptive_scope) · [From designation to content](Audit.md#philliblanguageexternalismrigid_fixes) · [Guarding both scopes](Audit.md#philliblanguagepartialdesignationguarded_iff) · [Requiring a local bearer](Audit.md#philliblanguagepartialdesignationrequired_iff) · [Total designators and local access](Audit.md#philliblanguagepartialdesignationtotal_iff) · [Translating reports with partial designation](Audit.md#philliblanguagepartialdesignationrequired_iff_guarded) · [Testing scope with the description itself](Audit.md#philliblanguagedescriptionsingle_test_iff_rigid) · [One term for counterpart predication](Audit.md#philliblanguagedesignationgraph_iff) · [Displacement versus designation](Audit.md#philliblanguagedesignationstable_iff)
 
 **Passage references**  [kaplan-1989](Bibliography.md#kaplan-1989) · [kripke-1980](Bibliography.md#kripke-1980) · [putnam-1973](Bibliography.md#putnam-1973)
 
@@ -2387,9 +2387,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Classical mereology and supplementation
 
-[Source and competing reading](SourceReview.md#review-mereology) · **Scoped** · 19 linked theorems · 3 comparisons
+[Source and competing reading](SourceReview.md#review-mereology) · **Scoped** · 23 linked theorems · 3 comparisons
 
-[Recovering parthood from overlap](Audit.md#phillibmereologyweak_of_strong) · [Uniqueness of wholes](Audit.md#phillibmereologyextensionality) · [Atomic regions with supplementation](Audit.md#phillibmereologyregionsorder) · [Existence and uniqueness of fusions](Audit.md#phillibmereologyrecover_iff) · [Splitting a region](Audit.md#phillibmereologybinarypartsorder) · [Atoms and gunk under strong supplementation](Audit.md#phillibmereologybinarypartssupplemented_conflict)
+[Exact conditions for overlap recovery](Audit.md#phillibmereologyoverlap_recovery_iff) · [Recovering parthood from overlap](Audit.md#phillibmereologyweak_of_strong) · [Uniqueness of wholes](Audit.md#phillibmereologyextensionality) · [Fusion, upper bounds and coverage of parts](Audit.md#phillibmereologyfusionpart_iff) · [Atomic regions with supplementation](Audit.md#phillibmereologyregionsorder) · [Existence and uniqueness of fusions](Audit.md#phillibmereologyrecover_iff) · [Splitting a region](Audit.md#phillibmereologybinarypartsorder) · [Atoms and gunk under strong supplementation](Audit.md#phillibmereologybinarypartssupplemented_conflict)
 
 **Passage references**  [blumson-2021](Bibliography.md#blumson-2021) · [dixon-2020](Bibliography.md#dixon-2020) · [sider-gunk-1993](Bibliography.md#sider-gunk-1993) · [smid-2021](Bibliography.md#smid-2021)
 

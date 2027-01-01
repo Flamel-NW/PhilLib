@@ -104,11 +104,11 @@
   "stalnaker": {
     "result": "PhilLib.Counterfactual.single_iff",
     "basis": "primary",
-    "work": "Robert Stalnaker, 2011, Conditional Propositions and Conditional Assertions (earlier draft)",
-    "url": "https://fitelson.org/few/few_06/stalnaker.pdf",
-    "locator": "Section II, PDF p. 10, selection function and truth clause.",
-    "finding": "Stalnaker evaluates a consequent at a selected world. Lean recovers singleton selection from conditional excluded middle over all consequents plus a nonempty selection. This local cardinality criterion does not ensure antecedent success or minimal change.",
-    "rival": "With consequents confined to an impoverished language, two selected worlds can agree on every expressible test. Conditional excluded middle would then tolerate ties.",
+    "work": "Robert C. Stalnaker, A Theory of Conditionals, in Studies in Logical Theory (1968), pp. 98–112",
+    "url": "https://fitelson.org/269/Stalnaker_ATOC.pdf",
+    "locator": "Pages 103–105, the absurd world, the truth clause and selection conditions (1)–(4).",
+    "finding": "Stalnaker selects one world and uses an absurd world for impossible antecedents. His conditions require success, constrain the use of the absurd world, center the selection and relate choices across antecedents. Lean recovers a singleton at one input from unrestricted conditional excluded middle and a selected witness. This cardinality test alone imposes none of those conditions.",
+    "rival": "On a set-valued interpretation two selected worlds may agree on all available tests. Recovering uniqueness then calls for a separating vocabulary on eligible pairs and an independent existence premise. An empty set makes both disjuncts true without supplying an absurd world.",
     "action": "qualify"
   },
   "lewis": {

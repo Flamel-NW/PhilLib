@@ -1322,6 +1322,17 @@
     ]
   },
   {
+    "key": "PhilLib.Mereology.overlap_recovery_iff",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Metaphysics.Mereology, Overlap and StrongSupplementation, with Frame.Transitive from PhilLib.Logic.Frames.",
+    "scope": "Profile inclusion composes, yielding transitivity. If every part of x overlaps y, any overlap with x extends to y by descending through a shared part. Classically this yields a disjoint supplement for each failed inclusion. Conversely, a supplement z has a part even if z is not assumed part of itself, by applying supplementation to z and z in that case.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Mereology.overlap_recovery_iff"
+    ]
+  },
+  {
     "key": "PhilLib.Frame.Reach.propagate",
     "basis": "internal",
     "source": null,
@@ -1351,7 +1362,7 @@
     "basis": "internal",
     "source": null,
     "locator": "PhilLib.Logic.Counterfactual definitions and proofs, beginning with PhilLib.Counterfactual.cemFor_iff.",
-    "scope": "Keep the selection, antecedent and truth clause fixed. Test a proposed separation using a selector returning the given pair, then reuse the characterization of full conditional excluded middle by at most one alternative. No syntactic completeness claim is made.",
+    "scope": "At a fixed input, agreement on each test suffices for the restricted disjunction by classical reasoning. For uniform recovery over all selectors, use a selector returning any proposed indistinguishable pair. With success imposed at every input, use its intersection with each input instead. Necessity then concerns just pairs satisfying the fixed antecedent.",
     "action": "retain",
     "members": [
       "PhilLib.Counterfactual.cemFor_iff",
@@ -1371,6 +1382,94 @@
     "members": [
       "PhilLib.Counterfactual.cemFor_equivalent",
       "PhilLib.Counterfactual.cemFor_strict"
+    ]
+  },
+  {
+    "key": "PhilLib.Comparison.uniform_implies_pointwise",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Logic.Comparison, uniform_implies_pointwise through uniform_strict_iff.",
+    "scope": "The graph of a nonconstant assignment and the full relation realize the two profiles. Conversely a uniform model supplies a candidate, and the failure of each candidate in the separating model forces two distinct cases and candidates. The forward rule requires no choice of representatives.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Comparison.uniform_implies_pointwise",
+      "PhilLib.Comparison.uniform_strict_of_split",
+      "PhilLib.Comparison.uniform_strict_iff"
+    ]
+  },
+  {
+    "key": "PhilLib.Credence.Mixture.stableCells",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Epistemology.Jeffrey, Rigid.mixture and Mixture.stableCells.",
+    "scope": "Split each posterior event before substituting the two equalities. Conversely test each cell and its intersection with the event. Cancel only the other prior price. Neither direction uses normalization or a conditional on an impossible event.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Credence.Mixture.stableCells",
+      "PhilLib.Credence.Rigid.mixture"
+    ]
+  },
+  {
+    "key": "PhilLib.Counterfactual.single_iff_cemFor",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Logic.SelectionMaps, single_iff_cemFor, closest_refinement_iff, closest_single_iff.",
+    "scope": "Reduce a verdict to agreement of the selected worlds. Two minima have equal rank. In reverse, take a two-point antecedent on which both tied points are minima. For singleton recovery use all predicates as the second vocabulary and test identity.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Counterfactual.single_iff_cemFor",
+      "PhilLib.Counterfactual.closest_refinement_iff",
+      "PhilLib.Counterfactual.closest_single_iff"
+    ]
+  },
+  {
+    "key": "PhilLib.Credence.Update.agree_iff",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Epistemology.Conditionalization, Update.agree_iff, Update.certain_iff, Update.change_iff.",
+    "scope": "An update makes a second event certain precisely when intersecting with it preserves the evidence price. Conditioning a coherent book on its own certain event leaves it unchanged. Apply order independence to those two stationary second steps. For the replacement test build the second conditional book only after deriving positivity.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Credence.Update.agree_iff",
+      "PhilLib.Credence.Update.certain_iff",
+      "PhilLib.Credence.Update.change_iff"
+    ]
+  },
+  {
+    "key": "PhilLib.Credence.cell_agree_iff",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Epistemology.Conditionalization, cell_agree_iff.",
+    "scope": "Agreement gives each cell probability one in the other book. A state in only one cell gives positive mass to the intersection of that cell with the complement of the other, a contradiction. Equal cells give agreement by uniqueness.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Credence.cell_agree_iff"
+    ]
+  },
+  {
+    "key": "PhilLib.Language.PartialDesignation.required_iff_guarded",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Language.PartialDesignation, required_iff_guarded, guarded_transfer_iff, required_transfer_iff.",
+    "scope": "First unpack the option witness. Rewrite guarded truth as a universal test on the realized values and use universal_iff_subset. The constant true predicate detects totality. Apply the guarded criterion under the source totality hypothesis.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Language.PartialDesignation.required_iff_guarded",
+      "PhilLib.Language.PartialDesignation.guarded_transfer_iff",
+      "PhilLib.Language.PartialDesignation.required_transfer_iff"
+    ]
+  },
+  {
+    "key": "PhilLib.Mereology.Fusion.part_iff",
+    "basis": "internal",
+    "source": null,
+    "locator": "PhilLib.Metaphysics.Mereology, Fusion.part_iff, fusion_iff_covered, exists_fusion_iff_covered.",
+    "scope": "Use recovery of parthood from profile inclusion on both sides of the fusion clause. A common part of a probe and the upper bound witnesses the need for coverage. If any fusion exists, leastness puts the proposed bound below it, so all its parts are covered.",
+    "action": "retain",
+    "members": [
+      "PhilLib.Mereology.Fusion.part_iff",
+      "PhilLib.Mereology.fusion_iff_covered",
+      "PhilLib.Mereology.exists_fusion_iff_covered"
     ]
   }
 ]

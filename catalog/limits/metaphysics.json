@@ -232,10 +232,28 @@
   },
   {
     "theorem": "PhilLib.Mereology.recover_iff",
-    "analysis": "Transitivity moves shared parts up the relation. Reflexivity turns a supplement into an object overlapping its whole. Antisymmetry is relevant to identity of wholes, a stronger question than recovery of the relation.",
-    "test": "Both directions of the characterization hold for every preorder, even when distinct objects are mutual parts. The reverse uses classical contradiction to obtain a disjoint supplement.",
+    "analysis": "Full profile inclusion forces transitivity and yields strong supplementation by classical contradiction. In reverse, every supplement has a part, using strong supplementation against itself if necessary. Transitivity lifts that part into the whole. Antisymmetry is needed to turn mutual parthood into identity. For fusion, recovery gives the upper bound criterion. Even a least upper bound needs coverage of all its parts to witness existence.",
+    "test": "The two-cycle supplies supplements but fails transitivity. Distinct mutual parts defeat weak supplementation by nonidentity. Two incomparable wholes can pass that weak test and both fuse their pair by overlap without any common upper bound. Restricting probes can hide a failed inclusion or discard only a redundant test. The empty carrier makes recovery vacuous. On a reflexive carrier no candidate fuses the empty collection. A third atom below the bound defeats coverage for the first two atoms. Adding it to the collection restores coverage. Test a nonleast bound, the empty collection with a least bound, and mutual parts without identity.",
+    "lemmas": [
+      "PhilLib.Mereology.overlap_recovery_iff",
+      "PhilLib.Mereology.Fusion.part_iff",
+      "PhilLib.Mereology.fusion_iff_covered",
+      "PhilLib.Mereology.exists_fusion_iff_covered"
+    ],
     "probes": [
-      "overlap_preorder"
+      "overlap_preorder",
+      "overlap_cycle",
+      "overlap_mutual",
+      "overlap_weak_only",
+      "overlap_missing_test",
+      "overlap_redundant_test",
+      "overlap_empty_collection",
+      "overlap_empty_carrier",
+      "fusion_bound_gap",
+      "fusion_covered_bound",
+      "fusion_upper_only",
+      "fusion_empty_join",
+      "fusion_mutual"
     ]
   },
   {

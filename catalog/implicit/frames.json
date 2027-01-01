@@ -264,10 +264,13 @@
     "theorem": "PhilLib.Counterfactual.single_iff",
     "kind": "definition",
     "term": "PhilLib.Counterfactual.Single",
-    "analysis": "Excluded middle with arbitrary consequents distinguishes two selections, but it supplies no selected world by itself.",
+    "analysis": "Full conditional excluded middle rules out two distinct worlds within one selection. It supplies no selected world. A witness to the antecedent is weaker than a witness to selection for a successful selector. Separating the worlds in this particular selection suffices to use restricted tests in the presence of a witness.",
     "probes": [
       "hf_double",
       "hf_empty_row"
+    ],
+    "lemmas": [
+      "PhilLib.Counterfactual.single_iff_cemFor"
     ]
   },
   {

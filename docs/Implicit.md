@@ -40,12 +40,19 @@ The analyses are AI-assisted interpretations pending independent review. Attribu
 ## Reusable results
 
 - [`Agency.eligible_conflict_iff`](../PhilLib/Ethics/Alternatives.lean#L119) · [Interpretation](Derivations.md#origin-phillibagencyeligible_conflict_iff)
+- [`Comparison.uniform_strict_iff`](../PhilLib/Logic/Comparison.lean#L265) · [Interpretation](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
+- [`Comparison.uniform_strict_of_split`](../PhilLib/Logic/Comparison.lean#L252) · [Interpretation](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
 - [`Complaints.rescue_strict_iff`](../PhilLib/Ethics/Rescue.lean#L64) · [Interpretation](Derivations.md#origin-phillibcomplaintsrescue_strict_iff)
 - [`Consequences.teaching_conflict_iff`](../PhilLib/Ethics/CodeCost.lean#L97) · [Interpretation](Derivations.md#origin-phillibconsequencesteaching_conflict_iff)
+- [`Counterfactual.single_iff_cemFor`](../PhilLib/Logic/SelectionMaps.lean#L42) · [Interpretation](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
+- [`Credence.cell_agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L232) · [Interpretation](Derivations.md#origin-phillibcredencecell_agree_iff)
 - [`Intention.preserves_iff`](../PhilLib/Action/Intention.lean#L127) · [Interpretation](Derivations.md#origin-phillibintentionpreserves_iff)
 - [`LTL.finite_endpoint`](../PhilLib/Logic/LinearTime.lean#L231) · [Interpretation](Derivations.md#origin-phillibltlfinite_endpoint)
 - [`Language.Description.single_test_iff_rigid`](../PhilLib/Language/Descriptions.lean#L118) · [Interpretation](Derivations.md#origin-philliblanguagedescriptionsingle_test_iff_rigid)
 - [`Language.Designation.graph_iff`](../PhilLib/Language/Designation.lean#L37) · [Interpretation](Derivations.md#origin-philliblanguagedesignationgraph_iff)
+- [`Language.PartialDesignation.guarded_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L166) · [Interpretation](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
+- [`Language.PartialDesignation.required_iff_guarded`](../PhilLib/Language/PartialDesignation.lean#L138) · [Interpretation](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
+- [`Language.PartialDesignation.required_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L176) · [Interpretation](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
 - [`Language.RevisionTruth.agreed_without_uniform`](../PhilLib/Language/RevisionTruth.lean#L225) · [Interpretation](Derivations.md#origin-philliblanguagerevisiontruthagreed_without_uniform)
 - [`MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139) · [Interpretation](Derivations.md#origin-phillibmoralclaimsno_success_iff)
 - [`Preferences.ballot_order`](../PhilLib/Social/Preferences.lean#L51) · [Interpretation](Derivations.md#origin-phillibpreferencescomplete_iff)
@@ -1185,21 +1192,23 @@ Sufficiently rich buy and sell lists permit exploiting an underpriced guaranteed
 
 ### Equivalent · `Credence.posterior_iff`
 
-[Original proof](../PhilLib/Epistemology/Conditionalization.lean#L169) · [Diagram](Graph.html#PhilLib.Credence.posterior_iff) · [Attribution](Derivations.md#origin-phillibcredencejoint_mass)
+[Original proof](../PhilLib/Epistemology/Conditionalization.lean#L220) · [Diagram](Graph.html#PhilLib.Credence.posterior_iff) · [Attribution](Derivations.md#origin-phillibcredencejoint_mass)
 
 **Structure field**  [`Agreement.Prior`](../PhilLib/Epistemology/Agreement.lean#L19) · **Carrier**  `PhilLib.Agreement.Rate`
 
-Full support and a reflexive cell secure a positive conditioning denominator. A coherent quote alone can assign zero to a nonempty observation.
+Full support and a reflexive cell secure a positive conditioning denominator. A coherent quote alone can assign zero to a nonempty observation. Equality of all prices under the same full-support prior recovers the actual cell. One common forecast can survive a change of cell.
 
 - [Lean test](../PhilLibTest/HiddenKnowledge.lean#L301) · News can be certain while a nonempty subevent cannot serve as the next observation.
+
+[Library · `Credence.cell_agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L232)
 
 <a id="implicit-phillibcredenceupdate_strict"></a>
 
 ### Strict · `Credence.update_strict`
 
-[Original proof](../PhilLib/Epistemology/Conditionalization.lean#L198) · [Diagram](Graph.html#PhilLib.Credence.update_strict) · [Attribution](Derivations.md#origin-phillibcredenceupdate_strict)
+[Original proof](../PhilLib/Epistemology/Conditionalization.lean#L281) · [Diagram](Graph.html#PhilLib.Credence.update_strict) · [Attribution](Derivations.md#origin-phillibcredenceupdate_strict)
 
-**Model choice**  [`Credence.news`](../PhilLib/Epistemology/Conditionalization.lean#L191) · **Carrier**  `PhilLib.Credence.Book (Option Bool)`
+**Model choice**  [`Credence.news`](../PhilLib/Epistemology/Conditionalization.lean#L274) · **Carrier**  `PhilLib.Credence.Book (Option Bool)`
 
 The news retains two atoms whose prior ratio updating must preserve. Redistributing mass to one still gives coherent certainty but can make the other impossible to condition on.
 
@@ -3669,6 +3678,8 @@ A separate witness for each input need not be uniform on two individuals. The di
 
 - [Lean test](../PhilLibTest/HiddenMeaning.lean#L127) · A single individual permits the dependent witness to be reused uniformly.
 
+[Library · `Comparison.uniform_strict_of_split`](../PhilLib/Logic/Comparison.lean#L252) · [Library · `Comparison.uniform_strict_iff`](../PhilLib/Logic/Comparison.lean#L265)
+
 <a id="implicit-philliblanguagemonadicrelational_description"></a>
 
 ### Equivalent · `Language.Monadic.relational_description`
@@ -3701,7 +3712,7 @@ Sentential negation can exploit a failed no-rival test. To recover uniqueness fr
 
 **Model choice**  [`Language.PartialDesignation.Available`](../PhilLib/Language/PartialDesignation.lean#L22) · **Carrier**  `Bool → Option Unit`
 
-A single possible individual ensures agreement wherever present while leaving disappearance unconstrained.
+One potential bearer ensures agreement whenever present. Persistence can fail at an accessible world. Requiring the same guard at both scopes removes the disputed existence demand.
 
 - [Lean test](../PhilLibTest/HiddenMeaning.lean#L247) · The same true predicate passes guarded evaluation but fails required evaluation.
 
@@ -3713,15 +3724,17 @@ A single possible individual ensures agreement wherever present while leaving di
 
 **Definition**  [`Language.PartialDesignation.Guarded`](../PhilLib/Language/PartialDesignation.lean#L27) · **Carrier**  `W → Option D`
 
-The fixed reading is guarded by existence too, so a disappearance creates no obligation on either side.
+The fixed reading is guarded by existence too, so a disappearance creates no obligation on either side. Across two presentations a loss of worlds can still preserve all guarded reports if no new report value appears in the target.
 
 - [Lean test](../PhilLibTest/HiddenMeaning.lean#L247) · The same true predicate passes guarded evaluation but fails required evaluation.
+
+[Library · `Language.PartialDesignation.guarded_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L166)
 
 <a id="implicit-philliblanguagepartialdesignationlocal_strict"></a>
 
 ### Strict · `Language.PartialDesignation.local_strict`
 
-[Original proof](../PhilLib/Language/PartialDesignation.lean#L108) · [Diagram](Graph.html#PhilLib.Language.PartialDesignation.local_strict) · [Attribution](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff)
+[Original proof](../PhilLib/Language/PartialDesignation.lean#L110) · [Diagram](Graph.html#PhilLib.Language.PartialDesignation.local_strict) · [Attribution](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff)
 
 **Model choice**  [`Language.PartialDesignation.Stable`](../PhilLib/Language/PartialDesignation.lean#L18) · **Carrier**  `Bool → Bool`
 
@@ -3737,15 +3750,17 @@ Identity accessibility makes every total designation stable because it compares 
 
 **Definition**  [`Language.PartialDesignation.Required`](../PhilLib/Language/PartialDesignation.lean#L36) · **Carrier**  `W → Option D`
 
-A constant true predicate tests persistence of reference, and identity with the source bearer tests stability.
+A constant true predicate tests persistence of reference, and identity with the source bearer tests stability. At a fixed input the required policy adds totality on the accessible row. If the source has a gap, every required antecedent fails and transfer is vacuous.
 
 - [Lean test](../PhilLibTest/HiddenMeaning.lean#L247) · The same true predicate passes guarded evaluation but fails required evaluation.
+
+[Library · `Language.PartialDesignation.required_iff_guarded`](../PhilLib/Language/PartialDesignation.lean#L138) · [Library · `Language.PartialDesignation.required_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L176)
 
 <a id="implicit-philliblanguagepartialdesignationtotal_iff"></a>
 
 ### Equivalent · `Language.PartialDesignation.total_iff`
 
-[Original proof](../PhilLib/Language/PartialDesignation.lean#L97) · [Diagram](Graph.html#PhilLib.Language.PartialDesignation.total_iff) · [Attribution](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff)
+[Original proof](../PhilLib/Language/PartialDesignation.lean#L99) · [Diagram](Graph.html#PhilLib.Language.PartialDesignation.total_iff) · [Attribution](Derivations.md#origin-philliblanguagepartialdesignationtotal_iff)
 
 **Definition**  [`Language.PartialDesignation.Stable`](../PhilLib/Language/PartialDesignation.lean#L18) · **Carrier**  `PhilLib.Language.Description W D`
 
@@ -5104,10 +5119,12 @@ All rank-cut consequents are available to detect an actual world above the minim
 
 **Definition**  [`Counterfactual.Single`](../PhilLib/Logic/SelectionMaps.lean#L18) · **Carrier**  `PhilLib.Counterfactual.Selection W`
 
-Excluded middle with arbitrary consequents distinguishes two selections, but it supplies no selected world by itself.
+Full conditional excluded middle rules out two distinct worlds within one selection. It supplies no selected world. A witness to the antecedent is weaker than a witness to selection for a successful selector. Separating the worlds in this particular selection suffices to use restricted tests in the presence of a witness.
 
 - [Lean test](../PhilLibTest/HiddenFrames.lean#L89) · Success and existence still permit two distinguishable selections.
 - [Lean test](../PhilLibTest/HiddenFrames.lean#L98) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
+
+[Library · `Counterfactual.single_iff_cemFor`](../PhilLib/Logic/SelectionMaps.lean#L42)
 
 <a id="implicit-phillibcounterfactualsingle_strict"></a>
 
@@ -5921,7 +5938,7 @@ Recovering the frame condition uses every valuation of a named atom. A single tr
 
 ### Equivalent · `Modal.fresh_iff`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L66) · [Diagram](Graph.html#PhilLib.Modal.fresh_iff) · [Attribution](Derivations.md#origin-phillibmodalfresh_iff)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L137) · [Diagram](Graph.html#PhilLib.Modal.fresh_iff) · [Attribution](Derivations.md#origin-phillibmodalfresh_iff)
 
 **Definition**  [`Modal.fresh`](../PhilLib/Logic/ModalTranslation.lean#L82) · **Carrier**  `PhilLib.Modal.Formula A`
 
@@ -5993,7 +6010,7 @@ The added 4 detects a missing shortcut along a two-step path. Reflexivity alone 
 
 ### Strict · `Modal.local_strict`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L72) · [Diagram](Graph.html#PhilLib.Modal.local_strict) · [Attribution](Derivations.md#origin-phillibmodallocal_strict)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L143) · [Diagram](Graph.html#PhilLib.Modal.local_strict) · [Attribution](Derivations.md#origin-phillibmodallocal_strict)
 
 **Definition**  [`Modal.localTruth`](../PhilLib/Logic/ModalTranslation.lean#L28) · **Carrier**  `PhilLib.Modal.Formula A`
 
@@ -6005,7 +6022,7 @@ A local premise need not hold at a successor. The strict gap via necessitation r
 
 ### Strict · `Modal.missing_strict`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L96) · [Diagram](Graph.html#PhilLib.Modal.missing_strict) · [Attribution](Derivations.md#origin-phillibmodalimage_iff)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L167) · [Diagram](Graph.html#PhilLib.Modal.missing_strict) · [Attribution](Derivations.md#origin-phillibmodalimage_iff)
 
 **Model choice**  [`Modal.Model`](../PhilLib/Logic/ModalTranslation.lean#L19) · **Carrier**  `PhilLib.Modal.Formula Unit`
 
@@ -7319,7 +7336,7 @@ Proper means a distinct part. The absence of any such ground characterizes atoms
 
 [Original proof](../PhilLib/Metaphysics/FoundationsAndParts.lean#L48) · [Diagram](Graph.html#PhilLib.Mereology.fusion_strict) · [Attribution](Derivations.md#origin-phillibmereologyrecover_iff)
 
-**Definition**  [`Mereology.Fusion`](../PhilLib/Metaphysics/Mereology.lean#L67) · **Carrier**  `Bool → Prop`
+**Definition**  [`Mereology.Fusion`](../PhilLib/Metaphysics/Mereology.lean#L85) · **Carrier**  `Bool → Prop`
 
 Equality parthood makes overlap distinguish each object. With less discriminating overlap, existence can coexist with two candidates for a fusion.
 
@@ -8684,9 +8701,9 @@ Persistence keeps the same witness at each extension, where reflexivity prevents
 
 ### Equivalent · `Civic.acceptance_iff`
 
-[Original proof](../PhilLib/Politics/Liberties.lean#L52) · [Diagram](Graph.html#PhilLib.Civic.acceptance_iff) · [Attribution](Derivations.md#origin-phillibciviccommon_strict)
+[Original proof](../PhilLib/Politics/Liberties.lean#L51) · [Diagram](Graph.html#PhilLib.Civic.acceptance_iff) · [Attribution](Derivations.md#origin-phillibciviccommon_strict)
 
-**Definition**  [`Civic.Overlap`](../PhilLib/Politics/Liberties.lean#L39) · **Carrier**  `C → R → Prop`
+**Definition**  [`Civic.Overlap`](../PhilLib/Politics/Liberties.lean#L41) · **Carrier**  `C → R → Prop`
 
 Selecting reasons separately uses classical choice over supporters. In a one-reason domain the assignment can be constant whenever individual support exists.
 
@@ -8696,9 +8713,9 @@ Selecting reasons separately uses classical choice over supporters. In a one-rea
 
 ### Conflict · `Civic.both_rights_conflict`
 
-[Original proof](../PhilLib/Politics/Liberties.lean#L85) · [Diagram](Graph.html#PhilLib.Civic.both_rights_conflict) · [Attribution](Derivations.md#origin-phillibcivicdecisive_independent)
+[Original proof](../PhilLib/Politics/Liberties.lean#L84) · [Diagram](Graph.html#PhilLib.Civic.both_rights_conflict) · [Attribution](Derivations.md#origin-phillibcivicdecisive_independent)
 
-**Model choice**  [`Civic.Polity`](../PhilLib/Politics/Liberties.lean#L69) · **Carrier**  `PhilLib.Civic.Polity`
+**Model choice**  [`Civic.Polity`](../PhilLib/Politics/Liberties.lean#L68) · **Carrier**  `PhilLib.Civic.Polity`
 
 The rights and unanimity already conflict on the stipulated rankings. The basic guarantee is compatible with each side separately and redundant in the contradiction.
 
@@ -8708,21 +8725,23 @@ The rights and unanimity already conflict on the stipulated rankings. The basic 
 
 ### Strict · `Civic.common_strict`
 
-[Original proof](../PhilLib/Politics/Liberties.lean#L45) · [Diagram](Graph.html#PhilLib.Civic.common_strict) · [Attribution](Derivations.md#origin-phillibciviccommon_strict)
+[Original proof](../PhilLib/Politics/Liberties.lean#L47) · [Diagram](Graph.html#PhilLib.Civic.common_strict) · [Attribution](Derivations.md#origin-phillibciviccommon_strict)
 
-**Model choice**  [`Civic.Common`](../PhilLib/Politics/Liberties.lean#L42) · **Carrier**  `Bool → Bool → Prop`
+**Model choice**  [`Civic.Common`](../PhilLib/Politics/Liberties.lean#L44) · **Carrier**  `Bool → Bool → Prop`
 
-A shared reason always gives each citizen one. Strictness uses at least two possible reasons so that the individual witnesses may diverge.
+Strictness on all tables requires two citizens and two reasons. In a restricted class both a common-ground profile and a pointwise-only profile must remain. The singleton reason case tests recovery of the converse.
 
 - [Lean test](../PhilLibTest/HiddenPractice.lean#L720) · With only one available reason, individual witnesses guarantee a common one.
+
+[Library · `Comparison.uniform_strict_iff`](../PhilLib/Logic/Comparison.lean#L265)
 
 <a id="implicit-phillibcivicdecisive_independent"></a>
 
 ### Independent · `Civic.decisive_independent`
 
-[Original proof](../PhilLib/Politics/Liberties.lean#L75) · [Diagram](Graph.html#PhilLib.Civic.decisive_independent) · [Attribution](Derivations.md#origin-phillibcivicdecisive_independent)
+[Original proof](../PhilLib/Politics/Liberties.lean#L74) · [Diagram](Graph.html#PhilLib.Civic.decisive_independent) · [Attribution](Derivations.md#origin-phillibcivicdecisive_independent)
 
-**Model choice**  [`Civic.Polity`](../PhilLib/Politics/Liberties.lean#L69) · **Carrier**  `PhilLib.Civic.Polity`
+**Model choice**  [`Civic.Polity`](../PhilLib/Politics/Liberties.lean#L68) · **Carrier**  `PhilLib.Civic.Polity`
 
 Ranking and constitutional assignment are independent coordinates. Coupling the basic guarantee to a particular decisiveness rule would restrict the four combinations.
 
@@ -8744,9 +8763,9 @@ Equal assignment permits universal denial. A witness citizen and required libert
 
 ### Strict · `Civic.pairwise_strict`
 
-[Original proof](../PhilLib/Politics/Liberties.lean#L60) · [Diagram](Graph.html#PhilLib.Civic.pairwise_strict) · [Attribution](Derivations.md#origin-phillibciviccommon_strict)
+[Original proof](../PhilLib/Politics/Liberties.lean#L59) · [Diagram](Graph.html#PhilLib.Civic.pairwise_strict) · [Attribution](Derivations.md#origin-phillibciviccommon_strict)
 
-**Model choice**  [`Civic.Common`](../PhilLib/Politics/Liberties.lean#L42) · **Carrier**  `Fin 3 → Fin 3 → Prop`
+**Model choice**  [`Civic.Common`](../PhilLib/Politics/Liberties.lean#L44) · **Carrier**  `Fin 3 → Fin 3 → Prop`
 
 The separating family omits a different reason for each of three people. For two citizens their mutual intersection is already a common ground.
 

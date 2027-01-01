@@ -115,12 +115,14 @@
   },
   {
     "key": "PhilLib.Mereology.weak_of_strong",
-    "work": "Extensionality for Fusions and Pluralities",
-    "rival": "Testing only selected overlaps can lose the disjoint supplement that witnesses noninclusion. The recovery argument needs the full stock of probes."
+    "work": "Mereology",
+    "additional": "smid-2021",
+    "rival": "Using a restricted family of probes can hide noninclusion, as a single test does on two isolated atoms. In an order with those atoms and their whole, the two atomic probes suffice. The family must expose each failed inclusion."
   },
   {
     "key": "PhilLib.Mereology.extensionality",
     "work": "Extensionality for Fusions and Pluralities",
+    "additional": "blumson-2021",
     "rival": "A definition by least upper bound would require an additional argument that the bound has precisely the expected overlaps. Antisymmetry alone already gives uniqueness for that other definition."
   },
   {

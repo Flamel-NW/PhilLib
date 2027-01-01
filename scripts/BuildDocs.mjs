@@ -82,7 +82,7 @@ audit+=`Each theorem belongs to exactly one of ${groups.length} interpretive gro
 audit+=`The [review policy](../FORMALIZATION_GUIDELINES.md) distinguishes machine checks, documented interpretation and independent human review. A fingerprint covers the module, imported local sources, toolchain, guide, interpretations, focal assessments and source records. Approvals refer to one fingerprint.\n\n`;
 audit+=register.score;
 audit+='| Topic | Results | Maturity | Technical review | Philosophical review |\n| --- | ---: | --- | --- | --- |\n';
-const approval = sign => sign ? `[${sign.reviewer}, ${sign.date}](../${sign.evidence})` : 'Pending';
+const approval = sign => sign ? `[Approved ${sign.date}](../catalog/reviews.json)` : 'Pending';
 for (const m of names) {
   audit+=`| ${topic(m,'')} | ${entries.get(m).filter(isTheorem).length} | ${states.get(m).level} | ${approval(reviews[m]?.technical)} | ${approval(reviews[m]?.philosophical)} |\n`;
 }

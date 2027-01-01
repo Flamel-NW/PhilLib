@@ -29,7 +29,9 @@ The conditional is another independent choice. Implication defined by negation a
 
 ## A bearer can disappear
 
-[Kripke, Lecture I, pp. 48–49 and 62](https://warwick.ac.uk/fac/soc/philosophy/news/seminars/consciousness/kripke_nn_lectures_i_ii.pdf) motivates separating rigidity from necessary existence. [PartialDesignation](../PhilLib/Language/PartialDesignation.lean) represents failure of designation by an empty option. The link between missing designation and nonexistence is an interpretation one may impose.
+[Kripke, Lecture I, pp. 48–49 and p. 62 n. 25](https://warwick.ac.uk/fac/soc/philosophy/news/seminars/consciousness/kripke_nn_lectures_i_ii.pdf#page=49) motivates separating rigidity from necessary existence and distinguishing modal scopes. [PartialDesignation](../PhilLib/Language/PartialDesignation.lean) represents failure of designation by an empty option. Equating that failure with nonexistence is a further interpretive choice.
+
+The [two-world tests](../PhilLibTest/MeaningReview.lean) compare three interpretations. A term can lose its bearer, retain the same semantic value where a separate existence predicate fails, or designate everywhere while changing its bearer. In the second case predication of identity with the actual bearer succeeds throughout, while predication of existence fails. In the third even the identity test fails.
 
 When both scopes ignore circumstances without a bearer, agreement on every predicate requires identity along edges where both bearers are defined. When narrow scope demands a bearer but wide scope predicates of the original object everywhere, agreement additionally requires persistence of designation. Compare `guarded_iff`, `required_iff` and `disappearance`. Total bearers and universal accessibility recover the previous scope theorem.
 

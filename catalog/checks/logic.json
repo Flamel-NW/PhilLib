@@ -304,8 +304,8 @@
     "key": "PhilLib.Counterfactual.cem_iff_atMostOne",
     "basis": "primary",
     "source": "lewis-1973",
-    "locator": "p. 58, set-selection semantics and its dependence on the limit assumption.",
-    "scope": "The raw Selection type imposes neither success nor existence. Conditional excluded middle is tested at one antecedent and one point. A singleton consequent distinguishes two selected worlds even if they would be observationally indistinguishable in a smaller language.",
+    "locator": "Section 2.7, p. 58, the set-selection clause for would, the limit assumption and conditions (1)–(4).",
+    "scope": "Lewis distinguishes an antecedent outside all spheres from a live antecedent without a minimum. In the latter case, quantifying over closest worlds makes every consequent true even when his sphere clause fails. Lean takes just the universal truth clause on a raw selector. It assumes neither centering nor antecedent success.",
     "action": "qualify",
     "members": [
       "PhilLib.Counterfactual.cem_iff_atMostOne",
@@ -316,8 +316,8 @@
     "key": "PhilLib.Counterfactual.closest_nonempty",
     "basis": "primary",
     "source": "lewis-comparative-1973",
-    "locator": "Pages 420–424, Analyses 1 and 2, ties and the limit assumption.",
-    "scope": "Lewis distinguishes a unique selected world from several equally close ones. Lean uses natural ranks to obtain attainment, then recovers absence of ties by allowing all antecedents and consequents.",
+    "locator": "Pages 420–422, Analyses 1 and 2, and pp. 424–425, the limit assumption and Analysis 3.",
+    "scope": "Lewis separates uniqueness from the existence of a closest accessible antecedent world. Lean ranks the whole carrier by natural numbers. Attainment follows for satisfiable antecedents. The separate test for ties can choose a rank level as antecedent and a singleton as consequent.",
     "action": "qualify",
     "members": [
       "PhilLib.Counterfactual.closest_nonempty",
@@ -328,8 +328,8 @@
     "key": "PhilLib.Counterfactual.ThreeWorlds.selected",
     "basis": "primary",
     "source": "lewis-comparative-1973",
-    "locator": "Pages 421–423, the Verdi and Bizet tie, and Section 3, Fallacies, strengthening.",
-    "scope": "The text challenges a single selected world and lists strengthening as invalid. Lean witnesses both failures on one stipulated three-world distance table.",
+    "locator": "Pages 421–422, Bizet and Verdi under Analysis 2, and section 3, p. 432, strengthening.",
+    "scope": "Under Analysis 2 every closest antecedent world counts. A split over the tied worlds defeats both conditional disjuncts even though their consequent disjunction holds throughout the tie. The Lean table also witnesses failure of strengthening by removing the evaluation world.",
     "action": "retain",
     "members": [
       "PhilLib.Counterfactual.ThreeWorlds.selected",

@@ -9,6 +9,7 @@ Start with the two judgments and the cases on which they are made. If the judgme
 | Can a proposition travel along a path? | `Frame.Reach.propagate`, `Frame.Reach.reflect` | Choose forward or backwards preservation. Neither requires a reverse edge. See [the examples](Worlds.md). |
 | Can a restricted vocabulary recover full CEM? | `Counterfactual.cemFor_recovery_iff` | Explain why any pair may be selected together before inferring separation is necessary. |
 | Does adding a clause strictly narrow a theory? | `Equivalent.strict_conj_iff` | Exhibit a surviving model and a base model that fails the clause. |
+| Can the same witness serve every case? | `uniform_implies_pointwise`, `uniform_strict_of_split` | Check the range of allowed relations before claiming strictness. |
 | Can two readings conflict? | `conflict_iff_of_instances`, `Conflict.transfer` | Each reading needs its own model on the new carrier. Reducing a hypothetical joint model is a separate task. |
 | Can I recover a judgment from the available data? | `Determines.predicate_iff`, `Determines.refute_verdict` | Fix the observation map. Two cases with equal observations and opposite verdicts refute recovery. |
 | Can a result move between modal interpretations? | `box_transfer_iff`, `diamond_transfer_iff` | Fix the evaluation points and check successor inclusion in the correct direction. |
@@ -16,7 +17,26 @@ Start with the two judgments and the cases on which they are made. If the judgme
 | Can I retain a minimal set of assumptions? | `MinimalConflict.pullback_iff`, `MinimalSufficient.pullback_iff` | Keep the background fixed and retain the appropriate witnesses after each deletion. |
 | Can I use a ranking or a score? | `StrictRanking.pullback`, `Preference.undefeated_on_iff` | Check injectivity for strict rankings. For a score, check the eligible challenges and candidate membership separately. |
 
-The first six rows are available with `import PhilLib.Foundations`. The last row lives in `PhilLib.Ethics.SocialChoice` under `PhilLib.SocialChoice`. Each Lean block below is a standalone client.
+The first seven rows are available with `import PhilLib.Foundations`. The last row lives in `PhilLib.Ethics.SocialChoice` under `PhilLib.SocialChoice`. Each Lean block below is a standalone client.
+
+## One witness for every case
+
+One ground may support every citizen, or each citizen may have a ground of their own. The same difference in quantifier order occurs when interpreting a [binary predicate](../PhilLib/Language/FirstOrderBridge.lean). In both applications the graph of a nonconstant assignment gives each case a witness while ruling out a common one. The universal relation supplies a model with a common witness.
+
+```lean
+import PhilLib.Logic.Comparison
+
+open PhilLib.Comparison
+
+example {I K : Type} (assign : I → K) (i j : I) (h : assign i ≠ assign j) :
+    Strict (fun r : I → K → Prop => ∃ k, ∀ x, r x k)
+      (fun r => ∀ x, ∃ k, r x k) :=
+  uniform_strict_of_split assign h
+```
+
+The construction uses the given assignment directly. Over **all** relations, `uniform_strict_iff` gives a classical criterion. Each type must contain two distinct elements. With both types empty the pointwise claim is vacuous and there is no common witness. This refutes the converse but leaves the stronger claim without a model.
+
+For a restricted class, use `strict_iff_hits uniform_implies_pointwise` with the map from admissible models to relations. The [interpreter example](../examples/Downstream/Downstream/Foundations.lean) checks both required witnesses. A class of constant tables can lose the separating case even on large carriers.
 
 ## From an observation to a comparison
 
@@ -92,7 +112,18 @@ For rankings, a different distinction matters. Injective restriction keeps a str
 
 The [inventory](../scripts/ResearchInventory.mjs) counts a theorem once if its elaborated proof directly mentions a named theorem from a different module outside the signature. It omits indirect calls and use of definitions. It does not measure time saved or agreement between philosophical interpretations.
 
-The comparison below holds the [earlier snapshot](ResearchScope.md#what-has-actually-been-evaluated) fixed at 1,979 theorems. New lemmas may be called but are excluded as clients. The ten modules are the original research sample. The twelve modules imported by `PhilLib.Foundations` form a different sample. Counts in the rows overlap.
+The comparison with [0.3.0](Compatibility.md) holds the 2,072 earlier theorems fixed. New lemmas may be called but are excluded as clients. The ten modules are the original research sample. The twelve modules imported by `PhilLib.Foundations` form a different sample. Counts in the rows overlap.
+
+| Clients and selected dependencies | Eligible clients | 0.3.0 | Current | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Any other topic module | 2,072 | 502 | 507 | 0 |
+| The ten common modules in the research inventory | 2,072 | 95 | 101 | 0 |
+| Clients outside the twelve foundation modules using one of them | 1,919 | 186 | 192 | 0 |
+| Four case modules using the ten common modules | 100 | 11 | 11 | 0 |
+
+Two earlier proofs directly call a new theorem in another module. [Civic support](../PhilLib/Politics/Liberties.lean) and the first-order example both use `uniform_strict_of_split`. Other gains come from applying existing results. The last column counts clients that stopped meeting the row criterion. It says nothing about substitutions between individual proof dependencies.
+
+The [earlier study](ResearchScope.md#what-has-actually-been-evaluated) used a different cohort of 1,979 theorems.
 
 | Clients and selected dependencies | Eligible clients | Before | After |
 | --- | ---: | ---: | ---: |

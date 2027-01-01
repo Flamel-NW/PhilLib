@@ -56,10 +56,10 @@
     "basis": "primary",
     "work": "A. J. Cotnoir, 2013, Strange Parts: The Metaphysics of Non-Classical Mereologies",
     "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7378/StrangePartsSubmit.pdf?isAllowed=y&sequence=1",
-    "locator": "Manuscript pp. 5–6, strong and weak supplementation.",
-    "finding": "Strong supplementation requires a disjoint remainder whenever inclusion fails. With a partial order, overlap neighborhoods therefore recover inclusion in both directions.",
-    "rival": "Weak supplementation requires a remainder only for a proper part. That condition alone need not separate the overlap neighborhoods of incomparable objects.",
-    "action": "retain"
+    "locator": "Accepted manuscript, §2, p. 5 and note 12 on overlap extensionality, p. 6 on weak supplementation and universalism.",
+    "finding": "Cotnoir uses strong supplementation to infer parthood from inclusion of the objects that overlap each whole. Antisymmetry then yields identity for equal profiles. Lean separately derives the converse from relation recovery to strong supplementation.",
+    "rival": "Cotnoir’s discussion of weak supplementation and universalism uses a sum containing both objects. In the four-point test, two incomparable wholes share two atoms and agree on every overlap test. Both fuse the pair by the overlap clause alone, yet no object contains them both.",
+    "action": "qualify"
   },
   "continuity": {
     "result": "PhilLib.PersonalIdentity.direct_iff_transitive",

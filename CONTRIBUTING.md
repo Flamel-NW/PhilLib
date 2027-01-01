@@ -19,7 +19,9 @@ Follow the [public file boundary](docs/Reproduction.md#public-file-boundary) bef
 
 Submit work you have the right to contribute under the project's [Apache-2.0 license](LICENSE). Unless you explicitly state otherwise, contributions intentionally submitted for inclusion are governed by section 5 of that license. Flag any separate agreement or exception before inclusion so a maintainer can assess it.
 
-For borrowed or adapted material, identify the source, author, edition or revision, affected files, changes, applicable terms, required notices and the basis for including it. Provide a citation and an original explanation when permission to copy is uncertain. Do not attach the full work to establish a reference. Identify any machine assistance. Use a public credit name you are comfortable sharing. Avoid adding personal addresses to project files. Review reports and reviewer identities require a separate agreement.
+For borrowed or adapted material, identify the source, author, edition or revision, affected files, changes, applicable terms, required notices and the basis for including it. Provide a citation and an original explanation when permission to copy is uncertain. Do not attach the full work to establish a reference. Identify any machine assistance. Use a public credit name you are comfortable sharing. Avoid adding personal addresses to project files.
+
+Keep completed review forms, identities and permission records private. Only the fields of a [public attestation](docs/reviews/README.md#public-register) may enter the register after explicit consent. An issue, reproduction or passing test alone grants no approval.
 
 Maintain [project credits](CREDITS.md) and [citation metadata](CITATION.cff) when a credit decision changes. Distinguish authorship of the Lean implementation from attribution of the underlying argument.
 
@@ -60,7 +62,7 @@ The [foundation contract](catalog/foundation-contract.json) pins the twelve impo
 
 For the [world and domain interfaces](docs/Worlds.md), keep the [old signatures](catalog/worlds-0.json) fixed. The [migration rule](scripts/Worlds.mjs) predicts the current signature from the previous one for this specific list only. The [Lean client check](scripts/CheckUniverses.mjs) checks each declaration at the old type and at higher levels. Do not erase universe annotations globally or infer model equivalence from a type check.
 
-The [baseline](catalog/api-0.2.0.json) records the module, declaration kind and normalized explicit signature for all 862 named declarations of tag 0.2.0, extracted with its pinned Lean version. Keep a compatible alias or wrapper when moving a public declaration. Do not regenerate the baseline to silence a failure. A planned breaking change needs a migration note and review. A Lean upgrade can change printing, so investigate deltas against both toolchains before revising a contract. Signature equality does not certify definition bodies, generated projections or interpretive equivalence.
+The [0.3.0 baseline](catalog/api-0.3.0.json) protects the compiled import surface, all 3,852 authored declarations and the [public generated interfaces](docs/Compatibility.md). The [0.2.0 baseline](catalog/api-0.2.0.json) still checks its 862 named declarations independently. Keep a compatible alias or wrapper when moving a public declaration. Do not regenerate a baseline to silence a failure. A planned breaking change needs a migration note and review. A Lean upgrade can change printing, so investigate deltas against both toolchains before revising a contract. Signature equality cannot certify definition bodies or interpretive equivalence.
 
 When changing a definition, follow its consumers, test the intended behavior and revisit affected reading notes. A change to a reviewed source, local dependency, guide or reference invalidates the corresponding fingerprint. Follow the [review procedure](FORMALIZATION_GUIDELINES.md) to keep previous evidence available.
 
@@ -86,8 +88,18 @@ node scripts/CheckDistribution.mjs
 node scripts/CheckExplorer.mjs
 node scripts/CheckGraph.mjs
 node scripts/CheckMatrix.mjs
+node scripts/ResearchInventory.mjs
+node scripts/CheckRavenPrior.mjs
+node scripts/CheckRightsPrior.mjs
 lake env node scripts/CheckExamples.mjs
+node scripts/CheckMathlib.mjs
+lake env node scripts/CheckDownstream.mjs
+python3 -B scripts/TestArchive.py
+(cd examples/Workshop && lake update && lake build)
+node scripts/TryTopic.mjs --check
 ```
+
+The archive fixtures require Python 3.10 or later. Use the [downstream guide](docs/Downstream.md) for isolation and failure diagnostics. The offline Mathlib check verifies package boundaries and pins. Run the [separate Mathlib job](docs/Mathlib.md) for actual dependency compilation. With a local 0.3.0 tag, Git and tar, `node scripts/CheckBaseline.mjs` independently reconstructs the frozen inventory. Limit simultaneous cold builds on memory-constrained hosts with `LEAN_NUM_THREADS`.
 
 On Windows, you can replace `lake` with `.\lake.ps1`. Inspect the generated API, theorem, comparison, bibliography and audit Markdown files, plus the four HTML files in `docs/`. Edit [the catalog renderer](scripts/BuildDocs.mjs), [declaration finder](scripts/Finder.html), [comparison explorer](scripts/Explorer.html), [graph template](scripts/Graph.html) or [matrix template](scripts/Matrix.html) for presentation changes. Run `node scripts/SyncCounts.mjs --write` after indexing to refresh the computed README totals. Review any changes to theory coverage and version metadata separately.
 
@@ -124,6 +136,8 @@ The renderer reports a new fingerprint when a declaration's signature, documenta
 The [finder check](scripts/CheckFinder.mjs) verifies search records and links. With `--imports` it starts Lean separately for each topic and checks every indexed name using that import alone. The [worksheet check](scripts/CheckReviewPackets.mjs) verifies that a [reviewer](docs/ReviewGuide.md) can retrieve the catalog evidence for each module and theorem.
 
 ## Reproduce a private snapshot
+
+The development receipt (schema 3) includes the generated interface inventory and the isolated downstream check. It records the optional adapter sources and lockfile. Mathlib compilation runs separately so the source rehearsal stays offline. Use the verifier from the same revision as the receipt.
 
 Run `lake env node scripts/Reproduce.mjs` from the project root, or `.\lake.ps1 env node scripts/Reproduce.mjs` on Windows. Use the installed toolchain. The [script](scripts/Reproduce.mjs) copies the sources, tests, catalog and documentation into a new `.lake/replication-*` directory. It leaves out Git history, local tools and build caches. It builds the copy, replays the kernel, regenerates and compares the twenty-nine views with normalized line endings, runs the checks and builds both the README example and the [workshop](examples/Workshop/README.md) as separate Lake projects. The CI configuration and contribution templates are included in this manifest.
 

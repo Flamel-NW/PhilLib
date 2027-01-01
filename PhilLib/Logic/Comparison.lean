@@ -236,4 +236,49 @@ theorem strict_universal_iff (h : Implies Q P) :
   exact ⟨Strict.converseFails, fun s =>
     ⟨universal_iff_subset.mpr h, s, fun _ => True, fun _ _ => trivial⟩⟩
 
+/-! ## One witness or a witness for each case -/
+
+variable {I : Type u} {K : Type v}
+
+/-- One witness works pointwise, even when there are no cases to test. -/
+theorem uniform_implies_pointwise :
+    Implies (fun r : I → K → Prop => ∃ k, ∀ i, r i k)
+      (fun r => ∀ i, ∃ k, r i k) :=
+  fun _ ⟨k, h⟩ i => ⟨k, h i⟩
+
+/-- The graph of a nonconstant assignment separates the two readings.
+The full relation supplies a uniform witness. Both constructions use the
+given data directly, without a choice of representatives. -/
+theorem uniform_strict_of_split (f : I → K) {i j : I} (split : f i ≠ f j) :
+    Strict (fun r : I → K → Prop => ∃ k, ∀ x, r x k)
+      (fun r => ∀ x, ∃ k, r x k) := by
+  refine ⟨uniform_implies_pointwise,
+    ⟨fun x k => f x = k, fun x => ⟨f x, rfl⟩, ?_⟩,
+    fun _ _ => True, f i, fun _ => trivial⟩
+  rintro ⟨_, h⟩
+  exact split ((h i).trans (h j).symm)
+
+/-- Over all binary relations, strictness holds exactly when there are two
+distinct cases and two distinct candidate witnesses. The classical argument
+uses the positive model to rule out an empty witness type. A restriction on
+relations can remove the separating model or the positive model. -/
+theorem uniform_strict_iff :
+    Strict (fun r : I → K → Prop => ∃ k, ∀ i, r i k)
+      (fun r => ∀ i, ∃ k, r i k) ↔
+      (∃ i j : I, i ≠ j) ∧ ∃ a b : K, a ≠ b := by
+  classical
+  constructor
+  · intro h
+    obtain ⟨_, b, _⟩ := h.witness
+    obtain ⟨r, each, no⟩ := h.converseFails
+    have misses (k : K) : ∃ i, ¬ r i k :=
+      Classical.not_forall.mp (fun all => no ⟨k, all⟩)
+    obtain ⟨i, ib⟩ := misses b
+    obtain ⟨a, ia⟩ := each i
+    obtain ⟨j, ja⟩ := misses a
+    exact ⟨⟨i, j, fun e => ja (e ▸ ia)⟩, a, b, fun e => ib (e ▸ ia)⟩
+  · rintro ⟨⟨i, j, ne⟩, a, b, diff⟩
+    exact uniform_strict_of_split (fun x => if x = j then b else a)
+      (i := i) (j := j) (by simp [ne, diff])
+
 end PhilLib.Comparison

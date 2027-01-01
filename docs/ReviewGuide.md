@@ -76,7 +76,7 @@ node scripts/ReviewPacket.mjs --claim PhilLib.Agency.standby_trilemma
 node scripts/ReviewPacket.mjs --module PhilLib.Ethics.Alternatives
 ```
 
-The generator reads the existing index, source and catalog locally. It writes Markdown to standard output, performs no network requests and changes no review records. To keep a copy, redirect the output to a new private file. Links assume a document at the project root. Elsewhere, use the printed paths and line numbers against the matching checkout. Keep working copies outside the distribution and review evidence directories.
+The generator reads the existing index, source and catalog locally. It writes Markdown to standard output, performs no network requests and changes no review records. To keep a copy, redirect the output to a new private file. Links assume a document at the project root. Elsewhere, use the printed paths and line numbers against the matching checkout. Keep working copies outside the public distribution.
 
 The script rejects missing caches, an index older than the checked Lean inputs, and a selected fingerprint absent from the register. Timestamps and a matching register cannot establish that the compiled objects are current. Rebuild after changes to sources, build settings or tools. For a read-only inspection without caches, follow the register links to the [theorems](Theorems.md), [derivations](Derivations.md) and [semantic checks](SemanticAudit.md).
 
@@ -101,10 +101,12 @@ The [comparison glossary](Interactions.md) and [assumption register](Assumptions
 
 ## Return a scoped assessment
 
-Use the [report form](reviews/README.md) for an actual human assessment. Record the full module name and fingerprint, exact claims examined, role, date, independence, conflicts, materials checked, limitations, dissent and decision. Obtain consent before recording identifying details. A partial review should identify outstanding claims explicitly. Keep the report separate from the unfilled worksheet.
+Use the [report form](reviews/README.md) for an actual human assessment. Record the full module name and fingerprint, exact claims examined, role, date, independence, conflicts, materials checked, limitations, dissent and decision. Obtain consent before recording identifying details. A partial review should identify outstanding claims explicitly. Keep the completed form, reviewer information and permissions in private storage. The public form directory holds only the blank instructions.
 
 For each objection preserve the reader's wording within the agreed permissions, the affected assumption or passage, the maintainer's response and any remaining disagreement. A correction needs a new check against the revised text. If the reviewer cannot reassess it, leave the question open. A technical success cannot settle a dispute about interpretation.
 
-The fingerprint describes the module and the inputs specified in the [policy](../FORMALIZATION_GUIDELINES.md). It cannot attest that an external text at a URL is unchanged. Preserve edition details and the access date. When the fingerprint changes, preserve the prior report and have the reviewer reassess the affected material before renewing an approval.
+The fingerprint describes the module and the inputs specified in the [policy](../FORMALIZATION_GUIDELINES.md). It cannot attest that an external text at a URL is unchanged. Preserve edition details and the access date. When the fingerprint changes, clear the affected approvals and maintenance decision. Retain the prior report privately as permitted and have the reviewer reassess the affected material before renewing an approval.
 
-Only independent technical and philosophical approvals for the current module qualify it as reviewed under the policy. Self-review, automated checks and AI-assisted notes supply no such approval. Record objections or withheld judgments faithfully. Never infer consent or approval from silence.
+For an independent approval covering the entire module, obtain separate consent to publish the exact [public attestation](reviews/README.md#public-register). Record only that attestation for the role. Leave claim-level assessments, objections and withheld judgments in the private record. Never infer consent or approval from silence.
+
+Only independent technical and philosophical approvals for the current documented module qualify it as reviewed under the policy. Self-review, automated checks and AI-assisted notes supply no such approval.

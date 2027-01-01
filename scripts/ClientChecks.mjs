@@ -2,6 +2,34 @@
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 
+// Only the Lean header contains imports. Skip nested comments and stop at
+// the first declaration, before any example strings or syntax quotations.
+export function* leanImports(path,code) {
+  let depth=0;
+  for(const line of code.split('\n')) {
+    let source='',start=0;
+    for(const m of line.matchAll(/--|\/-|-\//g)) {
+      if(!depth)source+=line.slice(start,m.index)+' ';
+      start=m.index+2;
+      if(m[0]==='--' && !depth) {start=line.length;break;}
+      if(m[0]==='/-')depth++;
+      if(m[0]==='-/' && depth)depth--;
+    }
+    const cmd=(source+(depth?'':line.slice(start))).trim();
+    if(!cmd || cmd==='module' || cmd==='prelude')continue;
+    const match=cmd.match(/^(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(\S+)/);
+    if(!match)break;
+    const mod=match[1];
+    if(/^(?:Lean|Init|Std|Lake)(?:\.|$)/.test(mod))continue;
+    const optional=path.startsWith('examples/Mathlib/');
+    if(optional && /^Mathlib(?:\.|$)/.test(mod))continue;
+    const root=/^Workshop(?:\.|$)/.test(mod)?'examples/Workshop/':
+      /^Downstream(?:\.|$)/.test(mod)?'examples/Downstream/':
+      optional && /^PhilLibMathlib(?:Test)?(?:\.|$)/.test(mod)?'examples/Mathlib/':'';
+    yield root+mod.replaceAll('.','/')+'.lean';
+  }
+}
+
 // Preserve line numbers and line comments used as review labels. Mask nested
 // block comments and ordinary string contents before matching client commands.
 // This scanner supports the project's line-oriented test format. Lean checks

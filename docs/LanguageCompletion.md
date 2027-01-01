@@ -14,6 +14,25 @@ The `Record` model deliberately separates these two questions. It specifies a sa
 
 Given a fitting interpretation and at least one letter, uniqueness across unrestricted lexica holds exactly when every circumstance is sampled. At an omitted circumstance the model can reverse the values of the letters while preserving all evidence. In the opposite direction every atomic truth set can be read off a complete record. This idealization sets aside errors, charity, belief attribution and constraints relating different circumstances. Actual speakers may accept false sentences. The result diagnoses the information required by this particular interpretation test.
 
+## What survives when a report omits a name?
+
+Fix a context of use that picks out a delegate. A full record names that delegate in each of two possible circumstances. An abridged record omits the name in one circumstance. Both records admit both circumstances. First let the report ask only whether the delegate has a property. What happens to the report when we change records?
+
+| Reading | Full record | Abridged record |
+| --- | --- | --- |
+| Test the delegate wherever the name designates (`Guarded`) | Test the same person twice | Test that person once |
+| Require designation throughout and test the delegate (`Required`) | Test the same person twice | Every such report fails |
+
+The [independent example](../examples/Downstream/Downstream/Reports.lean) proves agreement for every property of the person under the first policy. Under the second, even identity with the delegate picked out in context fails in the abridged record. Keep the records fixed but allow the report to identify the circumstance too. Now even a guarded claim that every recorded pair is the delegate in the first circumstance can hold in the abridged record and fail in the full one.
+
+In [PartialDesignation](../PhilLib/Language/PartialDesignation.lean) each interpretation maps a circumstance and a bearer to a value in a shared vocabulary. A report tests a predicate of that value. Translation keeps the predicate fixed and evaluates it through the other interpretation. The context has already supplied the bearer maps. The [protected name](Compatibility.md#short-names-and-reduction) `PhilLib.Language.PartialDesignation.Realizes` records which values occur at accessible circumstances with a bearer.
+
+- `guarded_transfer_iff` proves that every true guarded report passes from source to target exactly when each value realized in the **target** is realized in the **source**. The source may have more values to check. Swap the interpretations for reflection. This criterion uses all predicates on values, including the predicate of being realized in the source.
+- `required_iff_guarded` adds the condition `TotalAt`, which requires a bearer at every accessible circumstance. A bearer at the point of evaluation is needed only if that point is accessible from itself.
+- `required_transfer_iff` shows why an implication alone may be uninformative. When the source lacks a bearer somewhere accessible, no required report is true there. When the source is total, transfer requires both a total target and the same coverage as for guards.
+
+The [boundary tests](../PhilLibTest/MeaningReview.lean) include an empty row and a translation from one circumstance to two. A map onto every target circumstance is unnecessary when the vocabulary identifies the two. The distinction between missing designation and nonexistence is discussed in [the scope examples](MeaningReview.md#a-bearer-can-disappear). These are local truth conditions for universal reports. They leave open the interpretation of a speaker's beliefs and the possibility of a presupposition gap.
+
 ## Does inferential role recover truth conditions?
 
 [InferentialRole](../PhilLib/Language/InferentialRole.lean) treats a practice of single-premise inferences as a reflexive transitive relation. The incoming role of p consists of the suppositions licensing p. Its outgoing role consists of the conclusions it licenses. By identity and chaining, sameness of both roles is equivalent to mutual license. See [Theories of Meaning, §2.2.3](https://plato.stanford.edu/entries/meaning/) on the explanatory priorities behind inferentialism.

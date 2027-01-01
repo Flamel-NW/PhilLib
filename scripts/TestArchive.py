@@ -85,11 +85,18 @@ class TestArchive(unittest.TestCase):
         Archive.safe_names([[".gitignore", ""], ["PhilLib/Logic.lean", ""]])
         for name in ("", "/root", "C:/root", "C:relative", "file:stream", "a\\b",
                      ".", "../file", "a/../b", "a/./b", "a//b", "a/", "a./b",
-                     "a /b", "a/.git/config", ".tools/tool", ".lake/build"):
+                     "a /b", "a/.git/config", ".tools/tool", ".lake/build",
+                     "/".join(("Private", "notes")), "/".join(("docs", "PRIVATE", "draft")),
+                     "/".join((".private", "file"))):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 Archive.safe_names([[name, ""]])
         with self.assertRaises(ValueError):
             Archive.safe_names([["README.md", ""], ["readme.md", ""]])
+
+    def test_only_hooks_are_executable(self):
+        for path in (".githooks/pre-commit", ".githooks/pre-push"):
+            self.assertEqual(Archive.member(path).external_attr, 0o100755 << 16)
+        self.assertEqual(Archive.member(".githooks/README.md").external_attr, 0o100644 << 16)
 
     def test_cli_rejects_invalid_manifest_before_creating_zip(self):
         self.files.append(["../unexpected", ""])

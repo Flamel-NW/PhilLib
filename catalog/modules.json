@@ -236,7 +236,7 @@
     "kind": "comparison"
   },
   "PhilLib.Epistemology.Conditionalization": {
-    "scope": "Update changes a book on receiving exhaustive evidence with positive prior probability. Ratios are exact cross products.",
+    "scope": "Update conditions on exhaustive evidence of positive prior price. Compare replacement events through cross products and distinguish agreement on one reported rate from equality of all posterior prices.",
     "reviewQuestion": "Which constraints distinguish learning by conditionalization from merely becoming certain of the evidence?",
     "guide": "EpistemologyCompletion.md",
     "sources": [
@@ -344,7 +344,7 @@
     "kind": "comparison"
   },
   "PhilLib.Epistemology.Jeffrey": {
-    "scope": "Compare learning one certain answer with revising the weights of two answers while retaining both conditional distributions.",
+    "scope": "Compare certainty with two-answer revision, retaining conditional distributions on surviving cells and distinguishing algebraic price equalities from conditional probabilities.",
     "reviewQuestion": "Which constraints survive when the evidence remains uncertain?",
     "guide": "KnowledgeDepth.md",
     "sources": [
@@ -839,7 +839,7 @@
     "guide": "MeaningReview.md"
   },
   "PhilLib.Language.PartialDesignation": {
-    "scope": "Separate identity, availability and accessibility in the modal scope test for partial designation.",
+    "scope": "Separate identity, availability and accessibility in scope tests. Translate guarded and required reports through fixed interpretations into a common domain of report values.",
     "reviewQuestion": "Does preserving identity where a term designates suffice for agreement between modal scopes?",
     "kind": "comparison",
     "sources": [
@@ -1091,8 +1091,8 @@
     "kind": "comparison"
   },
   "PhilLib.Logic.Counterfactual": {
-    "scope": "Selection sets can be empty, singletons or tied. Conditional excluded middle tests all consequents. Natural-number ranks ensure attainment for satisfiable antecedents.",
-    "reviewQuestion": "Is existence of a closest world independently justified before interpreting conditional excluded middle as a uniqueness claim?",
+    "scope": "At one world and antecedent, CEM tests all consequent predicates. CEMFor tests an indexed family. Selection may be empty. Natural-number ranks ensure attainment for satisfiable antecedents.",
+    "reviewQuestion": "Which pairs of worlds can the selector return together, and what guarantees a selected world before we infer exact uniqueness?",
     "guide": "Models.md",
     "sources": [
       "lewis-1973",
@@ -1359,7 +1359,7 @@
   },
   "PhilLib.Logic.SelectionMaps": {
     "kind": "comparison",
-    "scope": "Selection size, global modal consequence and the image of a bounded map.",
+    "scope": "Selection size at a fixed input, expressibility on equal-rank pairs, global modal consequence and the image of a bounded map.",
     "reviewQuestion": "Does an existence or coverage condition enter the converse implication?",
     "guide": "CoreRelations.md",
     "sources": [
@@ -1370,7 +1370,8 @@
       "lewis-comparative-1973",
       "mossakowski-kutz-2011",
       "goranko-otto-2007",
-      "lavicka-2022"
+      "lavicka-2022",
+      "lewis-1973"
     ]
   },
   "PhilLib.Logic.TemporalApplications": {
@@ -1596,12 +1597,13 @@
     "kind": "comparison"
   },
   "PhilLib.Metaphysics.Mereology": {
-    "scope": "Parthood is reflexive, transitive and antisymmetric. Overlap means sharing a part. Strong supplementation supports recovery from overlap profiles and uniqueness of any existing fusion.",
+    "scope": "Parthood is a partial order. A separate calculation for arbitrary relations identifies exactly when overlap profiles recover the relation. Distinct mutual parts can then be excluded by antisymmetry, which supports uniqueness of any existing fusion. For a given collection, distinguish containment, coverage and existence of a fusion.",
     "reviewQuestion": "Would the intended account allow a universal null part, which would make every pair overlap under the current definition?",
     "guide": "Models.md",
     "sources": [
       "sep-mereology",
-      "smid-2021"
+      "smid-2021",
+      "blumson-2021"
     ],
     "kind": "reconstruction"
   },

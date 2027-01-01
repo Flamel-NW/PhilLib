@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {posix} from 'node:path';
 import {manifest,packageText,selectedFiles} from './Snapshot.mjs';
+import {leanImports} from './ClientChecks.mjs';
 
 const device=/^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³])$/i;
 function pathIndex(names) {
@@ -41,34 +42,10 @@ function checkSpelling({files,dirs}) {
   }
 }
 
-// Only the Lean header contains imports. Skip nested comments and stop at
-// the first declaration, before any example strings or syntax quotations.
-function* leanImports(code) {
-  let depth=0;
-  for(const line of code.split('\n')) {
-    let source='',start=0;
-    for(const m of line.matchAll(/--|\/-|-\//g)) {
-      if(!depth)source+=line.slice(start,m.index)+' ';
-      start=m.index+2;
-      if(m[0]==='--' && !depth) {start=line.length;break;}
-      if(m[0]==='/-')depth++;
-      if(m[0]==='-/' && depth)depth--;
-    }
-    const cmd=(source+(depth?'':line.slice(start))).trim();
-    if(!cmd || cmd==='module' || cmd==='prelude')continue;
-    const match=cmd.match(/^(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(\S+)/);
-    if(!match)break;
-    const mod=match[1];
-    if(/^(?:Lean|Init|Std|Lake)(?:\.|$)/.test(mod))continue;
-    const root=/^Workshop(?:\.|$)/i.test(mod)?'examples/Workshop/':'';
-    yield root+mod.replaceAll('.','/')+'.lean';
-  }
-}
-
 function checkContents({files,dirs},read) {
   let imports=0,links=0;
   function lean(path,code) {
-    for(const target of leanImports(code)) {
+    for(const target of leanImports(path,code)) {
       assert.ok(files.has(target),'Missing or mis-cased import in '+path+': '+target);
       imports++;
     }
@@ -131,6 +108,10 @@ for(const pair of [['A/x','a/y'],['doc','doc/x'],['é.md','e\u0301.md']])
 const fixture=(text,file='Doc.md')=>checkContents(pathIndex([file,'PhilLib/X.lean']),
   p=>p===file?text:'/- Outer /- inner -/\nimport Missing\n-/\nimport Std\n');
 assert.throws(()=>fixture('~~~lean\nimport phillib.X\n~~~'),/mis-cased import/);
+assert.throws(()=>fixture('import Mathlib.Data.Set.Basic','PhilLib/Leak.lean'),/missing/i);
+assert.throws(()=>fixture('import Mathlib','examples/Downstream/Leak.lean'),/missing/i);
+assert.throws(()=>fixture('import MathLib','examples/Mathlib/Typo.lean'),/mis-cased/);
+assert.deepEqual(fixture('import Mathlib.Data.Set.Basic','examples/Mathlib/OK.lean'),{imports:0,links:0});
 assert.throws(()=>fixture('[x](PhilLib/x.lean)'),/mis-cased path/);
 assert.throws(()=>fixture('<a href="../Doc.md">x</a>','Doc.html'),/escapes package/);
 assert.throws(()=>fixture("import './doc.mjs';",'Doc.mjs'),/mis-cased path/);

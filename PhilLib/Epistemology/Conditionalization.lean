@@ -154,6 +154,57 @@ theorem order_independent {c' d' : Book W}
   rw [comm] at t
   exact unique (successive u v) t
 
+/-- Two coherent updates of the same book agree on every event exactly
+when each makes the other's evidence certain. No knowledge operator enters
+this test. The two evidence events need not be identical. -/
+theorem Update.agree_iff (u : Update b e c) (v : Update b f d)
+    (hc : Coherent c) (hd : Coherent d) :
+    Agree c d ↔ Certain f c ∧ Certain e d := by
+  have stay {q : Book W} {a : Event W} (h : Coherent q) (s : Certain a q) :
+      Update q a q := by
+    refine ⟨s.symm ▸ q.positive, fun t => ?_⟩
+    rw [certain_meet h s, show q.quote a = q.scale from s]
+  constructor
+  · intro agree
+    have hc' := agree f
+    have hd' := agree e
+    rw [show d.quote f = d.scale from update_certain v, Nat.mul_comm d.scale] at hc'
+    rw [show c.quote e = c.scale from update_certain u, Nat.mul_comm c.scale] at hd'
+    exact ⟨Nat.mul_right_cancel d.positive hc', Nat.mul_right_cancel c.positive hd'.symm⟩
+  · rintro ⟨sf, se⟩
+    exact order_independent u (stay hc sf) v (stay hd se)
+
+/-- An update makes a second observation certain exactly when intersecting
+with that observation preserves the old price of the evidence. -/
+theorem Update.certain_iff (u : Update b e c) (f : Event W) :
+    Certain f c ↔ b.quote (meet f e) = b.quote e := by
+  constructor
+  · intro s
+    apply Nat.mul_right_cancel c.positive
+    rw [← u.2, show c.quote f = c.scale from s, Nat.mul_comm]
+  · intro h
+    apply Nat.mul_right_cancel u.1
+    rw [u.2, h, Nat.mul_comm]
+
+/-- Replacing the evidence preserves a given update iff its intersection
+with the old evidence has the full prior price of each. Positivity of the
+replacement follows, so null alternatives are covered by the test. -/
+theorem Update.change_iff (u : Update b e c) (hb : Coherent b) (f : Event W) :
+    Update b f c ↔
+      b.quote (meet f e) = b.quote e ∧ b.quote (meet f e) = b.quote f := by
+  have comm : meet f e = meet e f := by funext x; simp [meet, Bool.and_comm]
+  constructor
+  · intro v
+    exact ⟨(u.certain_iff f).mp (update_certain v),
+      comm.symm ▸ (v.certain_iff e).mp (update_certain u)⟩
+  · rintro ⟨he, hf⟩
+    have pos : 0 < b.quote f := by rw [← hf, he]; exact u.1
+    have v := condition_update b f pos
+    rw [comm] at hf
+    exact (update_iff b f pos c).mpr
+      ((u.agree_iff v (coherent_update hb u) (coherent_update hb v)).mpr
+        ⟨(u.certain_iff f).mpr he, (v.certain_iff e).mpr hf⟩)
+
 /-- Re-express the mass of an intersection using the event-restricted weights
 in the agreement module. -/
 theorem joint_mass (w : W → Nat) (a e : Event W) (xs : List W) :
@@ -175,6 +226,38 @@ theorem posterior_iff (μ : Prior W) (A : Partition W) (a : Event W) (x : W) :
     mass μ.weight (meet a (A.cell x)) μ.states * q.den = mass μ.weight (A.cell x) μ.states * q.num
   rw [joint_mass]
   exact Iff.rfl
+
+/-- With positive weight at every state, the entire posterior book
+determines the observed cell. Equality of a single reported rate is weaker. -/
+theorem cell_agree_iff (μ : Prior W) (A B : Partition W) (x : W) :
+    Agree (condition (priorBook μ x) (A.cell x) (cell_positive μ A x))
+      (condition (priorBook μ x) (B.cell x) (cell_positive μ B x)) ↔
+      A.cell x = B.cell x := by
+  have u := condition_update (priorBook μ x) (A.cell x) (cell_positive μ A x)
+  have v := condition_update (priorBook μ x) (B.cell x) (cell_positive μ B x)
+  have sub {a t : Event W} {q : Book W} (up : Update (priorBook μ x) a q)
+      (s : Certain t q) (y : W) (ha : a y = true) : t y = true := by
+    have z := complement (coherent_update (coherent_prior μ x) up) t
+    unfold Certain at s
+    have zeroPrice : q.quote (outside t) = 0 := by omega
+    have h := up.2 (outside t)
+    rw [zeroPrice, Nat.zero_mul] at h
+    cases hy : t y with
+    | true => rfl
+    | false =>
+      have pos := mass_positive μ (meet (outside t) a) (x := y)
+        (by simp [meet, outside, hy, ha])
+      exact (Nat.ne_of_gt (Nat.mul_pos pos q.positive) h.symm).elim
+  constructor
+  · intro eq
+    obtain ⟨sf, se⟩ := (u.agree_iff v (coherent_update (coherent_prior μ x) u)
+      (coherent_update (coherent_prior μ x) v)).mp eq
+    funext y
+    exact Bool.eq_iff_iff.mpr ⟨sub u sf y, sub v se y⟩
+  · intro same
+    apply unique u
+    rw [same]
+    exact v
 
 /-- Three equally weighted possibilities. -/
 def three : Space (Option Bool) :=

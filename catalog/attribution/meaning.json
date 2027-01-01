@@ -1055,7 +1055,7 @@
     "key": "PhilLib.Language.PartialDesignation.required_iff",
     "source": "kripke-1980",
     "locator": "Lecture I, pp. 48–49, possible nonexistence of Nixon.",
-    "assessment": "The possible absence of a bearer motivates the disappearing-object witness. The exact extra persistence condition arises from a particular asymmetry between the scope tests, where a narrow evaluation requires designation.",
+    "assessment": "The disappearing bearer is an adaptation of the nonexistence discussion under an extra semantic policy. The constant bearer supplies the positive instance. Requiring a target bearer at narrow scope while keeping wide predication unguarded explains the local availability condition.",
     "results": [
       {
         "name": "PhilLib.Language.PartialDesignation.required_iff",
@@ -1142,8 +1142,8 @@
   {
     "key": "PhilLib.Counterfactual.cem_iff_atMostOne",
     "source": "lewis-1973",
-    "locator": "p. 58, set-selection semantics and its dependence on the limit assumption.",
-    "assessment": "Set selection motivates testing excluded middle. Arbitrary singleton tests distinguish two selected points, while an empty selection validates both disjuncts. The equivalence with exact uniqueness uses a separate existence assumption.",
+    "locator": "Section 2.7, p. 58, set selection under the limit assumption.",
+    "assessment": "Lewis supplies the universal truth clause under specified conditions. The cardinality equivalences are local. A singleton predicate separates any two distinct selected points. The reverse implication uses classical reasoning about the consequent. Exact uniqueness also requires a selected point.",
     "results": [
       {
         "name": "PhilLib.Counterfactual.cem_iff_atMostOne",
@@ -1206,8 +1206,8 @@
   {
     "key": "PhilLib.Counterfactual.ThreeWorlds.selected",
     "source": "lewis-comparative-1973",
-    "locator": "Pages 421–423, the Verdi and Bizet tie, and Section 3, Fallacies, strengthening.",
-    "assessment": "One distance table supplies a pair of minima. Their use to defeat excluded middle and the change of selection under strengthening reconstruct two failures discussed separately in the source.",
+    "locator": "Pages 421–422, the Bizet and Verdi tie, and section 3, p. 432, strengthening.",
+    "assessment": "The three-world distance and its two minima are local. Testing opposite verdicts on them adapts the argument from the tie. Excluding actuality changes the minima and adapts the separate objection to strengthening. That change need not involve a tie.",
     "results": [
       {
         "name": "PhilLib.Counterfactual.ThreeWorlds.selected",
@@ -1226,8 +1226,8 @@
   {
     "key": "PhilLib.Counterfactual.closest_nonempty",
     "source": "lewis-comparative-1973",
-    "locator": "Pages 420–424, Analyses 1 and 2, ties and the limit assumption.",
-    "assessment": "Natural ranks guarantee attainment for nonempty inputs. Arbitrary antecedents isolate a tied pair and a singleton consequent distinguishes its members. The resulting equivalence needs both language richness and attainment.",
+    "locator": "Pages 420–422, Analyses 1 and 2, and pp. 424–425 on the limit assumption.",
+    "assessment": "Natural ranks guarantee attainment on nonempty inputs by well-ordering. The no-ties proof does not invoke that existence result. One direction selects a whole tied rank level, the other bounds the number of minima by one. The latter bound alone allows zero minima.",
     "results": [
       {
         "name": "PhilLib.Counterfactual.closest_nonempty",

@@ -40,41 +40,81 @@ theorem stable_ratios (b : Book W) (e : Event W) (pos : 0 < b.quote e) :
     have m : meet full e = e := by funext x; simp [meet, full]
     simpa only [m, Nat.mul_comm (c.quote e)] using h a full
 
+/-- The forward calculation needs a posterior split along this partition
+only. At a null prior cell the cleared identity can lose information. -/
+theorem Rigid.mixture (h : Rigid b e c)
+    (split : ∀ a, c.quote a = c.quote (meet a e) + c.quote (meet a (outside e))) :
+    Mixture b e c := by
+  intro a
+  rw [split a, Nat.add_mul, Nat.add_mul, h.1 a, Nat.mul_right_comm (c.quote _), h.2 a]
+
+-- On coherent priors both cross terms vanish by the empty-event law.
+-- For arbitrary quotes they can instead be eliminated by testing whole cells.
+private theorem recoverCells (h : Mixture b e c)
+    (leftZero : b.quote (fun _ => false) * c.quote (outside e) * b.quote e = 0)
+    (rightZero : b.quote (fun _ => false) * c.quote e * b.quote (outside e) = 0) :
+    (0 < b.quote (outside e) → StableCell b e c) ∧
+    (0 < b.quote e → StableCell b (outside e) c) := by
+  have same (a f : Event W) : meet (meet a f) f = meet a f := by
+    funext x
+    cases t : f x <;> simp [meet, t]
+  have left (a : Event W) : meet (meet a e) (outside e) = fun _ => false := by
+    funext x
+    cases t : e x <;> simp [meet, outside, t]
+  have right (a : Event W) : meet (meet a (outside e)) e = fun _ => false := by
+    funext x
+    cases t : e x <;> simp [meet, outside, t]
+  constructor
+  · intro live a
+    apply Nat.mul_right_cancel live
+    simpa only [same, left, leftZero, Nat.add_zero] using h (meet a e)
+  · intro live a
+    apply Nat.mul_right_cancel live
+    rw [Nat.mul_right_comm]
+    simpa only [same, right, rightZero, Nat.zero_add] using h (meet a (outside e))
+
+/-- Testing a whole cell kills its cross term even for unnormalized quotes.
+Recovering each cleared cell equation needs cancellation of the opposite
+old weight only. This gives no conditional probability on a null cell. -/
+theorem Mixture.stableCells (h : Mixture b e c) :
+    (0 < b.quote (outside e) → StableCell b e c) ∧
+    (0 < b.quote e → StableCell b (outside e) c) := by
+  have same (f : Event W) : meet f f = f := by funext x; simp [meet]
+  have left : meet e (outside e) = fun _ => false := by
+    funext x
+    cases t : e x <;> simp [meet, outside, t]
+  have right : meet (outside e) e = fun _ => false := by
+    funext x
+    cases t : e x <;> simp [meet, outside, t]
+  apply recoverCells h
+  · have vanish := h e
+    rw [same, left, Nat.mul_comm (c.quote e)] at vanish
+    exact Nat.add_left_cancel (vanish.symm.trans (Nat.add_zero _).symm)
+  · have vanish := h (outside e)
+    rw [same, right, Nat.mul_right_comm, Nat.mul_comm (c.quote (outside e))] at vanish
+    exact Nat.add_right_cancel (vanish.symm.trans (Nat.zero_add _).symm)
 /-- On coherent posteriors the two cell constraints are necessary and sufficient
-for the entire mixture equation, including zero posterior weights. -/
+for the mixture equation, including zero posterior weights. Coherence
+supplies the posterior split and the prior empty-event law. -/
 theorem mixture_iff (b : Book W) (e : Event W) (hb : Coherent b)
     (yes : 0 < b.quote e) (no : 0 < b.quote (outside e)) :
     Equivalent (restrict Coherent (Rigid b e)) (restrict Coherent (Mixture b e)) := by
   rintro ⟨c, hc⟩
   change Rigid b e c ↔ Mixture b e c
   constructor
-  · rintro ⟨f, g⟩ a
-    have split : c.quote a = c.quote (meet a e) + c.quote (meet a (outside e)) := by
-      have eq : union (meet a e) (meet a (outside e)) = a := by
-        funext x
-        cases h : e x <;> simp [union, meet, outside, h]
-      rw [← hc.add, eq]
-      intro x u v
-      simp [meet, outside, (Bool.and_eq_true_iff.mp u).2] at v
-    rw [split, Nat.add_mul, Nat.add_mul, f a, Nat.mul_right_comm (c.quote _), g a]
   · intro h
-    have same (a f : Event W) : meet (meet a f) f = meet a f := by
+    apply h.mixture
+    intro a
+    have eq : union (meet a e) (meet a (outside e)) = a := by
       funext x
-      cases t : f x <;> simp [meet, t]
-    have left (a : Event W) : meet (meet a e) (outside e) = fun _ => false := by
-      funext x
-      cases t : e x <;> simp [meet, outside, t]
-    have right (a : Event W) : meet (meet a (outside e)) e = fun _ => false := by
-      funext x
-      cases t : e x <;> simp [meet, outside, t]
-    constructor
-    · intro a
-      apply Nat.mul_right_cancel no
-      simpa only [same, left, zero hb, Nat.zero_mul, Nat.add_zero] using h (meet a e)
-    · intro a
-      apply Nat.mul_right_cancel yes
-      rw [Nat.mul_right_comm]
-      simpa only [same, right, zero hb, Nat.zero_mul, Nat.zero_add] using h (meet a (outside e))
+      cases t : e x <;> simp [union, meet, outside, t]
+    rw [← hc.add, eq]
+    intro x u v
+    simp [meet, outside, (Bool.and_eq_true_iff.mp u).2] at v
+  · intro h
+    have cells := recoverCells h (by rw [zero hb, Nat.zero_mul, Nat.zero_mul])
+      (by rw [zero hb, Nat.zero_mul, Nat.zero_mul])
+    exact ⟨cells.1 no, cells.2 yes⟩
 
 /-- Ordinary conditionalization is precisely rigidity plus certainty of one answer. -/
 theorem sharp_iff (b : Book W) (e : Event W) (pos : 0 < b.quote e) :
@@ -103,16 +143,17 @@ theorem sharp_strict :
     Strict (restrict Coherent (Update flat news)) (restrict Coherent (Rigid flat news)) := by
   have pos : 0 < flat.quote news := by change 0 < 2; decide
   let q := weighted three (fun x => if news x then 2 else 1) (by change 0 < 5; decide)
-  refine ⟨fun c u => ((sharp_iff flat news pos c).mp u).1,
-    ⟨⟨q, coherent_weighted _ _ _⟩, ?_, ?_⟩,
-    ⟨condition flat news pos, coherent_update (coherent_weighted _ _ _) (condition_update ..)⟩,
-      condition_update ..⟩
+  let yes := condition_update flat news pos
+  let live : {q // Coherent q} :=
+    ⟨_, coherent_update (coherent_weighted _ _ _) yes⟩
+  refine (Equivalent.strict_conj_iff (Q := restrict Coherent (Certain news))
+    (sharp_iff flat news pos)).mpr ⟨⟨⟨q, coherent_weighted _ _ _⟩, ?_, ?_⟩,
+      live, (sharp_iff flat news pos live).mp yes⟩
   · change Rigid flat news q
     constructor <;> intro a <;>
       cases h : a none <;> cases k : a (some false) <;> cases j : a (some true) <;>
       simp [q, weighted, three, flat, Agreement.mass, full, meet, news, outside, h, k, j]
-  · intro u
-    have h : q.quote news = q.scale := update_certain u
+  · intro h
     change 4 = 5 at h
     contradiction
 

@@ -32,8 +32,10 @@ theorem scheme_iff (i : C) (b : L → Prop) :
 /-- A population can be equally deprived of a required liberty. -/
 theorem equal_strict (i : C) (l : L) :
     Strict (Scheme (C := C) (fun k => k = l)) Equal :=
-  ⟨fun _ h => h.1, ⟨fun _ _ => False, fun _ _ => rfl, fun h => h.2 i l rfl⟩,
-   fun _ _ => True, fun _ _ => rfl, fun _ _ _ => trivial⟩
+  (Equivalent.strict_conj_iff (Q := fun s => ∀ j k, k = l → s j k)
+    (fun _ => Iff.rfl)).mpr
+    ⟨⟨fun _ _ => False, fun _ _ => rfl, fun h => h i l rfl⟩,
+      fun _ _ => True, fun _ _ => rfl, fun _ _ _ => trivial⟩
 
 /-- Each citizen can endorse this conception on some ground. -/
 def Overlap (support : C → R → Prop) := ∀ i, ∃ r, support i r
@@ -42,11 +44,8 @@ def Overlap (support : C → R → Prop) := ∀ i, ∃ r, support i r
 def Common (support : C → R → Prop) := ∃ r, ∀ i, support i r
 
 /-- A common ground suffices. Citizens can instead rely on their own distinct grounds. -/
-theorem common_strict : Strict (Common (C := Bool) (R := Bool)) Overlap := by
-  refine ⟨fun _ ⟨r, h⟩ i => ⟨r, h i⟩, ⟨Eq, fun i => ⟨i, rfl⟩, ?_⟩,
-    fun _ _ => True, false, fun _ => trivial⟩
-  rintro ⟨r,h⟩
-  exact Bool.false_ne_true ((h false).trans (h true).symm)
+theorem common_strict : Strict (Common (C := Bool) (R := Bool)) Overlap :=
+  uniform_strict_of_split id (i := false) (j := true) Bool.false_ne_true
 
 /-- A profile of citizen-specific grounds represents overlapping support. -/
 theorem acceptance_iff :

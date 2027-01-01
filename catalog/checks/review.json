@@ -423,9 +423,9 @@
     "key": "PhilLib.Language.PartialDesignation.required_iff",
     "basis": "primary",
     "source": "kripke-1980",
-    "locator": "Lecture I, pp. 48–49, possible nonexistence of Nixon.",
-    "scope": "The witness leaves one world undefined and shows that preserving identity need not preserve designation.",
-    "action": "retain",
+    "locator": "Lecture I, pp. 48–49 on Nixon and p. 62 n. 25 on the teacher of Alexander.",
+    "scope": "Possible nonexistence and modal scope motivate separate questions. The option-valued interpretation stipulates a missing designation. On that policy an edge can preserve all jointly defined identities yet lack a target bearer. A fixed value with a separate existence predicate is a rival treatment.",
+    "action": "qualify",
     "members": [
       "PhilLib.Language.PartialDesignation.required_iff",
       "PhilLib.Language.PartialDesignation.disappearance"

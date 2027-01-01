@@ -2,9 +2,9 @@
 
 [Home](../README.md) · [Finder](Finder.html) · [Theories](Theories.md) · [Concepts](Concepts.md) · [API](API.md) · [Imports](Imports.md) · [Theorems](Theorems.md) · [Comparisons](Comparisons.md) · [Audit](Audit.md) · [Bibliography](Bibliography.md)
 
-0.3.0 · 216 topic modules · 2072 theorems · 1103 comparisons
+0.4.0 · 216 topic modules · 2091 theorems · 1103 comparisons
 
-Import `PhilLib` for the complete collection, `PhilLib.Foundations` for shared tools, or any subject below. This reference covers 1780 named definitions, abbreviations, structures and inductive types. Follow the source link for fields and constructors. The [theorem index](Theorems.md) completes the set of 3852 author-declared signatures.
+Import `PhilLib` for the complete collection, `PhilLib.Foundations` for shared tools, or any subject below. This reference covers 1782 named definitions, abbreviations, structures and inductive types. Follow the source link for fields and constructors. The [theorem index](Theorems.md) completes the set of 3873 author-declared signatures.
 
 ## Import paths
 
@@ -2627,9 +2627,9 @@ PhilLib.Coherence.weakened : PhilLib.Coherence.Claim → PhilLib.Intension PhilL
 
 [Source](../PhilLib/Epistemology/Conditionalization.lean) · [Guide](EpistemologyCompletion.md) · [PhilLib.Epistemology.Conditionalization](Audit.md#phillibepistemologyconditionalization) · 9 entries
 
-Update changes a book on receiving exhaustive evidence with positive prior probability. Ratios are exact cross products.
+Update conditions on exhaustive evidence of positive prior price. Compare replacement events through cross products and distinguish agreement on one reported rate from equality of all posterior prices.
 
-[15 theorems in this module](Theorems.md#phillibepistemologyconditionalization)
+[19 theorems in this module](Theorems.md#phillibepistemologyconditionalization)
 
 ### [`PhilLib.Credence.Agree`](../PhilLib/Epistemology/Conditionalization.lean#L19)
 
@@ -2696,7 +2696,7 @@ PhilLib.Credence.condition {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib
 
 </details>
 
-### [`PhilLib.Credence.three`](../PhilLib/Epistemology/Conditionalization.lean#L180)
+### [`PhilLib.Credence.three`](../PhilLib/Epistemology/Conditionalization.lean#L263)
 
 `def` · Three equally weighted possibilities.
 
@@ -2704,7 +2704,7 @@ PhilLib.Credence.condition {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib
 PhilLib.Credence.three : PhilLib.Credence.Space (Option Bool)
 ```
 
-### [`PhilLib.Credence.flat`](../PhilLib/Epistemology/Conditionalization.lean#L186)
+### [`PhilLib.Credence.flat`](../PhilLib/Epistemology/Conditionalization.lean#L269)
 
 `def` · Initially each possibility has probability one third.
 
@@ -2712,7 +2712,7 @@ PhilLib.Credence.three : PhilLib.Credence.Space (Option Bool)
 PhilLib.Credence.flat : PhilLib.Credence.Book (Option Bool)
 ```
 
-### [`PhilLib.Credence.news`](../PhilLib/Epistemology/Conditionalization.lean#L191)
+### [`PhilLib.Credence.news`](../PhilLib/Epistemology/Conditionalization.lean#L274)
 
 `def` · The evidence rules out just the third possibility.
 
@@ -2720,7 +2720,7 @@ PhilLib.Credence.flat : PhilLib.Credence.Book (Option Bool)
 PhilLib.Credence.news : PhilLib.Credence.Event (Option Bool)
 ```
 
-### [`PhilLib.Credence.concentrated`](../PhilLib/Epistemology/Conditionalization.lean#L194)
+### [`PhilLib.Credence.concentrated`](../PhilLib/Epistemology/Conditionalization.lean#L277)
 
 `def` · All the mass goes to the first possibility.
 
@@ -3715,9 +3715,9 @@ PhilLib.InferenceReliability.batch (clean other : Bool) (j : Prop) : PhilLib.Inf
 
 [Source](../PhilLib/Epistemology/Jeffrey.lean) · [Guide](KnowledgeDepth.md) · [PhilLib.Epistemology.Jeffrey](Audit.md#phillibepistemologyjeffrey) · 3 entries
 
-Compare learning one certain answer with revising the weights of two answers while retaining both conditional distributions.
+Compare certainty with two-answer revision, retaining conditional distributions on surviving cells and distinguishing algebraic price equalities from conditional probabilities.
 
-[4 theorems in this module](Theorems.md#phillibepistemologyjeffrey)
+[6 theorems in this module](Theorems.md#phillibepistemologyjeffrey)
 
 ### [`PhilLib.Credence.StableCell`](../PhilLib/Epistemology/Jeffrey.lean#L17)
 
@@ -9013,11 +9013,11 @@ PhilLib.Language.MaterialInference.paired :
 
 ## PhilLib.Language.PartialDesignation
 
-[Source](../PhilLib/Language/PartialDesignation.lean) · [Guide](MeaningReview.md) · [PhilLib.Language.PartialDesignation](Audit.md#philliblanguagepartialdesignation) · 5 entries
+[Source](../PhilLib/Language/PartialDesignation.lean) · [Guide](MeaningReview.md) · [PhilLib.Language.PartialDesignation](Audit.md#philliblanguagepartialdesignation) · 7 entries
 
-Separate identity, availability and accessibility in the modal scope test for partial designation.
+Separate identity, availability and accessibility in scope tests. Translate guarded and required reports through fixed interpretations into a common domain of report values.
 
-[5 theorems in this module](Theorems.md#philliblanguagepartialdesignation)
+[8 theorems in this module](Theorems.md#philliblanguagepartialdesignation)
 
 ### [`PhilLib.Language.PartialDesignation.Stable`](../PhilLib/Language/PartialDesignation.lean#L18)
 
@@ -9105,6 +9105,43 @@ PhilLib.Language.PartialDesignation.Required {W D : Type} (r : PhilLib.Relation 
 ```lean
 PhilLib.Language.PartialDesignation.Required {W D : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W)
   (g : W → D → Prop) : Prop
+```
+
+</details>
+
+### [`PhilLib.Language.PartialDesignation.TotalAt`](../PhilLib/Language/PartialDesignation.lean#L130)
+
+`def` · Every accessible circumstance supplies a bearer. This local condition
+does not presuppose designation at the point of evaluation.
+
+```lean
+PhilLib.Language.PartialDesignation.TotalAt {W D : Type} (r : PhilLib.Relation W)
+  (b : W → Option D) (w : W) : Prop
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Language.PartialDesignation.TotalAt {W D : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W) :
+  Prop
+```
+
+</details>
+
+### [`PhilLib.Language.PartialDesignation.Realizes`](../PhilLib/Language/PartialDesignation.lean#L134)
+
+`def` · An accessible circumstance with a bearer yields this report value.
+
+```lean
+PhilLib.Language.PartialDesignation.Realizes {W D I : Type} (r : PhilLib.Relation W)
+  (b : W → Option D) (w : W) (read : W → D → I) (i : I) : Prop
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Language.PartialDesignation.Realizes {W D I : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W)
+  (read : W → D → I) (i : I) : Prop
 ```
 
 </details>
@@ -10652,7 +10689,7 @@ PhilLib.Diamond.{u} {W : Type u} (R : PhilLib.Relation W) (p : PhilLib.Intension
 
 Positions are predicates on a common type of models. The witness requirements distinguish strict implication, incompatibility, independence and three-way conflict. Minimal unsatisfiability provides a related notion for finite clause sets.
 
-[28 theorems in this module](Theorems.md#philliblogiccomparison)
+[31 theorems in this module](Theorems.md#philliblogiccomparison)
 
 ### [`PhilLib.Comparison.Implies`](../PhilLib/Logic/Comparison.lean#L17)
 
@@ -10938,7 +10975,7 @@ PhilLib.Counterfactual.Center {W : Type} (r : W → W → Nat) : Prop
 
 [Source](../PhilLib/Logic/Counterfactual.lean) · [Guide](Models.md) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · 7 entries
 
-Selection sets can be empty, singletons or tied. Conditional excluded middle tests all consequents. Natural-number ranks ensure attainment for satisfiable antecedents.
+At one world and antecedent, CEM tests all consequent predicates. CEMFor tests an indexed family. Selection may be empty. Natural-number ranks ensure attainment for satisfiable antecedents.
 
 [12 theorems in this module](Theorems.md#philliblogiccounterfactual)
 
@@ -13068,9 +13105,9 @@ PhilLib.RestrictedFitch.sees (w v : PhilLib.RestrictedFitch.State) : Prop
 
 [Source](../PhilLib/Logic/SelectionMaps.lean) · [Guide](CoreRelations.md) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps) · 1 entries
 
-Selection size, global modal consequence and the image of a bounded map.
+Selection size at a fixed input, expressibility on equal-rank pairs, global modal consequence and the image of a bounded map.
 
-[9 theorems in this module](Theorems.md#philliblogicselectionmaps)
+[12 theorems in this module](Theorems.md#philliblogicselectionmaps)
 
 ### [`PhilLib.Counterfactual.Single`](../PhilLib/Logic/SelectionMaps.lean#L18)
 
@@ -15583,9 +15620,9 @@ PhilLib.Laws.Agreement {P D I X : Type} (f : X → PhilLib.Laws.Study P D I) : P
 
 [Source](../PhilLib/Metaphysics/Mereology.lean) · [Guide](Models.md) · [PhilLib.Metaphysics.Mereology](Audit.md#phillibmetaphysicsmereology) · 5 entries
 
-Parthood is reflexive, transitive and antisymmetric. Overlap means sharing a part. Strong supplementation supports recovery from overlap profiles and uniqueness of any existing fusion.
+Parthood is a partial order. A separate calculation for arbitrary relations identifies exactly when overlap profiles recover the relation. Distinct mutual parts can then be excluded by antisymmetry, which supports uniqueness of any existing fusion. For a given collection, distinguish containment, coverage and existence of a fusion.
 
-[5 theorems in this module](Theorems.md#phillibmetaphysicsmereology)
+[9 theorems in this module](Theorems.md#phillibmetaphysicsmereology)
 
 ### [`PhilLib.Mereology.Parthood`](../PhilLib/Metaphysics/Mereology.lean#L15)
 
@@ -15619,7 +15656,7 @@ PhilLib.Mereology.StrongSupplementation {A : Type} (P : PhilLib.Relation A) : Pr
 PhilLib.Mereology.WeakSupplementation {A : Type} (P : PhilLib.Relation A) : Prop
 ```
 
-### [`PhilLib.Mereology.Fusion`](../PhilLib/Metaphysics/Mereology.lean#L67)
+### [`PhilLib.Mereology.Fusion`](../PhilLib/Metaphysics/Mereology.lean#L85)
 
 `def` · The overlap characterization of fusion leaves existence open.
 
@@ -18551,7 +18588,7 @@ PhilLib.Civic.Equal {C L : Type} (s : C → L → Prop) : Prop
 PhilLib.Civic.Scheme {C L : Type} (basic : L → Prop) (s : C → L → Prop) : Prop
 ```
 
-### [`PhilLib.Civic.Overlap`](../PhilLib/Politics/Liberties.lean#L39)
+### [`PhilLib.Civic.Overlap`](../PhilLib/Politics/Liberties.lean#L41)
 
 `def` · Each citizen can endorse this conception on some ground.
 
@@ -18559,7 +18596,7 @@ PhilLib.Civic.Scheme {C L : Type} (basic : L → Prop) (s : C → L → Prop) : 
 PhilLib.Civic.Overlap {C R : Type} (support : C → R → Prop) : Prop
 ```
 
-### [`PhilLib.Civic.Common`](../PhilLib/Politics/Liberties.lean#L42)
+### [`PhilLib.Civic.Common`](../PhilLib/Politics/Liberties.lean#L44)
 
 `def` · The same ground supports endorsement by all citizens.
 
@@ -18567,7 +18604,7 @@ PhilLib.Civic.Overlap {C R : Type} (support : C → R → Prop) : Prop
 PhilLib.Civic.Common {C R : Type} (support : C → R → Prop) : Prop
 ```
 
-### [`PhilLib.Civic.Polity`](../PhilLib/Politics/Liberties.lean#L69)
+### [`PhilLib.Civic.Polity`](../PhilLib/Politics/Liberties.lean#L68)
 
 `abbrev` · A two-person constitution coupled with a social ranking from Sen's example.
 
@@ -18575,7 +18612,7 @@ PhilLib.Civic.Common {C R : Type} (support : C → R → Prop) : Prop
 PhilLib.Civic.Polity : Type
 ```
 
-### [`PhilLib.Civic.Basic`](../PhilLib/Politics/Liberties.lean#L72)
+### [`PhilLib.Civic.Basic`](../PhilLib/Politics/Liberties.lean#L71)
 
 `def` · A single required liberty for both citizens.
 

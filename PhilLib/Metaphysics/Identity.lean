@@ -96,7 +96,7 @@ theorem invariant_pii_equivalent_rigidity :
     intro a f hf x
     rw [← h f hf x]
 
-/-- The family of all overlap tests separates wholes under strong supplementation.
+/-- In a strongly supplemented partial order, all overlap tests together separate wholes.
 These tests allow the probing object as a parameter. -/
 theorem pii_overlap {P : Relation D} (h : Mereology.Parthood P)
     (s : Mereology.StrongSupplementation P) :

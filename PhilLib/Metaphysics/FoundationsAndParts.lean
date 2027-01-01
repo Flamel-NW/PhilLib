@@ -37,22 +37,20 @@ end PhilLib.Grounding
 namespace PhilLib.Mereology
 open Comparison
 
-/-- Overlap profiles recover parthood just under strong supplementation. -/
+/-- On partial orders, overlap profiles recover parthood exactly under strong supplementation. -/
 theorem recover_iff {A : Type} :
     Equivalent (restrict (Parthood (A := A)) StrongSupplementation)
       (fun r => ∀ x y, r.val x y ↔ ∀ z, Overlap r.val z x → Overlap r.val z y) :=
   fun r => strong_iff r.val r.property
 
-/-- In an equality order, every nonempty collection has at most one fusion,
+/-- In an equality order, every collection has at most one fusion,
 yet the collection of both atoms lacks one. -/
 theorem fusion_strict :
     Strict (fun f : Bool → Prop => ∃ x, Fusion Eq f x)
       (fun f => ∀ x y, Fusion Eq f x → Fusion Eq f y → x = y) := by
   have overlap : ∀ x y : Bool, Overlap Eq x y ↔ x = y :=
     fun x y => ⟨fun ⟨_, a, b⟩ => a.symm.trans b, fun h => ⟨x, rfl, h⟩⟩
-  have order : Parthood (@Eq Bool) := ⟨fun _ => rfl, fun _ _ _ => Eq.trans, fun _ _ e _ => e⟩
-  have supp : StrongSupplementation (@Eq Bool) :=
-    fun x _ ne => ⟨x, rfl, fun h => ne ((overlap _ _).mp h)⟩
+  obtain ⟨order, supp, _⟩ := discrete Bool
   have uniq : ∀ f x y, Fusion (@Eq Bool) f x → Fusion Eq f y → x = y :=
     fun _ _ _ => fusion_unique _ order supp
   refine ⟨fun f _ => uniq f, ⟨fun _ => True, uniq _, ?_⟩, ⟨fun x => x = true, true, ?_⟩⟩

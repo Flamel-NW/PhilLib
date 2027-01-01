@@ -653,10 +653,10 @@
   {
     "key": "PhilLib.Mereology.weak_of_strong",
     "basis": "primary",
-    "source": "smid-2021",
-    "locator": "P. S4358, MD1–MD3 and MA1–MA4.",
-    "scope": "Smid’s formal setup combines overlap by common part, a partial order and strong supplementation. Lean derives weak supplementation and characterizes the strong axiom by inclusion of all overlap profiles. No fusion postulate is used.",
-    "action": "retain",
+    "source": "blumson-2021",
+    "locator": "AFP outline dated 26 October 2026, §§2–3, pp. 2–4, PM and M, and §5, p. 8, EM, weak-supplementation and part-overlap-eq.",
+    "scope": "Blumson defines proper parts by parthood and nonidentity. Under the partial order laws, strong supplementation implies the weak version and gives a test of parthood by overlap inclusion. Lean also derives strong supplementation from the test. These conclusions hold vacuously on an empty carrier.",
+    "action": "qualify",
     "members": [
       "PhilLib.Mereology.weak_of_strong",
       "PhilLib.Mereology.strong_iff"
@@ -666,9 +666,9 @@
     "key": "PhilLib.Mereology.extensionality",
     "basis": "primary",
     "source": "smid-2021",
-    "locator": "Pp. S4358–S4359, MD4, MA4 and the discussion of extensionality.",
-    "scope": "MD4 gives the overlap test for fusion. With a partial order and strong supplementation, a fusion is unique if it exists. Lean withholds the existence axiom and supplies a chain violating even weak supplementation.",
-    "action": "retain",
+    "locator": "Synthese 198, supplement 18, §2, pp. S4358–S4359, MD1–MD4, MA1–MA5, MT1 and notes 5–6.",
+    "scope": "MD4 tests fusion by overlaps. MT1 concerns proper parts of composites. In Lean, equal overlap profiles give identity by mutual parthood and antisymmetry, so any two fusions of the same collection coincide. The existence postulate MA5 for nonempty collections is separate.",
+    "action": "qualify",
     "members": [
       "PhilLib.Mereology.extensionality",
       "PhilLib.Mereology.fusion_unique",

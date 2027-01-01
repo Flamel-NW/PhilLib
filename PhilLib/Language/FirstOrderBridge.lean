@@ -100,13 +100,10 @@ theorem quantifier_strict :
       (fun R => FO.holds Bool (expandRelations (fun _ : Empty => fun _ => False) R)
         (dependent ())) := by
   let I : Empty → Bool → Prop := fun _ _ => False
-  constructor
-  · intro R h
-    obtain ⟨y, hy⟩ := (orders I R ()).1.mp h
-    exact (orders I R ()).2.mpr fun x => ⟨y, hy x⟩
-  · refine ⟨fun _ => Eq, (orders I _ ()).2.mpr (fun x => ⟨x, rfl⟩), fun h => ?_⟩
-    obtain ⟨y, hy⟩ := (orders I _ ()).1.mp h
-    exact Bool.false_ne_true ((hy false).trans (hy true).symm)
-  · exact ⟨fun _ _ _ => True, (orders I _ ()).1.mpr ⟨true, fun _ => trivial⟩⟩
+  have split := uniform_strict_of_split id (i := false) (j := true) Bool.false_ne_true
+  -- Each binary relation can interpret the lone symbol, so both witnesses lift.
+  have lift := split.pullback (f := fun R : Unit → Bool → Bool → Prop => R ())
+    (fun r => ⟨fun _ => r, rfl⟩)
+  exact (Strict.congr (fun R => (orders I R ()).1) (fun R => (orders I R ()).2)).mpr lift
 
 end PhilLib.Language.Monadic

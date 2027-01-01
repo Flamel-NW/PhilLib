@@ -36,13 +36,13 @@
   },
   {
     "key": "PhilLib.Counterfactual.closest_nonempty",
-    "work": "Counterfactuals and Comparative Possibility, online transcription",
-    "rival": "Restrict statements to propositions that cannot distinguish a tied pair and the conditional disjunction can still hold. Without minima even an untied order need not decide it."
+    "work": "Counterfactuals and Comparative Possibility, Journal of Philosophical Logic 2 (1973), pp. 420–425",
+    "rival": "An untied order without a minimum can decide every consequent vacuously under the minima clause while failing to decide an alternating consequent under the sphere clause. Restricting tests can also conceal a tie even when minima exist."
   },
   {
     "key": "PhilLib.Counterfactual.ThreeWorlds.selected",
-    "work": "Counterfactuals and Comparative Possibility, online transcription",
-    "rival": "Breaking the tie restores decision for every antecedent on that finite order but can still leave a new closest world after strengthening."
+    "work": "Counterfactuals and Comparative Possibility, Journal of Philosophical Logic 2 (1973), pp. 421–423 and 432",
+    "rival": "Under Analysis 1½, each resolution of a tie chooses one world. The disjunction can hold on every resolution even though neither disjunct holds on every resolution. Lean evaluates each conditional over the entire tie before forming the disjunction."
   },
   {
     "key": "PhilLib.Determines.refl",

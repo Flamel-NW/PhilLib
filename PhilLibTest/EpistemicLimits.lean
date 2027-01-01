@@ -38,6 +38,57 @@ end Revision
 section Books
 open Credence
 
+-- Refining news to the first state discards only a null state.
+-- Refining to the second instead destroys feasibility.
+-- probe: ep_change_null
+example : let c := condition concentrated news (by change 0 < 1; decide)
+    news ≠ atom none ∧ Update concentrated (atom none) c ∧
+      ¬ ∃ d, Update concentrated (atom (some false)) d := by
+  intro c
+  have u : Update concentrated news c := condition_update ..
+  refine ⟨fun h => ?_, (u.change_iff (coherent_weighted _ _ _) _).mpr ⟨rfl, rfl⟩,
+    fun ⟨_, v⟩ => Nat.lt_irrefl 0 v.1⟩
+  exact Bool.false_ne_true (congrFun h (some false)).symm
+
+-- Equally priced evidence can preserve different possibilities.
+-- probe: ep_change_equal
+example : let f := outside (atom (some false))
+    let c := condition flat news (by change 0 < 2; decide)
+    flat.quote f = flat.quote news ∧ ¬ Update flat f c := by
+  intro f c
+  have u : Update flat news c := condition_update ..
+  refine ⟨rfl, fun v => ?_⟩
+  have bad := ((u.change_iff (coherent_weighted _ _ _) f).mp v).1
+  change 1 = 2 at bad
+  contradiction
+
+-- The full event and every nonempty singleton all cost one. Certainty
+-- of each other's evidence alone cannot force agreement on this book.
+-- probe: ep_change_nonadditive
+example : let b : Book Bool := ⟨1, by decide, fun a => (a false || a true).toNat⟩
+    let c := condition b id (by change 0 < 1; decide)
+    let d := condition b full (by change 0 < 1; decide)
+    Update b id c ∧ Update b full d ∧ Certain full c ∧ Certain id d ∧
+      ¬ Agree c d ∧ ¬ Coherent d := by
+  intro b c d
+  refine ⟨condition_update .., condition_update .., rfl, rfl, fun eq => ?_, fun hd => ?_⟩
+  · have bad := eq (outside id)
+    change 0 = 1 at bad
+    contradiction
+  · exact (show ¬ 1 + 1 = 1 by decide) (complement hd id)
+
+-- At full support, different observations of the same cell yield
+-- identical books up to scale even if the signals use different labels.
+-- probe: ep_cell_relabel
+example (μ : Agreement.Prior Bool) (x : Bool) :
+    Agree (condition (priorBook μ x) ((Agreement.observe id).cell x)
+      (Agreement.cell_positive μ (Agreement.observe id) x))
+      (condition (priorBook μ x) ((Agreement.observe (!·)).cell x)
+        (Agreement.cell_positive μ (Agreement.observe (!·)) x)) := by
+  apply (cell_agree_iff μ _ _ x).mpr
+  funext y
+  cases x <;> cases y <;> rfl
+
 -- A coherent posterior follows from an update of this coherent prior.
 -- probe: ep_dogmatic_unrestricted
 example : Conflict (Update concentrated news) (fun q => 0 < q.quote (atom (some false))) := by
@@ -100,9 +151,42 @@ example : Strict (Update flat news) (Rigid flat news) := by
 -- probe: ep_mixture_split
 example (b c : Book W) (e : Event W)
     (split : ∀ a, c.quote a = c.quote (meet a e) + c.quote (meet a (outside e)))
-    (rigid : Rigid b e c) : Mixture b e c := by
-  intro a
-  rw [split a, Nat.add_mul, Nat.add_mul, rigid.1 a, Nat.mul_right_comm (c.quote _), rigid.2 a]
+    (rigid : Rigid b e c) : Mixture b e c :=
+  rigid.mixture split
+
+-- Each cancellation recovers the opposite equation even for arbitrary books.
+-- probe: ep_mixture_each
+example (b c : Book W) (e : Event W) (m : Mixture b e c) :
+    (0 < b.quote e → StableCell b (outside e) c) ∧
+    (0 < b.quote (outside e) → StableCell b e c) :=
+  ⟨m.stableCells.2, m.stableCells.1⟩
+
+-- Two coherent books are unnecessary for either algebraic direction.
+-- The old empty event costs one and all posterior tickets cost zero.
+-- probe: ep_mixture_unscaled
+example : let b : Book Bool := ⟨1, by decide, fun _ => 1⟩
+    let c : Book Bool := ⟨1, by decide, fun _ => 0⟩
+    b.quote (fun _ => false) ≠ 0 ∧ ¬ Coherent c ∧ Mixture b id c ∧ Rigid b id c := by
+  intro b c
+  have m : Mixture b id c := fun _ => rfl
+  exact ⟨Nat.one_ne_zero, fun hc => Nat.zero_ne_one hc.norm, m,
+    m.stableCells.1 Nat.zero_lt_one, m.stableCells.2 Nat.zero_lt_one⟩
+
+-- Raising just the full-event price preserves the two cells but breaks the split.
+-- probe: ep_mixture_no_split
+example : let b : Book Bool := ⟨2, by decide,
+      fun a => (a false).toNat + (a true).toNat⟩
+    let c : Book Bool := ⟨3, by decide, fun a =>
+      b.quote a + (a false && a true).toNat⟩
+    Rigid b id c ∧ ¬ Mixture b id c := by
+  intro b c
+  constructor
+  · constructor <;> intro a <;> cases l : a false <;> cases r : a true <;>
+      simp [b, c, meet, outside, l, r]
+  · intro h
+    have eq := h full
+    change 3 = 2 at eq
+    contradiction
 
 -- A null cell zeroes out the equation while allowing redistribution in the live cell.
 -- probe: ep_mixture_cancel
@@ -118,6 +202,22 @@ example : Coherent concentrated ∧ Coherent flat ∧ 0 < concentrated.quote new
   · intro r
     have h := r.1 (atom (some false))
     change 1 * 1 = 0 * 2 at h
+    contradiction
+
+-- Exchanging the answers loses the other cancellation while retaining coherence.
+-- probe: ep_mixture_cancel_first
+example : concentrated.quote (outside news) = 0 ∧
+    Mixture concentrated (outside news) flat ∧
+    ¬ StableCell concentrated (outside (outside news)) flat := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro a
+    have z := monotone (b := concentrated) (coherent_weighted _ _ _)
+      (e := meet a (outside news)) (f := outside news) (fun _ h => (Bool.and_eq_true_iff.mp h).2)
+    rw [Nat.eq_zero_of_le_zero z, show concentrated.quote (outside news) = 0 from rfl]
+    simp
+  · intro r
+    have eq := r (atom (some false))
+    change 1 * 1 = 0 * 2 at eq
     contradiction
 
 -- probe: ep_weak_empty

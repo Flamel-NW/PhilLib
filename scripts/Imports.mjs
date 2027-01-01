@@ -57,7 +57,8 @@ export function renderImports(db) {
     'Use an area entry point to explore a whole subject. The tables count distinct PhilLib topic modules ' +
     'including the selected topic itself. They exclude Lean and Std. Import counts measure dependency scope only.','',
     'The [foundation contract](../catalog/foundation-contract.json) checks ' + Object.keys(contract.public).length +
-    ' named signatures across ' + foundations.size + ' modules. It supplements the release baseline. ' +
+    ' named signatures across ' + foundations.size + ' modules. It supplements the ' +
+    '[0.3.0 release baseline](Compatibility.md). ' +
     'The development contract records an engineering commitment to detect drift. Independent philosophical review remains separate.','',
     '## Entry points','',
     '| Import | Direct modules | Topics loaded |','| --- | ---: | ---: |'

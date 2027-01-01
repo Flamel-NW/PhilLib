@@ -46,6 +46,7 @@
       "PhilLib.Agreement.Example.mutual_disagreement",
       "PhilLib.Credence.mass_union",
       "PhilLib.Credence.joint_mass",
+      "PhilLib.Credence.cell_agree_iff",
       "PhilLib.Agreement.Original.four_state",
       "PhilLib.Standards.rate_roundtrip"
     ],
@@ -413,9 +414,10 @@
       "PhilLib.Language.PartialDesignation.guarded_iff",
       "PhilLib.Language.PartialDesignation.required_iff",
       "PhilLib.Language.PartialDesignation.total_iff",
+      "PhilLib.Language.PartialDesignation.required_iff_guarded",
       "PhilLib.Language.Description.single_test_iff_rigid"
     ],
-    "next": "Allow nonexistence at particular worlds."
+    "next": "Compare report languages that can express only some tests of the values realized by an interpretation."
   },
   "rigid": {
     "discipline": "Language",
@@ -430,6 +432,7 @@
       "PhilLib.Language.PartialDesignation.guarded_iff",
       "PhilLib.Language.PartialDesignation.required_iff",
       "PhilLib.Language.PartialDesignation.total_iff",
+      "PhilLib.Language.PartialDesignation.required_iff_guarded",
       "PhilLib.Language.Description.single_test_iff_rigid",
       "PhilLib.Language.Designation.graph_iff",
       "PhilLib.Language.Designation.stable_iff"
@@ -523,6 +526,7 @@
       "PhilLib.Comparison.Compatible.congr",
       "PhilLib.Comparison.conflict_iff_of_instances",
       "PhilLib.Comparison.universal_iff_subset",
+      "PhilLib.Comparison.uniform_implies_pointwise",
       "PhilLib.Comparison.MinimalConflict.pullback_iff",
       "PhilLib.Comparison.CoversRegions.of_surjective",
       "PhilLib.Semantics.Alignment.compare"
@@ -605,7 +609,8 @@
       "PhilLib.Defeasible.rational_disjunctive",
       "PhilLib.Interactions.ties_flat",
       "PhilLib.Counterfactual.cemFor_iff",
-      "PhilLib.Counterfactual.cemFor_equivalent"
+      "PhilLib.Counterfactual.cemFor_equivalent",
+      "PhilLib.Counterfactual.single_iff_cemFor"
     ],
     "next": "Test alternative treatments of impossible antecedents when empty selection would give vacuous truth."
   },
@@ -619,7 +624,8 @@
       "PhilLib.Counterfactual.single_iff",
       "PhilLib.Closeness.no_ties",
       "PhilLib.Counterfactual.cemFor_iff",
-      "PhilLib.Counterfactual.cemFor_equivalent"
+      "PhilLib.Counterfactual.cemFor_equivalent",
+      "PhilLib.Counterfactual.single_iff_cemFor"
     ],
     "next": "Compare single selection with supervaluation over equally eligible tie breakers."
   },
@@ -637,9 +643,10 @@
       "PhilLib.Closeness.no_ties",
       "PhilLib.Interactions.ties_flat",
       "PhilLib.Counterfactual.cemFor_iff",
-      "PhilLib.Counterfactual.cemFor_equivalent"
+      "PhilLib.Counterfactual.cemFor_equivalent",
+      "PhilLib.Counterfactual.single_iff_cemFor"
     ],
-    "next": "Model systems of spheres without a limit assumption."
+    "next": "Compare changes in expressive power under a sphere semantics in which no closest world need exist."
   },
   "frames": {
     "discipline": "Logic",
@@ -931,8 +938,10 @@
     "discipline": "Metaphysics",
     "title": "Classical mereology and supplementation",
     "groups": [
+      "PhilLib.Mereology.overlap_recovery_iff",
       "PhilLib.Mereology.weak_of_strong",
       "PhilLib.Mereology.extensionality",
+      "PhilLib.Mereology.Fusion.part_iff",
       "PhilLib.Mereology.Regions.order",
       "PhilLib.Mereology.recover_iff",
       "PhilLib.Mereology.BinaryParts.order",
@@ -1445,11 +1454,14 @@
       "PhilLib.Credence.successive",
       "PhilLib.Credence.joint_mass",
       "PhilLib.Credence.update_strict",
+      "PhilLib.Credence.Update.agree_iff",
+      "PhilLib.Credence.cell_agree_iff",
       "PhilLib.Credence.same_price",
       "PhilLib.Credence.total_add",
       "PhilLib.Credence.dutch_iff",
       "PhilLib.Credence.weak_iff",
       "PhilLib.Credence.mixture_iff",
+      "PhilLib.Credence.Mixture.stableCells",
       "PhilLib.Credence.sharp_strict",
       "PhilLib.SleepingBeauty.waking_coherent",
       "PhilLib.SleepingBeauty.monday_increase_iff",
@@ -1459,7 +1471,7 @@
       "PhilLib.SleepingBeauty.announcement_specializes",
       "PhilLib.SleepingBeauty.schedule_ratio"
     ],
-    "next": "Add Jeffrey updating under uncertain evidence and compare it to sharp conditioning under evidence refinements."
+    "next": "Compare replacement of sharp evidence with a change in the weights of a partition under uncertain evidence."
   },
   "testimony": {
     "discipline": "Epistemology",

@@ -19,7 +19,8 @@ export const validate=['node scripts/BuildDocs.mjs --check','node scripts/CheckC
   'node scripts/PrepareReview.mjs --check','node scripts/CheckDistribution.mjs',
   'node scripts/CheckMatrix.mjs','node scripts/ResearchInventory.mjs',
   'node scripts/CheckRavenPrior.mjs','node scripts/CheckRightsPrior.mjs',
-  'lake env node scripts/CheckExamples.mjs'];
+  'lake env node scripts/CheckExamples.mjs','node scripts/CheckMathlib.mjs',
+  'lake env node scripts/CheckDownstream.mjs'];
 export const downstream=['lake update','lake build'];
 export const workshop='PhilLib/examples/Workshop';
 
@@ -37,7 +38,7 @@ function entry(root,path) {
 // Copy precisely this sorted list. Ignore local caches, hidden files and environment files.
 export function manifest(root) {
   const files=['PhilLib.lean','PhilLibTest.lean','lakefile.toml','lake-manifest.json','lean-toolchain',
-    '.gitignore','.gitattributes','.githooks/pre-commit','.githooks/pre-push','lake.ps1','LICENSE','CITATION.cff','examples/Workshop/lean-toolchain','examples/Workshop/lakefile.toml',
+    '.gitignore','.gitattributes','.githooks/pre-commit','.githooks/pre-push','lake.ps1','LICENSE','CITATION.cff',
     '.github/workflows/lean.yml','.github/ISSUE_TEMPLATE/interpretation.md','.github/ISSUE_TEMPLATE/technical.md',
     '.github/pull_request_template.md',...readdirSync(root).filter(f=>!f.startsWith('.') && f.endsWith('.md'))];
   function visit(dir) {
@@ -49,7 +50,11 @@ export function manifest(root) {
       else if(/\.(lean|json|md|mjs|html|py)$/.test(item.name))files.push(path);
     }
   }
-  for(const dir of ['PhilLib','PhilLibTest','catalog','scripts','docs','examples/Workshop'])visit(dir);
+  for(const dir of ['PhilLib','PhilLibTest','catalog','scripts','docs'])visit(dir);
+  for(const dir of ['examples/Workshop','examples/Downstream','examples/Mathlib']){
+    files.push(dir+'/lean-toolchain',dir+'/lakefile.toml');
+    visit(dir);
+  }
   return files.sort().map(path=>entry(root,path));
 }
 
@@ -96,6 +101,7 @@ export function compareFiles(expected,actual,label) {
 
 // These files are generated inside the stage. Keep them separate from the source digest.
 const artifacts=['PhilLib/.lake/phillib-imports.json','PhilLib/.lake/phillib-api.json','PhilLib/.lake/phillib-profiles.json',
+  'PhilLib/.lake/phillib-generated.json',
   'Client/Client.lean','Client/lean-toolchain','Client/lakefile.toml','Client/lake-manifest.json'];
 
 export function receipt(root,stage,files,checks,mode) {
@@ -118,7 +124,7 @@ export function receipt(root,stage,files,checks,mode) {
     variationProofs:matrix.panels.flatMap(p=>p.variation.tests).length,
     sharedNames:vocabulary.overlaps.length,conversionExamples:vocabulary.overlaps.flatMap(g=>g.tests).length};
   for(const n of Object.values(counts))assert.ok(Number.isSafeInteger(n) && n>0,'Empty replication output');
-  return {schema:2,mode,toolchain:text(join(src,'lean-toolchain')).trim(),normalization:'UTF-8, CRLF to LF',
+  return {schema:3,mode,toolchain:text(join(src,'lean-toolchain')).trim(),normalization:'UTF-8, CRLF to LF',
     sha256:hash(JSON.stringify(files)),counts,checks,files,artifacts:artifacts.map(path=>entry(stage,path))};
 }
 

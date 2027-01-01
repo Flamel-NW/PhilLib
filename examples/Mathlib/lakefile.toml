@@ -1,0 +1,24 @@
+name = "PhilLibMathlib"
+defaultTargets = ["PhilLibMathlib"]
+testDriver = "PhilLibMathlibTest"
+# PhilLib uses classic imports. A module-system file cannot import these.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "PhilLib"
+path = "../.."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "PhilLibMathlib"
+
+[[lean_lib]]
+name = "PhilLibMathlibTest"

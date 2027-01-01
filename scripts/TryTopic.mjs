@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {copyFileSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {read} from './Catalog.mjs';
-import {manifest} from './Snapshot.mjs';
+import {selectedFiles} from './Snapshot.mjs';
 
 const check=process.argv[2]==='--check';
 assert.ok(process.argv.length===2 || (check && process.argv.length===3),
@@ -25,7 +25,7 @@ const extra=new Map([
   ['PhilLibTest/Logic/EmptyAccess.lean','import PhilLib.'+name+'\n\n'+parts[1]],
   ['catalog/topics/'+name+'.json',JSON.stringify(record,null,2)+'\n']
 ]);
-const files=manifest('.');
+const files=selectedFiles('.','private');
 assert.ok(files.every(([file])=>!extra.has(file)),'The exercise is already installed');
 mkdirSync('.lake',{recursive:true});
 const root=mkdtempSync(resolve('.lake','topic-'));

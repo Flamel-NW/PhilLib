@@ -134,9 +134,10 @@
     "terms": [
       "PhilLib.Mereology.Parthood",
       "PhilLib.Mereology.Overlap",
+      "PhilLib.Mereology.WeakSupplementation",
       "PhilLib.Mereology.Fusion"
     ],
-    "scope": "Existence of a fusion needs its own premise."
+    "scope": "Weak supplementation tests a distinct part against its whole. Strong supplementation covers every failed inclusion. Existence of a fusion needs its own premise."
   },
   {
     "title": "Time and persistence",

@@ -2,14 +2,14 @@
 
 [Alignment guide](Alignment.md) · [Theory matrices](Matrix.md) · [All concepts](Concepts.md) · [Signatures and uses](Vocabulary.json)
 
-Two lists serve different purposes. The first follows curated concepts across modules, even when the names differ. The second scans 1780 public non-theorem declarations and finds 211 short names shared across modules by 579 declarations. A matching name supplies no translation. The structured data list direct occurrences in public theorem types. Definitions may introduce further dependencies.
+Two lists serve different purposes. The first follows curated concepts across modules, even when the names differ. The second scans 1782 public non-theorem declarations and finds 212 short names shared across modules by 581 declarations. A matching name supplies no translation. The structured data list direct occurrences in public theorem types. Definitions may introduce further dependencies.
 
 ## How to use the readings
 
-Each entry names a distinction and a condition for comparison. These are editorial assessments. 109 Lean checks cover 97 groups. Each checks the linked statement only. All mixed groups include at least one checked example. A separate role without a proposed bridge makes no impossibility claim. These readings have no independent review status. Fingerprints track the listed declarations and their local bodies. Imported assumptions require separate review.
+Each entry names a distinction and a condition for comparison. These are editorial assessments. 110 Lean checks cover 98 groups. Each checks the linked statement only. All mixed groups include at least one checked example. A separate role without a proposed bridge makes no impossibility claim. These readings have no independent review status. Fingerprints track the listed declarations and their local bodies. Imported assumptions require separate review.
 
 - **exact** (7)  The stated data or verdict coincide under the indicated reading.
-- **conditional** (24)  The specified bridge or background is required for this comparison.
+- **conditional** (25)  The specified bridge or background is required for this comparison.
 - **forward** (4)  A map transports a specified result in one direction.
 - **lossy** (3)  A projection discards a distinction that can matter in the source.
 - **distinct** (116)  The uses have separate roles. No default identification is proposed.
@@ -178,7 +178,7 @@ Each entry names a distinction and a condition for comparison. These are editori
 
 ## Repeated names
 
-[`Accept`](#name-Accept) · [`Act`](#name-Act) · [`Actual`](#name-Actual) · [`Adequate`](#name-Adequate) · [`Admissible`](#name-Admissible) · [`Agreement`](#name-Agreement) · [`Agrees`](#name-Agrees) · [`Aligned`](#name-Aligned) · [`Alone`](#name-Alone) · [`Alternative`](#name-Alternative) · [`Analysis`](#name-Analysis) · [`Asymmetric`](#name-Asymmetric) · [`Atomic`](#name-Atomic) · [`Attribution`](#name-Attribution) · [`Avoidable`](#name-Avoidable) · [`Background`](#name-Background) · [`Basic`](#name-Basic) · [`Beats`](#name-Beats) · [`Believes`](#name-Believes) · [`Best`](#name-Best) · [`Both`](#name-Both) · [`Can`](#name-Can) · [`Candidate`](#name-Candidate) · [`Case`](#name-Case) · [`Causal`](#name-Causal) · [`Center`](#name-Center) · [`Certain`](#name-Certain) · [`Chain`](#name-Chain) · [`Choice`](#name-Choice) · [`Closed`](#name-Closed) · [`Code`](#name-Code) · [`Coherent`](#name-Coherent) · [`Common`](#name-Common) · [`Complete`](#name-Complete) · [`Conditional`](#name-Conditional) · [`Connected`](#name-Connected) · [`Consequence`](#name-Consequence) · [`Consistent`](#name-Consistent) · [`Decisive`](#name-Decisive) · [`Derives`](#name-Derives) · [`Direct`](#name-Direct) · [`Disjunctive`](#name-Disjunctive) · [`Eligible`](#name-Eligible) · [`Empirical`](#name-Empirical) · [`Episode`](#name-Episode) · [`Event`](#name-Event) · [`ExcludedMiddle`](#name-ExcludedMiddle) · [`Exclusive`](#name-Exclusive) · [`Explosive`](#name-Explosive) · [`Extends`](#name-Extends) · [`Failed`](#name-Failed) · [`Family`](#name-Family) · [`Fits`](#name-Fits) · [`Fixed`](#name-Fixed) · [`Formula`](#name-Formula) · [`Forward`](#name-Forward) · [`Founded`](#name-Founded) · [`Fresh`](#name-Fresh) · [`Gap`](#name-Gap) · [`Generated`](#name-Generated) · [`Global`](#name-Global) · [`History`](#name-History) · [`IIA`](#name-IIA) · [`Identifies`](#name-Identifies) · [`Inference`](#name-Inference) · [`Inherits`](#name-Inherits) · [`Inquiry`](#name-Inquiry) · [`Internal`](#name-Internal) · [`Invariant`](#name-Invariant) · [`Joint`](#name-Joint) · [`Law`](#name-Law) · [`Link`](#name-Link) · [`Live`](#name-Live) · [`Local`](#name-Local) · [`Model`](#name-Model) · [`Mutual`](#name-Mutual) · [`Neutral`](#name-Neutral) · [`Occurs`](#name-Occurs) · [`Order`](#name-Order) · [`Overlap`](#name-Overlap) · [`Pair`](#name-Pair) · [`Pareto`](#name-Pareto) · [`Person`](#name-Person) · [`Policy`](#name-Policy) · [`Positive`](#name-Positive) · [`Possible`](#name-Possible) · [`Practice`](#name-Practice) · [`Premise`](#name-Premise) · [`Preserves`](#name-Preserves) · [`Prior`](#name-Prior) · [`Profile`](#name-Profile) · [`Rate`](#name-Rate) · [`Record`](#name-Record) · [`Refines`](#name-Refines) · [`Regular`](#name-Regular) · [`Relevant`](#name-Relevant) · [`Reliable`](#name-Reliable) · [`Reports`](#name-Reports) · [`Required`](#name-Required) · [`Rigid`](#name-Rigid) · [`Rooted`](#name-Rooted) · [`Rule`](#name-Rule) · [`Safe`](#name-Safe) · [`Same`](#name-Same) · [`Sample`](#name-Sample) · [`Scale`](#name-Scale) · [`Scheme`](#name-Scheme) · [`Secure`](#name-Secure) · [`Sentence`](#name-Sentence) · [`Settled`](#name-Settled) · [`Shared`](#name-Shared) · [`Single`](#name-Single) · [`Situation`](#name-Situation) · [`Sound`](#name-Sound) · [`Stable`](#name-Stable) · [`Stage`](#name-Stage) · [`State`](#name-State) · [`Strict`](#name-Strict) · [`Strong`](#name-Strong) · [`Success`](#name-Success) · [`Successful`](#name-Successful) · [`Sufficient`](#name-Sufficient) · [`Symmetric`](#name-Symmetric) · [`System`](#name-System) · [`Term`](#name-Term) · [`Theory`](#name-Theory) · [`Token`](#name-Token) · [`Total`](#name-Total) · [`Tracks`](#name-Tracks) · [`Transfer`](#name-Transfer) · [`Twins`](#name-Twins) · [`Uniform`](#name-Uniform) · [`UniqueAt`](#name-UniqueAt) · [`Use`](#name-Use) · [`Valid`](#name-Valid) · [`Validates`](#name-Validates) · [`Variation`](#name-Variation) · [`Viable`](#name-Viable) · [`Weak`](#name-Weak) · [`Wins`](#name-Wins) · [`World`](#name-World) · [`access`](#name-access) · [`assertion`](#name-assertion) · [`atom`](#name-atom) · [`biased`](#name-biased) · [`byRank`](#name-byRank) · [`cell`](#name-cell) · [`chain`](#name-chain) · [`claim`](#name-claim) · [`complement`](#name-complement) · [`conclusion`](#name-conclusion) · [`condition`](#name-condition) · [`constant`](#name-constant) · [`contest`](#name-contest) · [`context`](#name-context) · [`date`](#name-date) · [`delayed`](#name-delayed) · [`denote`](#name-denote) · [`direct`](#name-direct) · [`embed`](#name-embed) · [`eval`](#name-eval) · [`extend`](#name-extend) · [`fixed`](#name-fixed) · [`fork`](#name-fork) · [`holds`](#name-holds) · [`input`](#name-input) · [`join`](#name-join) · [`joint`](#name-joint) · [`link`](#name-link) · [`loan`](#name-loan) · [`mass`](#name-mass) · [`meet`](#name-meet) · [`negate`](#name-negate) · [`observe`](#name-observe) · [`pair`](#name-pair) · [`paired`](#name-paired) · [`part`](#name-part) · [`payout`](#name-payout) · [`pool`](#name-pool) · [`possible`](#name-possible) · [`prediction`](#name-prediction) · [`prior`](#name-prior) · [`priority`](#name-priority) · [`propositional`](#name-propositional) · [`regress`](#name-regress) · [`relay`](#name-relay) · [`rename`](#name-rename) · [`replace`](#name-replace) · [`report`](#name-report) · [`reports`](#name-reports) · [`restrict`](#name-restrict) · [`revise`](#name-revise) · [`sample`](#name-sample) · [`scene`](#name-scene) · [`score`](#name-score) · [`singleton`](#name-singleton) · [`split`](#name-split) · [`standard`](#name-standard) · [`substitute`](#name-substitute) · [`swap`](#name-swap) · [`table`](#name-table) · [`three`](#name-three) · [`time`](#name-time) · [`total`](#name-total) · [`translation`](#name-translation) · [`trial`](#name-trial) · [`twins`](#name-twins) · [`uniform`](#name-uniform) · [`update`](#name-update) · [`value`](#name-value) · [`weighted`](#name-weighted)
+[`Accept`](#name-Accept) · [`Act`](#name-Act) · [`Actual`](#name-Actual) · [`Adequate`](#name-Adequate) · [`Admissible`](#name-Admissible) · [`Agreement`](#name-Agreement) · [`Agrees`](#name-Agrees) · [`Aligned`](#name-Aligned) · [`Alone`](#name-Alone) · [`Alternative`](#name-Alternative) · [`Analysis`](#name-Analysis) · [`Asymmetric`](#name-Asymmetric) · [`Atomic`](#name-Atomic) · [`Attribution`](#name-Attribution) · [`Avoidable`](#name-Avoidable) · [`Background`](#name-Background) · [`Basic`](#name-Basic) · [`Beats`](#name-Beats) · [`Believes`](#name-Believes) · [`Best`](#name-Best) · [`Both`](#name-Both) · [`Can`](#name-Can) · [`Candidate`](#name-Candidate) · [`Case`](#name-Case) · [`Causal`](#name-Causal) · [`Center`](#name-Center) · [`Certain`](#name-Certain) · [`Chain`](#name-Chain) · [`Choice`](#name-Choice) · [`Closed`](#name-Closed) · [`Code`](#name-Code) · [`Coherent`](#name-Coherent) · [`Common`](#name-Common) · [`Complete`](#name-Complete) · [`Conditional`](#name-Conditional) · [`Connected`](#name-Connected) · [`Consequence`](#name-Consequence) · [`Consistent`](#name-Consistent) · [`Decisive`](#name-Decisive) · [`Derives`](#name-Derives) · [`Direct`](#name-Direct) · [`Disjunctive`](#name-Disjunctive) · [`Eligible`](#name-Eligible) · [`Empirical`](#name-Empirical) · [`Episode`](#name-Episode) · [`Event`](#name-Event) · [`ExcludedMiddle`](#name-ExcludedMiddle) · [`Exclusive`](#name-Exclusive) · [`Explosive`](#name-Explosive) · [`Extends`](#name-Extends) · [`Failed`](#name-Failed) · [`Family`](#name-Family) · [`Fits`](#name-Fits) · [`Fixed`](#name-Fixed) · [`Formula`](#name-Formula) · [`Forward`](#name-Forward) · [`Founded`](#name-Founded) · [`Fresh`](#name-Fresh) · [`Gap`](#name-Gap) · [`Generated`](#name-Generated) · [`Global`](#name-Global) · [`History`](#name-History) · [`IIA`](#name-IIA) · [`Identifies`](#name-Identifies) · [`Inference`](#name-Inference) · [`Inherits`](#name-Inherits) · [`Inquiry`](#name-Inquiry) · [`Internal`](#name-Internal) · [`Invariant`](#name-Invariant) · [`Joint`](#name-Joint) · [`Law`](#name-Law) · [`Link`](#name-Link) · [`Live`](#name-Live) · [`Local`](#name-Local) · [`Model`](#name-Model) · [`Mutual`](#name-Mutual) · [`Neutral`](#name-Neutral) · [`Occurs`](#name-Occurs) · [`Order`](#name-Order) · [`Overlap`](#name-Overlap) · [`Pair`](#name-Pair) · [`Pareto`](#name-Pareto) · [`Person`](#name-Person) · [`Policy`](#name-Policy) · [`Positive`](#name-Positive) · [`Possible`](#name-Possible) · [`Practice`](#name-Practice) · [`Premise`](#name-Premise) · [`Preserves`](#name-Preserves) · [`Prior`](#name-Prior) · [`Profile`](#name-Profile) · [`Rate`](#name-Rate) · [`Realizes`](#name-Realizes) · [`Record`](#name-Record) · [`Refines`](#name-Refines) · [`Regular`](#name-Regular) · [`Relevant`](#name-Relevant) · [`Reliable`](#name-Reliable) · [`Reports`](#name-Reports) · [`Required`](#name-Required) · [`Rigid`](#name-Rigid) · [`Rooted`](#name-Rooted) · [`Rule`](#name-Rule) · [`Safe`](#name-Safe) · [`Same`](#name-Same) · [`Sample`](#name-Sample) · [`Scale`](#name-Scale) · [`Scheme`](#name-Scheme) · [`Secure`](#name-Secure) · [`Sentence`](#name-Sentence) · [`Settled`](#name-Settled) · [`Shared`](#name-Shared) · [`Single`](#name-Single) · [`Situation`](#name-Situation) · [`Sound`](#name-Sound) · [`Stable`](#name-Stable) · [`Stage`](#name-Stage) · [`State`](#name-State) · [`Strict`](#name-Strict) · [`Strong`](#name-Strong) · [`Success`](#name-Success) · [`Successful`](#name-Successful) · [`Sufficient`](#name-Sufficient) · [`Symmetric`](#name-Symmetric) · [`System`](#name-System) · [`Term`](#name-Term) · [`Theory`](#name-Theory) · [`Token`](#name-Token) · [`Total`](#name-Total) · [`Tracks`](#name-Tracks) · [`Transfer`](#name-Transfer) · [`Twins`](#name-Twins) · [`Uniform`](#name-Uniform) · [`UniqueAt`](#name-UniqueAt) · [`Use`](#name-Use) · [`Valid`](#name-Valid) · [`Validates`](#name-Validates) · [`Variation`](#name-Variation) · [`Viable`](#name-Viable) · [`Weak`](#name-Weak) · [`Wins`](#name-Wins) · [`World`](#name-World) · [`access`](#name-access) · [`assertion`](#name-assertion) · [`atom`](#name-atom) · [`biased`](#name-biased) · [`byRank`](#name-byRank) · [`cell`](#name-cell) · [`chain`](#name-chain) · [`claim`](#name-claim) · [`complement`](#name-complement) · [`conclusion`](#name-conclusion) · [`condition`](#name-condition) · [`constant`](#name-constant) · [`contest`](#name-contest) · [`context`](#name-context) · [`date`](#name-date) · [`delayed`](#name-delayed) · [`denote`](#name-denote) · [`direct`](#name-direct) · [`embed`](#name-embed) · [`eval`](#name-eval) · [`extend`](#name-extend) · [`fixed`](#name-fixed) · [`fork`](#name-fork) · [`holds`](#name-holds) · [`input`](#name-input) · [`join`](#name-join) · [`joint`](#name-joint) · [`link`](#name-link) · [`loan`](#name-loan) · [`mass`](#name-mass) · [`meet`](#name-meet) · [`negate`](#name-negate) · [`observe`](#name-observe) · [`pair`](#name-pair) · [`paired`](#name-paired) · [`part`](#name-part) · [`payout`](#name-payout) · [`pool`](#name-pool) · [`possible`](#name-possible) · [`prediction`](#name-prediction) · [`prior`](#name-prior) · [`priority`](#name-priority) · [`propositional`](#name-propositional) · [`regress`](#name-regress) · [`relay`](#name-relay) · [`rename`](#name-rename) · [`replace`](#name-replace) · [`report`](#name-report) · [`reports`](#name-reports) · [`restrict`](#name-restrict) · [`revise`](#name-revise) · [`sample`](#name-sample) · [`scene`](#name-scene) · [`score`](#name-score) · [`singleton`](#name-singleton) · [`split`](#name-split) · [`standard`](#name-standard) · [`substitute`](#name-substitute) · [`swap`](#name-swap) · [`table`](#name-table) · [`three`](#name-three) · [`time`](#name-time) · [`total`](#name-total) · [`translation`](#name-translation) · [`trial`](#name-trial) · [`twins`](#name-twins) · [`uniform`](#name-uniform) · [`update`](#name-update) · [`value`](#name-value) · [`weighted`](#name-weighted)
 
 <a id="name-Accept"></a>
 
@@ -375,7 +375,7 @@ Use the first two as packages of premises in their own models. The graph predica
 ### `Basic`
 
 - [`CK.Basic`](../PhilLib/Logic/ConditionalCalculus.lean#L52) · CK without additional axioms.
-- [`Civic.Basic`](../PhilLib/Politics/Liberties.lean#L72) · A single required liberty for both citizens.
+- [`Civic.Basic`](../PhilLib/Politics/Liberties.lean#L71) · A single required liberty for both citizens.
 
 **distinct**  CK means derivability with no extra axiom schema. Civic requires the sole modeled liberty for both citizens, independently of the social ranking.
 
@@ -576,7 +576,7 @@ Preserve each test's scope. Transmission permits unrooted uses, fission tests da
 ### `Common`
 
 - [`Agreement.Common`](../PhilLib/Epistemology/Agreement.lean#L158) · A common-knowledge witness contains the actual state, is closed under either agent's alternatives and entails the proposition throughout.
-- [`Civic.Common`](../PhilLib/Politics/Liberties.lean#L42) · The same ground supports endorsement by all citizens.
+- [`Civic.Common`](../PhilLib/Politics/Liberties.lean#L44) · The same ground supports endorsement by all citizens.
 - [`Nominalism.Common`](../PhilLib/Metaphysics/Nominalism.lean#L32) · Some predicate applies throughout the collection, perhaps also beyond it.
 
 **mixed**  Agreement needs an event containing the current point, closed under both partitions and implying the proposition. Civic needs one ground supported by all citizens. Nominalism needs one predicate applying to every member of a collection.
@@ -1186,7 +1186,7 @@ On the candidate carrier take the strict part, fixing the direction of compariso
 
 ### `Overlap`
 
-- [`Civic.Overlap`](../PhilLib/Politics/Liberties.lean#L39) · Each citizen can endorse this conception on some ground.
+- [`Civic.Overlap`](../PhilLib/Politics/Liberties.lean#L41) · Each citizen can endorse this conception on some ground.
 - [`Mereology.Overlap`](../PhilLib/Metaphysics/Mereology.lean#L21) · The two objects share a part.
 - [`Science.Graph.Overlap`](../PhilLib/Science/Graphs.lean#L78) · Every stratum represented in the population receives x somewhere.
 
@@ -1353,6 +1353,19 @@ Use Standards.asReport and Standards.asCutoff for lossless conversion. Cross mul
 - [A numerical report equality corresponds to passing each other's cutoffs.](../PhilLibTest/NamesMiddle.lean#L181)
 - [Numerical equality and exact round trips can hold for distinct unreduced records.](../PhilLibTest/NamesMiddle.lean#L190)
 
+<a id="name-Realizes"></a>
+
+### `Realizes`
+
+- [`ChineseRoom.Realizes`](../PhilLib/Mind/ChineseRoom.lean#L57) · Rule compliance checks both operations even off the tested input paths.
+- [`Language.PartialDesignation.Realizes`](../PhilLib/Language/PartialDesignation.lean#L134) · An accessible circumstance with a bearer yields this report value.
+
+**conditional**  ChineseRoom requires a program to implement both operations on every input. PartialDesignation asks whether some accessible circumstance with a bearer yields one report value.
+
+Take the emitted answer to a question as a partial value, use identity access on registers and preserve the mark itself. Rule compliance then determines the realized marks at that register. This observation alone does not test transitions or other packets.
+
+- [Read the optional answer at just the current register, retaining the mark itself.](../PhilLibTest/NamesMiddle.lean#L421)
+
 <a id="name-Record"></a>
 
 ### `Record`
@@ -1365,7 +1378,7 @@ Use Standards.asReport and Standards.asCutoff for lossless conversion. Cross mul
 
 Sample answers need a factivity and conjunction argument before use as knowledge. A reliable acceptance record separately needs a witness outside the exceptions.
 
-- [If positive responses report knowledge, fitting the data requires knowledge of every sampled truth.](../PhilLibTest/NamesMiddle.lean#L425)
+- [If positive responses report knowledge, fitting the data requires knowledge of every sampled truth.](../PhilLibTest/NamesMiddle.lean#L437)
 
 <a id="name-Refines"></a>
 
@@ -1439,7 +1452,7 @@ A classification gives no ranking of alternatives. A ballot requires the extra w
 
 Track completions and accessible circumstances separately, preserving the existential bearer within each circumstance. The practical judgment depends on authority and defeaters.
 
-- [A partial name for a fixed step must designate in every completion in addition to the plan requirement.](../PhilLibTest/NamesMiddle.lean#L438)
+- [A partial name for a fixed step must designate in every completion in addition to the plan requirement.](../PhilLibTest/NamesMiddle.lean#L450)
 
 <a id="name-Rigid"></a>
 
@@ -1453,7 +1466,7 @@ Track completions and accessible circumstances separately, preserving the existe
 
 Preserve the cleared price equations for zero-mass cells. For dependence track both existence predicates. Constancy of a designator in a fixed domain supplies neither test.
 
-- [Rigid names for two actual objects leave open whether one can exist without the other.](../PhilLibTest/NamesMiddle.lean#L454)
+- [Rigid names for two actual objects leave open whether one can exist without the other.](../PhilLibTest/NamesMiddle.lean#L466)
 
 <a id="name-Rooted"></a>
 
@@ -1482,7 +1495,7 @@ On the claim carrier reverse the reason edges for borrowing, match basic claims 
 
 Transport aggregation only after matching voter sets, ballot domains and output constraints. Lottery representation, confirmation and responsibility require different inputs and admissibility tests.
 
-- [The tie-free restriction of an admissible weak rule satisfies independence on every rights domain.](../PhilLibTest/NamesMiddle.lean#L472)
+- [The tie-free restriction of an admissible weak rule satisfies independence on every rights domain.](../PhilLibTest/NamesMiddle.lean#L484)
 
 <a id="name-Safe"></a>
 
@@ -1518,7 +1531,7 @@ Align conversion functions and resource coordinates for the welfare test. Equali
 
 A specimen can label a token only after a correctness test is specified. Row counts do not identify a current token or a process type. Preserve the sampling assumptions explicitly.
 
-- [With correctness flags fixed, chemical classification excludes the erroneous XYZ token from the lake comparison.](../PhilLibTest/NamesMiddle.lean#L492)
+- [With correctness flags fixed, chemical classification excludes the erroneous XYZ token from the lake comparison.](../PhilLibTest/NamesMiddle.lean#L504)
 
 <a id="name-Scale"></a>
 
@@ -2742,7 +2755,7 @@ Declare row and column events and verify margins before transporting counts. A p
 ### `three`
 
 - [`CauseMembership.three`](../PhilLib/Metaphysics/CauseMembership.lean#L92) · A background with three choices. At 0, either value of X succeeds. At 1, success requires X. At 2, neither value succeeds.
-- [`Credence.three`](../PhilLib/Epistemology/Conditionalization.lean#L180) · Three equally weighted possibilities.
+- [`Credence.three`](../PhilLib/Epistemology/Conditionalization.lean#L263) · Three equally weighted possibilities.
 
 **distinct**  One fixture has three settings of a causal variable. Another enumerates a space of three possibilities.
 

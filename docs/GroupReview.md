@@ -17,14 +17,14 @@ Primary means a passage in a work advancing the cited formulation. This may be a
 | [Law](#groups-law) | 3 | 11 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [Logic](#groups-logic) | 36 | 117 | 36 | 0 | 15 | 20 | 1 | 1 |
 | [Metaethics](#groups-metaethics) | 4 | 16 | 4 | 0 | 0 | 4 | 0 | 1 |
-| [Metaphysics](#groups-metaphysics) | 26 | 85 | 26 | 0 | 10 | 15 | 1 | 2 |
+| [Metaphysics](#groups-metaphysics) | 26 | 85 | 26 | 0 | 8 | 17 | 1 | 2 |
 | [Mind](#groups-mind) | 7 | 22 | 7 | 0 | 0 | 5 | 2 | 2 |
 | [PhilosophyOfMathematics](#groups-philosophyofmathematics) | 8 | 24 | 8 | 0 | 0 | 8 | 0 | 0 |
 | [Politics](#groups-politics) | 2 | 6 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [Religion](#groups-religion) | 4 | 13 | 4 | 0 | 0 | 3 | 1 | 1 |
 | [Science](#groups-science) | 15 | 43 | 15 | 0 | 4 | 10 | 1 | 1 |
 | [Social](#groups-social) | 2 | 6 | 2 | 0 | 0 | 1 | 1 | 1 |
-| Total | 186 | 576 | 186 | 0 | 38 | 128 | 20 | 32 |
+| Total | 186 | 576 | 186 | 0 | 36 | 130 | 20 | 32 |
 
 ## Comparisons testing another reading
 
@@ -467,7 +467,7 @@ The old conditional becomes the new unconditional probability for a certain datu
 
 **Results checked**  [`Credence.update_iff`](../PhilLib/Epistemology/Conditionalization.lean#L40) [Equivalent](Graph.html#PhilLib.Credence.update_iff) · [`Credence.condition_update`](../PhilLib/Epistemology/Conditionalization.lean#L45) · [`Credence.unique`](../PhilLib/Epistemology/Conditionalization.lean#L49) · [`Credence.coherent_update`](../PhilLib/Epistemology/Conditionalization.lean#L58) · [`Credence.update_certain`](../PhilLib/Epistemology/Conditionalization.lean#L74) · [`Credence.preserve_zero`](../PhilLib/Epistemology/Conditionalization.lean#L80)
 
-**Related comparison**  [`Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L102) [Strict](Graph.html#PhilLib.Credence.sharp_strict) · [Guide](KnowledgeDepth.md)
+**Related comparison**  [`Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L142) [Strict](Graph.html#PhilLib.Credence.sharp_strict) · [Guide](KnowledgeDepth.md)
 
 <a id="group-phillibcredencecertain_meet"></a>
 
@@ -485,7 +485,7 @@ Jeffrey requires preservation of conditional probabilities for the contemplated 
 
 **Results checked**  [`Credence.certain_meet`](../PhilLib/Epistemology/Conditionalization.lean#L88) · [`Credence.update_ratios`](../PhilLib/Epistemology/Conditionalization.lean#L106) · [`Credence.ratios_iff`](../PhilLib/Epistemology/Conditionalization.lean#L117) [Equivalent](Graph.html#PhilLib.Credence.ratios_iff)
 
-**Related comparison**  [`Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L45) [Equivalent](Graph.html#PhilLib.Credence.mixture_iff) · [Guide](KnowledgeDepth.md)
+**Related comparison**  [`Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L99) [Equivalent](Graph.html#PhilLib.Credence.mixture_iff) · [Guide](KnowledgeDepth.md)
 
 <a id="group-phillibcredencesame_price"></a>
 
@@ -1535,13 +1535,13 @@ The embedding interprets box over a relation and validity at all worlds. Lean de
 
 [PhilLib.Logic.Counterfactual](Audit.md#phillibcounterfactualclosest_nonempty) · **qualify** · **primary**
 
-[Counterfactuals and Comparative Possibility, online transcription](https://doi.org/10.1007/BF00262950) · David Lewis · Pages 420–424, Analyses 1 and 2, ties and the limit assumption.
+[Counterfactuals and Comparative Possibility, Journal of Philosophical Logic 2 (1973), pp. 420–425](https://doi.org/10.1007/BF00262950) · David Lewis · Pages 420–422, Analyses 1 and 2, and pp. 424–425, the limit assumption and Analysis 3.
 
-[Consulted text](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility)
+[Consulted text](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf)
 
-Lewis distinguishes a unique selected world from several equally close ones. Lean uses natural ranks to obtain attainment, then recovers absence of ties by allowing all antecedents and consequents.
+Lewis separates uniqueness from the existence of a closest accessible antecedent world. Lean ranks the whole carrier by natural numbers. Attainment follows for satisfiable antecedents. The separate test for ties can choose a rank level as antecedent and a singleton as consequent.
 
-**Competing reading**  Restrict statements to propositions that cannot distinguish a tied pair and the conditional disjunction can still hold. Without minima even an untied order need not decide it.
+**Competing reading**  An untied order without a minimum can decide every consequent vacuously under the minima clause while failing to decide an alternating consequent under the sphere clause. Restricting tests can also conceal a tie even when minima exist.
 
 **Original evidence**  [sep-counterfactuals-debates](Bibliography.md#sep-counterfactuals-debates) · §§A.2–A.3, uniqueness, conditional excluded middle and the limit assumption.
 
@@ -1553,13 +1553,13 @@ Lewis distinguishes a unique selected world from several equally close ones. Lea
 
 [PhilLib.Logic.Counterfactual](Audit.md#phillibcounterfactualthreeworldsselected) · **retain** · **primary**
 
-[Counterfactuals and Comparative Possibility, online transcription](https://doi.org/10.1007/BF00262950) · David Lewis · Pages 421–423, the Verdi and Bizet tie, and Section 3, Fallacies, strengthening.
+[Counterfactuals and Comparative Possibility, Journal of Philosophical Logic 2 (1973), pp. 421–423 and 432](https://doi.org/10.1007/BF00262950) · David Lewis · Pages 421–422, Bizet and Verdi under Analysis 2, and section 3, p. 432, strengthening.
 
-[Consulted text](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility)
+[Consulted text](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf)
 
-The text challenges a single selected world and lists strengthening as invalid. Lean witnesses both failures on one stipulated three-world distance table.
+Under Analysis 2 every closest antecedent world counts. A split over the tied worlds defeats both conditional disjuncts even though their consequent disjunction holds throughout the tie. The Lean table also witnesses failure of strengthening by removing the evaluation world.
 
-**Competing reading**  Breaking the tie restores decision for every antecedent on that finite order but can still leave a new closest world after strengthening.
+**Competing reading**  Under Analysis 1½, each resolution of a tie chooses one world. The disjunction can hold on every resolution even though neither disjunct holds on every resolution. Lean evaluates each conditional over the entire tie before forming the disjunction.
 
 **Original evidence**  [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · §3.2, the effect of strengthening the antecedent in Sobel sequences.
 
@@ -2045,7 +2045,7 @@ The authors verify proper inclusions by frame arguments. Lean compares derivabil
 
 [Counterfactuals and Comparative Possibility, online transcription](https://doi.org/10.1007/BF00262950) · David Lewis · Pages 424–425, the seven-foot example and Analysis 3, and p. 428 on the smallest antecedent-permitting sphere.
 
-[Consulted text](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility)
+[Consulted text](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf)
 
 Lewis permits antecedent worlds to approach without a closest instance. Lean isolates attainment for one antecedent and proves it governs agreement on every consequent. Natural rankings instantiate an attained special case.
 
@@ -2063,7 +2063,7 @@ Lewis permits antecedent worlds to approach without a closest instance. Lean iso
 
 [Counterfactuals and Comparative Possibility, online transcription](https://doi.org/10.1007/BF00262950) · David Lewis · Pages 421–425, ties in the musical example and rejection of the limit assumption.
 
-[Consulted text](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility)
+[Consulted text](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf)
 
 Lewis separates uniqueness from attainment. The alternating even and odd changes are a Lean example witnessing failure of conditional excluded middle without distance ties. That example is internal.
 
@@ -2269,33 +2269,37 @@ Speaker A uses a property selecting a single individual, and B objects to its ex
 
 ### Recovering parthood from overlap
 
-[PhilLib.Metaphysics.Mereology](Audit.md#phillibmereologyweak_of_strong) · **retain** · **primary**
+[PhilLib.Metaphysics.Mereology](Audit.md#phillibmereologyweak_of_strong) · **qualify** · **primary**
 
-[Extensionality for Fusions and Pluralities](https://pure.uva.nl/ws/files/65727416/Smid2021_Article_ExtensionalityForFusionsAndPlu.pdf) · Jeroen Smid · P. S4358, MD1–MD3 and MA1–MA4.
+[Mereology](https://isa-afp.org/browser_info/current/AFP/Mereology/outline.pdf) · Ben Blumson · AFP outline dated 26 October 2026, §§2–3, pp. 2–4, PM and M, and §5, p. 8, EM, weak-supplementation and part-overlap-eq.
 
-Smid’s formal setup combines overlap by common part, a partial order and strong supplementation. Lean derives weak supplementation and characterizes the strong axiom by inclusion of all overlap profiles. No fusion postulate is used.
+Additional text · [Extensionality for Fusions and Pluralities](Bibliography.md#smid-2021)
 
-**Competing reading**  Testing only selected overlaps can lose the disjoint supplement that witnesses noninclusion. The recovery argument needs the full stock of probes.
+Blumson defines proper parts by parthood and nonidentity. Under the partial order laws, strong supplementation implies the weak version and gives a test of parthood by overlap inclusion. Lean also derives strong supplementation from the test. These conclusions hold vacuously on an empty carrier.
+
+**Competing reading**  Using a restricted family of probes can hide noninclusion, as a single test does on two isolated atoms. In an order with those atoms and their whole, the two atomic probes suffice. The family must expose each failed inclusion.
 
 **Original evidence**  [sep-mereology](Bibliography.md#sep-mereology) · §§3.1–3.2, Supplementation (P.4), Strong Supplementation (P.5) and overlap-based recovery.
 
-**Results checked**  [`Mereology.weak_of_strong`](../PhilLib/Metaphysics/Mereology.lean#L32) · [`Mereology.strong_iff`](../PhilLib/Metaphysics/Mereology.lean#L37)
+**Results checked**  [`Mereology.weak_of_strong`](../PhilLib/Metaphysics/Mereology.lean#L32) · [`Mereology.strong_iff`](../PhilLib/Metaphysics/Mereology.lean#L73)
 
 <a id="group-phillibmereologyextensionality"></a>
 
 ### Uniqueness of wholes
 
-[PhilLib.Metaphysics.Mereology](Audit.md#phillibmereologyextensionality) · **retain** · **primary**
+[PhilLib.Metaphysics.Mereology](Audit.md#phillibmereologyextensionality) · **qualify** · **primary**
 
-[Extensionality for Fusions and Pluralities](https://pure.uva.nl/ws/files/65727416/Smid2021_Article_ExtensionalityForFusionsAndPlu.pdf) · Jeroen Smid · Pp. S4358–S4359, MD4, MA4 and the discussion of extensionality.
+[Extensionality for Fusions and Pluralities](https://pure.uva.nl/ws/files/65727416/Smid2021_Article_ExtensionalityForFusionsAndPlu.pdf) · Jeroen Smid · Synthese 198, supplement 18, §2, pp. S4358–S4359, MD1–MD4, MA1–MA5, MT1 and notes 5–6.
 
-MD4 gives the overlap test for fusion. With a partial order and strong supplementation, a fusion is unique if it exists. Lean withholds the existence axiom and supplies a chain violating even weak supplementation.
+Additional text · [Mereology](Bibliography.md#blumson-2021)
+
+MD4 tests fusion by overlaps. MT1 concerns proper parts of composites. In Lean, equal overlap profiles give identity by mutual parthood and antisymmetry, so any two fusions of the same collection coincide. The existence postulate MA5 for nonempty collections is separate.
 
 **Competing reading**  A definition by least upper bound would require an additional argument that the bound has precisely the expected overlaps. Antisymmetry alone already gives uniqueness for that other definition.
 
 **Original evidence**  [sep-mereology](Bibliography.md#sep-mereology) · §§3.2, 4.2 and 4.3, overlap extensionality and definitions of sum.
 
-**Results checked**  [`Mereology.extensionality`](../PhilLib/Metaphysics/Mereology.lean#L61) · [`Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L71) · [`Mereology.order_alone_insufficient`](../PhilLib/Metaphysics/Mereology.lean#L76)
+**Results checked**  [`Mereology.extensionality`](../PhilLib/Metaphysics/Mereology.lean#L79) · [`Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L89) · [`Mereology.order_alone_insufficient`](../PhilLib/Metaphysics/Mereology.lean#L139)
 
 <a id="group-phillibinventoryall_iff"></a>
 
@@ -2837,15 +2841,15 @@ Baras argues that the correlation can be explained in principle. The objection d
 
 [PhilLib.Politics.Liberties](Audit.md#phillibciviccommon_strict) · **qualify** · **primary**
 
-[Justice as Fairness: Political not Metaphysical](https://johnjthrasher.com/wp-content/uploads/2013/11/Rawls_1985_Justice_as_fairness_political_not_metaphysical.pdf) · John Rawls · pp. 225–226, description of overlapping consensus.
+[Justice as Fairness: Political not Metaphysical](https://johnjthrasher.com/wp-content/uploads/2013/11/Rawls_1985_Justice_as_fairness_political_not_metaphysical.pdf) · John Rawls · pp. 225–226 and 246–248, support by different doctrines and the contrast with a modus vivendi.
 
-Agreement on a political conception can have different doctrinal grounds. Common support, support for each citizen and pairwise sharing separate under the modeled quantifiers. These tests all keep the political object fixed.
+Rawls allows different doctrines to endorse a shared political conception. The support relation abstracts from their content. A reason per citizen, one shared reason, and reasons shared pairwise are distinct quantifier tests. Bare support can also model a strategic bargain.
 
 **Competing reading**  Require citizens to support the conception as a stable moral commitment. Bare assent or pairwise overlap backed by transient bargaining interests may cease to suffice.
 
 **Original evidence**  [sep-rawls](Bibliography.md#sep-rawls) · Section 3.5 on overlapping consensus.
 
-**Results checked**  [`Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L45) [Strict](Graph.html#PhilLib.Civic.common_strict) · [`Civic.acceptance_iff`](../PhilLib/Politics/Liberties.lean#L52) [Equivalent](Graph.html#PhilLib.Civic.acceptance_iff) · [`Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L60) [Strict](Graph.html#PhilLib.Civic.pairwise_strict)
+**Results checked**  [`Civic.common_strict`](../PhilLib/Politics/Liberties.lean#L47) [Strict](Graph.html#PhilLib.Civic.common_strict) · [`Civic.acceptance_iff`](../PhilLib/Politics/Liberties.lean#L51) [Equivalent](Graph.html#PhilLib.Civic.acceptance_iff) · [`Civic.pairwise_strict`](../PhilLib/Politics/Liberties.lean#L59) [Strict](Graph.html#PhilLib.Civic.pairwise_strict)
 
 <a id="group-phillibfairnesscurrency_iff"></a>
 

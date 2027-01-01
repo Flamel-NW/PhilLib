@@ -69,7 +69,7 @@
     "result": "PhilLib.Credence.dogmatic_conflict",
     "risk": "domain",
     "assumption": "Updating requires positive evidence mass. Clearing denominators without that guard would lose the ordinary meaning of conditioning.",
-    "probe": "Use a prior concentrated away from a possibility that the new book prices positively. Conditioning on a null event is outside this test."
+    "probe": "Use a prior concentrated away from a possibility that the new book prices positively. Conditioning on a null event is outside this test. Two different evidence events can give the same posterior if only null states differ. Full support prevents this for distinct information cells."
   },
   {
     "module": "PhilLib.Epistemology.Credence",
@@ -148,7 +148,7 @@
     "term": "PhilLib.Credence.Rigid",
     "result": "PhilLib.Credence.sharp_strict",
     "risk": "direction",
-    "assumption": "Keeping the two within-cell distributions fixed leaves their relative weights free. Learning one cell with certainty imposes a further restriction.",
+    "assumption": "Cell weights may change. The equations agree with conditional invariance where both prices are positive. For a coherent posterior that discards a cell, both sides on that cell vanish. Certainty of the selected answer adds a constraint.",
     "probe": "Increase the news weight from two thirds to four fifths. Check rigidity within each cell before testing whether the other cell has vanished."
   },
   {
@@ -292,8 +292,8 @@
     "term": "PhilLib.Counterfactual.CEM",
     "result": "PhilLib.Counterfactual.cem_iff_atMostOne",
     "risk": "direction",
-    "assumption": "Universal testing of consequents detects two selected worlds. An empty selection passes every such test by vacuity.",
-    "probe": "Choose no worlds and then two worlds separated by a singleton. Existence is essential to conclude exact uniqueness."
+    "assumption": "At a fixed input, the disjunction is outside the universal quantifier over selected worlds. The converse from agreement to a decision for each test uses classical logic.",
+    "probe": "Keep the two closest changed worlds fixed. A constant consequent conceals the tie. A test true at exactly one of them defeats both disjuncts even though each world satisfies the test or its negation."
   },
   {
     "module": "PhilLib.Logic.Defeasible",
@@ -476,8 +476,8 @@
     "term": "PhilLib.Counterfactual.Single",
     "result": "PhilLib.Counterfactual.single_strict",
     "risk": "strength",
-    "assumption": "Exactly one selection includes existence. Excluded middle alone bounds the size from above even on impossible inputs.",
-    "probe": "Compare the empty selection and a singleton for one fixed antecedent. Neither selection must satisfy the antecedent under the raw interface."
+    "assumption": "A singleton requires a selected witness. Success only requires every selected world to satisfy the antecedent.",
+    "probe": "An empty selector satisfies success even for a live input. Conversely, a singleton can fail success by choosing a world outside the antecedent. Only the latter selector meets the cardinality test. With a fixed ranking, compare a constant observation with a test distinguishing the tied alternatives, then restrict the region to exclude one of them."
   },
   {
     "module": "PhilLib.Logic.TemporalApplications",

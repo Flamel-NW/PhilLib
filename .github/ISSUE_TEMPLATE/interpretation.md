@@ -18,3 +18,7 @@ Describe the model or example that separates the readings. Which direction of an
 ## Suggested correction
 
 Say whether the result, its scope, attribution or explanation should change. Identify any neighboring results that should be rechecked.
+
+## Verification
+
+Which example, passage or countermodel would distinguish a successful correction? If you recheck a revision, record any remaining disagreement. Keep correspondence and completed assessments out of public issues. A suggested correction grants no independent approval.

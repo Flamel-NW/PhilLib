@@ -109,7 +109,7 @@
     "result": "PhilLib.Language.PartialDesignation.disappearance",
     "risk": "direction",
     "assumption": "Stability compares only pairs of successful designations. It leaves the availability of a bearer at another accessible world unspecified.",
-    "probe": "Give one world a bearer and the other no bearer, with universal access. Stability survives while the availability requirement fails."
+    "probe": "Give one world a bearer and the other no bearer, with universal access. Stability survives while the availability requirement fails. Compare a report that records only a delegate with one that also distinguishes circumstances. A missing designation can destroy reflection for the second vocabulary."
   },
   {
     "module": "PhilLib.Language.Projection",
@@ -348,8 +348,8 @@
     "term": "PhilLib.Mereology.Fusion",
     "result": "PhilLib.Mereology.fusion_unique",
     "risk": "direction",
-    "assumption": "Fusion is characterized by an overlap profile. Strong supplementation permits recovery of identity from that profile, without requiring an object realizing every profile.",
-    "probe": "Take equality on two points and request their fusion. No point overlaps both, so uniqueness can hold even where this fusion is absent."
+    "assumption": "Fusion fixes an overlap profile. Strong supplementation and transitivity recover parthood. Antisymmetry then turns mutual parthood into identity. No existence axiom supplies a whole with the specified profile.",
+    "probe": "In the equality order on two points, the pair has no fusion. In the weakly supplemented order with two atoms and two incomparable wholes, both wholes fuse their pair by overlap and the pair has no upper bound. Three atoms below one whole give a least upper bound of two atoms whose third part defeats coverage even under strong supplementation."
   },
   {
     "module": "PhilLib.Metaphysics.Nominalism",

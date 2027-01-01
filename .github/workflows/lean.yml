@@ -4,6 +4,9 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  LEAN_NUM_THREADS: '1'
+  MATHLIB_CACHE_PARALLEL_MAX: '1'
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -44,8 +47,11 @@ jobs:
           node scripts/CheckRavenPrior.mjs
           node scripts/CheckRightsPrior.mjs
           lake env node scripts/CheckExamples.mjs
+          node scripts/CheckMathlib.mjs
           git diff --exit-code -- docs
           test -z "$(git ls-files --others --exclude-standard -- docs)"
+      - name: Verify isolated downstream imports and proofs
+        run: lake env node scripts/CheckDownstream.mjs
       - name: Check the optional archive tool with temporary fixtures
         run: python3 -B scripts/TestArchive.py
       - name: Build the independent workshop
@@ -58,3 +64,31 @@ jobs:
         run: lake env leanchecker PhilLib
       - name: Build the contributor exercise from a separate source tree
         run: node scripts/TryTopic.mjs --check
+  mathlib:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: false
+          build: true
+          test: false
+      - name: Build optional adapters and check both root import orders
+        working-directory: examples/Mathlib
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          lake exe cache get
+          lake build
+          lake test
+          lake env lean -DwarningAsError=true -DautoImplicit=false PhilLibFirst.lean
+          lake env lean -DwarningAsError=true -DautoImplicit=false MathlibFirst.lean
+          git diff --exit-code -- lake-manifest.json lean-toolchain ../../lake-manifest.json ../../lean-toolchain
+      - name: Verify a fresh consumer of the optional adapter
+        run: node scripts/CheckMathlibConsumer.mjs

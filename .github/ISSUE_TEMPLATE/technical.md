@@ -14,3 +14,7 @@ Include a minimal Lean example or a short relevant diagnostic. Remove private pa
 ## Scope
 
 Mention the last working revision if known and whether the failure also occurs in the independent workshop.
+
+## Verification
+
+Which caller or proof should keep working? If you test a fix, give the exact revision, command and outcome. Include only information suitable for a public issue. A reproduction does not imply consent to reviewer credit.

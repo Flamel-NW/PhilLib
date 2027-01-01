@@ -33,10 +33,37 @@ complete clone. Checks on a hosting service run after transfer. Use the local
 checks before sharing changes. Review prose and generated data manually as
 well. Pattern checks cannot recognize every sensitive statement.
 
+In a Git checkout the source check compares the selection with tracked and
+nonignored files. In an extracted package it uses the inventory and source
+tree. The guard checks encoded and nested paths, document names and the
+closed format of [public attestations](reviews/README.md#public-register).
+Keep completed assessments and permissions private. The catalog checks each
+attestation against the current module fingerprint. Verification of consent,
+identity and independence requires the original records.
+
+The [blank form](reviews/README.md) has a content check so that filling it
+in at the same path cannot silently publish a report. When revising the
+instructions, inspect the full text and add its SHA-256 digest with LF line
+endings to the [guard](../scripts/CheckPrivacy.mjs). Retain earlier blank
+forms' digests for historical checks.
+
+CI checks history and sources before the core build. The optional adapter
+job depends on the completed core job. To check metadata for an intended
+numeric tag and date, run `node scripts/CheckDistribution.mjs --release X.Y.Z YYYY-MM-DD`
+with those values after regenerating the views. This stricter mode rejects
+development metadata. It checks the local inputs only.
+
 ## Clean build
 
 Run from the project root with the pinned Lake binary on the executable path.
 Use `./lake.ps1` on Windows when the local toolchain is installed.
+
+On a memory-constrained machine, run one job at a time and set
+`export LEAN_NUM_THREADS=1` in a POSIX shell or `$env:LEAN_NUM_THREADS = '1'`
+in PowerShell before starting. The finder limits concurrent import checks to
+the smaller of three and the specified positive thread count. Run the two
+[Mathlib import checks](Mathlib.md) separately after the core checks finish.
+Even a single full Mathlib import can require substantial memory.
 
 ```sh
 lake env node scripts/Reproduce.mjs --preview

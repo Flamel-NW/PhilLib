@@ -213,6 +213,10 @@
     "analysis": "A separate witness for each input need not be uniform on two individuals. The distinction disappears on a singleton.",
     "probes": [
       "hm_dependent"
+    ],
+    "lemmas": [
+      "PhilLib.Comparison.uniform_strict_of_split",
+      "PhilLib.Comparison.uniform_strict_iff"
     ]
   },
   {
@@ -391,25 +395,32 @@
     "theorem": "PhilLib.Language.PartialDesignation.guarded_iff",
     "kind": "definition",
     "term": "PhilLib.Language.PartialDesignation.Guarded",
-    "analysis": "The fixed reading is guarded by existence too, so a disappearance creates no obligation on either side.",
+    "analysis": "The fixed reading is guarded by existence too, so a disappearance creates no obligation on either side. Across two presentations a loss of worlds can still preserve all guarded reports if no new report value appears in the target.",
     "probes": [
       "hm_absent"
+    ],
+    "lemmas": [
+      "PhilLib.Language.PartialDesignation.guarded_transfer_iff"
     ]
   },
   {
     "theorem": "PhilLib.Language.PartialDesignation.required_iff",
     "kind": "definition",
     "term": "PhilLib.Language.PartialDesignation.Required",
-    "analysis": "A constant true predicate tests persistence of reference, and identity with the source bearer tests stability.",
+    "analysis": "A constant true predicate tests persistence of reference, and identity with the source bearer tests stability. At a fixed input the required policy adds totality on the accessible row. If the source has a gap, every required antecedent fails and transfer is vacuous.",
     "probes": [
       "hm_absent"
+    ],
+    "lemmas": [
+      "PhilLib.Language.PartialDesignation.required_iff_guarded",
+      "PhilLib.Language.PartialDesignation.required_transfer_iff"
     ]
   },
   {
     "theorem": "PhilLib.Language.PartialDesignation.disappearance",
     "kind": "model",
     "term": "PhilLib.Language.PartialDesignation.Available",
-    "analysis": "A single possible individual ensures agreement wherever present while leaving disappearance unconstrained.",
+    "analysis": "One potential bearer ensures agreement whenever present. Persistence can fail at an accessible world. Requiring the same guard at both scopes removes the disputed existence demand.",
     "probes": [
       "hm_absent"
     ]

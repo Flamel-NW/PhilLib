@@ -1,0 +1,13 @@
+name = "Downstream"
+defaultTargets = ["Downstream"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "PhilLib"
+path = "../.."
+
+[[lean_lib]]
+name = "Downstream"

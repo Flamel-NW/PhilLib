@@ -1,18 +1,20 @@
 # PhilLib · Analytic philosophy in Lean 4
 
-**0.3.0** · [Release notes](https://github.com/Flamel-NW/PhilLib/releases/tag/0.3.0) · [API](docs/API.md) · [Search](docs/Finder.html) · [Theorems](docs/Theorems.md) · [Models](docs/Models.md) · [Contributing](CONTRIBUTING.md)
+**0.4.0** · [Release 0.4.0](https://github.com/Flamel-NW/PhilLib/releases/tag/0.4.0) · [API](docs/API.md) · [Search](docs/Finder.html) · [Theorems](docs/Theorems.md) · [Models](docs/Models.md) · [Contributing](CONTRIBUTING.md)
 
 Which assumptions make two accounts of knowledge equivalent? Can a counterexample distinguish them? Founded by [Xiuyuan Zheng](CREDITS.md), PhilLib brings together reusable definitions, proofs and countermodels for studying questions like these.
 
-This early version contains **216 topic modules, 2072 named theorems and 2072 regression examples**. The library uses only the standard library bundled with [Lean 4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1). See the [Mathlib assessment](docs/Mathlib.md) for dependency decisions.
+This early version contains **216 topic modules, 2091 named theorems and 2111 regression examples**. The library uses only the standard library bundled with [Lean 4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1). See the [Mathlib assessment](docs/Mathlib.md) for dependency decisions.
 
 ## What has been checked?
 
 Lean has checked every formal proof in the library against its stated definitions and assumptions. The project made extensive use of AI assistance in development, formalization, testing and documentation. **Philosophical interpretations and source attributions have not undergone comprehensive independent human review.** A proof establishes a claim within a model. Whether that model captures the source argument is open to challenge.
 
+All topic modules are [Documented](FORMALIZATION_GUIDELINES.md#5-assign-maturity). The [review register](docs/Audit.md) records no independent approvals. Coverage is selective.
+
 Researchers are welcome to propose competing interpretations, counterexamples and corrections. A [report in prose](.github/ISSUE_TEMPLATE/interpretation.md) can be as useful as a Lean example. Include the declaration, the relevant passage and the assumption that changes the result.
 
-The [review guide](docs/ReviewGuide.md) explains how to assess individual claims.
+The installation examples target 0.4.0. See the [compatibility contract](docs/Compatibility.md), [downstream tests](docs/Downstream.md) and [optional Mathlib interfaces](docs/Mathlib.md). The [review guide](docs/ReviewGuide.md) explains how to assess individual claims.
 
 ## First steps
 
@@ -23,7 +25,7 @@ The [review guide](docs/ReviewGuide.md) explains how to assess individual claims
 
 ## Find and reuse a declaration
 
-Open the [declaration finder](docs/Finder.html) locally after extracting the source. Press `/` to search 3852 declarations by name, type, theory or author. Choose **Copy import + #check** to try a result in Lean. When reading on GitHub, use the [API index](docs/API.md).
+Open the [declaration finder](docs/Finder.html) locally after extracting the source. Press `/` to search 3873 declarations by name, type, theory or author. Choose **Copy import + #check** to try a result in Lean. When reading on GitHub, use the [API index](docs/API.md).
 
 Try [conditional excluded middle](docs/Finder.html#PhilLib.Counterfactual.cem_iff_atMostOne). Read the restriction on the number of selected worlds, inspect the proof, then follow the [empty-selection example](docs/Workshop.md#2-reuse-a-proof-and-exhibit-the-lost-witness). A reference in a proof records reuse. To decide whether two theories imply one another, read the statement and its assumptions. The [review worksheets](docs/ReviewGuide.md) and [source checks](docs/ResearchChecks.md) explain how to check the reading and its sources.
 
@@ -32,12 +34,12 @@ Try [conditional excluded middle](docs/Finder.html#PhilLib.Counterfactual.cem_if
 - **Can I change what counts as a world?** Try [worlds, domains and expressible tests](docs/Worlds.md). Treat an entire type as a world, vary the outer domain independently and check when a restricted language can detect a tie.
 
 - **How do competing readings compare?** Explore [20 interactive matrices](docs/Matrix.html) or [browse the tables](docs/Matrix.md). Follow any of 112 pairs to its Lean proof. Each panel also tests a change of interpretation or assumptions. The [region theorems](PhilLib/Foundations/Regions.lean) explain exactly what a binary relation says about possible combinations. The [alignment guide](docs/Alignment.md) explains how to compare different model classes and what changes when a description loses information. [Structured data](docs/Matrix.json) include the named comparison index.
-- **Do two modules mean the same thing?** The [vocabulary index](docs/Vocabulary.md) examines 211 names shared by 579 declarations. Read the proposed interpretation and its limits, then inspect the [conversion checks](docs/Alignment.md#when-the-same-word-recurs).
+- **Do two modules mean the same thing?** The [vocabulary index](docs/Vocabulary.md) examines 212 names shared by 581 declarations. Read the proposed interpretation and its limits, then inspect the [conversion checks](docs/Alignment.md#when-the-same-word-recurs).
 - **Where is a theory represented?** Start with the [theory register](docs/Theories.md). All 179 entries link to checked comparisons and describe open questions. The register covers selected positions, variants, arguments and methods. Each proof concerns the stated reading.
-- **Which results come from the literature?** The [derivation index](docs/Derivations.md) classifies all 2072 theorems in 706 groups. Use the [machine-readable records](docs/Attributions.json) to separate attested claims, reconstructions and local deductions. In [five worked cases](docs/DerivationCases.md), follow a proof or counterexample to see which assumptions matter.
+- **Which results come from the literature?** The [derivation index](docs/Derivations.md) classifies all 2091 theorems in 714 groups. Use the [machine-readable records](docs/Attributions.json) to separate attested claims, reconstructions and local deductions. In [five worked cases](docs/DerivationCases.md), follow a proof or counterexample to see which assumptions matter.
 - **What does a counterexample show?** Compare [ten classic thought experiments](docs/CaseFidelity.md) with their primary passages. The two Gettier cases have separate records. Follow a changed assumption to a Lean test, or use the [case data](docs/CaseStudies.json) to find diagrams and proofs.
 - **Will a counterexample survive a change of model?** The [argument audit](docs/Countermodels.md) covers 126 further entries. Try the [transfer criteria](docs/WitnessTransfer.md) for a single witness, a pair of indistinguishable models or a minimal conflict. The [structured records](docs/Countermodels.json) link each case to its sources and tests.
-- **Which assumptions change the answer?** The [explicit restrictions](docs/Assumptions.md) review links 246 comparisons to 252 Lean tests. The [implicit assumptions](docs/Implicit.md) review links the remaining 857 comparisons to 400 tests of definitions, fields and model choices. See also [semantic boundaries](docs/SemanticAudit.md) and the [assumption tests](PhilLibTest/SemanticsAudit.lean). The [epistemology matrix](docs/EpistemologyMatrix.md) compares six pairs of readings. In the graph, filter by **Assumptions** to inspect changes to a premise or model class.
+- **Which assumptions change the answer?** The [explicit restrictions](docs/Assumptions.md) review links 246 comparisons to 272 Lean tests. The [implicit assumptions](docs/Implicit.md) review links the remaining 857 comparisons to 400 tests of definitions, fields and model choices. See also [semantic boundaries](docs/SemanticAudit.md) and the [assumption tests](PhilLibTest/SemanticsAudit.lean). The [epistemology matrix](docs/EpistemologyMatrix.md) compares six pairs of readings. In the graph, filter by **Assumptions** to inspect changes to a premise or model class.
 - **Which proofs depend on a choice of interpretation?** The [group review](docs/GroupReview.md) follows 576 theorems in 186 groups from their earlier secondary evidence to the current source and competing reading. Start with the [related comparisons](docs/GroupReview.md#comparisons-testing-another-reading) or see how [the scope of ignorance](docs/KnowledgeDepth.md#can-every-observer-miss-something-without-missing-the-same-thing) depends on which propositions are admitted.
 - **Which readings compete?** The [source review](docs/SourceReview.md) pairs one comparison per entry with a passage or an internal definition and a rival reading. See how assumptions change results in [logic and language](docs/MeaningReview.md), [knowledge and science](docs/KnowledgeReview.md), [metaphysics and related fields](docs/OntologyReview.md) and [practical philosophy](docs/PracticeReview.md).
 - **Where are the new comparisons?** See the [seven core entries](docs/CoreRelations.md) and the [52 additional entries across twelve areas](docs/Expansion.md). Each register entry now links to all its diagrams.
@@ -111,10 +113,10 @@ The second proof turns a three-way conflict into a binary one. Combining ability
 
 ## Build and test
 
-With Elan and Git installed, check out the release and run the following commands. [lean-toolchain](lean-toolchain) pins Lean 4.37.1. If you downloaded the [source archive](https://github.com/Flamel-NW/PhilLib/releases/tag/0.3.0), open the extracted project directory and start at `lake build`.
+With Elan and Git installed, use the following commands once the 0.4.0 tag is available. [lean-toolchain](lean-toolchain) pins Lean 4.37.1. For a local checkout or an extracted [source archive](https://github.com/Flamel-NW/PhilLib/releases/tag/0.4.0), open the project directory and start at `lake build`.
 
 ```sh
-git clone --branch 0.3.0 --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib
+git clone --branch 0.4.0 --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib
 cd PhilLib
 lake build
 lake test
@@ -131,13 +133,13 @@ On Windows, the wrapper uses `.tools/lean-4.37.1-windows/bin` if present and oth
 
 ## Use PhilLib in another project
 
-Use Lean 4.37.1 and add this dependency to your project's `lakefile.toml` to pin the first public release.
+Use Lean 4.37.1 and add this dependency to your project's `lakefile.toml` to pin the 0.4.0 tag. For a local copy, use the path dependency below.
 
 ```toml
 [[require]]
 name = "PhilLib"
 git = "https://github.com/Flamel-NW/PhilLib.git"
-rev = "0.3.0"
+rev = "0.4.0"
 ```
 
 Run the standard Lake commands in the downstream project. With Git's default SHA-1 object format, Lake creates the dependency checkout automatically.

@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "toolchain": "leanprover/lean4:v4.37.1",
-  "scanned": 1780,
+  "scanned": 1782,
   "families": [
     {
       "title": "Translation",
@@ -1821,6 +1821,23 @@
       ]
     },
     {
+      "name": "Realizes",
+      "terms": [
+        "PhilLib.ChineseRoom.Realizes",
+        "PhilLib.Language.PartialDesignation.Realizes"
+      ],
+      "policy": "conditional",
+      "distinction": "ChineseRoom requires a program to implement both operations on every input. PartialDesignation asks whether some accessible circumstance with a bearer yields one report value.",
+      "condition": "Take the emitted answer to a question as a partial value, use identity access on registers and preserve the mark itself. Rule compliance then determines the realized marks at that register. This observation alone does not test transitions or other packets.",
+      "fingerprint": "75264f83e7a0aac86bf04c47b7bce48be040b0cc840b55b3b4acb394cc4a622d",
+      "tests": [
+        {
+          "description": "Read the optional answer at just the current register, retaining the mark itself.",
+          "url": "../PhilLibTest/NamesMiddle.lean#L421"
+        }
+      ]
+    },
+    {
       "name": "Record",
       "terms": [
         "PhilLib.Epistemology.Record",
@@ -1834,7 +1851,7 @@
       "tests": [
         {
           "description": "If positive responses report knowledge, fitting the data requires knowledge of every sampled truth.",
-          "url": "../PhilLibTest/NamesMiddle.lean#L425"
+          "url": "../PhilLibTest/NamesMiddle.lean#L437"
         }
       ]
     },
@@ -1923,7 +1940,7 @@
       "tests": [
         {
           "description": "A partial name for a fixed step must designate in every completion in addition to the plan requirement.",
-          "url": "../PhilLibTest/NamesMiddle.lean#L438"
+          "url": "../PhilLibTest/NamesMiddle.lean#L450"
         }
       ]
     },
@@ -1941,7 +1958,7 @@
       "tests": [
         {
           "description": "Rigid names for two actual objects leave open whether one can exist without the other.",
-          "url": "../PhilLibTest/NamesMiddle.lean#L454"
+          "url": "../PhilLibTest/NamesMiddle.lean#L466"
         }
       ]
     },
@@ -1978,7 +1995,7 @@
       "tests": [
         {
           "description": "The tie-free restriction of an admissible weak rule satisfies independence on every rights domain.",
-          "url": "../PhilLibTest/NamesMiddle.lean#L472"
+          "url": "../PhilLibTest/NamesMiddle.lean#L484"
         }
       ]
     },
@@ -2020,7 +2037,7 @@
       "tests": [
         {
           "description": "With correctness flags fixed, chemical classification excludes the erroneous XYZ token from the lake comparison.",
-          "url": "../PhilLibTest/NamesMiddle.lean#L492"
+          "url": "../PhilLibTest/NamesMiddle.lean#L504"
         }
       ]
     },
@@ -3894,6 +3911,7 @@
         "PhilLib.Agreement.agreement",
         "PhilLib.Agreement.cell_positive",
         "PhilLib.Agreement.common_iff_all_levels",
+        "PhilLib.Credence.cell_agree_iff",
         "PhilLib.Credence.posterior_iff"
       ]
     },
@@ -3923,6 +3941,7 @@
         "PhilLib.Agreement.agreement",
         "PhilLib.Agreement.cell_positive",
         "PhilLib.Agreement.mass_positive",
+        "PhilLib.Credence.cell_agree_iff",
         "PhilLib.Credence.coherent_prior",
         "PhilLib.Credence.posterior_iff"
       ]
@@ -4539,6 +4558,18 @@
       ]
     },
     {
+      "name": "PhilLib.ChineseRoom.Realizes",
+      "module": "PhilLib.Mind.ChineseRoom",
+      "kind": "def",
+      "doc": "Rule compliance checks both operations even off the tested input paths.",
+      "signature": "PhilLib.ChineseRoom.Realizes (p : PhilLib.ChineseRoom.Program) : Prop",
+      "url": "../PhilLib/Mind/ChineseRoom.lean#L57",
+      "signatures": [
+        "PhilLib.ChineseRoom.room_runs",
+        "PhilLib.ChineseRoom.rules_strict"
+      ]
+    },
+    {
       "name": "PhilLib.ChineseRoom.Transfer",
       "module": "PhilLib.Mind.ChineseRoom",
       "kind": "def",
@@ -4557,7 +4588,7 @@
       "kind": "def",
       "doc": "A single required liberty for both citizens.",
       "signature": "PhilLib.Civic.Basic (p : PhilLib.Civic.Polity) : Prop",
-      "url": "../PhilLib/Politics/Liberties.lean#L72",
+      "url": "../PhilLib/Politics/Liberties.lean#L71",
       "signatures": [
         "PhilLib.Civic.both_rights_conflict",
         "PhilLib.Civic.decisive_independent"
@@ -4569,7 +4600,7 @@
       "kind": "def",
       "doc": "The same ground supports endorsement by all citizens.",
       "signature": "PhilLib.Civic.Common {C R : Type} (support : C → R → Prop) : Prop",
-      "url": "../PhilLib/Politics/Liberties.lean#L42",
+      "url": "../PhilLib/Politics/Liberties.lean#L44",
       "signatures": [
         "PhilLib.Civic.common_strict",
         "PhilLib.Civic.pairwise_strict"
@@ -4581,7 +4612,7 @@
       "kind": "def",
       "doc": "Each citizen can endorse this conception on some ground.",
       "signature": "PhilLib.Civic.Overlap {C R : Type} (support : C → R → Prop) : Prop",
-      "url": "../PhilLib/Politics/Liberties.lean#L39",
+      "url": "../PhilLib/Politics/Liberties.lean#L41",
       "signatures": [
         "PhilLib.Civic.acceptance_iff",
         "PhilLib.Civic.common_strict"
@@ -4782,6 +4813,8 @@
         "PhilLib.Comparison.Strict.weaker",
         "PhilLib.Comparison.strict_iff_hits",
         "PhilLib.Comparison.strict_universal_iff",
+        "PhilLib.Comparison.uniform_strict_iff",
+        "PhilLib.Comparison.uniform_strict_of_split",
         "PhilLib.Complaints.rescue_strict",
         "PhilLib.Complaints.rescue_strict_iff",
         "PhilLib.Complaints.unanimity",
@@ -5535,7 +5568,10 @@
         "PhilLib.Counterfactual.cemFor_pair_iff",
         "PhilLib.Counterfactual.cemFor_recovery_iff",
         "PhilLib.Counterfactual.cemFor_strict",
-        "PhilLib.Counterfactual.cemFor_success_iff"
+        "PhilLib.Counterfactual.cemFor_success_iff",
+        "PhilLib.Counterfactual.closest_refinement_iff",
+        "PhilLib.Counterfactual.closest_single_iff",
+        "PhilLib.Counterfactual.single_iff_cemFor"
       ]
     },
     {
@@ -5577,7 +5613,9 @@
       "signature": "PhilLib.Counterfactual.Single.{u} {W : Type u} (w : W) (p : PhilLib.Intension W)\n  (s : PhilLib.Counterfactual.Selection W) : Prop",
       "url": "../PhilLib/Logic/SelectionMaps.lean#L18",
       "signatures": [
+        "PhilLib.Counterfactual.closest_single_iff",
         "PhilLib.Counterfactual.single_iff",
+        "PhilLib.Counterfactual.single_iff_cemFor",
         "PhilLib.Counterfactual.single_strict"
       ]
     },
@@ -5654,6 +5692,11 @@
       "signature": "PhilLib.Credence.Book (W : Type) : Type",
       "url": "../PhilLib/Epistemology/Credence.lean#L27",
       "signatures": [
+        "PhilLib.Credence.Mixture.stableCells",
+        "PhilLib.Credence.Rigid.mixture",
+        "PhilLib.Credence.Update.agree_iff",
+        "PhilLib.Credence.Update.certain_iff",
+        "PhilLib.Credence.Update.change_iff",
         "PhilLib.Credence.atomic_iff",
         "PhilLib.Credence.balanced",
         "PhilLib.Credence.bounded",
@@ -5696,6 +5739,8 @@
       "signature": "PhilLib.Credence.Certain {W : Type} (e : PhilLib.Credence.Event W) (c : PhilLib.Credence.Book W) : Prop",
       "url": "../PhilLib/Epistemology/Conditionalization.lean#L23",
       "signatures": [
+        "PhilLib.Credence.Update.agree_iff",
+        "PhilLib.Credence.Update.certain_iff",
         "PhilLib.Credence.certain_meet",
         "PhilLib.Credence.ratios_iff",
         "PhilLib.Credence.sharp_iff",
@@ -5711,6 +5756,8 @@
       "signature": "PhilLib.Credence.Coherent {W : Type} (b : PhilLib.Credence.Book W) : Prop",
       "url": "../PhilLib/Epistemology/Credence.lean#L50",
       "signatures": [
+        "PhilLib.Credence.Update.agree_iff",
+        "PhilLib.Credence.Update.change_iff",
         "PhilLib.Credence.atomic_iff",
         "PhilLib.Credence.balanced",
         "PhilLib.Credence.bounded",
@@ -5745,6 +5792,11 @@
       "signature": "PhilLib.Credence.Event (W : Type) : Type",
       "url": "../PhilLib/Epistemology/Credence.lean#L18",
       "signatures": [
+        "PhilLib.Credence.Mixture.stableCells",
+        "PhilLib.Credence.Rigid.mixture",
+        "PhilLib.Credence.Update.agree_iff",
+        "PhilLib.Credence.Update.certain_iff",
+        "PhilLib.Credence.Update.change_iff",
         "PhilLib.Credence.balanced",
         "PhilLib.Credence.bounded",
         "PhilLib.Credence.certain_meet",
@@ -5818,6 +5870,7 @@
       "signature": "PhilLib.Credence.Rigid {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib.Credence.Event W)\n  (c : PhilLib.Credence.Book W) : Prop",
       "url": "../PhilLib/Epistemology/Jeffrey.lean#L21",
       "signatures": [
+        "PhilLib.Credence.Rigid.mixture",
         "PhilLib.Credence.mixture_iff",
         "PhilLib.Credence.sharp_iff",
         "PhilLib.Credence.sharp_strict"
@@ -5864,6 +5917,7 @@
       "signature": "PhilLib.Credence.condition {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib.Credence.Event W)\n  (p :\n    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))\n      (@PhilLib.Credence.Book.quote W b e)) :\n  PhilLib.Credence.Book W",
       "url": "../PhilLib/Epistemology/Conditionalization.lean#L36",
       "signatures": [
+        "PhilLib.Credence.cell_agree_iff",
         "PhilLib.Credence.condition_update",
         "PhilLib.Credence.posterior_iff",
         "PhilLib.Credence.update_iff"
@@ -5877,6 +5931,9 @@
       "signature": "PhilLib.Credence.meet {W : Type} (e f : PhilLib.Credence.Event W) : PhilLib.Credence.Event W",
       "url": "../PhilLib/Epistemology/Credence.lean#L41",
       "signatures": [
+        "PhilLib.Credence.Rigid.mixture",
+        "PhilLib.Credence.Update.certain_iff",
+        "PhilLib.Credence.Update.change_iff",
         "PhilLib.Credence.certain_meet",
         "PhilLib.Credence.joint_mass",
         "PhilLib.Credence.successive",
@@ -5901,7 +5958,7 @@
       "kind": "def",
       "doc": "Three equally weighted possibilities.",
       "signature": "PhilLib.Credence.three : PhilLib.Credence.Space (Option Bool)",
-      "url": "../PhilLib/Epistemology/Conditionalization.lean#L180",
+      "url": "../PhilLib/Epistemology/Conditionalization.lean#L263",
       "signatures": []
     },
     {
@@ -9004,6 +9061,18 @@
       ]
     },
     {
+      "name": "PhilLib.Language.PartialDesignation.Realizes",
+      "module": "PhilLib.Language.PartialDesignation",
+      "kind": "def",
+      "doc": "An accessible circumstance with a bearer yields this report value.",
+      "signature": "PhilLib.Language.PartialDesignation.Realizes {W D I : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W)\n  (read : W → D → I) (i : I) : Prop",
+      "url": "../PhilLib/Language/PartialDesignation.lean#L134",
+      "signatures": [
+        "PhilLib.Language.PartialDesignation.guarded_transfer_iff",
+        "PhilLib.Language.PartialDesignation.required_transfer_iff"
+      ]
+    },
+    {
       "name": "PhilLib.Language.PartialDesignation.Required",
       "module": "PhilLib.Language.PartialDesignation",
       "kind": "def",
@@ -9011,7 +9080,9 @@
       "signature": "PhilLib.Language.PartialDesignation.Required {W D : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W)\n  (g : W → D → Prop) : Prop",
       "url": "../PhilLib/Language/PartialDesignation.lean#L36",
       "signatures": [
-        "PhilLib.Language.PartialDesignation.required_iff"
+        "PhilLib.Language.PartialDesignation.required_iff",
+        "PhilLib.Language.PartialDesignation.required_iff_guarded",
+        "PhilLib.Language.PartialDesignation.required_transfer_iff"
       ]
     },
     {
@@ -10192,7 +10263,10 @@
         "PhilLib.Identity.pii_overlap",
         "PhilLib.Mereology.BinaryParts.overlap_iff",
         "PhilLib.Mereology.BinaryParts.separated",
+        "PhilLib.Mereology.exists_fusion_iff_covered",
         "PhilLib.Mereology.extensionality",
+        "PhilLib.Mereology.fusion_iff_covered",
+        "PhilLib.Mereology.overlap_recovery_iff",
         "PhilLib.Mereology.recover_iff",
         "PhilLib.Mereology.strong_iff",
         "PhilLib.Persistence.same_time"

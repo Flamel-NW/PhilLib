@@ -2,7 +2,7 @@
 
 [Earlier metaphysical comparisons](MetaphysP2.md) · [Regression examples](../PhilLibTest/MetaphysicsCompletion.lean) · [Theory register](Theories.md)
 
-This guide follows nine questions through seven modules. A common distinction runs through the first four modules. An individual can be represented in a model, located at an index, and admitted to the quantifier at an index. These three roles need separate conditions. The remaining modules compare ways to classify particulars, reidentify their bearers and distinguish laws from accidental generalizations.
+The first four sections separate three roles. An individual can be represented in a model, located at an index, and admitted to the quantifier at an index. Later sections compare ways to classify particulars, reidentify their bearers and distinguish laws from accidental generalizations. The [fusion example](#when-is-a-least-upper-bound-a-fusion) asks which objects a collection of parts determines.
 
 ## Actualism and possibilism
 
@@ -90,6 +90,24 @@ example : Strict (Must twins matchTwin none) (Must twins Eq none) :=
   necessity_strict (w := false) (u := true) (y := some true)
     lawful_twins.2 rfl rfl Bool.false_ne_true (.inr Bool.false_ne_true)
 ```
+
+## When is a least upper bound a fusion?
+
+Suppose the only objects are three atoms and a whole above all three. Any pair of atoms has that whole as its least upper bound. Yet the third atom overlaps the whole and neither member of the pair. There is no object that overlaps exactly what overlaps at least one member. Adding the third atom to the collection makes the same whole its unique fusion.
+
+[Blumson, *Mereology*, §8, p. 19](https://isa-afp.org/browser_info/current/AFP/Mereology/outline.pdf#page=19) adds existence of overlap fusions for inhabited collections. [Sections 10.1 and 10.3, pp. 22–24](https://isa-afp.org/browser_info/current/AFP/Mereology/outline.pdf#page=22) compare this account with strong fusion, which requires containment of each member and overlap of every part of the whole with some member. The least-upper-bound lemma on p. 24 works in a theory with a general strong fusion axiom. The [Lean deductions](../PhilLib/Metaphysics/Mereology.lean) ask about one collection at a time and leave general existence open.
+
+Write P for parthood. An upper bound contains every member. A least upper bound is also part of every upper bound. A candidate is **covered** if each of its parts overlaps some member, possibly a different member for each part.
+
+| Given | What follows |
+| --- | --- |
+| An upper bound, reflexivity and transitivity | `fusion_iff_covered` makes coverage equivalent to being an overlap fusion. |
+| An overlap fusion, transitivity and strong supplementation | `Fusion.part_iff` says that the fusion is part of an object exactly when that object is an upper bound. Hence the fusion is a least upper bound. |
+| A least upper bound, transitivity and strong supplementation | `exists_fusion_iff_covered` makes coverage of this bound equivalent to existence of any fusion for the collection. |
+
+For the first row, a common part of a probe and the proposed whole overlaps some member by coverage. The witness to that overlap is also part of the probe by transitivity. In reverse, test each part of the whole against the fusion clause. For the second row, use [overlap recovery](Models.md#when-do-overlap-tests-recover-parthood) to turn inclusion of profiles into parthood. This classical step also yields reflexivity. In the last row any fusion must contain the least bound, which suffices to transfer coverage. With antisymmetry, `fusion_unique` then identifies any two fusions.
+
+The [independent client](../examples/Downstream/Downstream/Fusion.lean) keeps two objects and one chosen member fixed. In the chain a common bottom makes the two overlap profiles identical. Both objects fuse the singleton, even though the smaller one omits its member. With equality as parthood, strong supplementation holds and only the chosen object fuses the singleton. The [additional tests](../PhilLibTest/MetaphysicalLimits.lean) check the three-atom example, a larger upper bound that fails coverage despite a smaller fusion, and two distinct mutual parts. Even in a one-object order the empty collection has a least upper bound but no fusion.
 
 ## Nominalism and resemblance
 

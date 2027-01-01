@@ -4,7 +4,7 @@
 
 This review covers 246 of 1103 comparisons. Lean exposed a proof argument, a direct subtype carrier or both. The [complementary review](Implicit.md) examines assumptions in definitions, structure fields and model choices for the remaining comparisons. The numbers below count statements, not independent philosophical theses.
 
-Each entry links the public proof to one or more of 252 distinct Lean examples. A test may illuminate several comparisons. The new tests are local deductions. An attribution link concerns the original theorem. The connection to a philosophical reading awaits independent review.
+Each entry links the public proof to one or more of 272 distinct Lean examples. A test may illuminate several comparisons. The new tests are local deductions. An attribution link concerns the original theorem. The connection to a philosophical reading awaits independent review.
 
 ## Reading the tests
 
@@ -18,14 +18,26 @@ The library includes the following deductions as named theorems. Their original 
 
 - [`PhilLib.Counterfactual.cemFor_recovery_iff`](../PhilLib/Logic/Counterfactual.lean#L182) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_iff)
 - [`PhilLib.Counterfactual.cemFor_of_cem`](../PhilLib/Logic/Counterfactual.lean#L163) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_iff)
+- [`PhilLib.Counterfactual.closest_refinement_iff`](../PhilLib/Logic/SelectionMaps.lean#L57) · [Attribution](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
+- [`PhilLib.Counterfactual.closest_single_iff`](../PhilLib/Logic/SelectionMaps.lean#L89) · [Attribution](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
 - [`PhilLib.Counterfactual.cemFor_success_iff`](../PhilLib/Logic/Counterfactual.lean#L199) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_iff)
 - [`PhilLib.Counterfactual.cemFor_pair_iff`](../PhilLib/Logic/Counterfactual.lean#L168) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_iff)
+- [`PhilLib.Credence.Rigid.mixture`](../PhilLib/Epistemology/Jeffrey.lean#L45) · [Attribution](Derivations.md#origin-phillibcredencemixturestablecells)
+- [`PhilLib.Credence.Mixture.stableCells`](../PhilLib/Epistemology/Jeffrey.lean#L79) · [Attribution](Derivations.md#origin-phillibcredencemixturestablecells)
+- [`PhilLib.Credence.Update.agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L160) · [Attribution](Derivations.md#origin-phillibcredenceupdateagree_iff)
+- [`PhilLib.Credence.Update.certain_iff`](../PhilLib/Epistemology/Conditionalization.lean#L179) · [Attribution](Derivations.md#origin-phillibcredenceupdateagree_iff)
+- [`PhilLib.Credence.Update.change_iff`](../PhilLib/Epistemology/Conditionalization.lean#L192) · [Attribution](Derivations.md#origin-phillibcredenceupdateagree_iff)
+- [`PhilLib.Credence.cell_agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L232) · [Attribution](Derivations.md#origin-phillibcredencecell_agree_iff)
 - [`PhilLib.Epistemology.BeliefScope.reversed_conflict_iff`](../PhilLib/Epistemology/BeliefScope.lean#L330) · [Attribution](Derivations.md#origin-phillibepistemologybeliefscopereversed_conflict_iff)
 - [`PhilLib.Inventory.joint_range_iff`](../PhilLib/Metaphysics/Actualism.lean#L149) · [Attribution](Derivations.md#origin-phillibinventoryjoint_range_iff)
 - [`PhilLib.Language.Designation.guarded_iff`](../PhilLib/Language/Designation.lean#L51) · [Attribution](Derivations.md#origin-philliblanguagedesignationgraph_iff)
 - [`PhilLib.Language.Designation.required_iff`](../PhilLib/Language/Designation.lean#L76) · [Attribution](Derivations.md#origin-philliblanguagedesignationgraph_iff)
 - [`PhilLib.Language.Designation.joint_iff`](../PhilLib/Language/Designation.lean#L120) · [Attribution](Derivations.md#origin-philliblanguagedesignationstable_iff)
 - [`PhilLib.Language.Designation.stable_iff`](../PhilLib/Language/Designation.lean#L102) · [Attribution](Derivations.md#origin-philliblanguagedesignationstable_iff)
+- [`PhilLib.Mereology.overlap_recovery_iff`](../PhilLib/Metaphysics/Mereology.lean#L38) · [Attribution](Derivations.md#origin-phillibmereologyoverlap_recovery_iff)
+- [`PhilLib.Mereology.Fusion.part_iff`](../PhilLib/Metaphysics/Mereology.lean#L95) · [Attribution](Derivations.md#origin-phillibmereologyfusionpart_iff)
+- [`PhilLib.Mereology.fusion_iff_covered`](../PhilLib/Metaphysics/Mereology.lean#L111) · [Attribution](Derivations.md#origin-phillibmereologyfusionpart_iff)
+- [`PhilLib.Mereology.exists_fusion_iff_covered`](../PhilLib/Metaphysics/Mereology.lean#L126) · [Attribution](Derivations.md#origin-phillibmereologyfusionpart_iff)
 - [`PhilLib.Newcomb.recommendation_conflict_iff`](../PhilLib/Decision/Newcomb.lean#L211) · [Attribution](Derivations.md#origin-phillibnewcombrecommendation_conflict_iff)
 - [`PhilLib.Ontological.possibility_necessity_iff`](../PhilLib/Religion/Ontological.lean#L204) · [Attribution](Derivations.md#origin-phillibontologicalstable_along)
 - [`PhilLib.Ontological.premises_conflict_iff`](../PhilLib/Religion/Ontological.lean#L186) · [Attribution](Derivations.md#origin-phillibontologicalstable_along)
@@ -44,7 +56,7 @@ The library includes the following deductions as named theorems. Their original 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Compatible | 1 | 0 | 1 | 0 | 1 |
 | Conflict | 25 | 5 | 15 | 5 | 44 |
-| Equivalent | 113 | 53 | 49 | 11 | 133 |
+| Equivalent | 113 | 53 | 49 | 11 | 153 |
 | Implies | 34 | 19 | 15 | 0 | 46 |
 | Independent | 12 | 1 | 10 | 1 | 10 |
 | MinimalConflict | 1 | 1 | 0 | 0 | 2 |
@@ -309,7 +321,7 @@ The carrier supplies modus ponens for all available contents. Only the applicati
 
 Withhold this step. The premises-only case retains both truths, factivity and separate availability while the environmental conclusion remains unavailable.
 
-[Lean · ep armchair open](../PhilLibTest/EpistemicLimits.lean#L609)
+[Lean · ep armchair open](../PhilLibTest/EpistemicLimits.lean#L709)
 
 <a id="limit-phillibbeliefrevisionconditional_expansion"></a>
 
@@ -347,7 +359,7 @@ Agreement is equivalent to requiring a surviving prior world whenever the input 
 
 ### Conflict · `Credence.dogmatic_conflict`
 
-[Original proof](../PhilLib/Epistemology/Conditionalization.lean#L210) · [Diagram](Graph.html#PhilLib.Credence.dogmatic_conflict) · [Attribution](Derivations.md#origin-phillibcredenceupdate_strict)
+[Original proof](../PhilLib/Epistemology/Conditionalization.lean#L293) · [Diagram](Graph.html#PhilLib.Credence.dogmatic_conflict) · [Attribution](Derivations.md#origin-phillibcredenceupdate_strict)
 
 **Carrier**  `{ x // PhilLib.Credence.Coherent x }` (restricted)
 
@@ -355,13 +367,13 @@ Coherence restricts the candidate posterior. A prior zero for the designated ato
 
 The conflict with positive posterior mass persists over unrestricted posteriors, including individual feasibility. Switching to the flat prior with news and atom fixed gives a coherent joint model.
 
-[Lean · ep dogmatic unrestricted](../PhilLibTest/EpistemicLimits.lean#L43) · [Lean · ep dogmatic prior](../PhilLibTest/EpistemicLimits.lean#L51)
+[Lean · ep dogmatic unrestricted](../PhilLibTest/EpistemicLimits.lean#L94) · [Lean · ep dogmatic prior](../PhilLibTest/EpistemicLimits.lean#L102)
 
 <a id="limit-phillibcredencemixture_iff"></a>
 
 ### Equivalent · `Credence.mixture_iff`
 
-[Original proof](../PhilLib/Epistemology/Jeffrey.lean#L45) · [Diagram](Graph.html#PhilLib.Credence.mixture_iff) · [Attribution](Derivations.md#origin-phillibcredencemixture_iff)
+[Original proof](../PhilLib/Epistemology/Jeffrey.lean#L99) · [Diagram](Graph.html#PhilLib.Credence.mixture_iff) · [Attribution](Derivations.md#origin-phillibcredencemixture_iff)
 
 **Carrier**  `{ x // PhilLib.Credence.Coherent x }` (restricted)
 
@@ -369,11 +381,13 @@ The conflict with positive posterior mass persists over unrestricted posteriors,
 - Binder 5 · `0 < b.quote e`
 - Binder 6 · `0 < b.quote (PhilLib.Credence.outside e)`
 
-From rigidity the mixture requires only splitting posterior prices across the partition. In reverse a zero prior price for the empty event removes cross-terms. Each positive cell price cancels when recovering stability on the opposite cell.
+[Library · `Credence.Rigid.mixture`](../PhilLib/Epistemology/Jeffrey.lean#L45) · [Library · `Credence.Mixture.stableCells`](../PhilLib/Epistemology/Jeffrey.lean#L79)
 
-Forward transfer survives without either positivity premise under the splitting equation. Keep both books coherent and set complementary prior mass to zero. The concentrated prior and flat posterior then satisfy the cleared equation while violating rigidity on news.
+Only the posterior split is used in the forward calculation. Prior coherence gives a zero empty price for the reverse proof. Alternatively the mixture evaluated on each whole cell forces the needed cross term to vanish. Each cancellation needs just the opposite prior price to be positive.
 
-[Lean · ep mixture split](../PhilLibTest/EpistemicLimits.lean#L101) · [Lean · ep mixture cancel](../PhilLibTest/EpistemicLimits.lean#L109)
+A book that raises only the full-event price preserves cell stability while violating the mixture. With a concentrated prior and a flat posterior, switching the two answers exhibits both possible failed cancellations. A constant-one prior and zero posterior separate the algebra from normalization.
+
+[Lean · ep mixture split](../PhilLibTest/EpistemicLimits.lean#L152) · [Lean · ep mixture each](../PhilLibTest/EpistemicLimits.lean#L159) · [Lean · ep mixture unscaled](../PhilLibTest/EpistemicLimits.lean#L167) · [Lean · ep mixture no split](../PhilLibTest/EpistemicLimits.lean#L177) · [Lean · ep mixture cancel](../PhilLibTest/EpistemicLimits.lean#L193) · [Lean · ep mixture cancel first](../PhilLibTest/EpistemicLimits.lean#L209)
 
 <a id="limit-phillibcredenceratios_iff"></a>
 
@@ -389,13 +403,13 @@ Updating forces certainty and the ratio equations on any posterior. Conversely o
 
 Replace posterior coherence by the intersection property. For a null prior event even a coherent, certain, ratio-preserving posterior can fail to update.
 
-[Lean · ep ratios support](../PhilLibTest/EpistemicLimits.lean#L85) · [Lean · ep null event](../PhilLibTest/EpistemicLimits.lean#L58)
+[Lean · ep ratios support](../PhilLibTest/EpistemicLimits.lean#L136) · [Lean · ep null event](../PhilLibTest/EpistemicLimits.lean#L109)
 
 <a id="limit-phillibcredencesharp_iff"></a>
 
 ### Equivalent · `Credence.sharp_iff`
 
-[Original proof](../PhilLib/Epistemology/Jeffrey.lean#L80) · [Diagram](Graph.html#PhilLib.Credence.sharp_iff) · [Attribution](Derivations.md#origin-phillibcredencesharp_strict)
+[Original proof](../PhilLib/Epistemology/Jeffrey.lean#L120) · [Diagram](Graph.html#PhilLib.Credence.sharp_iff) · [Attribution](Derivations.md#origin-phillibcredencesharp_strict)
 
 **Carrier**  `{ x // PhilLib.Credence.Coherent x }` (restricted)
 
@@ -405,13 +419,13 @@ For coherent posteriors certainty eliminates all prices in the opposite cell. Re
 
 One-cell stability with support suffices for reconstruction on positive evidence. Dropping prior positivity permits a certain posterior satisfying both cell equations while Update fails.
 
-[Lean · ep ratios support](../PhilLibTest/EpistemicLimits.lean#L85) · [Lean · ep null event](../PhilLibTest/EpistemicLimits.lean#L58)
+[Lean · ep ratios support](../PhilLibTest/EpistemicLimits.lean#L136) · [Lean · ep null event](../PhilLibTest/EpistemicLimits.lean#L109)
 
 <a id="limit-phillibcredencesharp_strict"></a>
 
 ### Strict · `Credence.sharp_strict`
 
-[Original proof](../PhilLib/Epistemology/Jeffrey.lean#L102) · [Diagram](Graph.html#PhilLib.Credence.sharp_strict) · [Attribution](Derivations.md#origin-phillibcredencesharp_strict)
+[Original proof](../PhilLib/Epistemology/Jeffrey.lean#L142) · [Diagram](Graph.html#PhilLib.Credence.sharp_strict) · [Attribution](Derivations.md#origin-phillibcredencesharp_strict)
 
 **Carrier**  `{ x // PhilLib.Credence.Coherent x }` (restricted)
 
@@ -419,7 +433,7 @@ With the flat prior every exact update automatically has a coherent posterior. T
 
 Remove posterior coherence. The same witness and a positive update survive and every update remains rigid. Strictness here is for the selected prior and news.
 
-[Lean · ep rigid unrestricted](../PhilLibTest/EpistemicLimits.lean#L95)
+[Lean · ep rigid unrestricted](../PhilLibTest/EpistemicLimits.lean#L146)
 
 <a id="limit-phillibcredencestable_ratios"></a>
 
@@ -435,7 +449,7 @@ Deriving ratio preservation from cell stability cancels the old price of the cel
 
 The reverse holds at zero. With unconstrained books the whole cell can have price zero while different proper parts carry incompatible prices. Such books violate monotonicity.
 
-[Lean · ep ratios reverse](../PhilLibTest/EpistemicLimits.lean#L79) · [Lean · ep ratio zero](../PhilLibTest/EpistemicLimits.lean#L657)
+[Lean · ep ratios reverse](../PhilLibTest/EpistemicLimits.lean#L130) · [Lean · ep ratio zero](../PhilLibTest/EpistemicLimits.lean#L757)
 
 <a id="limit-phillibcredenceupdate_iff"></a>
 
@@ -447,11 +461,13 @@ The reverse holds at zero. With unconstrained books the whole cell can have pric
 
 - Binder 4 · `0 < b.quote e`
 
-The conditional book takes the old evidence price as its positive scale. Agreement then restates the update equation in those units. Positivity is part of the type of that book.
+[Library · `Credence.Update.agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L160) · [Library · `Credence.Update.certain_iff`](../PhilLib/Epistemology/Conditionalization.lean#L179) · [Library · `Credence.Update.change_iff`](../PhilLib/Epistemology/Conditionalization.lean#L192) · [Library · `Credence.cell_agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L232)
 
-Without constructing the canonical book, existence of any updating book is equivalent to a positive prior price. A zero denominator prevents every exact update.
+The conditional book takes the old evidence price as its positive scale. Agreement then restates the update equation in those units. Positivity is part of the type of that book. For a coherent prior the same update works on a replacement exactly when their intersection has the full prior price of each.
 
-[Lean · ep update domain](../PhilLibTest/EpistemicLimits.lean#L671)
+Without constructing the canonical book, existence of any updating book is equivalent to a positive prior price. A zero denominator prevents every exact update. Remove a zero-priced state, try a null replacement, swap equally priced states and relabel the same signal. Without additivity, certainty of each other’s evidence can coexist with different posterior prices.
+
+[Lean · ep update domain](../PhilLibTest/EpistemicLimits.lean#L771) · [Lean · ep change null](../PhilLibTest/EpistemicLimits.lean#L44) · [Lean · ep change equal](../PhilLibTest/EpistemicLimits.lean#L55) · [Lean · ep change nonadditive](../PhilLibTest/EpistemicLimits.lean#L68) · [Lean · ep cell relabel](../PhilLibTest/EpistemicLimits.lean#L83)
 
 <a id="limit-phillibcredenceweak_iff"></a>
 
@@ -467,7 +483,7 @@ Nonemptiness turns a sure loss into a weak loss by furnishing a state of strict 
 
 On the empty space weak loss has no strict witness. A scale-one zero-quote book avoids weak books despite violating normalization.
 
-[Lean · ep weak empty](../PhilLibTest/EpistemicLimits.lean#L124)
+[Lean · ep weak empty](../PhilLibTest/EpistemicLimits.lean#L224)
 
 <a id="limit-phillibepistemologybeliefscopeawareness_iff"></a>
 
@@ -483,7 +499,7 @@ Knowing one's beliefs requires inclusion of the destination belief row in the so
 
 Symmetry of knowledge suffices for all belief frames. With arbitrary knowledge, a live point admitting a dead point can preserve awareness while changing rows, even with transitive Euclidean belief.
 
-[Lean · ep awareness symmetric](../PhilLibTest/EpistemicLimits.lean#L192) · [Lean · ep awareness dead](../PhilLibTest/EpistemicLimits.lean#L200)
+[Lean · ep awareness symmetric](../PhilLibTest/EpistemicLimits.lean#L292) · [Lean · ep awareness dead](../PhilLibTest/EpistemicLimits.lean#L300)
 
 <a id="limit-phillibepistemologybeliefscopebounds_iff"></a>
 
@@ -499,7 +515,7 @@ The lower bound packages reflexivity and inclusion of belief alternatives withou
 
 On a nonserial transitive Euclidean belief frame both bridges and epistemic reflexivity hold yet the upper bound fails. Symmetric knowledge restores row equality independently of the belief frame.
 
-[Lean · ep awareness dead](../PhilLibTest/EpistemicLimits.lean#L200) · [Lean · ep awareness symmetric](../PhilLibTest/EpistemicLimits.lean#L192)
+[Lean · ep awareness dead](../PhilLibTest/EpistemicLimits.lean#L300) · [Lean · ep awareness symmetric](../PhilLibTest/EpistemicLimits.lean#L292)
 
 <a id="limit-phillibepistemologybeliefscopedefinition_conflict"></a>
 
@@ -516,7 +532,7 @@ With KD45 belief, a reflexive expansion containing belief edges and definable by
 
 Drop epistemic transitivity and the awareness bridge together. Conflict is equivalent to nonfactivity of belief. Without epistemic reflexivity the belief box suffices. Dropping inclusion admits identity knowledge.
 
-[Lean · ep definition exact](../PhilLibTest/EpistemicLimits.lean#L153) · [Lean · ep definition reflexive](../PhilLibTest/EpistemicLimits.lean#L172) · [Lean · ep definition inclusion](../PhilLibTest/EpistemicLimits.lean#L180)
+[Lean · ep definition exact](../PhilLibTest/EpistemicLimits.lean#L253) · [Lean · ep definition reflexive](../PhilLibTest/EpistemicLimits.lean#L272) · [Lean · ep definition inclusion](../PhilLibTest/EpistemicLimits.lean#L280)
 
 <a id="limit-phillibepistemologybeliefscopeexpresses_iff_lower"></a>
 
@@ -532,7 +548,7 @@ For definable knowledge, locality bounds observation by the current point and di
 
 On a reflexive successor frame on natural numbers two boxes define the squared relation, reaching beyond the reflexive closure. The biased frame also separates the two requirements on epistemic candidates.
 
-[Lean · ep expression depth](../PhilLibTest/EpistemicLimits.lean#L636) · [Lean · ep definition reflexive](../PhilLibTest/EpistemicLimits.lean#L172) · [Lean · ep definition inclusion](../PhilLibTest/EpistemicLimits.lean#L180)
+[Lean · ep expression depth](../PhilLibTest/EpistemicLimits.lean#L736) · [Lean · ep definition reflexive](../PhilLibTest/EpistemicLimits.lean#L272) · [Lean · ep definition inclusion](../PhilLibTest/EpistemicLimits.lean#L280)
 
 <a id="limit-phillibepistemologybeliefscopeinclusion_iff"></a>
 
@@ -548,7 +564,7 @@ Two equal nonempty belief rows supply a common successor. Symmetry and transitiv
 
 Two dead points share a row but can be distinguished by identity knowledge, which still entails belief. This deletes seriality while retaining transitivity, Euclideanness and S5 knowledge.
 
-[Lean · ep cell dead](../PhilLibTest/EpistemicLimits.lean#L216)
+[Lean · ep cell dead](../PhilLibTest/EpistemicLimits.lean#L316)
 
 <a id="limit-phillibepistemologybeliefscopeindependent_of_split"></a>
 
@@ -567,7 +583,7 @@ A distinct same-cell pair lets identity knowledge violate inclusion. A different
 
 An indiscrete partition rules out even incomparability. The library's split_of_incomparable recovers the entire existential split from two one-sided failures. The named worlds are dispensable.
 
-[Lean · ep split necessary](../PhilLibTest/EpistemicLimits.lean#L626)
+[Lean · ep split necessary](../PhilLibTest/EpistemicLimits.lean#L726)
 
 <a id="limit-phillibepistemologybeliefscopereversed_conflict"></a>
 
@@ -586,7 +602,7 @@ The reversed bridge uses a belief edge followed by a knowledge edge. With serial
 
 For any serial belief relation conflict is equivalent to failure of S5. For KD45 this reduces to nonfactivity. Dropping seriality admits empty belief and identity knowledge together.
 
-[Lean · ep reversed exact](../PhilLibTest/EpistemicLimits.lean#L138) · [Lean · ep reversed dead](../PhilLibTest/EpistemicLimits.lean#L144)
+[Lean · ep reversed exact](../PhilLibTest/EpistemicLimits.lean#L238) · [Lean · ep reversed dead](../PhilLibTest/EpistemicLimits.lean#L244)
 
 <a id="limit-phillibepistemologybeliefscopes5_iff_cell"></a>
 
@@ -602,7 +618,7 @@ The forward identification combines awareness along symmetric knowledge edges wi
 
 Empty belief on two points leaves both bridges satisfied by identity knowledge while the cell relation is universal. This breaks uniqueness. Symmetric awareness still holds in that model.
 
-[Lean · ep cell dead](../PhilLibTest/EpistemicLimits.lean#L216) · [Lean · ep awareness symmetric](../PhilLibTest/EpistemicLimits.lean#L192)
+[Lean · ep cell dead](../PhilLibTest/EpistemicLimits.lean#L316) · [Lean · ep awareness symmetric](../PhilLibTest/EpistemicLimits.lean#L292)
 
 <a id="limit-phillibepistemologybeliefscopestrict_of_nonfactive"></a>
 
@@ -619,7 +635,7 @@ Every bridged S5 relation is S4. Nonfactive KD45 belief supplies distinct endpoi
 
 On the same bridged carrier with KD45 fixed, strictness is equivalent to nonfactivity. Arbitrary S4 frames could fail symmetry independently of belief if the bridges were removed.
 
-[Lean · ep scope strict](../PhilLibTest/EpistemicLimits.lean#L616)
+[Lean · ep scope strict](../PhilLibTest/EpistemicLimits.lean#L716)
 
 <a id="limit-phillibepistemologyfitchscopestrongest_iff"></a>
 
@@ -635,7 +651,7 @@ A common missed truth gives separate gaps by distribution. To reverse quantifier
 
 One observer at one date suffices for agreement on any vocabulary. With two observers the library's bits_strict gives separate gaps without a common gap.
 
-[Lean · ep gap single](../PhilLibTest/EpistemicLimits.lean#L252) · [Lean · ep closure rule](../PhilLibTest/EpistemicLimits.lean#L240)
+[Lean · ep gap single](../PhilLibTest/EpistemicLimits.lean#L352) · [Lean · ep closure rule](../PhilLibTest/EpistemicLimits.lean#L340)
 
 <a id="limit-phillibepistemologyfitchscopeweaken"></a>
 
@@ -652,7 +668,7 @@ The known premise equals its conjunction with the weaker content extensionally. 
 
 For arbitrary operators preserving all entailments is equivalent to splitting known conjunctions. This isolates the closure condition without conjunction formation or factivity.
 
-[Lean · ep closure rule](../PhilLibTest/EpistemicLimits.lean#L240)
+[Lean · ep closure rule](../PhilLibTest/EpistemicLimits.lean#L340)
 
 <a id="limit-phillibepistemologyframescopefactive_agreement"></a>
 
@@ -666,7 +682,7 @@ The S5 to KD45 implication is unconditional. In reverse only KD45 frames need be
 
 On the two-point biased frame KD45 holds while S5 fails. The existing background_iff permits arbitrary candidate classes provided no nonfactive KD45 frame remains.
 
-[Lean · ep t remove](../PhilLibTest/EpistemicLimits.lean#L676)
+[Lean · ep t remove](../PhilLibTest/EpistemicLimits.lean#L776)
 
 <a id="limit-phillibepistemologyframescopesmall_agreement"></a>
 
@@ -682,7 +698,7 @@ Seriality on a carrier with at most one point forces every successor to equal it
 
 Unrestricted agreement characterizes subsingleton carriers, including the empty one. With two distinct points the constant-target relation is a countermodel.
 
-[Lean · ep frame size](../PhilLibTest/EpistemicLimits.lean#L230) · [Lean · ep t remove](../PhilLibTest/EpistemicLimits.lean#L676)
+[Lean · ep frame size](../PhilLibTest/EpistemicLimits.lean#L330) · [Lean · ep t remove](../PhilLibTest/EpistemicLimits.lean#L776)
 
 <a id="limit-phillibepistemologyframescopestrict_of_distinct"></a>
 
@@ -698,7 +714,7 @@ The parameters only witness distinct points. One becomes the sole belief target,
 
 The library's strict_iff removes the choice of designated points. Equivalence on every subsingleton together with strictness on larger types gives the exact size boundary.
 
-[Lean · ep frame size](../PhilLibTest/EpistemicLimits.lean#L230)
+[Lean · ep frame size](../PhilLibTest/EpistemicLimits.lean#L330)
 
 <a id="limit-phillibepistemologyignorance_implies_unknowable"></a>
 
@@ -714,7 +730,7 @@ The unknown content is strengthened to its conjunction with ignorance of that co
 
 It suffices to exclude knowledge of Moore contents at points accessible from the evaluation world. Necessity of that stronger exclusion for every individual ignorance instance remains open.
 
-[Lean · ep fitch local](../PhilLibTest/EpistemicLimits.lean#L261)
+[Lean · ep fitch local](../PhilLibTest/EpistemicLimits.lean#L361)
 
 <a id="limit-phillibevidencebase_iff"></a>
 
@@ -728,7 +744,7 @@ Extensional identity of knowledge and evidence turns both determination tests in
 
 Dropping one inclusion at a time permits either supervenience test to hold alone. Both countermodels retain factivity of evidence and knowledge.
 
-[Lean · ep evidence decoupled](../PhilLibTest/EpistemicLimits.lean#L274)
+[Lean · ep evidence decoupled](../PhilLibTest/EpistemicLimits.lean#L374)
 
 <a id="limit-phillibevidenceenrichment_strict"></a>
 
@@ -742,7 +758,7 @@ Enrichment adds the knowledge set to the base. Equality of enriched descriptions
 
 Forget the evidence identity restriction. Both the separating and the positive witness survive, and projection still proves forward transfer. Automatic satisfaction for every enriched profile was a stronger claim.
 
-[Lean · ep enrichment unrestricted](../PhilLibTest/EpistemicLimits.lean#L288)
+[Lean · ep enrichment unrestricted](../PhilLibTest/EpistemicLimits.lean#L388)
 
 <a id="limit-phillibevidenceevidence_trilemma"></a>
 
@@ -756,7 +772,7 @@ A narrow duplicate knows a proposition false in its counterpart. Inclusion puts 
 
 With description, truth and factive knowledge fixed, existence of an internally determined factive assignment containing knowledge is equivalent to absence of twins. Union of knowledge sets within each description class supplies the assignment.
 
-[Lean · ep twin obstruction](../PhilLibTest/EpistemicLimits.lean#L297)
+[Lean · ep twin obstruction](../PhilLibTest/EpistemicLimits.lean#L397)
 
 <a id="limit-phillibevidenceindependent_bounds"></a>
 
@@ -770,7 +786,7 @@ Identical narrow descriptions and variation in knowledge are held fixed while th
 
 Forgetting twin status preserves all four witnesses by existential enlargement. Imposing factivity instead would exclude some displayed assignments, so independence on that smaller class needs a new argument.
 
-[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L315)
+[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L415)
 
 <a id="limit-phillibfalselemmasfactive_support"></a>
 
@@ -784,7 +800,7 @@ The augmented condition projects to JTB on every episode. In reverse the actual 
 
 Either actual normality or actual doxastic accessibility suffices because support requires both boxes. Gettier's hiring inference in augmentation_strict shows why support with neither check does not suffice.
 
-[Lean · ep clean disjunction](../PhilLibTest/EpistemicLimits.lean#L322)
+[Lean · ep clean disjunction](../PhilLibTest/EpistemicLimits.lean#L422)
 
 <a id="limit-phillibfalselemmasindependent_checks"></a>
 
@@ -798,7 +814,7 @@ The JTB restriction holds the ordinary three conditions fixed while inferential 
 
 The four JTB witnesses also establish unrestricted independence. Requiring a nonempty inference in each episode would instead exclude both direct-perception witnesses and remains a separate test.
 
-[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L315)
+[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L415)
 
 <a id="limit-phillibinferencereliabilityall_true"></a>
 
@@ -814,7 +830,7 @@ Truth of every sampled input ensures the filtered list equals the full list. Bot
 
 Agreement at every threshold is equivalent to equality of conditional and pooled rates by cross multiplication. Testing each observed rate as a cutoff recovers both inequalities.
 
-[Lean · ep filter rates](../PhilLibTest/EpistemicLimits.lean#L329)
+[Lean · ep filter rates](../PhilLibTest/EpistemicLimits.lean#L429)
 
 <a id="limit-phillibinferencereliabilityindependent"></a>
 
@@ -828,7 +844,7 @@ The justified-input restriction fixes the target token while the eligible row an
 
 Dropping actual justification preserves the four witnesses by enlargement. The existing supported_strict further separates actual justification from passing the conditional test.
 
-[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L315)
+[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L415)
 
 <a id="limit-phillibpublicannouncementannouncement_revision"></a>
 
@@ -846,7 +862,7 @@ Truth keeps the evaluation point after announcement. Matching its alternatives t
 
 Agreement only at input worlds and one surviving alternative suffice together with actual truth. Neither global reflexivity nor agreement off the announced proposition is needed.
 
-[Lean · ep announcement local](../PhilLibTest/EpistemicLimits.lean#L352)
+[Lean · ep announcement local](../PhilLibTest/EpistemicLimits.lean#L452)
 
 <a id="limit-phillibpublicannouncementdynamic_static_iff"></a>
 
@@ -862,7 +878,7 @@ Under reflexive epistemic access universal learning excludes edges to distinct w
 
 Arbitrary-frame tests separately characterize both sides. A loopless two-cycle with identity possibility admits every dynamic learning claim yet fails static knowability. With identity knowledge but empty possibility even one point refutes the transfer.
 
-[Lean · ep dynamic exact](../PhilLibTest/EpistemicLimits.lean#L384) · [Lean · ep static exact](../PhilLibTest/EpistemicLimits.lean#L406) · [Lean · ep dynamic empty](../PhilLibTest/EpistemicLimits.lean#L416) · [Lean · ep missing modality](../PhilLibTest/EpistemicLimits.lean#L436)
+[Lean · ep dynamic exact](../PhilLibTest/EpistemicLimits.lean#L484) · [Lean · ep static exact](../PhilLibTest/EpistemicLimits.lean#L506) · [Lean · ep dynamic empty](../PhilLibTest/EpistemicLimits.lean#L516) · [Lean · ep missing modality](../PhilLibTest/EpistemicLimits.lean#L536)
 
 <a id="limit-phillibpublicannouncementknowability_iff_moore_success"></a>
 
@@ -878,7 +894,7 @@ On reflexive epistemic frames, static knowability forces each truth already know
 
 A singleton with empty possibility admits every Moore success but fails knowability. The arbitrary static test requires an accessible point whose entire epistemic row lies inside the original singleton. Dead rows can therefore change the result.
 
-[Lean · ep static exact](../PhilLibTest/EpistemicLimits.lean#L406) · [Lean · ep missing modality](../PhilLibTest/EpistemicLimits.lean#L436)
+[Lean · ep static exact](../PhilLibTest/EpistemicLimits.lean#L506) · [Lean · ep missing modality](../PhilLibTest/EpistemicLimits.lean#L536)
 
 <a id="limit-phillibpublicannouncementmoore_learn_iff"></a>
 
@@ -894,7 +910,7 @@ Knowing a Moore sentence after a truthful restriction contradicts it at the surv
 
 Exact learning requires that any reflexive point satisfying the factual part already know it. In a loopless two-cycle the singleton restriction gives vacuous learning while self-announcement fails.
 
-[Lean · ep moore exact](../PhilLibTest/EpistemicLimits.lean#L369) · [Lean · ep dynamic empty](../PhilLibTest/EpistemicLimits.lean#L416)
+[Lean · ep moore exact](../PhilLibTest/EpistemicLimits.lean#L469) · [Lean · ep dynamic empty](../PhilLibTest/EpistemicLimits.lean#L516)
 
 <a id="limit-phillibpublicannouncementsuccess_learns"></a>
 
@@ -910,7 +926,7 @@ The witnessing announcement is the entire initial truth set. Every surviving suc
 
 Delete reflexivity for all relations. The proof still supplies both learning-that and knowledge after self-announcement. Allowing fewer than all factual announcements could remove the witness.
 
-[Lean · ep success unrestricted](../PhilLibTest/EpistemicLimits.lean#L364)
+[Lean · ep success unrestricted](../PhilLibTest/EpistemicLimits.lean#L464)
 
 <a id="limit-phillibpublicannouncementsuccessful_iff_learned"></a>
 
@@ -926,7 +942,7 @@ Success implies post-announcement knowledge at all surviving successors directly
 
 The forward statement holds without any frame assumption. With a loopless two-cycle a Moore announcement removes all alternatives at its true point and the post-update box passes vacuously despite loss of truth.
 
-[Lean · ep success unrestricted](../PhilLibTest/EpistemicLimits.lean#L364) · [Lean · ep dynamic empty](../PhilLibTest/EpistemicLimits.lean#L416)
+[Lean · ep success unrestricted](../PhilLibTest/EpistemicLimits.lean#L464) · [Lean · ep dynamic empty](../PhilLibTest/EpistemicLimits.lean#L516)
 
 <a id="limit-phillibreliabilityaccess_strict"></a>
 
@@ -943,7 +959,7 @@ If mental agreement fixes access, every access-determined verdict is mentally de
 
 Both requirements are exact. Test equality to each particular access value to recover determination, then extract the hidden difference from any separating verdict. This uses all propositional verdicts.
 
-[Lean · ep access exact](../PhilLibTest/EpistemicLimits.lean#L457)
+[Lean · ep access exact](../PhilLibTest/EpistemicLimits.lean#L557)
 
 <a id="limit-phillibreliabilitylower_cutoff"></a>
 
@@ -959,7 +975,7 @@ Acceptance uses an inclusive rational threshold. A score meeting the higher thre
 
 The implication for every score forces the ordering of thresholds by testing the higher cutoff itself. Restriction to realized scores could hide a gap.
 
-[Lean · ep cutoff exact](../PhilLibTest/EpistemicLimits.lean#L472)
+[Lean · ep cutoff exact](../PhilLibTest/EpistemicLimits.lean#L572)
 
 <a id="limit-phillibskepticismpaddockclosure_trilemma"></a>
 
@@ -973,7 +989,7 @@ At the zebra the same admissible analysis must sustain all commitments. The cont
 
 Replace full admissibility by availability of the one conditional. Conversely a factive analysis containing only the zebra proposition is closed and retains ordinary knowledge and doubt together. It omits that conditional.
 
-[Lean · ep skeptic link](../PhilLibTest/EpistemicLimits.lean#L492) · [Lean · ep skeptic without link](../PhilLibTest/EpistemicLimits.lean#L498)
+[Lean · ep skeptic link](../PhilLibTest/EpistemicLimits.lean#L592) · [Lean · ep skeptic without link](../PhilLibTest/EpistemicLimits.lean#L598)
 
 <a id="limit-phillibskepticismpaddockskeptical_argument"></a>
 
@@ -987,7 +1003,7 @@ The skeptical inference needs the relevant conditional at one context. Factivity
 
 A single admitted link suffices. When the analysis admits only the ordinary claim, it remains factive and closed but no longer licenses skeptical denial of ordinary knowledge.
 
-[Lean · ep skeptic link](../PhilLibTest/EpistemicLimits.lean#L492) · [Lean · ep skeptic without link](../PhilLibTest/EpistemicLimits.lean#L498)
+[Lean · ep skeptic link](../PhilLibTest/EpistemicLimits.lean#L592) · [Lean · ep skeptic without link](../PhilLibTest/EpistemicLimits.lean#L598)
 
 <a id="limit-phillibskepticismexpansion_strict"></a>
 
@@ -1004,7 +1020,7 @@ Inclusion of the old effective range in the new one transfers attribution in rev
 
 Strictness characterizes both conditions together. Recover inclusion by preservation and freshness from failure of the converse. The test assumes the entire effective range is expressible.
 
-[Lean · ep expansion exact](../PhilLibTest/EpistemicLimits.lean#L481)
+[Lean · ep expansion exact](../PhilLibTest/EpistemicLimits.lean#L581)
 
 <a id="limit-phillibtestimonyacyclic_iff"></a>
 
@@ -1018,7 +1034,7 @@ Ignoring priority always leaves an upstream source. In reverse a return route fr
 
 Exclude cycles only through knowing recipients. The existing prior_strict exchange shows the risk of deleting every cycle check. In that case the hearer counts as their own upstream source.
 
-[Lean · ep reporting cycles](../PhilLibTest/EpistemicLimits.lean#L517)
+[Lean · ep reporting cycles](../PhilLibTest/EpistemicLimits.lean#L617)
 
 <a id="limit-phillibtestimonyclauses_independent"></a>
 
@@ -1032,7 +1048,7 @@ A live network has an actual report and no undefeated defeaters. This prevents e
 
 All four networks survive unrestricted comparison. Requiring one edge instead of a live network would lose the two separate failures exhibited by the interrupted relay.
 
-[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L315)
+[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L415)
 
 <a id="limit-phillibtestimonygenerated_iff"></a>
 
@@ -1046,7 +1062,7 @@ New acquisition from an unjustified source entails a static justification gap. T
 
 Checking freshness only on gaps suffices. In a singleton exchange the already justified hearer yields a static gap but no generation when the source lacks justification.
 
-[Lean · ep reporting gap](../PhilLibTest/EpistemicLimits.lean#L558) · [Lean · ep prior justification](../PhilLibTest/EpistemicLimits.lean#L548)
+[Lean · ep reporting gap](../PhilLibTest/EpistemicLimits.lean#L658) · [Lean · ep prior justification](../PhilLibTest/EpistemicLimits.lean#L648)
 
 <a id="limit-phillibtestimonyinheritance_strict"></a>
 
@@ -1060,7 +1076,7 @@ Complete inheritance gives prior reasons on fresh reports. Distinct actual groun
 
 Freshness on justification gaps suffices for the implication, so the original witnesses also work there. With a previously justified hearer, inheritance can hold vacuously while prior reasons fails.
 
-[Lean · ep reporting gap](../PhilLibTest/EpistemicLimits.lean#L558) · [Lean · ep prior justification](../PhilLibTest/EpistemicLimits.lean#L548)
+[Lean · ep reporting gap](../PhilLibTest/EpistemicLimits.lean#L658) · [Lean · ep prior justification](../PhilLibTest/EpistemicLimits.lean#L648)
 
 <a id="limit-phillibtestimonyinherits_prior"></a>
 
@@ -1074,7 +1090,7 @@ Inheritance supplies at least one source ground only when the hearer acquires ju
 
 Restrict freshness to edges carrying a justification gap. Removing that check permits preexisting hearer justification and no acquisition, so inheritance allows an unjustified source.
 
-[Lean · ep reporting gap](../PhilLibTest/EpistemicLimits.lean#L558) · [Lean · ep prior justification](../PhilLibTest/EpistemicLimits.lean#L548)
+[Lean · ep reporting gap](../PhilLibTest/EpistemicLimits.lean#L658) · [Lean · ep prior justification](../PhilLibTest/EpistemicLimits.lean#L648)
 
 <a id="limit-phillibtestimonysingle_iff"></a>
 
@@ -1088,7 +1104,7 @@ A knowing immediate speaker is always an upstream source. In reverse the last ed
 
 It suffices to exclude a previous incoming edge to speakers addressing knowing recipients. In upstream_strict an interrupted relay otherwise permits an earlier knower to substitute for a nonknowing speaker.
 
-[Lean · ep reporting relay](../PhilLibTest/EpistemicLimits.lean#L527)
+[Lean · ep reporting relay](../PhilLibTest/EpistemicLimits.lean#L627)
 
 <a id="limit-phillibtestimonysole_iff"></a>
 
@@ -1102,7 +1118,7 @@ Full inheritance supplies a shared ground without uniqueness. Conversely the one
 
 Require source uniqueness only on actual acquisitions. The library's sharing_strict supplies a partial copy of two grounds when uniqueness fails.
 
-[Lean · ep reporting sole](../PhilLibTest/EpistemicLimits.lean#L539)
+[Lean · ep reporting sole](../PhilLibTest/EpistemicLimits.lean#L639)
 
 <a id="limit-phillibvirtueadroit_accurate"></a>
 
@@ -1116,7 +1132,7 @@ The normal-case reliability test in adroitness applies to the actual belief only
 
 The adverse case retains exercise, true outputs in normal conditions and even a credit path, yet the actual belief is false. The graph alone cannot certify accuracy.
 
-[Lean · ep adverse credit](../PhilLibTest/EpistemicLimits.lean#L579)
+[Lean · ep adverse credit](../PhilLibTest/EpistemicLimits.lean#L679)
 
 <a id="limit-phillibvirtueantiluck_iff"></a>
 
@@ -1130,7 +1146,7 @@ Anti-luck projects to aptness on every performance. The converse uses only the a
 
 An apt fragile method at a normal actual point still fails safety at distance one. It suffices to check believed outputs at abnormal points in the radius once normal outputs are sound.
 
-[Lean · ep abnormal radius](../PhilLibTest/EpistemicLimits.lean#L585) · [Lean · ep residual local](../PhilLibTest/EpistemicLimits.lean#L592)
+[Lean · ep abnormal radius](../PhilLibTest/EpistemicLimits.lean#L685) · [Lean · ep residual local](../PhilLibTest/EpistemicLimits.lean#L692)
 
 <a id="limit-phillibvirtuecredit_iff"></a>
 
@@ -1144,7 +1160,7 @@ Aptness always yields adroitness and explanatory credit. For the reverse, actual
 
 An abnormal actual world permits adroitness with a path from exercise to outcome even when the outcome is inaccurate. This exposes the limited content of graph-based credit.
 
-[Lean · ep adverse credit](../PhilLibTest/EpistemicLimits.lean#L579)
+[Lean · ep adverse credit](../PhilLibTest/EpistemicLimits.lean#L679)
 
 <a id="limit-phillibvirtueindependent"></a>
 
@@ -1158,7 +1174,7 @@ Adroitness fixes exercise and normal reliability across the four trials. Fragili
 
 Independence survives dropping adroitness by enlargement. In contrast the nearby-normality assumption would eliminate the apt but unsafe trial.
 
-[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L315) · [Lean · ep abnormal radius](../PhilLibTest/EpistemicLimits.lean#L585)
+[Lean · ep independent enlarge](../PhilLibTest/EpistemicLimits.lean#L415) · [Lean · ep abnormal radius](../PhilLibTest/EpistemicLimits.lean#L685)
 
 <a id="limit-phillibvirtuenormal_nearby"></a>
 
@@ -1172,7 +1188,7 @@ The radius inclusion supplies normality for every nearby world. Adroitness rules
 
 The fragile trial is adroit yet fails safety at a nearby abnormal point. The residual calculation isolates precisely the further test needed at those points.
 
-[Lean · ep abnormal radius](../PhilLibTest/EpistemicLimits.lean#L585) · [Lean · ep residual local](../PhilLibTest/EpistemicLimits.lean#L592)
+[Lean · ep abnormal radius](../PhilLibTest/EpistemicLimits.lean#L685) · [Lean · ep residual local](../PhilLibTest/EpistemicLimits.lean#L692)
 
 <a id="limit-phillibvirtueresidual_iff"></a>
 
@@ -1186,7 +1202,7 @@ Safety always rules out errors at nearby abnormal points. Reverse transfer uses 
 
 Replace aptness with soundness restricted to the nearby normal cases. A case split on normality recovers safety from the remaining abnormal-world test.
 
-[Lean · ep residual local](../PhilLibTest/EpistemicLimits.lean#L592)
+[Lean · ep residual local](../PhilLibTest/EpistemicLimits.lean#L692)
 
 <a id="area-ethics"></a>
 
@@ -1942,15 +1958,15 @@ Extract both witnesses from strictness. If every sourced rule fails, the criteri
 
 ### Equivalent · `Counterfactual.cemFor_equivalent`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L42) · [Diagram](Graph.html#PhilLib.Counterfactual.cemFor_equivalent) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_equivalent)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L113) · [Diagram](Graph.html#PhilLib.Counterfactual.cemFor_equivalent) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_equivalent)
 
 **Carrier**  `PhilLib.Counterfactual.Selection W`
 
 - Binder 6 · `PhilLib.Determines (fun x i => test i x) id`
 
-[Library · `Counterfactual.cemFor_recovery_iff`](../PhilLib/Logic/Counterfactual.lean#L182) · [Library · `Counterfactual.cemFor_of_cem`](../PhilLib/Logic/Counterfactual.lean#L163)
+[Library · `Counterfactual.cemFor_recovery_iff`](../PhilLib/Logic/Counterfactual.lean#L182) · [Library · `Counterfactual.cemFor_of_cem`](../PhilLib/Logic/Counterfactual.lean#L163) · [Library · `Counterfactual.closest_refinement_iff`](../PhilLib/Logic/SelectionMaps.lean#L57) · [Library · `Counterfactual.closest_single_iff`](../PhilLib/Logic/SelectionMaps.lean#L89)
 
-The restricted-to-full direction uses separation of worlds by the entire test profile. Full-to-restricted uses only instantiation. A test for each singleton would be stronger than necessary.
+The restricted-to-full direction uses separation by the entire test profile. For each distinct pair a different test may suffice. The forward passage from full to restricted only instantiates a universal quantifier. Fixing a ranking and allowing all antecedents inside a region reduces the relevant pairs to those of equal rank there.
 
 A single positive Boolean test succeeds. Replace it by a constant test without changing the input or the selector class and the converse fails.
 
@@ -1960,7 +1976,7 @@ A single positive Boolean test succeeds. Replace it by a constant test without c
 
 ### Strict · `Counterfactual.cemFor_strict`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L49) · [Diagram](Graph.html#PhilLib.Counterfactual.cemFor_strict) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_equivalent)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L120) · [Diagram](Graph.html#PhilLib.Counterfactual.cemFor_strict) · [Attribution](Derivations.md#origin-phillibcounterfactualcemfor_equivalent)
 
 **Carrier**  `PhilLib.Counterfactual.Selection W`
 
@@ -2154,7 +2170,7 @@ With two atoms and these four matrices, the converse follows by testing explosio
 
 ### Equivalent · `Modal.image_iff`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L80) · [Diagram](Graph.html#PhilLib.Modal.image_iff) · [Attribution](Derivations.md#origin-phillibmodalimage_iff)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L151) · [Diagram](Graph.html#PhilLib.Modal.image_iff) · [Attribution](Derivations.md#origin-phillibmodalimage_iff)
 
 **Carrier**  `PhilLib.Modal.Formula A`
 
@@ -2203,7 +2219,7 @@ Both frame facts are needed for this unrestricted argument. With the two systems
 
 ### Strict · `Modal.strict_of_missed`
 
-[Original proof](../PhilLib/Logic/SelectionMaps.lean#L90) · [Diagram](Graph.html#PhilLib.Modal.strict_of_missed) · [Attribution](Derivations.md#origin-phillibmodalimage_iff)
+[Original proof](../PhilLib/Logic/SelectionMaps.lean#L161) · [Diagram](Graph.html#PhilLib.Modal.strict_of_missed) · [Attribution](Derivations.md#origin-phillibmodalimage_iff)
 
 **Carrier**  `PhilLib.Modal.Formula A`
 
@@ -2630,7 +2646,7 @@ Comprehensive quantification excludes varying occurrences only if every counted 
 
 With no variation the two policies hold jointly. Counting everyone everywhere despite varying occurrences refutes the unrestricted forward implication.
 
-[Lean · range variation](../PhilLibTest/MetaphysicalLimits.lean#L586) · [Lean · inventory variants](../PhilLibTest/MetaphysicalLimits.lean#L234)
+[Lean · range variation](../PhilLibTest/MetaphysicalLimits.lean#L805) · [Lean · inventory variants](../PhilLibTest/MetaphysicalLimits.lean#L234)
 
 <a id="limit-phillibinventorybroad_iff"></a>
 
@@ -2740,11 +2756,13 @@ On the naturals the conflict survives dropping all order axioms. On an empty car
 
 **Carrier**  `{ x // PhilLib.Mereology.Parthood x }` (restricted)
 
-Transitivity moves shared parts up the relation. Reflexivity turns a supplement into an object overlapping its whole. Antisymmetry is relevant to identity of wholes, a stronger question than recovery of the relation.
+[Library · `Mereology.overlap_recovery_iff`](../PhilLib/Metaphysics/Mereology.lean#L38) · [Library · `Mereology.Fusion.part_iff`](../PhilLib/Metaphysics/Mereology.lean#L95) · [Library · `Mereology.fusion_iff_covered`](../PhilLib/Metaphysics/Mereology.lean#L111) · [Library · `Mereology.exists_fusion_iff_covered`](../PhilLib/Metaphysics/Mereology.lean#L126)
 
-Both directions of the characterization hold for every preorder, even when distinct objects are mutual parts. The reverse uses classical contradiction to obtain a disjoint supplement.
+Full profile inclusion forces transitivity and yields strong supplementation by classical contradiction. In reverse, every supplement has a part, using strong supplementation against itself if necessary. Transitivity lifts that part into the whole. Antisymmetry is needed to turn mutual parthood into identity. For fusion, recovery gives the upper bound criterion. Even a least upper bound needs coverage of all its parts to witness existence.
 
-[Lean · overlap preorder](../PhilLibTest/MetaphysicalLimits.lean#L299)
+The two-cycle supplies supplements but fails transitivity. Distinct mutual parts defeat weak supplementation by nonidentity. Two incomparable wholes can pass that weak test and both fuse their pair by overlap without any common upper bound. Restricting probes can hide a failed inclusion or discard only a redundant test. The empty carrier makes recovery vacuous. On a reflexive carrier no candidate fuses the empty collection. A third atom below the bound defeats coverage for the first two atoms. Adding it to the collection restores coverage. Test a nonleast bound, the empty collection with a least bound, and mutual parts without identity.
+
+[Lean · overlap preorder](../PhilLibTest/MetaphysicalLimits.lean#L300) · [Lean · overlap cycle](../PhilLibTest/MetaphysicalLimits.lean#L306) · [Lean · overlap mutual](../PhilLibTest/MetaphysicalLimits.lean#L322) · [Lean · overlap weak only](../PhilLibTest/MetaphysicalLimits.lean#L338) · [Lean · overlap missing test](../PhilLibTest/MetaphysicalLimits.lean#L379) · [Lean · overlap redundant test](../PhilLibTest/MetaphysicalLimits.lean#L431) · [Lean · overlap empty collection](../PhilLibTest/MetaphysicalLimits.lean#L525) · [Lean · overlap empty carrier](../PhilLibTest/MetaphysicalLimits.lean#L533) · [Lean · fusion bound gap](../PhilLibTest/MetaphysicalLimits.lean#L442) · [Lean · fusion covered bound](../PhilLibTest/MetaphysicalLimits.lean#L465) · [Lean · fusion upper only](../PhilLibTest/MetaphysicalLimits.lean#L482) · [Lean · fusion empty join](../PhilLibTest/MetaphysicalLimits.lean#L498) · [Lean · fusion mutual](../PhilLibTest/MetaphysicalLimits.lean#L508)
 
 <a id="limit-phillibnominalismcluster_iff"></a>
 
@@ -2758,7 +2776,7 @@ Exact representation gives a common predicate outright. In reverse, a predicate 
 
 Under equality resemblance on two individuals with one universal predicate every cluster has a common predicate. Neither singleton cluster has a matching extension. This refutes the unrestricted converse.
 
-[Lean · unlinked clusters](../PhilLibTest/MetaphysicalLimits.lean#L325)
+[Lean · unlinked clusters](../PhilLibTest/MetaphysicalLimits.lean#L544)
 
 <a id="limit-phillibnominalismno_nesting"></a>
 
@@ -2775,7 +2793,7 @@ Agreement supplies closure of the narrower extension and pairwise resemblance in
 
 Replace global agreement by the two local conditions. Closure applies to any member of the wider extension through its resemblance to every member of the narrower one.
 
-[Lean · nesting local](../PhilLibTest/MetaphysicalLimits.lean#L342)
+[Lean · nesting local](../PhilLibTest/MetaphysicalLimits.lean#L561)
 
 <a id="limit-phillibnominalismpii_iff"></a>
 
@@ -2789,7 +2807,7 @@ Equality of the two predicate families lets both identity tests use the same dis
 
 Without a bridge, equality resemblance on two individuals distinguishes them by singleton clusters while a lone universal predicate fails to do so. The transfer proof uses only agreement on indiscernible pairs.
 
-[Lean · indiscernibility transfer](../PhilLibTest/MetaphysicalLimits.lean#L348) · [Lean · unlinked clusters](../PhilLibTest/MetaphysicalLimits.lean#L325)
+[Lean · indiscernibility transfer](../PhilLibTest/MetaphysicalLimits.lean#L567) · [Lean · unlinked clusters](../PhilLibTest/MetaphysicalLimits.lean#L544)
 
 <a id="limit-phillibpersistenceall_parts_unsliced"></a>
 
@@ -2803,7 +2821,7 @@ The contradiction involves one confined part present at two distinct dates. The 
 
 Retain only two occupied dates. Conversely a one-date history of a single object satisfies the other background laws and whole presence, and the object is its own slice.
 
-[Lean · two dates](../PhilLibTest/MetaphysicalLimits.lean#L380) · [Lean · one date](../PhilLibTest/MetaphysicalLimits.lean#L387)
+[Lean · two dates](../PhilLibTest/MetaphysicalLimits.lean#L599) · [Lean · one date](../PhilLibTest/MetaphysicalLimits.lean#L606)
 
 <a id="limit-phillibpersistencepersistence_conflict"></a>
 
@@ -2817,7 +2835,7 @@ Complete slicing requires a slice at an occupied date. A single occurrence of th
 
 The contradiction holds at any occupied date without order assumptions. Removing both sources of subject occurrence allows an absent subject with both verdicts, even with a partial order and other individuals present at every date.
 
-[Lean · occupied once](../PhilLibTest/MetaphysicalLimits.lean#L358) · [Lean · empty lifetime](../PhilLibTest/MetaphysicalLimits.lean#L366)
+[Lean · occupied once](../PhilLibTest/MetaphysicalLimits.lean#L577) · [Lean · empty lifetime](../PhilLibTest/MetaphysicalLimits.lean#L585)
 
 <a id="limit-phillibpersistencesliced_fusion"></a>
 
@@ -2831,7 +2849,7 @@ From a common part the forward direction needs one time at which that part and t
 
 Transitivity and a single shared date for each part with its subject suffice. Neither realization of outsiders nor full containment of their lifespans nor two dates enters this weaker proof.
 
-[Lean · weaker fusion](../PhilLibTest/MetaphysicalLimits.lean#L395)
+[Lean · weaker fusion](../PhilLibTest/MetaphysicalLimits.lean#L614)
 
 <a id="limit-phillibpersistencesliced_iff"></a>
 
@@ -2845,7 +2863,7 @@ The forward fusion argument never selects an arbitrary local fragment. In revers
 
 The one-attachment history satisfies the entire persistence background and fusion yet lacks local parts at one occupied date. It refutes the converse on the larger class.
 
-[Lean · weaker fusion](../PhilLibTest/MetaphysicalLimits.lean#L395) · [Lean · slice gap](../PhilLibTest/MetaphysicalLimits.lean#L409)
+[Lean · weaker fusion](../PhilLibTest/MetaphysicalLimits.lean#L614) · [Lean · slice gap](../PhilLibTest/MetaphysicalLimits.lean#L628)
 
 <a id="limit-phillibpersistenceslicing_strict"></a>
 
@@ -2859,7 +2877,7 @@ Strictness uses an occupied date missed by the slice family while all overlaps r
 
 The example explicitly fails local coverage. Restoring local coverage eliminates this counterexample and the indexed equivalence then blocks any such witness. The forward implication needs only co-presence and transitivity.
 
-[Lean · slice gap](../PhilLibTest/MetaphysicalLimits.lean#L409) · [Lean · weaker fusion](../PhilLibTest/MetaphysicalLimits.lean#L395)
+[Lean · slice gap](../PhilLibTest/MetaphysicalLimits.lean#L628) · [Lean · weaker fusion](../PhilLibTest/MetaphysicalLimits.lean#L614)
 
 <a id="limit-phillibpersonalidentityfissionscopecrossedstrict"></a>
 
@@ -2873,7 +2891,7 @@ Consistency of labels rules out fission and merger along chains by equality alon
 
 Dropping the forward restriction preserves strictness. The crossed witness survives, so the problem persists even when all causal links respect the date order.
 
-[Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L421)
+[Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L640)
 
 <a id="limit-phillibpersonalidentityfissionscopedelayedexact_strict"></a>
 
@@ -2887,7 +2905,7 @@ Exact representation contains the sufficiency clauses outright. A local uniquene
 
 The strict comparison survives admitting arbitrary links. Its negative witness still uses forward links and the failure concerns an earlier-later pair, independent of the symmetry of equality.
 
-[Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L421)
+[Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L640)
 
 <a id="limit-phillibpersonalidentityfissionscopeskippedincomplete"></a>
 
@@ -2901,7 +2919,7 @@ In three distinct dates, one label can satisfy sufficiency. The two outgoing lin
 
 This forward witness satisfies both local rivalry bans as well. Removing the forward restriction retains the witness to failure of exact representation.
 
-[Lean · gap rivals](../PhilLibTest/MetaphysicalLimits.lean#L431) · [Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L421)
+[Lean · gap rivals](../PhilLibTest/MetaphysicalLimits.lean#L650) · [Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L640)
 
 <a id="limit-phillibpersonalidentityfissionscopeskippedstrict"></a>
 
@@ -2915,7 +2933,7 @@ An exact account of continuity preserves each direct link. For the converse a fo
 
 The same strict comparison holds on arbitrary relations on the three stages. The full strict date order remains a positive instance.
 
-[Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L421) · [Lean · gap rivals](../PhilLibTest/MetaphysicalLimits.lean#L431)
+[Lean · forward free](../PhilLibTest/MetaphysicalLimits.lean#L640) · [Lean · gap rivals](../PhilLibTest/MetaphysicalLimits.lean#L650)
 
 <a id="limit-phillibpersonalidentityfissionscopetwodatesindependent"></a>
 
@@ -2929,7 +2947,7 @@ Two predecessors and two successors at consecutive dates suffice for the matchin
 
 All four witnesses transfer to the unrestricted class with these dates. They establish independence of the two bans without deciding adequacy for global identity.
 
-[Lean · two dates free](../PhilLibTest/MetaphysicalLimits.lean#L448)
+[Lean · two dates free](../PhilLibTest/MetaphysicalLimits.lean#L667)
 
 <a id="limit-phillibpersonalidentityfissionscopeadjacent_exact"></a>
 
@@ -2943,7 +2961,7 @@ Adjacency synchronizes rival targets and sources, making the local bans imply a 
 
 Forward partial injections suffice for exact representation. On the small crossed diagram, forward links pass both local bans yet force distinct simultaneous stages equal.
 
-[Lean · injective links](../PhilLibTest/MetaphysicalLimits.lean#L481) · [Lean · local forward only](../PhilLibTest/MetaphysicalLimits.lean#L437)
+[Lean · injective links](../PhilLibTest/MetaphysicalLimits.lean#L700) · [Lean · local forward only](../PhilLibTest/MetaphysicalLimits.lean#L656)
 
 <a id="limit-phillibpersonalidentityfissionscopeadjacent_fits"></a>
 
@@ -2957,7 +2975,7 @@ Sufficient labels entail the rivalry bans. Under adjacency these give exact repr
 
 On three distinct dates a forward fork admits sufficient labels while exact representation fails. Requiring a forward partial injection restores exactness without imposing consecutive dates.
 
-[Lean · gap rivals](../PhilLibTest/MetaphysicalLimits.lean#L431) · [Lean · injective links](../PhilLibTest/MetaphysicalLimits.lean#L481)
+[Lean · gap rivals](../PhilLibTest/MetaphysicalLimits.lean#L650) · [Lean · injective links](../PhilLibTest/MetaphysicalLimits.lean#L700)
 
 <a id="limit-phillibpersonalidentityfissionscopeadjacent_local"></a>
 
@@ -2971,7 +2989,7 @@ To infer uniqueness from the two bans, potential rivals must be coeval and on th
 
 Forwardness and equality of dates for targets sharing a source and sources sharing a target suffice. The small crossed diagram has forward links and local nonbranching yet fails functionality.
 
-[Lean · rival dates](../PhilLibTest/MetaphysicalLimits.lean#L467) · [Lean · local forward only](../PhilLibTest/MetaphysicalLimits.lean#L437)
+[Lean · rival dates](../PhilLibTest/MetaphysicalLimits.lean#L686) · [Lean · local forward only](../PhilLibTest/MetaphysicalLimits.lean#L656)
 
 <a id="limit-phillibpersonalidentityfusionno_split_insufficient"></a>
 
@@ -2985,7 +3003,7 @@ Both earlier stages lead to the same successor. There is no fork, yet preserving
 
 The same obstruction works on the full relation space. The example keeps forwardness and a genuine pair of coeval predecessors, so no reversed causal link explains the obstruction.
 
-[Lean · fusion unrestricted](../PhilLibTest/MetaphysicalLimits.lean#L453)
+[Lean · fusion unrestricted](../PhilLibTest/MetaphysicalLimits.lean#L672)
 
 <a id="limit-phillibpersonalidentityuniqueness_iff_no_fission"></a>
 
@@ -2999,7 +3017,7 @@ Agreement with the uniqueness test rules out a split without any timing conditio
 
 A universal relation on two simultaneous stages has no later split. Uniqueness at the target date nevertheless rejects its links, refuting the unrestricted converse.
 
-[Lean · simultaneous fork](../PhilLibTest/MetaphysicalLimits.lean#L459)
+[Lean · simultaneous fork](../PhilLibTest/MetaphysicalLimits.lean#L678)
 
 <a id="limit-phillibqualitiesbundle_iff"></a>
 
@@ -3013,7 +3031,7 @@ Identity by qualitative classes implies numerical bundle identity unconditionall
 
 The two replicas have nonempty distinct numerical bundles but share a single exact kind. This preserves bundle identity and defeats qualitative individuation without unique representatives.
 
-[Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L525)
+[Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L744)
 
 <a id="limit-phillibqualitiesparticular_implies"></a>
 
@@ -3027,7 +3045,7 @@ Given exclusive ownership of each quality, equal nonempty bundles identify their
 
 Within particularized models the exact remaining requirement is at most one bare individual. This permits an empty bundle as long as it has no duplicate.
 
-[Lean · bare limit](../PhilLibTest/MetaphysicalLimits.lean#L514)
+[Lean · bare limit](../PhilLibTest/MetaphysicalLimits.lean#L733)
 
 <a id="limit-phillibqualitiespii_strict"></a>
 
@@ -3041,7 +3059,7 @@ The class description forgets representative identities. Numerical agreement the
 
 The strict comparison holds without excluding bare bearers. The replicated tropes still witness failure of the converse even when every bearer is endowed.
 
-[Lean · pii free](../PhilLibTest/MetaphysicalLimits.lean#L532) · [Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L525)
+[Lean · pii free](../PhilLibTest/MetaphysicalLimits.lean#L751) · [Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L744)
 
 <a id="limit-phillibqualitiesshared_iff"></a>
 
@@ -3055,7 +3073,7 @@ Sharing an individual quality supplies a common exact kind by reflexivity. The r
 
 Replicas realize a common kind with no shared individual quality. Exclusive ownership and a nonempty bundle per bearer both survive removal of uniqueness.
 
-[Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L525)
+[Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L744)
 
 <a id="limit-phillibqualitiessharing_conflict"></a>
 
@@ -3069,7 +3087,7 @@ Exclusive ownership contradicts the witnessed sharing of one quality by distinct
 
 Remove the prohibition on bare bearers. Both individual realizations and the incompatibility survive. Substituting qualitative resemblance for numerical sharing instead permits the replica model.
 
-[Lean · numerical sharing](../PhilLibTest/MetaphysicalLimits.lean#L503) · [Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L525)
+[Lean · numerical sharing](../PhilLibTest/MetaphysicalLimits.lean#L722) · [Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L744)
 
 <a id="limit-phillibqualitiessharing_trilemma"></a>
 
@@ -3083,7 +3101,7 @@ A common kind becomes numerical sharing under unique representation. That numeri
 
 Allow bare bearers and retain all three pairwise witnesses and the joint impossibility. With uniqueness removed, different owners of resembling tropes realize qualitative commonality.
 
-[Lean · numerical sharing](../PhilLibTest/MetaphysicalLimits.lean#L503) · [Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L525)
+[Lean · numerical sharing](../PhilLibTest/MetaphysicalLimits.lean#L722) · [Lean · resembling replicas](../PhilLibTest/MetaphysicalLimits.lean#L744)
 
 <a id="limit-phillibsubstanceclassification_iff"></a>
 
@@ -3097,7 +3115,7 @@ Some successful criterion at each self-pair already supplies classification thro
 
 A single classified stage with stable membership and no successful criterion refutes the unrestricted converse. The record type permits this because successful tests are required to be sound but need not be complete.
 
-[Lean · missing reidentification](../PhilLibTest/MetaphysicalLimits.lean#L540)
+[Lean · missing reidentification](../PhilLibTest/MetaphysicalLimits.lean#L759)
 
 <a id="limit-phillibsubstancequalities_independent"></a>
 
@@ -3111,7 +3129,7 @@ The four profile assignments vary the ability to separate bearers and the abilit
 
 Dropping both restrictions preserves all four combinations. The supplied career witnesses already satisfy both restrictions, so an absent quality or failed sortal never drives the result.
 
-[Lean · careers free](../PhilLibTest/MetaphysicalLimits.lean#L555)
+[Lean · careers free](../PhilLibTest/MetaphysicalLimits.lean#L774)
 
 <a id="limit-phillibsubstancesortal_strict"></a>
 
@@ -3125,7 +3143,7 @@ The universal requirement quantifies over applicable kinds and therefore needs c
 
 On the same stage and kind types, admitting unclassified records permits every kind to be absent. The universal rule holds vacuously while the existential criterion fails.
 
-[Lean · classification gap](../PhilLibTest/MetaphysicalLimits.lean#L547)
+[Lean · classification gap](../PhilLibTest/MetaphysicalLimits.lean#L766)
 
 <a id="limit-phillibtemporalontologyboth_iff"></a>
 
@@ -3141,7 +3159,7 @@ A comprehensive range permits both scope exchanges on any chronology. In reverse
 
 Uniform recovery of eternalism over all one-individual inventories characterizes connectedness exactly. Locate the individual only at a chosen date and count it precisely at dates comparable with that date.
 
-[Lean · chronology exact](../PhilLibTest/MetaphysicalLimits.lean#L603)
+[Lean · chronology exact](../PhilLibTest/MetaphysicalLimits.lean#L822)
 
 <a id="limit-phillibtemporalontologyconstant_iff"></a>
 
@@ -3155,7 +3173,7 @@ Locality converts the comprehensive range into a constant occurrence pattern. Wi
 
 A total inventory on two changing occurrences is eternalist yet variable. The unrestricted characterization is the conjunction of both policies exactly when occurrence variation is absent.
 
-[Lean · range variation](../PhilLibTest/MetaphysicalLimits.lean#L586) · [Lean · inventory variants](../PhilLibTest/MetaphysicalLimits.lean#L234)
+[Lean · range variation](../PhilLibTest/MetaphysicalLimits.lean#L805) · [Lean · inventory variants](../PhilLibTest/MetaphysicalLimits.lean#L234)
 
 <a id="limit-phillibtemporalontologygrowing_eternal"></a>
 
@@ -3169,7 +3187,7 @@ A future-only individual witnesses failure of eternalism at the earlier date, wh
 
 On any growing assignment, eternalism holds exactly when each possible occupant occurs now or at some predecessor of every evaluation date. A constant inhabited assignment supports both policies after removing turnover.
 
-[Lean · future entries](../PhilLibTest/MetaphysicalLimits.lean#L580) · [Lean · temporal meeting](../PhilLibTest/MetaphysicalLimits.lean#L564)
+[Lean · future entries](../PhilLibTest/MetaphysicalLimits.lean#L799) · [Lean · temporal meeting](../PhilLibTest/MetaphysicalLimits.lean#L783)
 
 <a id="limit-phillibtemporalontologygrowth"></a>
 
@@ -3185,7 +3203,7 @@ A counted item inherited from an earlier date stays counted if the composed edge
 
 For one-individual inventories, uniform preservation of the expanding range is equivalent to closing two-step paths except returns to the initial date. The proof tests the history locating its sole occupant at the source.
 
-[Lean · growth exact](../PhilLibTest/MetaphysicalLimits.lean#L621)
+[Lean · growth exact](../PhilLibTest/MetaphysicalLimits.lean#L840)
 
 <a id="limit-phillibtemporalontologypredecessor_iff"></a>
 
@@ -3201,7 +3219,7 @@ Freshness implies pairwise proper growth with persistence on any chronology. The
 
 A greatest earlier range by inclusion suffices even when its date is not a greatest predecessor. At the natural-number limit all earlier inclusions are strict while the union already exhausts the final range.
 
-[Lean · range predecessor](../PhilLibTest/MetaphysicalLimits.lean#L647) · [Lean · growth limit](../PhilLibTest/MetaphysicalLimits.lean#L639)
+[Lean · range predecessor](../PhilLibTest/MetaphysicalLimits.lean#L866) · [Lean · growth limit](../PhilLibTest/MetaphysicalLimits.lean#L858)
 
 <a id="limit-phillibtemporalontologypresent_eternal"></a>
 
@@ -3215,7 +3233,7 @@ Locality and comprehensive admission conflict as soon as an occurrence varies ac
 
 The exact joint condition is absence of variation. A constant inhabited inventory realizes both views along the same ordered pair of dates.
 
-[Lean · range variation](../PhilLibTest/MetaphysicalLimits.lean#L586) · [Lean · temporal meeting](../PhilLibTest/MetaphysicalLimits.lean#L564)
+[Lean · range variation](../PhilLibTest/MetaphysicalLimits.lean#L805) · [Lean · temporal meeting](../PhilLibTest/MetaphysicalLimits.lean#L783)
 
 <a id="limit-phillibtemporalontologypresent_growing"></a>
 
@@ -3229,7 +3247,7 @@ One former occupant missing now suffices for the conflict. Growth still counts i
 
 Within growing inventories presentism is equivalent to persistence of all occurrences along time edges. A constant populated inventory restores compatibility after dropping turnover.
 
-[Lean · past losses](../PhilLibTest/MetaphysicalLimits.lean#L572) · [Lean · temporal meeting](../PhilLibTest/MetaphysicalLimits.lean#L564)
+[Lean · past losses](../PhilLibTest/MetaphysicalLimits.lean#L791) · [Lean · temporal meeting](../PhilLibTest/MetaphysicalLimits.lean#L783)
 
 <a id="limit-phillibtemporalontologypresent_past"></a>
 
@@ -3243,7 +3261,7 @@ Scope exchange supplies a counted witness. Presentism turns that counted witness
 
 Accumulation on the two-date turnover profile licenses the past scope exchange while losing the earlier occupant from the later location. This refutes the inference to persistence without locality.
 
-[Lean · past without locality](../PhilLibTest/MetaphysicalLimits.lean#L596)
+[Lean · past without locality](../PhilLibTest/MetaphysicalLimits.lean#L815)
 
 <a id="limit-phillibtheseusreassembly_trilemma"></a>
 
@@ -3276,7 +3294,7 @@ To identify a speaker’s worldmates with the inhabitants of one designated worl
 
 Exactly two local requirements suffice and are necessary. The speaker belongs to the designated world, and every world containing the speaker has its inhabitants included there. No conditions on ties are needed for this characterization.
 
-[Lean · actual speaker](../PhilLibTest/MetaphysicalLimits.lean#L663)
+[Lean · actual speaker](../PhilLibTest/MetaphysicalLimits.lean#L882)
 
 <a id="limit-phillibworldsmaximal_iff"></a>
 
@@ -3290,7 +3308,7 @@ Isolation implies maximality by finding a world for each tied individual through
 
 With the equality tie, let one world contain only the first inhabitant and another contain both. Membership is maximal under the tie, yet the shared inhabitant is tied to itself across worlds and violates isolation.
 
-[Lean · overlapping worlds](../PhilLibTest/MetaphysicalLimits.lean#L673)
+[Lean · overlapping worlds](../PhilLibTest/MetaphysicalLimits.lean#L892)
 
 <a id="area-mind"></a>
 

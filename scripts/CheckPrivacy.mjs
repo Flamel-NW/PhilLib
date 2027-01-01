@@ -1,21 +1,45 @@
 // Audit the bytes being shared. Never echo a matching line or a Git error buffer.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {checkReviewRegister} from './ReviewEvidence.mjs';
 
 const inventory='catalog/distribution.json';
 const decoder=new TextDecoder('utf-8',{fatal:true});
 const decode=b=>typeof b==='string'?b:decoder.decode(b);
-const normalized=s=>s.normalize('NFKC').replaceAll('\\','/').replace(/[\u200b-\u200f\ufeff]/g,'');
+const register='catalog/reviews.json';
+const form='docs/reviews/README.md';
+// Update only after reviewing the complete blank form. Keep prior versions
+// for the history check. Hash normalized bytes so CRLF checkouts agree.
+const blankForms=new Set([
+  'd87d6bdc42640857cc1dd019ecad8a8456a188b0dd2537553dc12c8f80163c65',
+  'b13b9e1c0ef7fd4c04f8cf55ddc6f9837f6cc2e87f88b82ff5e1c34adf3cbf2b'
+]);
+const escape=/%[0-9a-f]{2}/i;
+function normalized(s) {
+  for(let depth=0; ; depth++) {
+    s=s.normalize('NFKC').replace(/[\u200b-\u200f\ufeff]/g,'');
+    if(!escape.test(s))return s.replace(/[\\\u2215\u2044]/g,'/');
+    if(depth===4)throw Error('Excessive encoding');
+    // A malformed escape elsewhere in the text must not mask a link.
+    s=s.replace(/(?:%[0-9a-f]{2})+/gi,run=>Buffer.from(run.replaceAll('%',''),'hex').toString('utf8'));
+  }
+}
 const protectedName=/(?:^|\/)(?:roadmap|vision|development|opensource|originality|publication|release|materials|relatedwork|outreach|promotion|publicity|internal[-_ ]assessment)(?:[-_. ][^/]*)?\.(?:md|txt|html|json|rst)$/i;
 const confidential=/(?:^|\/)(?:private|\.private|internal|outreach|promotion|drafts|docs\/research)(?:\/|$)/i;
+const versionedRecord=/\b(?:fidelity|applications|integration|development|release(?:[-_. ](?:audit|checks|readiness))?)[-_. ]v?\d[\w.-]*\.(?:md|txt|html|json|rst)\b/i;
 const rules=[
-  ['private reference',/(?:^|[\s("'<>\x60=])(?:\.{0,2}\/)*(?:private|\.private|(?:docs\/)?research)\/(?!\*\* export-ignore\r?$)(?=[^\s\x60])/im],
-  ['internal document',/\b(?:roadmap|vision|development[-_. ]\d[\w.-]*|opensource|originality|publication|release|materials|relatedwork)\.md\b/i],
+  ['internal record',versionedRecord],
+  ['private reference',/(?:^|[\/\s("'<>\x60=])(?:\.?private|internal|outreach|promotion|drafts|docs\/research)\/(?=[^\s\x60])/im],
+  ['local research directory',/(?:^|[\s("'<>\x60=])(?:\.{0,2}\/)*research\/(?=[^\s\x60])/im],
+  ['private directory link',/(?:\]\(|\b(?:href|src)\s*=\s*["']|https?:\/\/)(?:[^\s\x60"'<>)]*\/)?(?:\.?private|internal|outreach|promotion|drafts|docs\/research)(?=\/|[?#)"']|$)/im],
+  ['internal document',/\b(?:roadmap|vision|opensource|originality|publication|release(?:[-_. ](?:audit|checks|readiness))?|materials|relatedwork)\.md\b/i],
   ['planning material',/(?:^|[\s"'<>#*\x60])(?:roadmap|outreach|publicity|marketing|promotion(?:al)? (?:plan|material|copy)|(?:community|development|publication|publishing|release|launch|academic|research|submission) (?:plan|strategy|schedule)|research papers and preprints|paper and preprint|publication (?:potential|decision|tests)|originality assessment|research positioning|private research record|internal (?:assessment|evaluation)|not for (?:publication|distribution)|confidential draft)\b/i],
   ['internal survey',/\bgithub repository search\.\s+public results only\b/i],
+  ['submission instructions',/\b(?:send|submit|pitch|forward)\s+(?:(?:the|our|this|a)\s+)?(?:manuscript|preprint|paper|abstract|press release)\s+to\b/i],
   ['nonpublic dossier',/\[(?:investigation|research assessment|assessment)\]\(\.\.\/ResearchScope\.md\)/i],
   ['local path',/(?:\b[A-Z]:\/+(?:users|documents)\/|(?:^|[\s("'<>\x60=])\/(?:Users|home)\/[\w.-]+\/|\/root\/workspace\/)/im],
   ['contact information',/\b[\w.+-]{1,64}@[\w.-]{1,200}\.[a-z]{2,}\b/i],
@@ -23,21 +47,29 @@ const rules=[
 ];
 
 function pathReason(file) {
-  const path=normalized(file);
+  let path;
+  try { path=normalized(file); } catch { return 'invalid path'; }
   if(!path || path.startsWith('/') || /[\x00-\x1f\x7f]/.test(path) ||
       path.split('/').some(p=>!p || /[. ]$/.test(p)))return 'invalid path';
-  if(confidential.test(path) || protectedName.test(path))return 'internal path';
-  if(/^docs\/reviews\//i.test(path) && path!=='docs/reviews/README.md')return 'review evidence';
+  if(confidential.test(path) || protectedName.test(path) || versionedRecord.test(path))return 'internal path';
+  if(/(?:^|\/)reviews\//i.test(path) && file!==form)return 'review evidence';
+  if(path.toLowerCase()===register && file!==register)return 'noncanonical register';
 }
 
-function contentReason(data,ignoreRules=false) {
+function contentReason(data,file) {
   let text;
-  try { text=normalized(decode(data)); } catch { return 'invalid UTF-8'; }
+  try { text=decode(data); } catch { return 'invalid UTF-8'; }
+  if(file===register) {
+    try { checkReviewRegister(text); } catch { return 'invalid public review'; }
+  }
+  if(file===form && !blankForms.has(createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex')))
+    return 'unverified review form';
   if(text.includes('\0'))return 'binary content';
   // An exclusion rule can name the very file that it excludes.
-  if(ignoreRules)text=text.split(/\r?\n/).filter(line=>
+  if(file==='.gitignore')text=text.split(/\r?\n/).filter(line=>
     !/^\/?(?:docs\/)?[\w.*-]+\.md$/i.test(line)).join('\n');
-  text=text.replace(/%([0-9a-f]{2})/gi,(_,hex)=>String.fromCharCode(parseInt(hex,16)));
+  if(file==='.gitattributes')text=text.replace(/^private\/\*\* export-ignore\r?$/gm,'');
+  try { text=normalized(text); } catch { return 'excessive encoding'; }
   return rules.find(([,pattern])=>pattern.test(text))?.[0];
 }
 
@@ -61,9 +93,9 @@ export function checkPublic(paths,read,{legacy=false,cache}={}) {
     const blocked=pathReason(path);
     if(blocked){reject(path,blocked);continue;}
     const bytes=read(path);
-    const ignore=path==='.gitignore';
-    const reason=!ignore && cache?.has(bytes)?cache.get(bytes):contentReason(bytes,ignore);
-    if(!ignore)cache?.set(bytes,reason);
+    const shared=!['.gitignore','.gitattributes',register,form].includes(path);
+    const reason=shared && cache?.has(bytes)?cache.get(bytes):contentReason(bytes,path);
+    if(shared)cache?.set(bytes,reason);
     if(reason)reject(path,reason);
   }
   if(issues.length)throw Error('Public checks failed: '+issues.slice(0,20).join(', '));
@@ -98,15 +130,25 @@ function checkTree(rev,legacy=false) {
       i+=Number(size)+1;
     }
   }
-  checkPublic([...entries.keys()],path=>blobs.get(entries.get(path)),{legacy,cache:scanned});
+  checkPublic([...entries.keys()],path=>{
+    const id=entries.get(path), data=blobs.get(id);
+    // Only the unchanged 0.3.0 checker has this literal negative fixture.
+    // Scan the remaining bytes and check every edited or relocated copy in full.
+    if(path==='scripts/CheckPrivacy.mjs' && id==='3dbce6fb3fb90d7353644d72c5b84432448158a4')
+      return decode(data).replace('docs/PRI'+'VATE/x','');
+    return data;
+  },{legacy,cache:scanned});
   return entries.size;
 }
 
 function checkHistory(refs) {
   if(output(['rev-parse','--is-shallow-repository'])!=='false')
     throw Error('History audit requires a complete clone');
-  if(refs.length===1 && refs[0]==='--all')
-    refs=output(['for-each-ref','--format=%(refname)','refs/heads','refs/remotes','refs/tags']).split('\n');
+  if(refs.length===1 && refs[0]==='--all') {
+    refs=output(['for-each-ref','--format=%(refname)','refs/heads','refs/remotes','refs/tags']).split('\n').filter(Boolean);
+    // A CI checkout can point directly to a merge commit outside named branches.
+    if(output(['rev-parse','--symbolic-full-name','HEAD'])==='HEAD')refs.push('HEAD');
+  }
   const tips=new Set();
   for(const ref of refs) {
     const oid=output(['rev-parse','--verify','--end-of-options',ref]);
@@ -134,9 +176,34 @@ function selfTest() {
   const sample='docs/Guide.md';
   const test=(path,body)=>checkPublic([inventory,path],p=>p===inventory?JSON.stringify([inventory,path].sort()):body);
   test(sample,'A scholarly preprint on conditional logic.');
-  for(const path of ['PrIv'+'AtE/Notes.txt','docs/PRIVATE/x','docs/Road'+'map.md'])
+  test(sample,'[Scope](../docs/Fidelity.md) [Source](../docs/SourceReview.md) 50% confidence.');
+  test('.gitattributes','private'+'/** export-ignore\n');
+  test('.gitignore','/Road'+'map.md\nprivate'+'/\n');
+  test(sample,'[Article](https://example.edu/research/logic.pdf)');
+  assert.throws(()=>test(form,'Completed assessment.'),/unverified review form/);
+  assert.throws(()=>test('docs/reviews/response.md','Ordinary text.'),/review evidence/);
+  assert.throws(()=>test('catalog/reviews/response.json','{}'),/review evidence/);
+  assert.throws(()=>test('.gitattributes','private'+'/** export-ignore\n../pri'+'vate/log'),/private reference/);
+  const sign={role:'technical',scope:'module',decision:'approve',date:'2000-02-29',
+    independent:true,publicConsent:true,fingerprint:'a'.repeat(64),reference:'1'.repeat(32)};
+  const record=extra=>JSON.stringify({'PhilLib.Test.Topic':{technical:{...sign,...extra}}});
+  test(register,record());
+  for(const bad of [record({report:'text'}),record({publicConsent:false}),record({independent:false}),
+      record().replace('"role":','"role":"hidden","role":')])
+    assert.throws(()=>test(register,bad),/invalid public review/);
+  for(const path of ['PrIv'+'AtE/Notes.txt','docs/PRI'+'VATE/x','docs/Road'+'map.md',
+      'docs/Integra'+'tion-1.0.md','docs/Rel'+'ease-Audit-1.0.md','x/%70ri'+'vate/x'])
     assert.throws(()=>test(path,''),/internal path/);
   for(const body of ['Develop'+'ment plan','Private'+' research record','[notes](../pri'+'%76ate/notes.md)',
+      'https://example.org/tree/main/'+'private'+'/notes.txt','[notes](Fidel'+'ity-1.0.md)',
+      '[notes](../tree/main/pri'+'vate/notes.md)','[notes](..%5Cpri'+'vate%5Cnotes.md)',
+      '[notes](../Rel'+'ease-Audit-0.4.0.md)','[notes](../Rel'+'ease_Checks_v1.0.MD)',
+      '[notes](..%255C.pri'+'vate%255Cnotes.md)','[notes](tree/pri'+'vate)',
+      '50% and %QZ [notes](%2E%2E%2Fpri'+'vate%2Fx)','[notes](../dir/Rel'+'ease-Audit.md)',
+      '<a href="tree/main/INTE'+'RNAL/draft">notes</a>','[notes](../nested/dra'+'fts/paper.md)',
+      '[notes](..%EF%BC%8Fpr'+'i%E2%80%8Bvate%2Fnotes.md)','[notes](../docs/rese'+'arch/a)',
+      '[notes](../rese'+'arch/a)','[notes](tree/docs/rese'+'arch/a)',
+      'Send the manu'+'script to the journal before the announcement.',
       'person'+'@'+'example.org','C:/'+'Users/test/file',Buffer.from([0xff])])
     assert.throws(()=>test(sample,body),/Public checks failed/);
   assert.throws(()=>checkPublic([sample,inventory],()=>JSON.stringify([inventory])),/outside public inventory/);
@@ -153,6 +220,12 @@ async function main() {
     const {manifest}=await import('./Snapshot.mjs');
     const paths=manifest('.').map(([p])=>p);
     checkPublic(paths,p=>readFileSync(p));
+    if(existsSync('.git')) {
+      const visible=decode(git(['ls-files','--cached','--others','--exclude-standard','-z'])).split('\0').filter(Boolean);
+      const selected=new Set(paths);
+      if(visible.length!==selected.size || visible.some(p=>!selected.has(p)))
+        throw Error('Git paths differ from the public inventory. Inspect tracked and nonignored files.');
+    }
     console.log('Checked %d public source files.',paths.length);
   } else if(mode==='--history' && args.length)checkHistory(args);
   else if(mode==='--staged' && !args.length)console.log('Checked %d staged files.',checkTree());

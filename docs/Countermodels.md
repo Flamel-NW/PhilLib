@@ -706,7 +706,7 @@ Compare with [The chain, the diamond and the fork](Countermodels.md#counter-info
 
 **Claim at issue**  Does conditional excluded middle alone entail exactly one selected world?
 
-**Passage**  David Lewis (1973), [Counterfactuals and Comparative Possibility](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility), pp. 421–422, Analysis 1 and the exception for impossible antecedents. Lewis distinguishes the unique closest-world proposal for a possible antecedent from the impossible case. The unrestricted selector in Lean can also return nothing at a possible input. [Record](Bibliography.md#lewis-comparative-1973)
+**Passage**  David Lewis (1973), [Counterfactuals and Comparative Possibility](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf), Pages 420–422, Analyses 1 and 2, and section 2.6, p. 431, set selection. Lewis contrasts selecting a single world with taking every closest accessible antecedent world. If no accessible world satisfies the antecedent, the latter set is empty. In Lean even a successful selector may choose nothing for a live antecedent. [Record](Bibliography.md#lewis-comparative-1973)
 
 **Competing reading**  An empty selection validates both universally quantified disjuncts. Requiring a selected world turns the upper bound into uniqueness.
 
@@ -739,9 +739,9 @@ Compare with [Tie-free changes approaching the center](Countermodels.md#counter-
 **Assumptions and limits**  One omitted falsifying point suffices. Merely missing a point does not force a failure in every particular model.
 
 - [`Modal.BoundedMap.local_iff`](../PhilLib/Logic/ModalTranslation.lean#L110)
-- [`Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L80) · [Equivalent](Graph.html#PhilLib.Modal.image_iff)
-- [`Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L90) · [Strict](Graph.html#PhilLib.Modal.strict_of_missed)
-- [`Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L96) · [Strict](Graph.html#PhilLib.Modal.missing_strict)
+- [`Modal.image_iff`](../PhilLib/Logic/SelectionMaps.lean#L151) · [Equivalent](Graph.html#PhilLib.Modal.image_iff)
+- [`Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L161) · [Strict](Graph.html#PhilLib.Modal.strict_of_missed)
+- [`Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L167) · [Strict](Graph.html#PhilLib.Modal.missing_strict)
 
 - [Test · A proper image can reflect global truth when the omitted point copies a represented point.](../PhilLibTest/CounterLogic.lean#L299)
 
@@ -755,7 +755,7 @@ Compare with [Conservativity under vocabulary change](Countermodels.md#counter-m
 
 **Claim at issue**  Does freedom from ties guarantee a closest antecedent world or settle every conditional by a unique selection?
 
-**Passage**  David Lewis (1973), [Counterfactuals and Comparative Possibility](https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility), pp. 424–425, heights strictly above seven feet and Analysis 3. Lewis describes arbitrarily small positive excesses with no closest permissible height. The library orders successive changes by natural indices without positing a real-valued metric. [Record](Bibliography.md#lewis-comparative-1973)
+**Passage**  David Lewis (1973), [Counterfactuals and Comparative Possibility](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf), pp. 424–425, heights strictly above seven feet and Analysis 3. Lewis describes arbitrarily small positive excesses with no closest permissible height. The library orders successive changes by natural indices without positing a real-valued metric. [Record](Bibliography.md#lewis-comparative-1973)
 
 **Competing reading**  The minimum rule vacuously accepts every consequent when no best point exists. The threshold rule requires its truth throughout a sufficiently close antecedent region.
 
@@ -1614,7 +1614,7 @@ Compare with [Rival coherent systems](Countermodels.md#counter-rivals)
 **Assumptions and limits**  In an equality order an object fuses a collection exactly when the collection consists of that object alone. Any two distinct atoms therefore suffice, with no restriction to a Boolean universe.
 
 - [`Mereology.fusion_strict`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L48) · [Strict](Graph.html#PhilLib.Mereology.fusion_strict)
-- [`Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L71)
+- [`Mereology.fusion_unique`](../PhilLib/Metaphysics/Mereology.lean#L89)
 - [`Mereology.recover_iff`](../PhilLib/Metaphysics/FoundationsAndParts.lean#L41) · [Equivalent](Graph.html#PhilLib.Mereology.recover_iff)
 
 - [Test · In every equality order a fusion exists exactly for a singleton collection.](../PhilLibTest/CounterBeing.lean#L390)
@@ -2374,8 +2374,8 @@ Compare with [A normative antecedent with unchanged meaning under embedding](Cou
 **Assumptions and limits**  One required liberty and one citizen suffice for the deprivation example. With no required liberties equality suffices.
 
 - [`Civic.equal_strict`](../PhilLib/Politics/Liberties.lean#L33) · [Strict](Graph.html#PhilLib.Civic.equal_strict)
-- [`Civic.decisive_independent`](../PhilLib/Politics/Liberties.lean#L75) · [Independent](Graph.html#PhilLib.Civic.decisive_independent)
-- [`Civic.both_rights_conflict`](../PhilLib/Politics/Liberties.lean#L85) · [Conflict](Graph.html#PhilLib.Civic.both_rights_conflict)
+- [`Civic.decisive_independent`](../PhilLib/Politics/Liberties.lean#L74) · [Independent](Graph.html#PhilLib.Civic.decisive_independent)
+- [`Civic.both_rights_conflict`](../PhilLib/Politics/Liberties.lean#L84) · [Conflict](Graph.html#PhilLib.Civic.both_rights_conflict)
 
 - [Test · At equal schedules, a guarantee at one citizen suffices for all citizens.](../PhilLibTest/CounterPractice.lean#L318)
 
@@ -2723,8 +2723,8 @@ Compare with [Conditionalization, certainty and zero prior mass](Countermodels.m
 **Assumptions and limits**  At zero prior price this update relation admits no posterior. Conditioning on a null event by some other rule falls outside that failure of existence.
 
 - [`Credence.update_iff`](../PhilLib/Epistemology/Conditionalization.lean#L40) · [Equivalent](Graph.html#PhilLib.Credence.update_iff)
-- [`Credence.update_strict`](../PhilLib/Epistemology/Conditionalization.lean#L198) · [Strict](Graph.html#PhilLib.Credence.update_strict)
-- [`Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L210) · [Conflict](Graph.html#PhilLib.Credence.dogmatic_conflict)
+- [`Credence.update_strict`](../PhilLib/Epistemology/Conditionalization.lean#L281) · [Strict](Graph.html#PhilLib.Credence.update_strict)
+- [`Credence.dogmatic_conflict`](../PhilLib/Epistemology/Conditionalization.lean#L293) · [Conflict](Graph.html#PhilLib.Credence.dogmatic_conflict)
 
 - [Test · If the evidence cell is a null event then the update relation has no posterior at all.](../PhilLibTest/CounterInquiry.lean#L175)
 
@@ -3217,9 +3217,9 @@ Compare with [Observational agreement with different interventions](Countermodel
 
 **Assumptions and limits**  With both old cells positive and both books coherent, a mixture is a sharp update exactly when the news becomes certain. At zero mass the canceled denominator needs a new treatment.
 
-- [`Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L45) · [Equivalent](Graph.html#PhilLib.Credence.mixture_iff)
-- [`Credence.sharp_iff`](../PhilLib/Epistemology/Jeffrey.lean#L80) · [Equivalent](Graph.html#PhilLib.Credence.sharp_iff)
-- [`Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L102) · [Strict](Graph.html#PhilLib.Credence.sharp_strict)
+- [`Credence.mixture_iff`](../PhilLib/Epistemology/Jeffrey.lean#L99) · [Equivalent](Graph.html#PhilLib.Credence.mixture_iff)
+- [`Credence.sharp_iff`](../PhilLib/Epistemology/Jeffrey.lean#L120) · [Equivalent](Graph.html#PhilLib.Credence.sharp_iff)
+- [`Credence.sharp_strict`](../PhilLib/Epistemology/Jeffrey.lean#L142) · [Strict](Graph.html#PhilLib.Credence.sharp_strict)
 
 - [Test · On the shared positive domain the soft-update counterexample is exactly a failure of certainty.](../PhilLibTest/CounterInquiry.lean#L180)
 

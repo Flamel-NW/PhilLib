@@ -500,7 +500,7 @@
   },
   {
     "theorem": "PhilLib.Counterfactual.cemFor_equivalent",
-    "analysis": "The restricted-to-full direction uses separation of worlds by the entire test profile. Full-to-restricted uses only instantiation. A test for each singleton would be stronger than necessary.",
+    "analysis": "The restricted-to-full direction uses separation by the entire test profile. For each distinct pair a different test may suffice. The forward passage from full to restricted only instantiates a universal quantifier. Fixing a ranking and allowing all antecedents inside a region reduces the relevant pairs to those of equal rank there.",
     "test": "A single positive Boolean test succeeds. Replace it by a constant test without changing the input or the selector class and the converse fails.",
     "probes": [
       "cem_separating",
@@ -508,7 +508,9 @@
     ],
     "lemmas": [
       "PhilLib.Counterfactual.cemFor_recovery_iff",
-      "PhilLib.Counterfactual.cemFor_of_cem"
+      "PhilLib.Counterfactual.cemFor_of_cem",
+      "PhilLib.Counterfactual.closest_refinement_iff",
+      "PhilLib.Counterfactual.closest_single_iff"
     ]
   },
   {

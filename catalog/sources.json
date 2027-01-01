@@ -735,6 +735,7 @@
   "lewis-1973": {
     "title": "Counterfactuals",
     "url": "https://books.google.com/books/about/Counterfactuals.html?id=58uCQgAACAAJ",
+    "textUrl": "https://joelvelasco.net/teaching/4310/Lewis-Counterfactuals_2.pdf#page=15",
     "authors": "David Lewis",
     "year": 1973
   },
@@ -770,8 +771,8 @@
     "authors": "David Lewis",
     "year": 1973,
     "url": "https://doi.org/10.1007/BF00262950",
-    "textUrl": "https://paperzz.com/doc/7162530/counterfactuals-and-comparative-possibility",
-    "edition": "Journal of Philosophical Logic 2(4), October 1973, pp. 418–446. The reading link leads to a third-party copy. Check pagination against the journal article.",
+    "textUrl": "https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf",
+    "edition": "Journal of Philosophical Logic 2(4), October 1973, pp. 418–446. The linked scan preserves the journal pagination. Section 2.6 of this article corresponds to the discussion of set selection in section 2.7 of the book.",
     "editionUrl": "https://link.springer.com/article/10.1007/BF00262950"
   },
   "lewis-terms-1970": {
@@ -1646,7 +1647,10 @@
   },
   "stalnaker-1968": {
     "title": "A Theory of Conditionals",
-    "url": "https://philpapers.org/rec/STAATO-10",
+    "url": "https://philosophy.mit.edu/stalnaker/pub/",
+    "textUrl": "https://fitelson.org/269/Stalnaker_ATOC.pdf",
+    "edition": "In Nicholas Rescher (ed.), Studies in Logical Theory, Blackwell, Oxford, 1968, pp. 98–112. The author's bibliography lists the original as item 2. Page references follow this edition.",
+    "editionUrl": "https://philpapers.org/rec/RESSIL",
     "authors": "Robert C. Stalnaker",
     "year": 1968
   },

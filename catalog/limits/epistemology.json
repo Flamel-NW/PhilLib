@@ -34,11 +34,19 @@
   },
   {
     "theorem": "PhilLib.Credence.mixture_iff",
-    "analysis": "From rigidity the mixture requires only splitting posterior prices across the partition. In reverse a zero prior price for the empty event removes cross-terms. Each positive cell price cancels when recovering stability on the opposite cell.",
-    "test": "Forward transfer survives without either positivity premise under the splitting equation. Keep both books coherent and set complementary prior mass to zero. The concentrated prior and flat posterior then satisfy the cleared equation while violating rigidity on news.",
+    "analysis": "Only the posterior split is used in the forward calculation. Prior coherence gives a zero empty price for the reverse proof. Alternatively the mixture evaluated on each whole cell forces the needed cross term to vanish. Each cancellation needs just the opposite prior price to be positive.",
+    "test": "A book that raises only the full-event price preserves cell stability while violating the mixture. With a concentrated prior and a flat posterior, switching the two answers exhibits both possible failed cancellations. A constant-one prior and zero posterior separate the algebra from normalization.",
     "probes": [
       "ep_mixture_split",
-      "ep_mixture_cancel"
+      "ep_mixture_each",
+      "ep_mixture_unscaled",
+      "ep_mixture_no_split",
+      "ep_mixture_cancel",
+      "ep_mixture_cancel_first"
+    ],
+    "lemmas": [
+      "PhilLib.Credence.Rigid.mixture",
+      "PhilLib.Credence.Mixture.stableCells"
     ]
   },
   {
@@ -78,10 +86,20 @@
   },
   {
     "theorem": "PhilLib.Credence.update_iff",
-    "analysis": "The conditional book takes the old evidence price as its positive scale. Agreement then restates the update equation in those units. Positivity is part of the type of that book.",
-    "test": "Without constructing the canonical book, existence of any updating book is equivalent to a positive prior price. A zero denominator prevents every exact update.",
+    "analysis": "The conditional book takes the old evidence price as its positive scale. Agreement then restates the update equation in those units. Positivity is part of the type of that book. For a coherent prior the same update works on a replacement exactly when their intersection has the full prior price of each.",
+    "test": "Without constructing the canonical book, existence of any updating book is equivalent to a positive prior price. A zero denominator prevents every exact update. Remove a zero-priced state, try a null replacement, swap equally priced states and relabel the same signal. Without additivity, certainty of each other’s evidence can coexist with different posterior prices.",
     "probes": [
-      "ep_update_domain"
+      "ep_update_domain",
+      "ep_change_null",
+      "ep_change_equal",
+      "ep_change_nonadditive",
+      "ep_cell_relabel"
+    ],
+    "lemmas": [
+      "PhilLib.Credence.Update.agree_iff",
+      "PhilLib.Credence.Update.certain_iff",
+      "PhilLib.Credence.Update.change_iff",
+      "PhilLib.Credence.cell_agree_iff"
     ]
   },
   {

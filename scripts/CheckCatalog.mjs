@@ -5,7 +5,8 @@ import {dirname, join, relative, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {readReassessments,validateReassessments,groupReviewLink} from './GroupReview.mjs';
 import {validateOrigins,originLink} from './Origins.mjs';
-import {catalog, load, read, matchReadings, maturity, validateAPI, sourcePath} from './Catalog.mjs';
+import {catalog, load, read, matchReadings, maturity, sourceDigests, validateAPI, sourcePath} from './Catalog.mjs';
+import {checkReviewRegister} from './ReviewEvidence.mjs';
 import {readCounters,validateCounters,renderCounters} from './Countermodels.mjs';
 import {caseTests,validateStudies,renderStudies,studyLinks} from './CaseStudies.mjs';
 import {validateRegister} from './Register.mjs';
@@ -16,9 +17,23 @@ import {validateFidelity} from './Fidelity.mjs';
 
 import {clientLines,exampleCount} from './ClientChecks.mjs';
 import {inspectImports,renderImports} from './Imports.mjs';
+import {checkSurface,surface,verifyFrozen} from './Compatibility.mjs';
 
 const db = catalog();
-const {rows, names, groups, baseline, comparisons, theorems, states, sources, inputs} = db;
+// A client importing the root depends on the root file and its entire local tree.
+{
+  const sources={
+    'PhilLibTest/Probe.lean':'/- import PhilLib.Ignored -/\nimport Lean\nimport PhilLib\n',
+    'PhilLib.lean':'import PhilLib.A\nimport PhilLib.B\n',
+    'PhilLib/A.lean':'import Std\n',
+    'PhilLib/B.lean':'import PhilLib.A\n'
+  };
+  const fingerprint=changes=>sourceDigests(path=>({...sources,...changes})[path])('PhilLibTest.Probe');
+  for(const path of Object.keys(sources))
+    assert.notEqual(fingerprint({[path]:sources[path]+'-- changed\n'}),fingerprint({}),path);
+  assert.equal(fingerprint({'PhilLib/Ignored.lean':'-- unrelated'}),fingerprint({}));
+}
+const {rows, names, groups, baseline, legacy, compiled, comparisons, theorems, states, sources, inputs} = db;
 // Validate the compiled import graph, including accidental broad imports
 // that could be invisible to clients loading the entire library.
 const graph = load('.lake/phillib-imports.json');
@@ -52,10 +67,56 @@ assert.ok(read('lakefile.toml').includes('license = "Apache-2.0"') &&
 console.log('Verified %d foundation signatures, %d compiled imports and %d workshop clients.',
   Object.keys(contract.public).length,reach.size,exercises.length);
 
-const original = Object.keys(baseline.public);
+const original = Object.keys(legacy.public);
 assert.equal(original.length,862,'Unexpected change to 0.2.0 baseline');
-assert.equal(baseline.commit,'ae48bc5a3a2365f379372be4707b73b07894aa0abd8f50929b0f0d845d34a575');
-assert.equal(Object.values(baseline.public).filter(x=>x[1]==='theorem').length,464);
+assert.equal(legacy.commit,'ae48bc5a3a2365f379372be4707b73b07894aa0abd8f50929b0f0d845d34a575');
+assert.equal(Object.values(legacy.public).filter(x=>x[1]==='theorem').length,464);
+validateAPI(rows,baseline);
+assert.equal(Object.keys(baseline.public).length,3852);
+assert.equal(Object.values(baseline.public).filter(x=>x[1]==='theorem').length,2072);
+const generatedNames=Object.values(baseline.generated).flatMap(Object.keys);
+assert.equal(generatedNames.length,4174);
+assert.equal(new Set(generatedNames).size,4158);
+assert.equal(Object.keys(baseline.imports).length,234);
+console.log('Verified the 0.3.0 contract across 234 imports, 3852 authored names and 4174 generated module/name pairs.');
+
+// A legacy universe lift must never excuse a change to an already generalized type.
+function releaseTests() {
+  const check=patch=>checkSurface({...compiled,...patch},baseline);
+  const name='PhilLib.Box';
+  const [mod,kind,sig]=compiled.public[name];
+  const changed=entry=>check({public:{...compiled.public,[name]:entry}});
+  const missing={...compiled.public};
+  delete missing[name];
+  assert.throws(()=>check({public:missing}),/Missing public declaration/);
+  assert.throws(()=>verifyFrozen({...baseline,public:missing}),/Changed 0.3.0/);
+  assert.throws(()=>check({toolchain:'other'}),/new toolchain/);
+  assert.throws(()=>surface(rows,{compiler:'other',rows:[]},graph,db.toolchain),/pinned Lean/);
+  assert.throws(()=>surface([...rows,rows[0]],{compiler:'4.37.1',rows:[]},graph,db.toolchain),/Duplicate public/);
+  assert.throws(()=>changed(['PhilLib.Logic.Frames',kind,sig]),/API changed/);
+  assert.throws(()=>changed([mod,'abbrev',sig]),/API changed/);
+  for (const altered of [sig.replace('{W : Type u}','(W : Type u)'),sig.replace('W :','X :'),
+    sig.replace('Type u','Type'),sig.replace(/(\(R : [^)]+\)) (\(p : [^)]+\))/,'$2 $1')]) {
+    assert.throws(()=>changed([mod,kind,altered]),/API changed/);
+  }
+  const owner='PhilLib.Action.Intention';
+  for (const suffix of ['Plan.mk','Plan.aim','Light.rec','instDecidableEqLight']) {
+    const apart={...compiled.generated[owner]};
+    delete apart['PhilLib.Intention.'+suffix];
+    assert.throws(()=>check({generated:{...compiled.generated,[owner]:apart}}),/Missing generated/);
+  }
+  const provider='PhilLib.Mind.Exclusion';
+  const equations={...compiled.generated[provider]};
+  delete equations['PhilLib.Comparison.Equivalent.eq_1'];
+  assert.throws(()=>check({generated:{...compiled.generated,[provider]:equations}}),/Missing generated/);
+  const paths={...compiled.imports};
+  delete paths[mod];
+  assert.throws(()=>check({imports:paths}),/Missing release import|Lost access/);
+  assert.throws(()=>check({imports:{...compiled.imports,'PhilLib.Logic.Frames':[]}}),/Lost access/);
+  check({public:{...compiled.public,'PhilLib.Fresh':[mod,kind,'PhilLib.Fresh : Prop']},
+    imports:{...compiled.imports,'PhilLib.Logic.Frames':['PhilLib.Extra'],'PhilLib.Extra':[mod]}});
+}
+releaseTests();
 const root = read('PhilLib.lean');
 for(const m of db.facades) assert.ok(root.includes('import '+m+'\n'),m);
 // The public area imports must expose all their topics, even if an unrelated
@@ -528,8 +589,8 @@ assert.throws(()=>adjust({action:'revise',repair:entry.result}),/Missing distinc
 const unrelated=manifest.records.find(r=>!r.topics.includes(subject)).theorem;
 assert.throws(()=>adjust({result:unrelated}),/Wrong review topic/);
 assert.throws(()=>adjust({action:'revise',repair:unrelated}),/Wrong review topic/);
-assert.throws(()=>validateAPI(rows.filter(r=>r.name!==original[0]),baseline),/Missing baseline/);
-assert.throws(()=>validateAPI(rows.map(r=>r.name===original[0]?{...r,explicitSig:'changed'}:r),baseline),/Public API changed/);
+assert.throws(()=>validateAPI(rows.filter(r=>r.name!==original[0]),legacy),/Missing baseline/);
+assert.throws(()=>validateAPI(rows.map(r=>r.name===original[0]?{...r,explicitSig:'changed'}:r),legacy),/Public API changed/);
 assert.throws(()=>matchReadings([...groups,groups[0]],rows),/Duplicate reading/);
 assert.throws(()=>matchReadings(groups.slice(1),rows),/Missing reading/);
 const check = patch=>validateRegister({...reg,...patch},groups,db.modules,sources,rows);
@@ -542,13 +603,62 @@ assert.throws(()=>check({checks:[{...first,locator:''},...rest]}),/Missing audit
 assert.throws(()=>check({theories:{...reg.theories,jtb:{...reg.theories.jtb,groups:['unproved']}}}),
   /Unknown topic evidence/);
 assert.throws(()=>check({concepts:[{title:'Test',scope:'Test',terms:[first.key]}]}),/Unknown concept/);
-assert.equal(maturity(undefined,'x','test',false),'Verified');
-assert.equal(maturity({experimental:true},'x','test',true),'Experimental');
-assert.throws(()=>maturity({stable:true},'x','test',true),/Stability/);
-assert.throws(()=>maturity({technical:{fingerprint:'stale'}},'x','test',true),/Stale/);
-assert.throws(()=>maturity({philosophical:{fingerprint:'x'}},'x','test',true),/Independent/);
-assert.throws(()=>maturity({technical:{fingerprint:'x',reviewer:'test',date:'2000-01-01',
-  independent:true,decision:'approve',evidence:'docs/reviews/README.md'}},'x','test',true),/Missing review evidence/);
+// Synthetic decisions stay in memory. They exercise both the public format and
+// the separate check against the fingerprint of the current catalog.
+{
+  const name = 'PhilLib.Test.Example', fingerprint = 'a'.repeat(64);
+  const level = (record,documented=true) => maturity(record,fingerprint,name,documented);
+  const technical = {role:'technical',scope:'module',decision:'approve',date:'2000-02-29',
+    independent:true,publicConsent:true,fingerprint,reference:'1'.repeat(32)};
+  const philosophical = {...technical,role:'philosophical',reference:'2'.repeat(32)};
+  const stable = {decision:'maintain-api',version:'1.2.3',fingerprint,reference:'3'.repeat(32)};
+  const both = {technical,philosophical}, register = {[name]:{...both,stable}};
+  const bytes = Buffer.from(JSON.stringify(register,null,2).replaceAll('\n','\r\n'));
+  assert.deepEqual(checkReviewRegister('{}\n'),{});
+  assert.deepEqual(checkReviewRegister(bytes),register);
+  assert.equal(level(undefined,false),'Verified');
+  assert.equal(level(undefined),'Documented');
+  assert.equal(level({experimental:true}),'Experimental');
+  assert.equal(level({technical}),'Documented');
+  assert.equal(level({philosophical}),'Documented');
+  assert.equal(level(both,false),'Verified');
+  assert.equal(level({...both,experimental:true}),'Experimental');
+  assert.equal(level(both),'Reviewed');
+  assert.equal(level(checkReviewRegister(bytes)[name]),'Stable');
+  for (const value of ['null','[]','{','{"report":{}}',Buffer.from([0xff])])
+    assert.throws(()=>checkReviewRegister(value));
+  const raw = JSON.stringify(register);
+  assert.throws(()=>checkReviewRegister(raw.replace('"role":','"role":"report","role":')),/Duplicate/);
+  assert.throws(()=>checkReviewRegister(raw.replace('"role"','"\\u0072ole"')),/escaped/);
+  assert.throws(()=>checkReviewRegister({...register,'PhilLib.Test.Other':{technical}}),/reused/);
+  for (const invalid of [null,{},[],{experimental:false},{technical:null},{...both,report:'text'}])
+    assert.throws(()=>level(invalid));
+  for (const patch of [{evidence:'docs/reviews/README.md'},{reviewer:'name'},{report:'text'},
+    {role:'philosophical'},{scope:'claim'},{decision:'withhold'},{date:'2001-02-29'},
+    {independent:false},{publicConsent:false},{fingerprint:'short'},{reference:'text'}])
+    assert.throws(()=>level({technical:{...technical,...patch}}));
+  for (const key of Object.keys(philosophical)) {
+    const incomplete = {...philosophical};
+    delete incomplete[key];
+    assert.throws(()=>level({technical,philosophical:incomplete}),/approval fields/);
+  }
+  const stale = {...philosophical,fingerprint:'b'.repeat(64)};
+  assert.throws(()=>level({philosophical:stale}),/Stale/);
+  assert.throws(()=>level({technical,philosophical:stale}),/different fingerprints/);
+  assert.throws(()=>level({...both,philosophical:{...philosophical,reference:technical.reference}}),/reused/);
+  assert.throws(()=>level({...both,stable},false),/Stability/);
+  assert.throws(()=>level({technical,stable}),/Stability/);
+  assert.throws(()=>level({...both,experimental:true,stable}),/Stability/);
+  assert.throws(()=>level({...both,stable:{...stable,fingerprint:stale.fingerprint}}),/Stale maintenance/);
+  for (const key of Object.keys(stable)) {
+    const incomplete = {...stable};
+    delete incomplete[key];
+    assert.throws(()=>level({...both,stable:incomplete}),/Stability/);
+  }
+  for (const invalid of [true,{...stable,rationale:'text'},
+    {...stable,decision:'approve'},{...stable,version:'1.2.3-dev'},{...stable,reference:technical.reference}])
+    assert.throws(()=>level({...both,stable:invalid}));
+}
 console.log('Verified %d reassessments and %d linked comparisons.',db.reassessments.size,manifest.records.filter(r=>r.groupReview).length);
 const approved=[...states.values()].filter(s=>['Reviewed','Stable'].includes(s.level)).length;
 console.log('Verified %d focal comparisons by topic and %d revision links.',

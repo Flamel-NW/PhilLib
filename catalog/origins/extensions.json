@@ -1770,6 +1770,23 @@
     ]
   },
   {
+    "key": "PhilLib.Mereology.overlap_recovery_iff",
+    "context": {
+      "source": "blumson-2021",
+      "locator": "Mereology, AFP outline §5, p. 8, part-overlap-eq in EM."
+    },
+    "passage": "Blumson obtains profile recovery with the order laws and strong supplementation in force. The characterization over arbitrary relations, including the proof that recovery forces transitivity and strong supplementation, is a local deduction.",
+    "related": [
+      "PhilLib.Mereology.recover_iff"
+    ],
+    "results": [
+      {
+        "name": "PhilLib.Mereology.overlap_recovery_iff",
+        "origin": "local"
+      }
+    ]
+  },
+  {
     "key": "PhilLib.Frame.Reach.propagate",
     "results": [
       {
@@ -1833,6 +1850,156 @@
       },
       {
         "name": "PhilLib.Counterfactual.cemFor_strict",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Comparison.uniform_implies_pointwise",
+    "results": [
+      {
+        "name": "PhilLib.Comparison.uniform_implies_pointwise",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Comparison.uniform_strict_of_split",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Comparison.uniform_strict_iff",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Credence.Mixture.stableCells",
+    "results": [
+      {
+        "name": "PhilLib.Credence.Mixture.stableCells",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Credence.Rigid.mixture",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Counterfactual.single_iff_cemFor",
+    "context": {
+      "source": "lewis-1973",
+      "locator": "§2.7, p. 58, on the limit assumption."
+    },
+    "passage": "Lewis discusses closest worlds when a minimum need not be attained. The first local criterion allows an arbitrary selection at one input and requires a separate existence witness. The other two criteria use natural-number ranks, so each satisfiable antecedent has a minimum.",
+    "related": [
+      "PhilLib.Counterfactual.cemFor_equivalent",
+      "PhilLib.Counterfactual.single_iff"
+    ],
+    "results": [
+      {
+        "name": "PhilLib.Counterfactual.single_iff_cemFor",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Counterfactual.closest_refinement_iff",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Counterfactual.closest_single_iff",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Credence.Update.agree_iff",
+    "context": {
+      "source": "sep-epistemology-bayesian",
+      "locator": "§1.2, the principle of conditionalization."
+    },
+    "passage": "The source describes conditioning on the total new evidence. The local comparisons ask which substitutions for that evidence leave the result unchanged.",
+    "related": [
+      "PhilLib.Credence.update_iff",
+      "PhilLib.Credence.ratios_iff"
+    ],
+    "results": [
+      {
+        "name": "PhilLib.Credence.Update.agree_iff",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Credence.Update.certain_iff",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Credence.Update.change_iff",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Credence.cell_agree_iff",
+    "context": {
+      "source": "aumann-1976",
+      "locator": "Pp. 1236–1237, statement of the theorem and information partitions."
+    },
+    "passage": "Aumann considers common knowledge of the two posterior rates for a specified event. The local calculation tests the whole posterior and assumes positive weight at every state.",
+    "related": [
+      "PhilLib.Credence.posterior_iff"
+    ],
+    "results": [
+      {
+        "name": "PhilLib.Credence.cell_agree_iff",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Language.PartialDesignation.required_iff_guarded",
+    "context": {
+      "source": "kripke-1980",
+      "locator": "Lecture I, pp. 48–49 and p. 62 n. 25."
+    },
+    "passage": "The modal examples motivate distinguishing existence, designation and scope. Neither the two policies for undefined values nor this translation test is attributed to Kripke.",
+    "related": [
+      "PhilLib.Language.PartialDesignation.guarded_iff",
+      "PhilLib.Language.PartialDesignation.required_iff"
+    ],
+    "results": [
+      {
+        "name": "PhilLib.Language.PartialDesignation.required_iff_guarded",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Language.PartialDesignation.guarded_transfer_iff",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Language.PartialDesignation.required_transfer_iff",
+        "origin": "local"
+      }
+    ]
+  },
+  {
+    "key": "PhilLib.Mereology.Fusion.part_iff",
+    "context": {
+      "source": "blumson-2021",
+      "locator": "§8, p. 19 and §§10.1 and 10.3, pp. 22–24."
+    },
+    "passage": "Blumson treats overlap fusion and a stronger formulation with containment and coverage. The least-upper-bound argument on p. 24 has a general strong fusion assumption. Here each calculation concerns one specified collection.",
+    "related": [
+      "PhilLib.Mereology.recover_iff"
+    ],
+    "results": [
+      {
+        "name": "PhilLib.Mereology.Fusion.part_iff",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Mereology.fusion_iff_covered",
+        "origin": "local"
+      },
+      {
+        "name": "PhilLib.Mereology.exists_fusion_iff_covered",
         "origin": "local"
       }
     ]

@@ -4,6 +4,9 @@ import Lean.PrettyPrinter
 import Lean.DocString
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
+import Lean.Meta.Instances
+import Lean.Meta.Match.MatcherInfo
+import Lean.Modifiers
 
 /-!
 Read the compiled API, including inferred arguments, before rendering any documentation.
@@ -41,6 +44,37 @@ structure ApiDecl where
   comparison : RelationInfo
   deriving ToJson
 
+/-- Additional downstream names, kept out of the authored theorem and source indexes. -/
+structure GeneratedDecl where
+  mod : String
+  name : String
+  category : String
+  explicitSig : String
+  deriving ToJson
+
+private def explicitSignature (name : Name) : MetaM String :=
+  withOptions (fun o => o.setBool `pp.explicit true |>.setBool `pp.fullNames true
+      |>.setBool `pp.proofs true) do
+    return (← PrettyPrinter.ppSignature name).fmt.pretty 112
+
+-- A match compiler auxiliary and its descendants can change with proof refactoring.
+private def matcherAux (env : Environment) : Name → Bool
+  | .anonymous => false
+  | n@(.str p _) | n@(.num p _) => Meta.isMatcherCore env n || matcherAux env p
+
+private def generatedKind (env : Environment) (c : ConstantInfo) : MetaM String := do
+  if let some p := env.getProjectionFnInfo? c.name then
+    return s!"projection {p.i}"
+  if let some priority ← Meta.getInstancePriority? c.name then
+    return s!"instance {priority}"
+  match c with
+  | .ctorInfo ctor => return s!"constructor {ctor.cidx}"
+  | .recInfo _ => return "recursor"
+  | .defnInfo _ => return "def"
+  | .thmInfo _ => return "theorem"
+  | .inductInfo _ => return "inductive"
+  | _ => throwError "Review generated declaration {c.name}"
+
 /-- Retain the implicit carrier and each endpoint separately, inside the same telescope. -/
 def relationInfo (type : Expr) (value : Option Expr) : MetaM RelationInfo :=
   Meta.forallTelescope type fun xs conclusion => do
@@ -68,10 +102,18 @@ def declaredName? (raw : String) : Option (String × String) := do
   let words := raw.trimAscii.toString.splitOn " " |>.filter (· != "")
   let words := if raw.trimAsciiStart.startsWith "@[" then
     words.dropWhile (fun w => !w.endsWith "]") |>.drop 1 else words
-  let words := words.dropWhile (· == "noncomputable")
+  let words := words.dropWhile (fun w => w == "noncomputable" || w == "protected")
   let kind :: name :: _ := words | none
   guard (["theorem", "lemma", "def", "abbrev", "inductive", "structure", "class"].contains kind)
   return (kind, name)
+
+-- Short-name lookup is absent from printed signatures. No authored declaration
+-- in 0.3.0 was protected. Keep later exceptions explicit so that compilation of
+-- either the tagged tree or a candidate checks the same visibility policy.
+private def checkVisibility (env : Environment) (n : Name) : MetaM Unit := do
+  let expected := n == `PhilLib.Language.PartialDesignation.Realizes
+  unless isProtected env n == expected do
+    throwError "Unexpected short-name visibility for {n}. Expected protected = {expected}."
 
 def inspectModule (env : Environment) (mod : Name) (data : ModuleData) :
     MetaM (Array ApiDecl) := do
@@ -85,12 +127,11 @@ def inspectModule (env : Environment) (mod : Name) (data : ModuleData) :
     let some raw := lines[first-1]? | continue
     let some (category, shortName) := declaredName? raw | continue
     unless c.name.toString.endsWith ("." ++ shortName) do continue
+    checkVisibility env c.name
     let doc := (← findDocString? env c.name).getD "" |>.trimAscii.toString
     if c.isTheorem && doc.isEmpty then throwError "Missing docstring for {c.name}"
     let sig := (← PrettyPrinter.ppSignature c.name).fmt.pretty 96
-    let explicitSig ← withOptions (fun o => o.setBool `pp.explicit true |>.setBool `pp.fullNames true
-        |>.setBool `pp.proofs true) do
-      return (← PrettyPrinter.ppSignature c.name).fmt.pretty 112
+    let explicitSig ← explicitSignature c.name
     let deps := (← collectAxioms c.name).toList.map (·.toString)
     -- References in the type help trace model parameters invisible in the proof body.
     let signatureUses := c.type.getUsedConstants.filter (fun n => (`PhilLib).isPrefixOf n) |>.map (·.toString)
@@ -132,18 +173,30 @@ run_meta do
       unless env.header.moduleNames.contains name do
         throwError "PhilLib.lean does not import {name}"
   let mut rows := #[]
+  let mut generated : Array GeneratedDecl := #[]
   let mut imports := []
   for mod in env.header.moduleNames, data in env.header.moduleData do
     unless (`PhilLib).isPrefixOf mod do continue
     let direct := data.imports.map fun i => i.module.toString
     imports := (mod.toString, toJson direct) :: imports
-    rows := rows ++ (← inspectModule env mod data)
+    let authored ← inspectModule env mod data
+    rows := rows ++ authored
+    let documented := Std.HashSet.ofArray (authored.map (·.name))
+    for c in data.constants do
+      if c.name.isInternal || documented.contains c.name.toString || matcherAux env c.name then continue
+      generated := generated.push ⟨mod.toString, c.name.toString, ← generatedKind env c,
+        ← explicitSignature c.name⟩
   rows := rows.qsort fun a b => a.name < b.name
+  generated := generated.qsort fun a b => a.name < b.name
   IO.FS.createDirAll ".lake"
   IO.FS.writeFile ".lake/phillib-api.json" (toJson rows).compress
+  IO.FS.writeFile ".lake/phillib-generated.json" (Json.mkObj [
+    ("compiler", toJson Lean.versionString), ("rows", toJson generated)]).compress
   IO.FS.writeFile ".lake/phillib-imports.json" (Json.mkObj imports).compress
   IO.FS.writeFile ".lake/phillib-profiles.json" matrixProfiles.compress
-  logInfo m!"Extracted {rows.size} public declarations."
+  logInfo m!"Extracted {rows.size} authored and {generated.size} generated declarations."
+  -- A fresh build of a tagged source tree only needs the compiled inventories.
+  if (← IO.getEnv "PHILLIB_INDEX_ONLY") == some "1" then return
   let rendered ← IO.Process.output { cmd := "node", args := #["scripts/BuildDocs.mjs"] }
   unless rendered.exitCode == 0 do
     throwError "Documentation build failed. {rendered.stderr}"

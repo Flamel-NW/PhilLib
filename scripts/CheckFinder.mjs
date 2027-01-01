@@ -106,6 +106,9 @@ if(process.argv.includes('--imports')){
       });
     }
   }
-  await Promise.all([worker(),worker(),worker()]);
+  // Each child gets one Lean thread. Also respect a smaller process budget.
+  const threads=Number(process.env.LEAN_NUM_THREADS);
+  const workers=Number.isInteger(threads) && threads>0 ? Math.min(threads,3) : 3;
+  await Promise.all(Array.from({length:workers},worker));
   console.log('Elaborated all %d #check commands with %d isolated topic imports.',api.length,snippets.size);
 }

@@ -78,7 +78,97 @@ example : ¬ Available (fun _ _ => True) bearer := by
   obtain ⟨_,e⟩ := h true false trivial true rfl
   cases e
 
+-- A total semantic value may persist where its object does not exist.
+private def existsAt (w d : Bool) : Prop := w = true ∧ d = true
+
+example : Required (fun _ _ => True) (fun _ : Bool => some true) true
+    (fun _ d => d = true) ∧
+    ¬ Required (fun _ _ => True) (fun _ : Bool => some true) true existsAt := by
+  refine ⟨fun _ _ => ⟨true, rfl, rfl⟩, fun h => ?_⟩
+  obtain ⟨_, _, impossible, _⟩ := h false trivial
+  cases impossible
+
+-- Keeping designation everywhere still allows the bearer to change.
+example : Available (fun _ _ => True) (fun w : Bool => some w) ∧
+    ¬ Required (fun _ _ => True) (fun w : Bool => some w) true
+      (fun _ d => d = true) := by
+  refine ⟨fun _ v _ _ _ => ⟨v, rfl⟩, fun h => ?_⟩
+  obtain ⟨_, e, rfl⟩ := h false trivial
+  cases e
+
+example : Equivalent (Required (fun _ _ => True) (fun _ : Bool => some true) true)
+    (fun g => ∀ v, True → g v true) := by
+  apply (required_iff (fun _ _ => True) (fun _ : Bool => some true)).mp _ true true rfl
+  exact ⟨fun _ _ _ _ _ a b => Option.some.inj (a.symm.trans b),
+    fun _ _ _ _ _ => ⟨true, rfl⟩⟩
+
 end Bearers
+
+section Reports
+
+open Language.PartialDesignation
+
+-- An empty row has no missing bearer even on an empty object domain.
+example (g : Unit → Empty → Prop) :
+    Required (fun _ _ => False) (fun _ => none) () g := by
+  apply (required_iff_guarded ..).mpr
+  exact ⟨fun _ h => h.elim, fun _ h => h.elim⟩
+
+-- A gap at the evaluation point does not matter when the only accessible
+-- circumstance supplies a bearer. The property of that bearer still matters.
+example (g : Bool → Bool → Prop) :
+    Required (fun _ v => v = true) bearer false g ↔ g true true := by
+  constructor
+  · exact fun h => ((required_iff_guarded ..).mp h).1 true rfl true rfl
+  · rintro h _ rfl
+    exact ⟨true, rfl, h⟩
+
+-- A source gap makes transfer vacuous under the required policy.
+-- Under guards the same missing observation defeats transfer.
+example :
+    let r : Relation Unit := Eq
+    let empty : Unit → Option Unit := fun _ => none
+    let live : Unit → Option Unit := fun _ => some ()
+    let read : Unit → Unit → Unit := fun _ => id
+    (∀ p : Unit → Prop, Required r empty () (fun v d => p (read v d)) →
+      Required r live () (fun v d => p (read v d))) ∧
+    ¬ (∀ p : Unit → Prop, Guarded r empty () (fun v d => p (read v d)) →
+      Guarded r live () (fun v d => p (read v d))) := by
+  intro r empty live read
+  constructor
+  · apply (required_transfer_iff r empty () read r live () read).mpr
+    intro total
+    obtain ⟨_, h⟩ := total () rfl
+    cases h
+  · intro transfer
+    have cover := (guarded_transfer_iff r empty () read r live () read).mp transfer
+    obtain ⟨_, _, _, h, _⟩ := cover () ⟨(), (), rfl, rfl, rfl⟩
+    cases h
+
+-- Multiple target circumstances can express the same report value.
+-- No surjection from source worlds onto target worlds is available here.
+example :
+    let s : Relation Bool := fun _ _ => True
+    let source : Unit → Option Unit := fun _ => some ()
+    let target : Bool → Option Bool := some
+    let read : Unit → Unit → Bool := fun _ _ => true
+    let interpret : Bool → Bool → Bool := fun v d => v == d
+    ∀ p : Bool → Prop, Required Eq source () (fun v d => p (read v d)) ↔
+      Required s target false (fun v d => p (interpret v d)) := by
+  intro s source target read interpret p
+  constructor
+  · refine (required_transfer_iff Eq source () read s target false interpret).mpr
+      (fun _ => ⟨fun v _ => ⟨v, rfl⟩, ?_⟩) p
+    rintro _ ⟨v, d, _, h, rfl⟩
+    refine ⟨(), (), rfl, rfl, ?_⟩
+    have e : v = d := Option.some.inj h
+    simp [e, read, interpret]
+  · refine (required_transfer_iff s target false interpret Eq source () read).mpr
+      (fun _ => ⟨fun _ _ => ⟨(), rfl⟩, ?_⟩) p
+    rintro _ ⟨_, _, _, _, rfl⟩
+    exact ⟨false, false, trivial, rfl, rfl⟩
+
+end Reports
 
 section Joint
 

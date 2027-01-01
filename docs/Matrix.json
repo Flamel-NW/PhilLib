@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "toolchain": "leanprover/lean4:v4.37.1",
   "columns": [
     "both",
@@ -3173,7 +3173,7 @@
         "PhilLib.Civic.Overlap",
         "fun s => ∃ f, ∀ (i : C), s i (f i)"
       ],
-      "url": "../PhilLib/Politics/Liberties.lean#L52",
+      "url": "../PhilLib/Politics/Liberties.lean#L51",
       "doc": "A profile of citizen-specific grounds represents overlapping support.",
       "signature": "PhilLib.Civic.acceptance_iff {C R : Type} :\n  @PhilLib.Comparison.Equivalent (C → R → Prop) (@PhilLib.Civic.Overlap C R) fun s =>\n    @Exists (C → R) fun f => ∀ (i : C), s i (f i)",
       "profile": "?--?",
@@ -3191,7 +3191,7 @@
         "fun p =>\n  PhilLib.Civic.Basic p ∧\n    PhilLib.SocialChoice.Sen.LewdRight p.snd ∧\n      PhilLib.SocialChoice.Sen.PrudeRight p.snd",
         "fun p => PhilLib.Civic.Basic p ∧ PhilLib.SocialChoice.Sen.Pareto p.snd"
       ],
-      "url": "../PhilLib/Politics/Liberties.lean#L85",
+      "url": "../PhilLib/Politics/Liberties.lean#L84",
       "doc": "Even with the guarantee fixed, imposing both pairwise rights conflicts with unanimity.",
       "signature": "PhilLib.Civic.both_rights_conflict :\n  @PhilLib.Comparison.Conflict PhilLib.Civic.Polity\n    (fun p =>\n      And (PhilLib.Civic.Basic p)\n        (And\n          (PhilLib.SocialChoice.Sen.LewdRight (@Prod.snd (Bool → Unit → Prop) PhilLib.SocialChoice.Sen.Order p))\n          (PhilLib.SocialChoice.Sen.PrudeRight\n            (@Prod.snd (Bool → Unit → Prop) PhilLib.SocialChoice.Sen.Order p))))\n    fun p =>\n    And (PhilLib.Civic.Basic p)\n      (PhilLib.SocialChoice.Sen.Pareto (@Prod.snd (Bool → Unit → Prop) PhilLib.SocialChoice.Sen.Order p))",
       "profile": "-++?",
@@ -3210,7 +3210,7 @@
         "PhilLib.Civic.Common",
         "PhilLib.Civic.Overlap"
       ],
-      "url": "../PhilLib/Politics/Liberties.lean#L45",
+      "url": "../PhilLib/Politics/Liberties.lean#L47",
       "doc": "A common ground suffices. Citizens can instead rely on their own distinct grounds.",
       "signature": "PhilLib.Civic.common_strict :\n  @PhilLib.Comparison.Strict (Bool → Bool → Prop) (@PhilLib.Civic.Common Bool Bool)\n    (@PhilLib.Civic.Overlap Bool Bool)",
       "profile": "+-+?",
@@ -3228,7 +3228,7 @@
         "PhilLib.Civic.Basic",
         "fun p => PhilLib.SocialChoice.Sen.LewdRight p.snd"
       ],
-      "url": "../PhilLib/Politics/Liberties.lean#L75",
+      "url": "../PhilLib/Politics/Liberties.lean#L74",
       "doc": "The basic guarantee and Lewd's decisiveness admit all four combinations.",
       "signature": "PhilLib.Civic.decisive_independent :\n  @PhilLib.Comparison.Independent PhilLib.Civic.Polity PhilLib.Civic.Basic fun p =>\n    PhilLib.SocialChoice.Sen.LewdRight (@Prod.snd (Bool → Unit → Prop) PhilLib.SocialChoice.Sen.Order p)",
       "profile": "++++",
@@ -3265,7 +3265,7 @@
         "PhilLib.Civic.Common",
         "fun s => ∀ (i j : Fin 3), ∃ r, s i r ∧ s j r"
       ],
-      "url": "../PhilLib/Politics/Liberties.lean#L60",
+      "url": "../PhilLib/Politics/Liberties.lean#L59",
       "doc": "Even pairwise agreement on some ground need not yield a single\nground everyone endorses. Each of three citizens rejects just one ground.",
       "signature": "PhilLib.Civic.pairwise_strict :\n  @PhilLib.Comparison.Strict\n    (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) →\n      Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) → Prop)\n    (@PhilLib.Civic.Common (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))\n      (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))\n    fun s =>\n    ∀ (i j : Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))),\n      @Exists (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun r => And (s i r) (s j r)",
       "profile": "+-+?",
@@ -4437,7 +4437,7 @@
         "fun s => PhilLib.Counterfactual.CEM s w p",
         "fun s => PhilLib.Counterfactual.CEMFor test s w p"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L42",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L113",
       "doc": "On unrestricted selectors at this input, separating tests recover full\nconditional excluded middle, without any assumption that a world is selected.",
       "signature": "PhilLib.Counterfactual.cemFor_equivalent.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W)\n  (w : W) (p : PhilLib.Intension W)\n  (separate : @PhilLib.Determines W (I → Prop) W (fun x i => test i x) (@id W)) :\n  @PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.Selection W)\n    (fun s => @PhilLib.Counterfactual.CEM W s w p) fun s => @PhilLib.Counterfactual.CEMFor W I test s w p",
       "profile": "?--?",
@@ -4457,7 +4457,7 @@
         "fun s => PhilLib.Counterfactual.CEM s w p",
         "fun s => PhilLib.Counterfactual.CEMFor test s w p"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L49",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L120",
       "doc": "If distinct worlds satisfy exactly the same tests, selecting that pair refutes\nthe converse at any fixed input. The selectors need not respect success.",
       "signature": "PhilLib.Counterfactual.cemFor_strict.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W) (w : W)\n  (p : PhilLib.Intension W) (miss : Not (@PhilLib.Determines W (I → Prop) W (fun x i => test i x) (@id W))) :\n  @PhilLib.Comparison.Strict (PhilLib.Counterfactual.Selection W) (fun s => @PhilLib.Counterfactual.CEM W s w p)\n    fun s => @PhilLib.Counterfactual.CEMFor W I test s w p",
       "profile": "+-+?",
@@ -4758,7 +4758,7 @@
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent\n  (PhilLib.Credence.Update PhilLib.Credence.concentrated PhilLib.Credence.news)",
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent fun q =>\n  0 < q.quote (PhilLib.Credence.atom (some false))"
       ],
-      "url": "../PhilLib/Epistemology/Conditionalization.lean#L210",
+      "url": "../PhilLib/Epistemology/Conditionalization.lean#L293",
       "doc": "A positive posterior for a formerly null possibility is individually\ncoherent, but conflicts with conditioning that same prior on positive evidence.",
       "signature": "PhilLib.Credence.dogmatic_conflict :\n  @PhilLib.Comparison.Conflict\n    (@Subtype (PhilLib.Credence.Book (Option Bool)) fun x => @PhilLib.Credence.Coherent (Option Bool) x)\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book (Option Bool))\n      (@PhilLib.Credence.Coherent (Option Bool))\n      (@PhilLib.Credence.Update (Option Bool) PhilLib.Credence.concentrated PhilLib.Credence.news))\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book (Option Bool))\n      (@PhilLib.Credence.Coherent (Option Bool)) fun q =>\n      @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))\n        (@PhilLib.Credence.Book.quote (Option Bool) q\n          (@PhilLib.Credence.atom (Option Bool)\n            (fun a b => @Option.instDecidableEq Bool instDecidableEqBool a b) (@Option.some Bool Bool.false))))",
       "profile": "-++?",
@@ -4794,8 +4794,8 @@
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent (PhilLib.Credence.Rigid b e)",
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent (PhilLib.Credence.Mixture b e)"
       ],
-      "url": "../PhilLib/Epistemology/Jeffrey.lean#L45",
-      "doc": "On coherent posteriors the two cell constraints are necessary and sufficient\nfor the entire mixture equation, including zero posterior weights.",
+      "url": "../PhilLib/Epistemology/Jeffrey.lean#L99",
+      "doc": "On coherent posteriors the two cell constraints are necessary and sufficient\nfor the mixture equation, including zero posterior weights. Coherence\nsupplies the posterior split and the prior empty-event law.",
       "signature": "PhilLib.Credence.mixture_iff {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib.Credence.Event W)\n  (hb : @PhilLib.Credence.Coherent W b)\n  (yes :\n    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))\n      (@PhilLib.Credence.Book.quote W b e))\n  (no :\n    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))\n      (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.outside W e))) :\n  @PhilLib.Comparison.Equivalent (@Subtype (PhilLib.Credence.Book W) fun x => @PhilLib.Credence.Coherent W x)\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book W) (@PhilLib.Credence.Coherent W)\n      (@PhilLib.Credence.Rigid W b e))\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book W) (@PhilLib.Credence.Coherent W)\n      (@PhilLib.Credence.Mixture W b e))",
       "profile": "?--?",
       "topics": [
@@ -4830,7 +4830,7 @@
         "fun q => PhilLib.Agreement.Posterior μ A a q x",
         "fun q =>\n  have c := PhilLib.Credence.condition (PhilLib.Credence.priorBook μ x) (A.cell x) ⋯;\n  c.quote a * q.den = c.scale * q.num"
       ],
-      "url": "../PhilLib/Epistemology/Conditionalization.lean#L169",
+      "url": "../PhilLib/Epistemology/Conditionalization.lean#L220",
       "doc": "Conditioning the prior on a signal cell gives precisely the agent's\nposterior report in the agreement model.",
       "signature": "PhilLib.Credence.posterior_iff {W : Type} (μ : PhilLib.Agreement.Prior W) (A : PhilLib.Agreement.Partition W)\n  (a : PhilLib.Credence.Event W) (x : W) :\n  @PhilLib.Comparison.Equivalent PhilLib.Agreement.Rate (fun q => @PhilLib.Agreement.Posterior W μ A a q x)\n    fun q =>\n    have c :=\n      @PhilLib.Credence.condition W (@PhilLib.Credence.priorBook W μ x)\n        (@PhilLib.Agreement.Partition.cell W A x) (@PhilLib.Agreement.cell_positive W μ A x);\n    @Eq Nat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@PhilLib.Credence.Book.quote W c a) q.den)\n      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@PhilLib.Credence.Book.scale W c) q.num)",
       "profile": "?--?",
@@ -4867,7 +4867,7 @@
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent (PhilLib.Credence.Update b e)",
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent fun c =>\n  PhilLib.Credence.Rigid b e c ∧ PhilLib.Credence.Certain e c"
       ],
-      "url": "../PhilLib/Epistemology/Jeffrey.lean#L80",
+      "url": "../PhilLib/Epistemology/Jeffrey.lean#L120",
       "doc": "Ordinary conditionalization is precisely rigidity plus certainty of one answer.",
       "signature": "PhilLib.Credence.sharp_iff {W : Type} (b : PhilLib.Credence.Book W) (e : PhilLib.Credence.Event W)\n  (pos :\n    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))\n      (@PhilLib.Credence.Book.quote W b e)) :\n  @PhilLib.Comparison.Equivalent (@Subtype (PhilLib.Credence.Book W) fun x => @PhilLib.Credence.Coherent W x)\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book W) (@PhilLib.Credence.Coherent W)\n      (@PhilLib.Credence.Update W b e))\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book W) (@PhilLib.Credence.Coherent W) fun c =>\n      And (@PhilLib.Credence.Rigid W b e c) (@PhilLib.Credence.Certain W e c))",
       "profile": "?--?",
@@ -4885,7 +4885,7 @@
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent\n  (PhilLib.Credence.Update PhilLib.Credence.flat PhilLib.Credence.news)",
         "PhilLib.Comparison.restrict PhilLib.Credence.Coherent\n  (PhilLib.Credence.Rigid PhilLib.Credence.flat PhilLib.Credence.news)"
       ],
-      "url": "../PhilLib/Epistemology/Jeffrey.lean#L102",
+      "url": "../PhilLib/Epistemology/Jeffrey.lean#L142",
       "doc": "Increasing the probability of the news from two thirds to four fifths\npreserves both within-cell distributions without producing certainty.",
       "signature": "PhilLib.Credence.sharp_strict :\n  @PhilLib.Comparison.Strict\n    (@Subtype (PhilLib.Credence.Book (Option Bool)) fun x => @PhilLib.Credence.Coherent (Option Bool) x)\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book (Option Bool))\n      (@PhilLib.Credence.Coherent (Option Bool))\n      (@PhilLib.Credence.Update (Option Bool) PhilLib.Credence.flat PhilLib.Credence.news))\n    (@PhilLib.Comparison.restrict (PhilLib.Credence.Book (Option Bool))\n      (@PhilLib.Credence.Coherent (Option Bool))\n      (@PhilLib.Credence.Rigid (Option Bool) PhilLib.Credence.flat PhilLib.Credence.news))",
       "profile": "+-+?",
@@ -4939,7 +4939,7 @@
         "PhilLib.Credence.Update PhilLib.Credence.flat PhilLib.Credence.news",
         "fun q =>\n  PhilLib.Credence.Coherent q ∧ PhilLib.Credence.Certain PhilLib.Credence.news q"
       ],
-      "url": "../PhilLib/Epistemology/Conditionalization.lean#L198",
+      "url": "../PhilLib/Epistemology/Conditionalization.lean#L281",
       "doc": "A coherent posterior certain of the evidence can still violate the prior ratios.",
       "signature": "PhilLib.Credence.update_strict :\n  @PhilLib.Comparison.Strict (PhilLib.Credence.Book (Option Bool))\n    (@PhilLib.Credence.Update (Option Bool) PhilLib.Credence.flat PhilLib.Credence.news) fun q =>\n    And (@PhilLib.Credence.Coherent (Option Bool) q)\n      (@PhilLib.Credence.Certain (Option Bool) PhilLib.Credence.news q)",
       "profile": "+-+?",
@@ -11394,7 +11394,7 @@
         "fun b => PhilLib.Language.Rigid b",
         "fun b => PhilLib.Language.PartialDesignation.Stable Eq (some ∘ b)"
       ],
-      "url": "../PhilLib/Language/PartialDesignation.lean#L108",
+      "url": "../PhilLib/Language/PartialDesignation.lean#L110",
       "doc": "Restricting access to identity hides the variation of a total bearer.",
       "signature": "PhilLib.Language.PartialDesignation.local_strict :\n  @PhilLib.Comparison.Strict (Bool → Bool) (fun b => @PhilLib.Language.Rigid Bool Bool b) fun b =>\n    @PhilLib.Language.PartialDesignation.Stable Bool Bool (@Eq Bool)\n      (@Function.comp Bool Bool (Option Bool) (@Option.some Bool) b)",
       "profile": "+-+?",
@@ -11433,7 +11433,7 @@
         "fun a =>\n  PhilLib.Language.PartialDesignation.Stable (fun x x_1 => True) (some ∘ a.bearer)",
         "fun a => ∀ (w : W), PhilLib.Comparison.Equivalent a.Dicto (a.Re w)"
       ],
-      "url": "../PhilLib/Language/PartialDesignation.lean#L97",
+      "url": "../PhilLib/Language/PartialDesignation.lean#L99",
       "doc": "With total bearers and universal access we recover the existing\nde dicto and de re comparison.",
       "signature": "PhilLib.Language.PartialDesignation.total_iff {W D : Type} :\n  @PhilLib.Comparison.Equivalent (PhilLib.Language.Description W D)\n    (fun a =>\n      @PhilLib.Language.PartialDesignation.Stable W D (fun x x_1 => True)\n        (@Function.comp W D (Option D) (@Option.some D) (@PhilLib.Language.Description.bearer W D a)))\n    fun a =>\n    ∀ (w : W),\n      @PhilLib.Comparison.Equivalent (W → D → Prop) (@PhilLib.Language.Description.Dicto D W a)\n        (@PhilLib.Language.Description.Re D W a w)",
       "profile": "?--?",
@@ -13583,7 +13583,7 @@
         "fun f =>\n  ∀ (x y : Bool),\n    PhilLib.Mereology.Fusion Eq f x → PhilLib.Mereology.Fusion Eq f y → x = y"
       ],
       "url": "../PhilLib/Metaphysics/FoundationsAndParts.lean#L48",
-      "doc": "In an equality order, every nonempty collection has at most one fusion,\nyet the collection of both atoms lacks one.",
+      "doc": "In an equality order, every collection has at most one fusion,\nyet the collection of both atoms lacks one.",
       "signature": "PhilLib.Mereology.fusion_strict :\n  @PhilLib.Comparison.Strict (Bool → Prop)\n    (fun f => @Exists Bool fun x => @PhilLib.Mereology.Fusion Bool (@Eq Bool) f x) fun f =>\n    ∀ (x y : Bool),\n      @PhilLib.Mereology.Fusion Bool (@Eq Bool) f x →\n        @PhilLib.Mereology.Fusion Bool (@Eq Bool) f y → @Eq Bool x y",
       "profile": "+-+?",
       "topics": [
@@ -13619,7 +13619,7 @@
         "fun r =>\n  ∀ (x y : A),\n    r.val x y ↔\n      ∀ (z : A),\n        PhilLib.Mereology.Overlap r.val z x → PhilLib.Mereology.Overlap r.val z y"
       ],
       "url": "../PhilLib/Metaphysics/FoundationsAndParts.lean#L41",
-      "doc": "Overlap profiles recover parthood just under strong supplementation.",
+      "doc": "On partial orders, overlap profiles recover parthood exactly under strong supplementation.",
       "signature": "PhilLib.Mereology.recover_iff {A : Type} :\n  @PhilLib.Comparison.Equivalent (@Subtype (PhilLib.Relation A) fun x => @PhilLib.Mereology.Parthood A x)\n    (@PhilLib.Comparison.restrict (PhilLib.Relation A) (@PhilLib.Mereology.Parthood A)\n      (@PhilLib.Mereology.StrongSupplementation A))\n    fun r =>\n    ∀ (x y : A),\n      Iff (@Subtype.val (PhilLib.Relation A) (fun x => @PhilLib.Mereology.Parthood A x) r x y)\n        (∀ (z : A),\n          @PhilLib.Mereology.Overlap A\n              (@Subtype.val (PhilLib.Relation A) (fun x => @PhilLib.Mereology.Parthood A x) r) z x →\n            @PhilLib.Mereology.Overlap A\n              (@Subtype.val (PhilLib.Relation A) (fun x => @PhilLib.Mereology.Parthood A x) r) z y)",
       "profile": "?--?",
       "topics": [
@@ -14265,7 +14265,7 @@
         "PhilLib.Semantics.Consequence (PhilLib.Modal.global W) Γ",
         "fun p =>\n  PhilLib.Semantics.Consequence (PhilLib.Modal.global W)\n    ((PhilLib.Modal.fresh A W).image Γ) ((PhilLib.Modal.fresh A W).sentence p)"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L66",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L137",
       "doc": "A fresh propositional letter preserves and reflects all old-language global consequences.",
       "signature": "PhilLib.Modal.fresh_iff {A : Type} (W : Type) (Γ : PhilLib.Semantics.Theory (PhilLib.Modal.Formula A)) :\n  @PhilLib.Comparison.Equivalent (PhilLib.Modal.Formula A)\n    (@PhilLib.Semantics.Consequence (PhilLib.Modal.Formula A) (PhilLib.Modal.Model A W)\n      (@PhilLib.Modal.global A W) Γ)\n    fun p =>\n    @PhilLib.Semantics.Consequence (PhilLib.Modal.Formula (Option A)) (PhilLib.Modal.Model (Option A) W)\n      (@PhilLib.Modal.global (Option A) W)\n      (@PhilLib.Semantics.Translation.image (PhilLib.Modal.Formula A) (PhilLib.Modal.Model A W)\n        (PhilLib.Modal.Formula (Option A)) (PhilLib.Modal.Model (Option A) W) (@PhilLib.Modal.global A W)\n        (@PhilLib.Modal.global (Option A) W) (PhilLib.Modal.fresh A W) Γ)\n      (@PhilLib.Semantics.Translation.sentence (PhilLib.Modal.Formula A) (PhilLib.Modal.Model A W)\n        (PhilLib.Modal.Formula (Option A)) (PhilLib.Modal.Model (Option A) W) (@PhilLib.Modal.global A W)\n        (@PhilLib.Modal.global (Option A) W) (PhilLib.Modal.fresh A W) p)",
       "profile": "?--?",
@@ -14284,7 +14284,7 @@
         "PhilLib.Modal.global W m",
         "fun p => ∀ (v : V), (∃ w, f w = v) → PhilLib.Modal.localTruth V (n, v) p"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L80",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L151",
       "doc": "Truth throughout the source corresponds precisely to truth on the image.",
       "signature": "PhilLib.Modal.image_iff {A W V : Type} {m : PhilLib.Modal.Model A W} {n : PhilLib.Modal.Model A V} {f : W → V}\n  (h : @PhilLib.Modal.BoundedMap A W V m n f) :\n  @PhilLib.Comparison.Equivalent (PhilLib.Modal.Formula A) (@PhilLib.Modal.global A W m) fun p =>\n    ∀ (v : V),\n      (@Exists W fun w => @Eq V (f w) v) →\n        @PhilLib.Modal.localTruth A V (@Prod.mk (PhilLib.Modal.Model A V) V n v) p",
       "profile": "?--?",
@@ -14411,7 +14411,7 @@
         "PhilLib.Semantics.Consequence (PhilLib.Modal.localTruth Bool) fun q =>\n  q = PhilLib.Modal.Formula.atom a",
         "PhilLib.Semantics.Consequence (PhilLib.Modal.global Bool) fun q =>\n  q = PhilLib.Modal.Formula.atom a"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L72",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L143",
       "doc": "From an atomic premise, local consequence is strictly stronger on a two-world carrier.",
       "signature": "PhilLib.Modal.local_strict {A : Type} (a : A) :\n  @PhilLib.Comparison.Strict (PhilLib.Modal.Formula A)\n    (@PhilLib.Semantics.Consequence (PhilLib.Modal.Formula A) (Prod (PhilLib.Modal.Model A Bool) Bool)\n      (@PhilLib.Modal.localTruth A Bool) fun q =>\n      @Eq (PhilLib.Modal.Formula A) q (@PhilLib.Modal.Formula.atom A a))\n    (@PhilLib.Semantics.Consequence (PhilLib.Modal.Formula A) (PhilLib.Modal.Model A Bool)\n      (@PhilLib.Modal.global A Bool) fun q => @Eq (PhilLib.Modal.Formula A) q (@PhilLib.Modal.Formula.atom A a))",
       "profile": "+-+?",
@@ -14430,7 +14430,7 @@
         "PhilLib.Modal.global Bool\n  { access := fun x x_1 => False, valuation := fun x v => v = true }",
         "PhilLib.Modal.global Unit\n  { access := fun x x_1 => False, valuation := fun x x_1 => True }"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L96",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L167",
       "doc": "All target truths transfer, but a missed component can block reflection.",
       "signature": "PhilLib.Modal.missing_strict :\n  @PhilLib.Comparison.Strict (PhilLib.Modal.Formula Unit)\n    (@PhilLib.Modal.global Unit Bool\n      (@PhilLib.Modal.Model.mk Unit Bool (fun x x_1 => False) fun x v => @Eq Bool v Bool.true))\n    (@PhilLib.Modal.global Unit Unit (@PhilLib.Modal.Model.mk Unit Unit (fun x x_1 => False) fun x x_1 => True))",
       "profile": "+-+?",
@@ -14550,7 +14550,7 @@
         "PhilLib.Modal.global V n",
         "PhilLib.Modal.global W m"
       ],
-      "url": "../PhilLib/Logic/SelectionMaps.lean#L90",
+      "url": "../PhilLib/Logic/SelectionMaps.lean#L161",
       "doc": "A single formula failing outside the image certifies a strict difference.",
       "signature": "PhilLib.Modal.strict_of_missed {A W V : Type} {m : PhilLib.Modal.Model A W} {n : PhilLib.Modal.Model A V}\n  {f : W → V} (h : @PhilLib.Modal.BoundedMap A W V m n f) (p : PhilLib.Modal.Formula A)\n  (a : @PhilLib.Modal.global A W m p) (b : Not (@PhilLib.Modal.global A V n p)) :\n  @PhilLib.Comparison.Strict (PhilLib.Modal.Formula A) (@PhilLib.Modal.global A V n)\n    (@PhilLib.Modal.global A W m)",
       "profile": "+-+?",
