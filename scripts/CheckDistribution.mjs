@@ -25,6 +25,7 @@ function citation(cff,config){
   assert.deepEqual(authors?.map(s=>s.trimEnd()),[
     'authors:\n  - family-names: "Zheng"\n    given-names: "Xiuyuan"'
   ],'Check the first-stage software author and the order of the name fields');
+  return version;
 }
 // Validate the specific tag and calendar date chosen by the maintainer.
 // The ordinary development checks also exercise this path with synthetic inputs.
@@ -33,7 +34,8 @@ function release(version,date,source){
   const day = new Date(date);
   assert.ok(/^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(day.getTime()) &&
     day.toISOString().slice(0,10)===date,'Expected a calendar date');
-  const url='https://github.com/Flamel-NW/PhilLib/releases/tag/'+version;
+  const tags='https://github.com/Flamel-NW/PhilLib/releases/tag/';
+  const url=tags+version;
   const field=(file,pattern,expected)=>assert.deepEqual(source(file).split('\n').filter(s=>pattern.test(s)),
     [expected],'Check '+file+' for '+expected);
   field('lakefile.toml',/^version\s*=/,'version = "'+version+'"');
@@ -42,12 +44,16 @@ function release(version,date,source){
   assert.equal(source('CHANGELOG.md').match(/^## .+$/m)?.[0],
     '## ['+version+']('+url+') · '+date,'Check the current changelog entry');
   const guide=source('README.md');
-  assert.ok(guide.includes('**'+version+'**') && guide.includes('[Release '+version+']('+url+')') &&
-    guide.includes('The installation examples target '+version+'.') &&
-    guide.includes('[source archive]('+url+')') && !/\bunreleased\b/i.test(guide),'Check release links');
+  // Check the introduction and the Lake installation section independently.
+  const [intro,...sections]=guide.split(/^## /m);
+  for(const section of [intro,sections.find(s=>/^rev\s*=/m.test(s))]){
+    const links=[...(section??'').matchAll(/\]\(([^)\n]+)\)/g)].map(m=>m[1]);
+    assert.deepEqual(links.filter(link=>link.startsWith(tags)),[url],'Check README release link');
+  }
+  assert.ok(!/\bunreleased\b/i.test(guide),'Check README release status');
   field('README.md',/^git clone /,'git clone --branch '+version+' --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib');
   field('README.md',/^rev\s*=/,'rev = "'+version+'"');
-  field('docs/Mathlib.md',/^## Optional integration /,'## Optional integration for '+version);
+  assert.ok(source('docs/Mathlib.md').match(/^## .+$/m)?.[0].endsWith(' '+version),'Check Mathlib guide version');
 }
 
 function testRelease(){
@@ -56,10 +62,10 @@ function testRelease(){
     'lakefile.toml':'version = "1.2.3"',
     'CITATION.cff':'version: "1.2.3"\ndate-released: '+date,
     'CHANGELOG.md':'## [1.2.3]('+url+') · '+date+'\n## Earlier entry',
-    'README.md':['**1.2.3** [Release 1.2.3]('+url+')','The installation examples target 1.2.3.',
+    'README.md':['**1.2.3** [Release notes]('+url+')','## Install',
       '[source archive]('+url+')','git clone --branch 1.2.3 --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib',
       'rev = "1.2.3"'].join('\n'),
-    'docs/Mathlib.md':'## Optional integration for 1.2.3'
+    'docs/Mathlib.md':'## Integration with 1.2.3'
   };
   const source=p=>sample[p];
   release(version,date,source);
@@ -67,8 +73,14 @@ function testRelease(){
   assert.throws(()=>release(version,'2001-02-29',source),/calendar/);
   for(const file of Object.keys(sample))
     assert.throws(()=>release(version,date,p=>p===file?source(p).replaceAll(version,'1.2.2'):source(p)));
-  for(const key of ['--branch 1.2.3','rev = "1.2.3"','date-released: '+date,'[source archive]('+url+')'])
+  for(const key of ['--branch 1.2.3','rev = "1.2.3"','date-released: '+date])
     assert.throws(()=>release(version,date,p=>source(p).replace(key,'stale')));
+  for(const label of ['Release notes','source archive']){
+    const link='['+label+']('+url+')';
+    const stale=source('README.md').replace(link,link.replace(version,'1.2.2'));
+    const guide=stale+'\n## Elsewhere\n[Another link]('+url+')';
+    assert.throws(()=>release(version,date,p=>p==='README.md'?guide:source(p)),/release link/);
+  }
 }
 
 function screen(file,text){
@@ -85,14 +97,15 @@ license(read('LICENSE'));
 assert.ok(read('README.md').includes('[Xiuyuan Zheng](CREDITS.md)') &&
   read('CREDITS.md').includes('**Xiuyuan Zheng** (Flamel-NW) founded PhilLib') &&
   read('CREDITS.md').includes('Copyright 2026 Xiuyuan Zheng'),'Check founder attribution');
-citation(read('CITATION.cff'),read('lakefile.toml'));
+const version=citation(read('CITATION.cff'),read('lakefile.toml'));
+assert.ok(read('README.md').includes('**'+version+'**'),'Check README version');
 testRelease();
 const args=process.argv.slice(2);
 if(args.length) {
   assert.ok(args.length===3 && args[0]==='--release','Usage: CheckDistribution.mjs [--release X.Y.Z YYYY-MM-DD]');
   release(args[1],args[2],read);
   // Preserve immutable historical examples and baseline files.
-  for(const file of ['README.md','docs/Mathlib.md',...views.map(v=>'docs/'+v)])
+  for(const file of ['README.md','docs/Mathlib.md','docs/CaseRegister.md',...views.map(v=>'docs/'+v)])
     assert.ok(!read(file).includes(args[1]+'-dev'),'Development metadata in '+file);
   execFileSync(process.execPath,['scripts/BuildDocs.mjs','--check'],{stdio:'inherit',windowsHide:true});
 }

@@ -60,6 +60,8 @@ For an utterance, retaining the context together with the observation allows dif
 
 ## Modal strength depends on the tests
 
+The [resolution client](../examples/Downstream/Downstream/Resolutions.lean) proves once that the choices cover exactly the selected alternatives. The same proof transports both positive and negative support by `Resolves.support_iff`. A witness on each side of the alarm question then yields the disjunction and the failure of a uniform answer by `Resolves.disagreement_iff`. The [coverage criterion](CounterfactualTies.md#which-resolutions-count) also reuses the distinction between recovering a row and separating two points.
+
 At the two evaluation points below every S-successor is an R-successor. Necessity over R is therefore at least as demanding. Treating the accessible rows as domains lets us reuse a theorem about **all universal tests** to determine strictness.
 
 ```lean

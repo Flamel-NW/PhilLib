@@ -867,7 +867,7 @@ Theoria 78(2), pp. 93–114. Online publication was in October 2011. The linked 
 
 [Consulted text](https://semantics.uchicago.edu/kennedy/classes/s06/readings/fine75.pdf)
 
-[PhilLib.Language.Boundaries](Audit.md#philliblanguageboundaries) · [PhilLib.Language.Vagueness](Audit.md#philliblanguagevagueness)
+[PhilLib.Language.Boundaries](Audit.md#philliblanguageboundaries) · [PhilLib.Language.CounterfactualTies](Audit.md#philliblanguagecounterfactualties) · [PhilLib.Language.Vagueness](Audit.md#philliblanguagevagueness)
 
 **Passage notes**  [Three requirements of the sorites](Audit.md#phillibvaguenesssorites) · [Variation of the cut](Audit.md#phillibvaguenessuniform_strict) · [Disagreement and gaps](Audit.md#phillibvaguenessconsistent)
 
@@ -915,11 +915,11 @@ Theoria 78(2), pp. 93–114. Online publication was in October 2011. The linked 
 
 [Singular Terms, Truth-Value Gaps, and Free Logic](https://homepages.uc.edu/~martinj/History_of_Logic/Aristotle/De_interpretatione/van-fraassen-gaps-and-singular-terms.pdf) · Bas C. van Fraassen · 1966
 
-[PhilLib.Language.Support](Audit.md#philliblanguagesupport) · [PhilLib.Language.Vagueness](Audit.md#philliblanguagevagueness)
+[PhilLib.Language.CounterfactualTies](Audit.md#philliblanguagecounterfactualties) · [PhilLib.Language.Support](Audit.md#philliblanguagesupport) · [PhilLib.Language.Vagueness](Audit.md#philliblanguagevagueness)
 
 **Passage notes**  [Information lost by the support pair](Audit.md#phillibsemanticsupportnegated_support) · [Disjunction under two evaluations](Audit.md#phillibvaguenesskleene_implies_super)
 
-**Background only**  [Shared patterns of support](Derivations.md#origin-phillibsemanticsupportgap_iff)
+**Background only**  [Shared patterns of support](Derivations.md#origin-phillibsemanticsupportgap_iff) · [One disjunction across resolutions](Derivations.md#origin-phillibcounterfactualresolvessupport_iff)
 
 ## fraassen-the-scientific-image
 
@@ -1543,11 +1543,11 @@ Leibniz composed the text in 1714. The linked English version credits Robert Lat
 
 [Consulted text](https://joelvelasco.net/teaching/4310/Lewis-Counterfactuals_2.pdf#page=15)
 
-[PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.RankingAgreement](Audit.md#philliblogicrankingagreement) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps) · [PhilLib.Logic.SuccessorTests](Audit.md#philliblogicsuccessortests)
+[PhilLib.Logic.ConditionalExpressibility](Audit.md#philliblogicconditionalexpressibility) · [PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.RankingAgreement](Audit.md#philliblogicrankingagreement) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps) · [PhilLib.Logic.SuccessorTests](Audit.md#philliblogicsuccessortests)
 
 **Passage notes**  [Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone)
 
-**Background only**  [Excluded middle and selection size](Derivations.md#origin-phillibcounterfactualcem_iff_atmostone) · [Testing tied closest worlds within a region](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor) · [Recovering a selection verdict](Derivations.md#origin-phillibsuccessortestsrecoverscem_of_rows)
+**Background only**  [Excluded middle and selection size](Derivations.md#origin-phillibcounterfactualcem_iff_atmostone) · [Testing tied closest worlds within a region](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor) · [A nested conditional that separates tied worlds](Derivations.md#origin-phillibckfourworldsnested_failure) · [Recovering a selection verdict](Derivations.md#origin-phillibsuccessortestsrecoverscem_of_rows)
 
 ## lewis-1981
 
@@ -1605,11 +1605,11 @@ Journal of Philosophical Logic 2(4), October 1973, pp. 418–446. The linked sca
 
 [Consulted text](https://joelvelasco.net/teaching/5330%28fall2013%29/lewis73-counterfacts-compar-poss.pdf)
 
-[PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.Limit](Audit.md#philliblogiclimit) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps)
+[PhilLib.Language.CounterfactualTies](Audit.md#philliblanguagecounterfactualties) · [PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.Limit](Audit.md#philliblogiclimit) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps)
 
 **Passage notes**  [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties)
 
-**Background only**  [Three levels of implication](Derivations.md#origin-phillibcounterfactualthreeworldscentered) · [No ties without conditional excluded middle](Derivations.md#origin-phillibclosenessno_ties) · [Limits and ties](Derivations.md#origin-phillibcounterfactualclosest_nonempty)
+**Background only**  [Three levels of implication](Derivations.md#origin-phillibcounterfactualthreeworldscentered) · [No ties without conditional excluded middle](Derivations.md#origin-phillibclosenessno_ties) · [Limits and ties](Derivations.md#origin-phillibcounterfactualclosest_nonempty) · [When choices reproduce a selection](Derivations.md#origin-phillibcounterfactualresolves_iff) · [Moving negation into the consequent](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
 
 ## lewis-experience-1988
 
@@ -1783,11 +1783,11 @@ The year refers to the French work. A contemporary notice in Nature credits Phil
 
 [A Sequent Calculus and a Theorem Prover for Standard Conditional Logics](https://arxiv.org/pdf/cs/0407064) · Nicola Olivetti, Gian Luca Pozzato and Camilla B. Schwind · 2004
 
-[PhilLib.Logic.ConditionalCalculus](Audit.md#philliblogicconditionalcalculus)
+[PhilLib.Logic.ConditionalCalculus](Audit.md#philliblogicconditionalcalculus) · [PhilLib.Logic.ConditionalExpressibility](Audit.md#philliblogicconditionalexpressibility)
 
 **Passage notes**  [Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
 
-**Background only**  [Independence of the two conditional extensions](Derivations.md#origin-phillibckselection_independence)
+**Background only**  [Independence of the two conditional extensions](Derivations.md#origin-phillibckselection_independence) · [Testing a tie with conditional-free formulas](Derivations.md#origin-phillibckcemfor_propositional_iff)
 
 ## owens-2017
 
@@ -1803,11 +1803,11 @@ The year refers to the French work. A contemporary notice in Nature credits Phil
 
 [Reasons and Persons](https://eclass.uoa.gr/modules/document/file.php/PHS688/Metaphysics_Bibliography/Parfit%20Reasons%20and%20Persons.pdf) · Derek Parfit · 1984
 
-[PhilLib.Ethics.Consequences](Audit.md#phillibethicsconsequences) · [PhilLib.Ethics.Population](Audit.md#phillibethicspopulation) · [PhilLib.Metaphysics.FissionScope](Audit.md#phillibmetaphysicsfissionscope) · [PhilLib.Metaphysics.PersonalIdentity](Audit.md#phillibmetaphysicspersonalidentity)
+[PhilLib.Ethics.Consequences](Audit.md#phillibethicsconsequences) · [PhilLib.Ethics.Population](Audit.md#phillibethicspopulation) · [PhilLib.Metaphysics.FissionScope](Audit.md#phillibmetaphysicsfissionscope) · [PhilLib.Metaphysics.MemoryEvidence](Audit.md#phillibmetaphysicsmemoryevidence) · [PhilLib.Metaphysics.PersonalIdentity](Audit.md#phillibmetaphysicspersonalidentity)
 
 **Passage notes**  [Opposite permissions on an addition menu](Audit.md#phillibconsequenceswelfare_conflict) · [The value of an added life](Audit.md#phillibpopulationtotal_addition) · [Reversals under growth](Audit.md#phillibpopulationlarger_critical_total) · [Uniform low-welfare populations](Audit.md#phillibpopulationaverage_uniform) · [Two independent local bans](Audit.md#phillibpersonalidentityfissionscopefits_local) · [Direct connections and chains](Audit.md#phillibpersonalidentitycontinuous_transitive) · [Blocking branches at the endpoint](Audit.md#phillibpersonalidentityexcludes_fission) · [Fission as a three-way conflict](Audit.md#phillibpersonalidentitysplitbranches) · [Fusion despite forward uniqueness](Audit.md#phillibpersonalidentityfusionno_split_insufficient)
 
-**Background only**  [Consistency versus exact representation](Derivations.md#origin-phillibpersonalidentityfissionscopefits_iff)
+**Background only**  [Consistency versus exact representation](Derivations.md#origin-phillibpersonalidentityfissionscopefits_iff) · [When a causal restriction preserves sufficiency](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement)
 
 ## parfit-priority-2000
 
@@ -2977,7 +2977,7 @@ In Nicholas Rescher (ed.), Studies in Logical Theory, Blackwell, Oxford, 1968, p
 
 [Consulted text](https://fitelson.org/269/Stalnaker_ATOC.pdf)
 
-[PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps)
+[PhilLib.Language.CounterfactualTies](Audit.md#philliblanguagecounterfactualties) · [PhilLib.Logic.Conditionals](Audit.md#philliblogicconditionals) · [PhilLib.Logic.Counterfactual](Audit.md#philliblogiccounterfactual) · [PhilLib.Logic.SelectionMaps](Audit.md#philliblogicselectionmaps)
 
 **Passage notes**  [Testing centering and flatness](Audit.md#phillibcounterfactualuniversal_implies_ranked)
 

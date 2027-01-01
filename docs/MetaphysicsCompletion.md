@@ -148,6 +148,27 @@ The qualitative inventory is a separate input. In `qualities_independent` the sa
 
 [Bundle extensionality](../PhilLib/Metaphysics/Qualities.lean) applied to the dated records requires the profile to determine both bearer and date. This is stronger than recovering just the bearer. Stages here are observations. The argument is neutral about whether the observed things have temporal parts.
 
+## Which apparent memories qualify?
+
+Suppose two later stages each seem to remember an earlier experience. What if we admit only memories with a particular causal history? In [Parfit's climbing example, *Reasons and Persons*, §78, p. 207](https://eclass.uoa.gr/modules/document/file.php/PHS688/Metaphysics_Bibliography/Parfit%20Reasons%20and%20Persons.pdf#page=224), an apparent recollection owes its content to a companion's later report. Even an accurate match can fail the narrow causal requirement. Parfit also distinguishes the strength of psychological connections, continuity through chains and the problem of branching (pp. 205–208). A single apparent memory need not establish strong connectedness.
+
+[MemoryEvidence](../PhilLib/Metaphysics/MemoryEvidence.lean) studies a local reconstruction. Fix the dates and a graph M of candidate links from earlier to later stages. Assume the evidence for each link passes a chosen strength test. A separate relation C says which links meet a causal requirement. Supply C independently of identity labels. The relation `qualified M C` keeps a link when both tests pass. Form [continuity](PersonalIdentity.md) by chaining the retained links. A theory that assesses entire histories, or counts several kinds of connection together, could reject this way of screening individual links.
+
+The [labeling problem](FissionScope.md) allows at most one stage per person at each date. In `Fits`, continuity suffices for equal labels. In `Exact`, equal labels also require continuity from every earlier stage to every later one. Consider the following [tests](../PhilLibTest/Metaphysics/MemoryEvidence.lean) with evidence held fixed within each pair.
+
+| Candidate links | Eligible links | Fits | Exact |
+| --- | --- | --- | --- |
+| Original to two simultaneous continuers | Both | No | No |
+| Same fork | One branch | Yes | Yes |
+| All forward links on dates 0, 1, 2 | All three | Yes | Yes |
+| Same three links | 0 → 1 and 0 → 2 | Yes | No |
+
+In the last row, both later stages must have the original's label. There is no chain from stage 1 to stage 2. The stricter causal requirement has lost an exact representation even though the earlier labeling still respects all remaining links.
+
+What if every subset of M can qualify? By `fits_all_iff`, sufficiency under every policy amounts to sufficiency on M itself. For `exact_all_iff`, assume all candidate links go strictly forward in time. Every policy then permits an exact representation if and only if each stage has at most one incoming and one outgoing candidate link. The representing labels may change with the policy.
+
+To see necessity, keep just the links from one source. Any two different targets must share a label. If simultaneous, they violate the date constraint. If at different dates, they lack the required chain between them. Keeping just the links to one target tests the reverse direction of competition. Conversely, with at most one link on each side, every retained graph has the same property. The existing walk reduction then lets us label stages by connected component, even for links that skip dates. These deductions quantify over hypothetical policies. They leave open which combinations of causal histories are possible.
+
 ## Laws of nature
 
 [Laws](../PhilLib/Metaphysics/Laws.lean) compares generalizations of the form “all F are G.” The possible interpretations assign extensions to a fixed vocabulary on the same individual carrier. An inclusion can be true even without instances of F.

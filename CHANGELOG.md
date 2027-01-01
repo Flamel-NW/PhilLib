@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/Flamel-NW/PhilLib/releases/tag/0.5.0) · 2026-12-31
+
+Three new topics add 24 theorems. All 219 topic modules have [Documented](FORMALIZATION_GUIDELINES.md#5-assign-maturity) status. The core still uses Lean 4.37.1 with no external Lean package dependencies.
+
+- [Tied alternatives](docs/CounterfactualTies.md) connect selection, supervaluation and the scope of negation. A [new client](examples/Downstream/Downstream/Resolutions.lean) varies which alarm outcomes are represented.
+- [Conditional consequents](docs/LogicCompletion.md#can-a-nested-conditional-expose-a-tie-without-a-new-letter) can distinguish worlds that agree throughout the propositional fragment. A centered four-world model demonstrates the difference.
+- [Memory evidence](docs/MetaphysicsCompletion.md#which-apparent-memories-qualify) separates eligibility of a causal route from the identity test imposed on chains.
+- The [compatibility contract](docs/Compatibility.md) now covers the 0.4.0 additions alongside earlier releases. Documentation checks compare the tracked views with the compiled index and preserve the hand-written case notes.
+
+Lean checked the new deductions under their stated assumptions. All 24 are local to PhilLib. The guides distinguish source passages from modeling assumptions. Coverage is selective. Development used substantial AI assistance. Independent technical and philosophical reviews remain pending.
+
+**Catalog migration.** Scripts reading `catalog/checks/origins.json` directly should use [`readFollowups(load)`](scripts/Origins.mjs) to recover the omitted `members` lists. For other languages, match each record's `key` to `theorems[0]` in [the readings](catalog/readings.json) and use that group's ordered `theorems` list.
+
 ## [0.4.0](https://github.com/Flamel-NW/PhilLib/releases/tag/0.4.0) · 2026-12-31
 
 All 216 topic modules have [Documented](FORMALIZATION_GUIDELINES.md#5-assign-maturity) status. Lean checked the proofs under the stated definitions and assumptions. The 19 new theorems are local deductions. Coverage is selective. Development used extensive AI assistance. Philosophical interpretations and source attributions still await comprehensive independent human review. We welcome [competing readings, counterexamples and corrections](.github/ISSUE_TEMPLATE/interpretation.md).

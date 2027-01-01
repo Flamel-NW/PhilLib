@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "toolchain": "leanprover/lean4:v4.37.1",
-  "scanned": 1782,
+  "scanned": 1791,
   "families": [
     {
       "title": "Translation",
@@ -4233,6 +4233,11 @@
       "signature": "PhilLib.CK.Formula (A : Type) : Type",
       "url": "../PhilLib/Logic/ConditionalCalculus.lean#L16",
       "signatures": [
+        "PhilLib.CK.Formula.ConditionalFree.agree",
+        "PhilLib.CK.FourWorlds.nested_failure",
+        "PhilLib.CK.FourWorlds.nested_strict",
+        "PhilLib.CK.agree_of_center",
+        "PhilLib.CK.cemFor_propositional_iff",
         "PhilLib.CK.chain_iff",
         "PhilLib.CK.consequent",
         "PhilLib.CK.distribution",
@@ -4286,6 +4291,11 @@
       "signature": "PhilLib.CK.eval {A W : Type} (s : PhilLib.Counterfactual.Selection W) (v : A → PhilLib.Intension W) :\n  PhilLib.CK.Formula A → PhilLib.Intension W",
       "url": "../PhilLib/Logic/ConditionalCalculus.lean#L25",
       "signatures": [
+        "PhilLib.CK.Formula.ConditionalFree.agree",
+        "PhilLib.CK.FourWorlds.nested_failure",
+        "PhilLib.CK.FourWorlds.nested_split",
+        "PhilLib.CK.FourWorlds.nested_strict",
+        "PhilLib.CK.agree_of_center",
         "PhilLib.CK.chain_iff",
         "PhilLib.CK.prop_eval",
         "PhilLib.CK.sound"
@@ -4791,6 +4801,7 @@
         "PhilLib.Abstraction.strict_criteria",
         "PhilLib.Agreement.Example.common_stronger",
         "PhilLib.Art.standing_strict",
+        "PhilLib.CK.FourWorlds.nested_strict",
         "PhilLib.CausalKnowledge.appropriate_strict",
         "PhilLib.CausalKnowledge.directed_strict",
         "PhilLib.Causation.Examples.butFor_strict_contingent",
@@ -5197,6 +5208,7 @@
         "PhilLib.PersonalIdentity.FissionScope.adjacent_exact",
         "PhilLib.PersonalIdentity.FissionScope.adjacent_fits",
         "PhilLib.PersonalIdentity.FissionScope.adjacent_local",
+        "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
         "PhilLib.Qualities.bundle_iff",
         "PhilLib.Qualities.particular_implies",
         "PhilLib.Qualities.pii_strict",
@@ -5562,6 +5574,10 @@
       "signature": "PhilLib.Counterfactual.CEMFor.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W)\n  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) : Prop",
       "url": "../PhilLib/Logic/Counterfactual.lean#L144",
       "signatures": [
+        "PhilLib.CK.FourWorlds.nested_failure",
+        "PhilLib.CK.FourWorlds.nested_strict",
+        "PhilLib.CK.cemFor_propositional_iff",
+        "PhilLib.Counterfactual.Resolves.cemFor_iff",
         "PhilLib.Counterfactual.cemFor_equivalent",
         "PhilLib.Counterfactual.cemFor_iff",
         "PhilLib.Counterfactual.cemFor_of_cem",
@@ -5571,6 +5587,7 @@
         "PhilLib.Counterfactual.cemFor_success_iff",
         "PhilLib.Counterfactual.closest_refinement_iff",
         "PhilLib.Counterfactual.closest_single_iff",
+        "PhilLib.Counterfactual.neg_would_for_iff",
         "PhilLib.Counterfactual.single_iff_cemFor"
       ]
     },
@@ -5601,6 +5618,8 @@
       "signature": "PhilLib.Counterfactual.Center {W : Type} (r : W → W → Nat) : Prop",
       "url": "../PhilLib/Logic/Conditionals.lean#L36",
       "signatures": [
+        "PhilLib.CK.FourWorlds.centered",
+        "PhilLib.CK.agree_of_center",
         "PhilLib.Counterfactual.ThreeWorlds.centered",
         "PhilLib.Counterfactual.true_antecedent_iff"
       ]
@@ -5616,6 +5635,7 @@
         "PhilLib.Counterfactual.closest_single_iff",
         "PhilLib.Counterfactual.single_iff",
         "PhilLib.Counterfactual.single_iff_cemFor",
+        "PhilLib.Counterfactual.single_iff_neg_would",
         "PhilLib.Counterfactual.single_strict"
       ]
     },
@@ -10957,6 +10977,9 @@
         "PhilLib.PersonalIdentity.FissionScope.adjacent_fits",
         "PhilLib.PersonalIdentity.FissionScope.fits_continuous",
         "PhilLib.PersonalIdentity.FissionScope.reduce_walk",
+        "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
+        "PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff",
+        "PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement",
         "PhilLib.PersonalIdentity.Split.branches",
         "PhilLib.PersonalIdentity.continuous_forward",
         "PhilLib.PersonalIdentity.continuous_transitive",
@@ -11028,7 +11051,7 @@
       "kind": "def",
       "doc": "Stages 0 and 4 are simultaneous. The intervening stages have distinct dates.",
       "signature": "PhilLib.PersonalIdentity.FissionScope.Crossed.time\n  (x : Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) : Nat",
-      "url": "../PhilLib/Metaphysics/FissionScope.lean#L239",
+      "url": "../PhilLib/Metaphysics/FissionScope.lean#L242",
       "signatures": [
         "PhilLib.PersonalIdentity.FissionScope.Crossed.conflict",
         "PhilLib.PersonalIdentity.FissionScope.Crossed.forward",
@@ -11054,7 +11077,9 @@
         "PhilLib.PersonalIdentity.FissionScope.fits_continuous",
         "PhilLib.PersonalIdentity.FissionScope.fits_iff",
         "PhilLib.PersonalIdentity.FissionScope.fits_local",
-        "PhilLib.PersonalIdentity.FissionScope.four_needed"
+        "PhilLib.PersonalIdentity.FissionScope.four_needed",
+        "PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff",
+        "PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement"
       ]
     },
     {
@@ -11137,6 +11162,7 @@
         "PhilLib.PersonalIdentity.FissionScope.adjacent_forward",
         "PhilLib.PersonalIdentity.FissionScope.four_needed",
         "PhilLib.PersonalIdentity.Fusion.no_split_insufficient",
+        "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
         "PhilLib.PersonalIdentity.Split.forward",
         "PhilLib.PersonalIdentity.continuous_forward",
         "PhilLib.PersonalIdentity.uniqueness_iff_no_fission"

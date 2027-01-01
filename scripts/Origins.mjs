@@ -7,12 +7,18 @@ const roles=['attested','adapted','local','unresolved'];
 const credited=t=>t.origin==='attested'||t.origin==='adapted';
 export const originLink=key=>'Derivations.md#origin-'+key.toLowerCase().replaceAll('.','');
 
-export function readOrigins(load){
+// Only follow-ups derive membership. Frozen cohorts keep their own ordered lists.
+export function readFollowups(load,groups=load('catalog/readings.json')){
+  const members=new Map(groups.map(g=>[g.theorems[0],g.theorems]));
+  return load('catalog/checks/origins.json').map(c=>({...c,members:c.members??members.get(c.key)}));
+}
+
+export function readOrigins(load,groups){
   const notes=(dir,except)=>readdirSync(dir).filter(f=>f.endsWith('.json')&&f!==except).sort()
     .flatMap(f=>load(dir+'/'+f));
   return {original:load('catalog/internal-baseline.json'),notes:notes('catalog/origins','extensions.json'),
     primary:load('catalog/primary-baseline.json'),attributions:notes('catalog/attribution'),
-    extensions:load('catalog/origins/extensions.json'),additions:load('catalog/checks/origins.json')};
+    extensions:load('catalog/origins/extensions.json'),additions:readFollowups(load,groups)};
 }
 
 export function validateOrigins(data,register,rows,modules,sources){

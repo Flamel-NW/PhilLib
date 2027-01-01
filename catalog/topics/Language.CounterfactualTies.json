@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "kind": "comparison",
+    "scope": "At one world and antecedent, compare universal truth on a selected set with support over a family of single choices.",
+    "reviewQuestion": "Can every eligible world be chosen, and must both disjuncts use the same choice?",
+    "guide": "CounterfactualTies.md",
+    "sources": [
+      "lewis-comparative-1973",
+      "stalnaker-1968",
+      "fraassen-1966",
+      "fine-1975"
+    ]
+  },
+  "readings": [
+    {
+      "label": "When choices reproduce a selection",
+      "topics": [
+        "stalnaker",
+        "lewis"
+      ],
+      "interpretation": "A universal verdict passes to every pick exactly when each pick is eligible. The converse for all consequents needs coverage. The subtype construction indexes the eligible worlds directly.",
+      "limit": "Verdicts range over all predicates. The claims concern one input and impose no joint constraints on choices made for other antecedents.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.resolves_iff",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.resolves_subtype",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.would_to_all_iff",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.all_to_would_iff",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.Resolves.would_iff",
+          "origin": "local"
+        }
+      ],
+      "evidence": {
+        "locator": "Counterfactual.Would and Resolves, with the selected row and the image as test predicates.",
+        "scope": "One direction tests membership of the row, the other membership of the image. Repeated picks leave both unchanged.",
+        "action": "retain",
+        "context": {
+          "source": "lewis-comparative-1973",
+          "locator": "Analyses 2 and 1½, pp. 422–423."
+        },
+        "passage": "Lewis compares truth at all closest worlds with supertruth over arbitrary choices. The two one-way criteria for general families of picks and the empty family convention are local."
+      }
+    },
+    {
+      "label": "Checking coverage in a restricted language",
+      "topics": [
+        "stalnaker",
+        "frames"
+      ],
+      "interpretation": "Agreement on a fixed family of tests certifies the exact image for all selections and families of picks precisely when necessity reports recover arbitrary rows.",
+      "limit": "The index may vary with the competing row. Restricting the size of the family or imposing laws on selectors can block this argument.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.resolves_for_iff",
+          "origin": "local"
+        }
+      ],
+      "evidence": {
+        "locator": "SuccessorTests.RecoversRows and Counterfactual.resolves_subtype.",
+        "scope": "Present a competing row by the projection from its subtype. In the other direction compare the report of the row with the report of the image.",
+        "action": "retain"
+      }
+    },
+    {
+      "label": "Moving negation into the consequent",
+      "topics": [
+        "stalnaker",
+        "lewis"
+      ],
+      "interpretation": "Negation exchange at a test needs a uniform answer and a selected witness. All predicates force a singleton. For an empty vocabulary there is no instance requiring a witness.",
+      "limit": "External negation denies universal truth on the row. It need not express superfalsity. The singleton condition does not require centering or cross-antecedent consistency.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.single_iff_neg_would",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.neg_would_iff",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.neg_would_for_iff",
+          "origin": "local"
+        }
+      ],
+      "evidence": {
+        "locator": "Counterfactual.single_iff, CEMFor and Would.",
+        "scope": "On an empty row both conditionals hold. A selected witness rules out their conjunction, and the ability to move negation supplies the disjunction.",
+        "action": "retain",
+        "context": {
+          "source": "lewis-comparative-1973",
+          "locator": "Discussion of counterfactual negation, pp. 422–423."
+        },
+        "passage": "Lewis contrasts denying the conditional with negating its consequent. The tests for arbitrary selectors and vocabularies are local."
+      }
+    },
+    {
+      "label": "One disjunction across resolutions",
+      "topics": [
+        "supervaluation",
+        "stalnaker",
+        "lewis"
+      ],
+      "interpretation": "With exactly the eligible worlds represented, positive and negative support give the two universal conditionals. A split is precisely what makes their disjunction supertrue without a uniform disjunct.",
+      "limit": "Both occurrences share one resolution and the consequent has a fixed extension. An empty index gives both supports vacuously. The support interface uses small index types.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.Resolves.support_iff",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.Resolves.disagreement_iff",
+          "origin": "local"
+        },
+        {
+          "name": "PhilLib.Counterfactual.Resolves.cemFor_iff",
+          "origin": "local"
+        }
+      ],
+      "evidence": {
+        "locator": "Vagueness.support, super_em and disagreement_iff applied to the consequent composed with the pick function.",
+        "scope": "Transport positive and negative support along exact coverage, then test each admitted consequent separately.",
+        "action": "retain",
+        "context": {
+          "source": "fraassen-1966",
+          "locator": "Definition 10 and the valuation table on PDF p. 8."
+        },
+        "passage": "The original valuations complete interpretations involving empty names. Here the index ranges over resolutions of a tie. The application to counterfactuals draws on Lewis's Analysis 1½."
+      }
+    }
+  ],
+  "boundary": {
+    "risk": "levels",
+    "term": "PhilLib.Counterfactual.Resolves",
+    "result": "PhilLib.Counterfactual.Resolves.disagreement_iff",
+    "assumption": "A single decision about which world to select governs both occurrences of the antecedent inside the disjunction.",
+    "probe": "Use the two changes in the alarm example. Let the first conditional use the silent change and the second use the audible change. Both disjuncts then fail."
+  },
+  "comparisons": [
+    {
+      "theorem": "PhilLib.Counterfactual.single_iff_neg_would",
+      "term": "PhilLib.Counterfactual.Would",
+      "kind": "definition",
+      "analysis": "Universal quantification makes even contradictory consequents pass on an empty row. Exchanging negation therefore requires existence. Quantification over all consequents also exposes any pair of distinct worlds, even if some admitted questions cannot tell them apart.",
+      "probes": [
+        "cf_vacant",
+        "cf_split",
+        "cf_duplicate"
+      ],
+      "lemmas": [
+        "PhilLib.Counterfactual.neg_would_iff",
+        "PhilLib.Counterfactual.neg_would_for_iff"
+      ]
+    }
+  ]
+}

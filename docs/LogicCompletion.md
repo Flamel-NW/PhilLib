@@ -73,6 +73,29 @@ Three [local deductions](../PhilLib/Logic/SelectionMaps.lean) distinguish the re
 
 These are semantic tests over world predicates. A particular object language may express fewer predicates. See the [selection and limit discussion](Models.md#2-stalnaker-lewis-and-conditional-excluded-middle) and [regression examples](../PhilLibTest/CoreRelations.lean) for the scope of the ranking assumption.
 
+## Can a nested conditional expose a tie without a new letter?
+
+Yes. In [ConditionalExpressibility](../PhilLib/Logic/ConditionalExpressibility.lean), fix the selector and the interpretation of each letter. The propositional fragment of CK allows atoms, falsity and material implication. By induction, two worlds that agree on each atom agree on every formula of that fragment. Since every atom is itself a formula, `cemFor_propositional_iff` lets us check restricted conditional excluded middle for the whole fragment by testing the atoms alone. This works even with an empty alphabet or selection. The syntactic restriction matters. The earlier `CK.propEval` treats a conditional as a unit when evaluating a propositional skeleton, so it can still receive a formula containing a conditional.
+
+Now allow a conditional in the consequent. The following model is a PhilLib example using the [CK selection semantics](Bibliography.md#olivetti-2004) of §2, pp. 4–5. Each row gives ranks from one world. Lower ranks are closer, and the diagonal zero is always the unique minimum.
+
+| From | To t | To x | To y | To u | p | q |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| t | 0 | 1 | 1 | 2 | False | True |
+| x | 1 | 0 | 2 | 2 | True | False |
+| y | 2 | 2 | 0 | 1 | True | False |
+| u | 2 | 2 | 1 | 0 | False | False |
+
+At t the closest p-worlds are x and y. Both satisfy p and falsify q, so they agree on every conditional-free formula A. For each such A, conditional excluded middle `(p > A) ∨ (p > ¬A)` holds at t, where `>` is the would conditional. For example, `p > q` is false at t and `p > ¬q` is true.
+
+Now take **B = (¬p > q)**. From x the closest ¬p-world is t, where q holds. From y it is u, where q fails. Thus x satisfies B and y falsifies it. At t **both p > B and p > ¬B fail**. All three selections have witnesses.
+
+At x the only closest p-world is x itself. There, `(p > A) ∨ (p > ¬A)` holds for every CK formula A, including formulas with conditionals. Varying only the evaluation point gives the strict comparison in `FourWorlds.nested_strict`.
+
+The [regression examples](../PhilLibTest/Logic/ConditionalExpressibility.lean) isolate the assumptions. Making q true at x lets a single letter expose the tie. Restoring q and swapping the ranks of t and u in the y row makes **every** CK formula agree at x and y. By `agree_of_center`, strict centering, atomic agreement and equal ranks for each outside world suffice. An antecedent true at both points selects each center in turn. An antecedent false at both leaves the same closest alternatives. Weak centering alone permits x to tie with t at its own center. In that case even a tautological antecedent can give different verdicts on p at x and y.
+
+These are local semantic results. The comparison keeps all closest worlds at every evaluation step. It leaves open how to coordinate choices across a nested formula under single-world resolutions, as well as questions about derivability in CK.
+
 ## When can additional information defeat an inference?
 
 [Defeasible](../PhilLib/Logic/Defeasible.lean) fixes the evaluation world. Write s(A) for the chosen set and read A ∼ C as inclusion of s(A) in C. This view lets us compare rules on the same operator as [one-step belief revision](BeliefChange.md). See [Kraus, Lehmann and Magidor, rules (4)–(5) and Definitions 7 and 16](https://arxiv.org/pdf/cs/0202021) and [Lehmann and Magidor, rule (12), Definition 14 and Lemma 15](https://arxiv.org/pdf/cs/0202022).

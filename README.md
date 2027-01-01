@@ -1,91 +1,58 @@
 # PhilLib · Analytic philosophy in Lean 4
 
-**0.4.0** · [Release 0.4.0](https://github.com/Flamel-NW/PhilLib/releases/tag/0.4.0) · [API](docs/API.md) · [Search](docs/Finder.html) · [Theorems](docs/Theorems.md) · [Models](docs/Models.md) · [Contributing](CONTRIBUTING.md)
+**0.5.0** · [Release notes](https://github.com/Flamel-NW/PhilLib/releases/tag/0.5.0) · [API](docs/API.md) · [Theorems](docs/Theorems.md) · [Models](docs/Models.md) · [Contributing](CONTRIBUTING.md)
 
-Which assumptions make two accounts of knowledge equivalent? Can a counterexample distinguish them? Founded by [Xiuyuan Zheng](CREDITS.md), PhilLib brings together reusable definitions, proofs and countermodels for studying questions like these.
+Does conditional excluded middle require the selection of a unique world? What happens if the selector can return none? PhilLib provides Lean definitions, proofs and countermodels for questions like these. [Xiuyuan Zheng](CREDITS.md) founded the project.
 
-This early version contains **216 topic modules, 2091 named theorems and 2111 regression examples**. The library uses only the standard library bundled with [Lean 4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1). See the [Mathlib assessment](docs/Mathlib.md) for dependency decisions.
-
-## What has been checked?
-
-Lean has checked every formal proof in the library against its stated definitions and assumptions. The project made extensive use of AI assistance in development, formalization, testing and documentation. **Philosophical interpretations and source attributions have not undergone comprehensive independent human review.** A proof establishes a claim within a model. Whether that model captures the source argument is open to challenge.
-
-All topic modules are [Documented](FORMALIZATION_GUIDELINES.md#5-assign-maturity). The [review register](docs/Audit.md) records no independent approvals. Coverage is selective.
-
-Researchers are welcome to propose competing interpretations, counterexamples and corrections. A [report in prose](.github/ISSUE_TEMPLATE/interpretation.md) can be as useful as a Lean example. Include the declaration, the relevant passage and the assumption that changes the result.
-
-The installation examples target 0.4.0. See the [compatibility contract](docs/Compatibility.md), [downstream tests](docs/Downstream.md) and [optional Mathlib interfaces](docs/Mathlib.md). The [review guide](docs/ReviewGuide.md) explains how to assess individual claims.
+<!-- phillib-counts -->
+**219 topic modules · 2115 named theorems**
+<!-- /phillib-counts -->
 
 ## First steps
 
-1. [Build and test](#build-and-test) with the pinned toolchain. [Install PhilLib as a dependency](#use-phillib-in-another-project) or build the [workshop](examples/Workshop/README.md).
-2. Find the smallest [import](docs/Imports.md) for your topic. Check the [semantic interfaces](docs/Interfaces.md) before combining readings.
-3. [Follow one argument](docs/Workshop.md) from a source record through a proof, a rival interpretation and a countermodel. A [source correction](.github/ISSUE_TEMPLATE/interpretation.md) can be made in prose.
-4. [Contribute a topic](docs/ContributeTopic.md) using the [example of necessity reports](docs/SuccessorTests.md). Add a proof, a client test and a reading with explicit limits.
+- **Use PhilLib in Lean.** [Install the dependency](#use-phillib-in-another-project), then [try the proofs below](#try-composing-results). To work from source, [build and test the release](#build-and-test).
+- **Study an argument.** Follow the [selection example](docs/Workshop.md) from a source passage to a proof, a rival reading and a countermodel. For other questions, browse the [theory register](docs/Theories.md).
+- **Explore a tie.** In the [alarm example](docs/CounterfactualTies.md), both ways to break a tie make a disjunction true, yet neither disjunct wins throughout. [Change the choices](examples/Downstream/Downstream/Resolutions.lean) or [change the language](docs/LogicCompletion.md#can-a-nested-conditional-expose-a-tie-without-a-new-letter).
+- **Reuse a proof.** [Find a declaration](#find-and-reuse-a-declaration), choose a [direct import](docs/Imports.md) and check the hypotheses against your model.
+
+## What has been checked?
+
+Lean checks deductions under the stated definitions and assumptions. All topic modules are [Documented](FORMALIZATION_GUIDELINES.md#5-assign-maturity). The [review register](docs/Audit.md) records no independent approvals. Coverage is selective.
+
+The project made extensive use of AI assistance in development, formalization, testing and documentation. **Philosophical interpretations and source attributions have not undergone comprehensive independent human review.** If you dispute a reading, [report it in prose](.github/ISSUE_TEMPLATE/interpretation.md) with the declaration, passage and assumption at issue. See the [review guide](docs/ReviewGuide.md).
+
+## Use PhilLib in another project
+
+The core uses only the standard library bundled with [Lean 4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1). [Mathlib adapters](docs/Mathlib.md) are optional. To use PhilLib 0.5.0 in a project with the same Lean version, add this block to `lakefile.toml`.
+
+```toml
+[[require]]
+name = "PhilLib"
+git = "https://github.com/Flamel-NW/PhilLib.git"
+rev = "0.5.0"
+```
+
+For a local checkout or extracted [source archive](https://github.com/Flamel-NW/PhilLib/releases/tag/0.5.0), use a path dependency instead. Adjust the path relative to your project.
+
+```toml
+[[require]]
+name = "PhilLib"
+path = "../PhilLib"
+```
+
+Run `lake update` and `lake build` in your project. Lake creates Git checkouts automatically with Git's default SHA-1 format. Import a single topic, an area such as `PhilLib.Epistemology`, shared tools from `PhilLib.Foundations` or the full library with `import PhilLib`.
+
+**Upgrading from the original SHA-256 repository?** Save local changes and move the old `.lake/packages/PhilLib` checkout aside. Remove the earlier Git initialization step from setup and CI. Run `lake update PhilLib` and `lake build`. Include the refreshed `lake-manifest.json` if you track it. For a standalone clone, use a fresh directory. See the [migration record](CHANGELOG.md#repository-migration).
 
 ## Find and reuse a declaration
 
-Open the [declaration finder](docs/Finder.html) locally after extracting the source. Press `/` to search 3873 declarations by name, type, theory or author. Choose **Copy import + #check** to try a result in Lean. When reading on GitHub, use the [API index](docs/API.md).
+Open the [declaration finder](docs/Finder.html) locally and press `/` to search by name, type, theory or author. Choose **Copy import + #check** to try the result in Lean. On GitHub use the [API index](docs/API.md).
 
-Try [conditional excluded middle](docs/Finder.html#PhilLib.Counterfactual.cem_iff_atMostOne). Read the restriction on the number of selected worlds, inspect the proof, then follow the [empty-selection example](docs/Workshop.md#2-reuse-a-proof-and-exhibit-the-lost-witness). A reference in a proof records reuse. To decide whether two theories imply one another, read the statement and its assumptions. The [review worksheets](docs/ReviewGuide.md) and [source checks](docs/ResearchChecks.md) explain how to check the reading and its sources.
-
-## Start with a question
-
-- **Can I change what counts as a world?** Try [worlds, domains and expressible tests](docs/Worlds.md). Treat an entire type as a world, vary the outer domain independently and check when a restricted language can detect a tie.
-
-- **How do competing readings compare?** Explore [20 interactive matrices](docs/Matrix.html) or [browse the tables](docs/Matrix.md). Follow any of 112 pairs to its Lean proof. Each panel also tests a change of interpretation or assumptions. The [region theorems](PhilLib/Foundations/Regions.lean) explain exactly what a binary relation says about possible combinations. The [alignment guide](docs/Alignment.md) explains how to compare different model classes and what changes when a description loses information. [Structured data](docs/Matrix.json) include the named comparison index.
-- **Do two modules mean the same thing?** The [vocabulary index](docs/Vocabulary.md) examines 212 names shared by 581 declarations. Read the proposed interpretation and its limits, then inspect the [conversion checks](docs/Alignment.md#when-the-same-word-recurs).
-- **Where is a theory represented?** Start with the [theory register](docs/Theories.md). All 179 entries link to checked comparisons and describe open questions. The register covers selected positions, variants, arguments and methods. Each proof concerns the stated reading.
-- **Which results come from the literature?** The [derivation index](docs/Derivations.md) classifies all 2091 theorems in 714 groups. Use the [machine-readable records](docs/Attributions.json) to separate attested claims, reconstructions and local deductions. In [five worked cases](docs/DerivationCases.md), follow a proof or counterexample to see which assumptions matter.
-- **What does a counterexample show?** Compare [ten classic thought experiments](docs/CaseFidelity.md) with their primary passages. The two Gettier cases have separate records. Follow a changed assumption to a Lean test, or use the [case data](docs/CaseStudies.json) to find diagrams and proofs.
-- **Will a counterexample survive a change of model?** The [argument audit](docs/Countermodels.md) covers 126 further entries. Try the [transfer criteria](docs/WitnessTransfer.md) for a single witness, a pair of indistinguishable models or a minimal conflict. The [structured records](docs/Countermodels.json) link each case to its sources and tests.
-- **Which assumptions change the answer?** The [explicit restrictions](docs/Assumptions.md) review links 246 comparisons to 272 Lean tests. The [implicit assumptions](docs/Implicit.md) review links the remaining 857 comparisons to 400 tests of definitions, fields and model choices. See also [semantic boundaries](docs/SemanticAudit.md) and the [assumption tests](PhilLibTest/SemanticsAudit.lean). The [epistemology matrix](docs/EpistemologyMatrix.md) compares six pairs of readings. In the graph, filter by **Assumptions** to inspect changes to a premise or model class.
-- **Which proofs depend on a choice of interpretation?** The [group review](docs/GroupReview.md) follows 576 theorems in 186 groups from their earlier secondary evidence to the current source and competing reading. Start with the [related comparisons](docs/GroupReview.md#comparisons-testing-another-reading) or see how [the scope of ignorance](docs/KnowledgeDepth.md#can-every-observer-miss-something-without-missing-the-same-thing) depends on which propositions are admitted.
-- **Which readings compete?** The [source review](docs/SourceReview.md) pairs one comparison per entry with a passage or an internal definition and a rival reading. See how assumptions change results in [logic and language](docs/MeaningReview.md), [knowledge and science](docs/KnowledgeReview.md), [metaphysics and related fields](docs/OntologyReview.md) and [practical philosophy](docs/PracticeReview.md).
-- **Where are the new comparisons?** See the [seven core entries](docs/CoreRelations.md) and the [52 additional entries across twelve areas](docs/Expansion.md). Each register entry now links to all its diagrams.
-- **What changed in the four core areas?** The [P2 guide](docs/P2.md) pairs each of the 25 newly covered entries with a checked comparison. Follow the links to inspect a proof or a countermodel.
-- **Which concepts can I import?** Look up [concepts and arguments](docs/Concepts.md), [authors](docs/Bibliography.md#author-index) or the [shared interfaces for theories and translations](docs/Semantics.md).
-- **How is the reading supported?** Consult the [fidelity report](docs/Fidelity.md). Each group in the [audit](docs/Audit.md) identifies a primary passage, a secondary discussion or a library derivation.
-- **When does a conclusion change?** Explore [four worked cases](docs/Pilots.md) on knowledge and belief, raven confirmation, personal identity and individual rights. Compare the proofs with [finite model checks](docs/PilotData.md).
-- **What exactly was proved?** Start with the [theorem index](docs/Theorems.md). Each theorem has a source link and an [interpretation with limits](docs/Audit.md). The [bibliography](docs/Bibliography.md) records the source context.
-- **Which commitments matter?** Try [background assumptions and minimal conflicts](docs/Background.md). See how changing the number of worlds affects [S5 versus KD45](docs/Scope.md).
-- **How do I reuse a result?** Follow the [proof reuse guide](docs/Reuse.md) to choose a rule and check its assumptions. Import `PhilLib.Foundations` for common tools or an [area entry point](docs/API.md) such as `PhilLib.Epistemology`. The original topic paths and `import PhilLib` remain available.
-- **How reliable is the reconstruction?** Read the [review policy](FORMALIZATION_GUIDELINES.md). Machine verification and independent scholarly review have separate records. For examples, see the [scope of the evidence](docs/ResearchScope.md).
-
-## Explore the comparisons
-
-Open [docs/Explorer.html](docs/Explorer.html) in a browser from a local checkout or extracted source archive. Search by topic, filter by relation, and expand a result to see the Lean statement, proof and axiom dependencies. The page works offline. For browsing directly on GitHub, use the [Markdown index](docs/Comparisons.md).
-
-The index contains **1103 comparison results** whose conclusions use the [comparison calculus](PhilLib/Logic/Comparison.lean). They include 491 equivalences, 235 strict implications, 76 binary conflicts, 30 three-way conflicts and 57 independence results. [Indexed families](docs/Background.md) record the effect of deleting each commitment. Each [machine-readable result](docs/Relationships.json) includes its signature, model type and ordered arguments. Read the [guide](docs/Interactions.md) before combining results.
-
-Open the [offline relation graph](docs/Graph.html) to inspect the carrier, endpoints, evidence and proof links for a single result. A proof dependency is a use of another theorem. Only a checked statement licenses an inference between positions. See the [graph guide](docs/GraphGuide.md).
-
-| Question | Formal result | Read more |
-| --- | --- | --- |
-| Does strategy-proofness give a dictator over all attainable outcomes? | For unrestricted strict ballots, a finite electorate and at least three attainable outcomes, the binary contests recover an Arrow rule. Two outcomes admit an exception. | [Decision and social choice](docs/Choice.md) |
-| Does a physical realizer have to be identical with a mental property? | The models distinguish coextension, realization and property identity. | [Mind, science and religion](docs/Empirical.md) |
-| Can a speaker accept a conditional without asserting its antecedent? | The embedding test separates the interpretation of a normative claim from its assertion. | [Action, ethics and metaethics](docs/Agency.md) |
-| Can an authorized transfer give title when its grantor lacks title? | Current permissions alone can miss a defect in the earlier history. | [Politics, law, aesthetics and mathematics](docs/Institutions.md) |
-| Can weak excluded middle hold without prelinearity? | Two incomparable stages that can still meet separate the two frame conditions. | [Forcing, modal calculi and quantifiers](docs/LogicP2.md) |
-| Does avoiding false premises exclude every Gettier-style problem? | A direct observation can have no false premises and still leave a relevant barn façade unexcluded. | [Justification, evidence and skepticism](docs/EpistemologyP2.md) |
-| Does modal necessity suffice for essence? | The singleton example isolates the membership judgment needed to reject sufficiency. | [Essence, constitution and persistence](docs/MetaphysP2.md) |
-| Can exchanging conjuncts change which presuppositions must be met? | The resulting positive update can stay fixed while licensing changes. | [Reference, meaning and projection](docs/LangRelations.md) |
-| Why can two people know both posterior probabilities and still disagree? | A finite common-prior theorem requires common knowledge. In a countermodel both agents know the reports of 2/3 and 1/3. | [Aumann agreement](docs/Agreement.md) |
-| Must a ranked conditional support modus ponens? | Exactly the weakly centered rankings validate the inference. Flat rankings connect strict implication to monotone revision. | [Conditionals](PhilLib/Logic/Conditionals.lean) · [Revision](docs/BeliefChange.md) |
-| Can a fixed relevant-alternatives account reproduce tracking? | Closure under modus ponens rules out agreement on every proposition of the zoo example. | [Closure](PhilLib/Epistemology/Closure.lean) · [Tracking](PhilLib/Epistemology/Tracking.lean) |
-| Does a truth-value gap determine how disjunction works? | The two support values of the disjuncts determine supertruth for all inputs exactly when there is at most one precisification. | [Semantic support](PhilLib/Language/Support.lean) · [Liar](PhilLib/Language/Truth.lean) |
-| Which readings of future claims agree? | A shared future followed by a fork separates future excluded middle from determinacy. | [Branching time](docs/Time.md) |
-| Does psychological continuity suffice for personal identity? | Fission separates pairwise consistency from joint consistency of three commitments. | [Personal identity](docs/PersonalIdentity.md) |
-| Where do supervenience, knowledge and causal identification meet? | Several questions reduce to whether one observation determines another. Alternative matchings give different global supervenience tests. | [Cross-domain results](docs/Bridges.md) |
-| Does a white shoe confirm that all ravens are black? | Qualitative rules and Bayesian relevance can differ. Their local agreement has an exact condition. | [Ravens](docs/Ravens.md) |
-| Can responsibility require alternatives? | A standby controller separates actual nonintervention from the availability of another final action. | [Responsibility](PhilLib/Ethics/Alternatives.lean) · [Dilemmas](PhilLib/Ethics/Dilemmas.lean) |
-| Which rankings disagree? | Total and average welfare can reverse order as population changes. Newcomb cases separate evidential and causal choices. | [Welfare and decisions](docs/Welfare.md) |
-| Does possible necessity imply actuality or necessity? | The two schemas require different frame conditions, even on serial frames. | [Modal ontological arguments](docs/Ontological.md) |
-| Can one abstraction criterion serve both numbers and extensions? | Two distinct individuals suffice to separate equinumerosity from coextension. | [Abstraction principles](PhilLib/PhilosophyOfMathematics/Principles.lean) |
+For example, [conditional excluded middle](docs/Finder.html#PhilLib.Counterfactual.cem_iff_atMostOne) holds for all consequent predicates exactly when the selector picks **at most one** world. The [empty selection](docs/Workshop.md#2-reuse-a-proof-and-exhibit-the-lost-witness) satisfies this condition. A uniqueness claim also needs existence. See the [proof reuse guide](docs/Reuse.md), [semantic interfaces](docs/Interfaces.md) and [compatibility contract](docs/Compatibility.md).
 
 ## Try composing results
 
-For the same three-world model, strict implication entails the ranked reading, which entails the material reading. The two strict comparisons compose. Their composite supplies a counterexample to the reverse implication.
+In the same three-world model, strict implication entails the ranked reading, which entails the material reading. Composing the two strict comparisons supplies a counterexample to the reverse implication.
 
 ```lean
 import PhilLib.Logic.Conditionals
@@ -109,66 +76,40 @@ example : Strict (fun o : Deontic.Code Bool => Deontic.Can o ∧ Deontic.Agglome
   exact ⟨⟨o, can, fun closed => t.impossible o can closed dilemma⟩, t.pq⟩
 ```
 
-The second proof turns a three-way conflict into a binary one. Combining ability and closure under conjunction rules out two individually possible but jointly impossible obligations. The proof also gives models for each side separately. The third example uses the same trilemma to show that closure genuinely narrows the codes satisfying the ability condition. A code allowing a dilemma supplies the counterexample, and `t.pq` supplies a surviving code. See [more examples](PhilLibTest/Comparisons.lean).
+The second proof combines ability and closure under conjunction into one side of a conflict with dilemmas. The third uses the same trilemma to show that adding closure strictly narrows the class of codes satisfying the ability condition. The dilemma witness defeats the converse, and `t.pq` supplies a surviving code. See [more examples](PhilLibTest/Comparisons.lean) or build the [workshop](examples/Workshop/README.md).
+
+## Start with a question
+
+| Question | Where to look |
+| --- | --- |
+| Which claims come from a source? | Compare the [bibliography](docs/Bibliography.md), [theorem attributions](docs/Derivations.md) and [rival readings](docs/SourceReview.md). |
+| Which assumptions matter? | Inspect [explicit restrictions](docs/Assumptions.md), [implicit commitments](docs/Implicit.md) and [semantic boundaries](docs/SemanticAudit.md). |
+| Does the example survive a change of model? | Compare [classic cases](docs/CaseFidelity.md), [further counterexamples](docs/Countermodels.md) and [witness transfer](docs/WitnessTransfer.md). |
+| Can two modules share a term but disagree? | Compare [definitions](docs/Vocabulary.md) and [translations](docs/Alignment.md). |
+| How can a conclusion change? | Vary a premise in the [worked cases](docs/Pilots.md) on belief, raven confirmation, personal identity and individual rights. |
+
+## Explore the comparisons
+
+On GitHub, browse the [comparison index](docs/Comparisons.md) or [matrices](docs/Matrix.md). Locally, filter the [explorer](docs/Explorer.html) by relation, compare [alternative assumptions](docs/Matrix.html), or inspect the [proof graph](docs/Graph.html). A dependency records the use of a theorem. Read the [comparison statement](docs/Interactions.md) to see what actually follows between positions.
 
 ## Build and test
 
-With Elan and Git installed, use the following commands once the 0.4.0 tag is available. [lean-toolchain](lean-toolchain) pins Lean 4.37.1. For a local checkout or an extracted [source archive](https://github.com/Flamel-NW/PhilLib/releases/tag/0.4.0), open the project directory and start at `lake build`.
+Install Elan and Git. The [toolchain file](lean-toolchain) pins Lean. If you already have the source, start at `lake build` in the project directory.
 
 ```sh
-git clone --branch 0.4.0 --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib
+git clone --branch 0.5.0 --depth 1 https://github.com/Flamel-NW/PhilLib.git PhilLib
 cd PhilLib
 lake build
 lake test
 lake env leanchecker PhilLib
 ```
 
-On Windows, the wrapper uses `.tools/lean-4.37.1-windows/bin` if present and otherwise looks for Lake on the system. Its change to `PATH` lasts only for the command.
-
-```powershell
-.\lake.ps1 build
-.\lake.ps1 test
-.\lake.ps1 env leanchecker PhilLib
-```
-
-## Use PhilLib in another project
-
-Use Lean 4.37.1 and add this dependency to your project's `lakefile.toml` to pin the 0.4.0 tag. For a local copy, use the path dependency below.
-
-```toml
-[[require]]
-name = "PhilLib"
-git = "https://github.com/Flamel-NW/PhilLib.git"
-rev = "0.4.0"
-```
-
-Run the standard Lake commands in the downstream project. With Git's default SHA-1 object format, Lake creates the dependency checkout automatically.
-
-```sh
-lake update
-lake build
-```
-
-**Upgrading from the original SHA-256 repository?** Keep any local changes and move the old `.lake/packages/PhilLib` checkout aside. Remove the earlier Git initialization step from your setup and CI. Run `lake update PhilLib` to refresh the pinned revision in `lake-manifest.json`, then `lake build`. Check the resulting manifest into your project if you track it. For a standalone clone, keep your old checkout and clone the new repository in a fresh directory. See the [migration record](CHANGELOG.md#repository-migration).
-
-For an extracted source archive or adjacent checkout named `PhilLib`, use the following block instead of the Git dependency. Adjust the path to your checkout if necessary.
-
-```toml
-[[require]]
-name = "PhilLib"
-path = "../PhilLib"
-```
-
-Use the same toolchain and run `lake update` and `lake build` in the downstream project. Import the whole library with `import PhilLib` or one module with `import PhilLib.Logic.Comparison`.
-
-## License and citation
-
-PhilLib's own contributions use [Apache-2.0](LICENSE). See the [credits and third-party scope](CREDITS.md) and [citation metadata](CITATION.cff). Cite **Xiuyuan Zheng** as the software author. Include Flamel-NW/PhilLib, the exact release or source revision, the import and the fully qualified declaration. Cite the original philosophical work separately. The [reproduction guide](docs/Reproduction.md) explains how to reproduce the distribution.
+On Windows, replace `lake` with `.\lake.ps1` to use the local toolchain in `.tools/lean-4.37.1-windows/bin` when present. The wrapper otherwise uses Lake on the system path.
 
 ## Verification and scope
 
-Building and using the Lean library requires no JavaScript. The documentation pipeline uses Node.js 22 or later with no additional packages. See the [reproduction commands](CONTRIBUTING.md) and [changes since 0.2.0](CHANGELOG.md).
+The [axiom audit](PhilLibTest/Audit.lean) checks transitive dependencies of all imported library declarations, including generated ones. It permits only `propext`, `Classical.choice` and `Quot.sound`. The Lean library requires no JavaScript. [Documentation checks](CONTRIBUTING.md#verify-your-changes) use Node.js 22 or later with no extra packages. See also [downstream tests](docs/Downstream.md) and [reproduction](docs/Reproduction.md).
 
-The [audit](PhilLibTest/Audit.lean) checks transitive axiom dependencies for all imported library declarations, including generated declarations. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The [index generator](scripts/Index.lean) extracts signatures, proof locations, dependencies and comparison kinds from the built library.
+## License and citation
 
-Lean checks deductions within a stated formalization. Whether its premises are convincing and whether a model captures the intended philosophical position remain open to argument. The [model notes](docs/Models.md) document these choices and give sources for the selected reconstructions.
+PhilLib's own contributions use [Apache-2.0](LICENSE). See [credits and third-party scope](CREDITS.md) and [citation metadata](CITATION.cff). Cite **Xiuyuan Zheng** as the software author. Include Flamel-NW/PhilLib, the exact release or source revision, the import and the fully qualified declaration. Cite the original philosophical work separately.

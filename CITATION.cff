@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Zheng"
     given-names: "Xiuyuan"
-version: "0.4.0"
+version: "0.5.0"
 date-released: 2026-12-31
 url: "https://github.com/Flamel-NW/PhilLib"
 license: Apache-2.0

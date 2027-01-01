@@ -12,7 +12,7 @@ lake build
 ```
 
 Each client builds in its own module with implicit variables disabled and warnings treated as
-errors. The [entry point](../examples/Downstream/Downstream.lean) imports all eight.
+errors. The [entry point](../examples/Downstream/Downstream.lean) imports all nine.
 
 | Import | What the client tests |
 | --- | --- |
@@ -21,6 +21,7 @@ errors. The [entry point](../examples/Downstream/Downstream.lean) imports all ei
 | [PhilLib.Ethics](../examples/Downstream/Downstream/Ethics.lean) | Use a constructor, projection and record update to change a controller's unused branch. Actual nonintervention survives while an alternative action becomes available. |
 | [PhilLib](../examples/Downstream/Downstream/Root.lean) | Test conflict under restricted responsibility rules. Derive transitivity from overlap recovery. Use separate directions of the price calculation and check the older coherent interface with a named argument. |
 | [PhilLib.Logic.SelectionMaps](../examples/Downstream/Downstream/Ties.lean) | Hold a tie fixed and vary the tests. Recover uniqueness on nonempty inputs when equal-rank alternatives can be distinguished. |
+| [PhilLib.Language.CounterfactualTies](../examples/Downstream/Downstream/Resolutions.lean) | Resolve the same tie two ways. Test supertruth of a disjunction, failure of negation exchange and the loss of coverage after fixing one choice. |
 | [PhilLib.Epistemology.Conditionalization](../examples/Downstream/Downstream/Evidence.lean) | Refine evidence under a fixed prior. Separate agreement on one forecast from agreement of all posterior prices. |
 | [PhilLib.Metaphysics.Mereology](../examples/Downstream/Downstream/Fusion.lean) | Compare two orders on the same objects. Check when a least upper bound is the unique fusion of a given collection. |
 | [PhilLib.Language.PartialDesignation](../examples/Downstream/Downstream/Reports.lean) | Fix a context and translate reports into a record with a missing name. Compare guarded and required designation. |
@@ -48,7 +49,7 @@ to `../PhilLib`. It compares the newly resolved manifest with the
 [checked-in manifest](../examples/Downstream/lake-manifest.json) after adjusting that path.
 
 The runner builds the consumer, compiles the README Lean examples in its environment and
-checks that six unrelated names are unavailable after narrower imports. Each negative test
+checks eight import boundaries, including separation of the original selection tests, the resolution bridge and CK syntax. Each negative test
 requires the expected unknown-identifier diagnostic for that name. An unrelated compiler
 failure fails the test. The runner removes a successful temporary build and prints the
 staging path at startup for diagnosing failures. Set `LEAN_NUM_THREADS` to override the

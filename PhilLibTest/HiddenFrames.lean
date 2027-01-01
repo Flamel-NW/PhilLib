@@ -1,4 +1,24 @@
-import PhilLib
+import PhilLib.Foundations.Reflection
+import PhilLib.Logic.ConditionalCalculus
+import PhilLib.Logic.Defeasible
+import PhilLib.Logic.Free
+import PhilLib.Logic.Goedel
+import PhilLib.Logic.Limit
+import PhilLib.Logic.MixedStandards
+import PhilLib.Logic.ModalSystems
+import PhilLib.Logic.RestrictedFitch
+import PhilLib.Logic.SelectionMaps
+import PhilLib.Logic.TemporalApplications
+import PhilLib.Metaphysics.CauseMembership
+import PhilLib.Metaphysics.Constitution
+import PhilLib.Metaphysics.Counterpart
+import PhilLib.Metaphysics.Essence
+import PhilLib.Metaphysics.FissionScope
+import PhilLib.Metaphysics.FoundationsAndParts
+import PhilLib.Metaphysics.Laws
+import PhilLib.Metaphysics.Nominalism
+import PhilLib.Metaphysics.StageGrowth
+import PhilLib.Metaphysics.Substance
 
 /-! Local sensitivity tests for assumptions carried by definitions, fields and model choices.
 The variants test particular directions or witnesses. They do not assert global minimality. -/

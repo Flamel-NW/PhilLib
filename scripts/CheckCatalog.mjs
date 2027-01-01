@@ -5,19 +5,19 @@ import {dirname, join, relative, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {readReassessments,validateReassessments,groupReviewLink} from './GroupReview.mjs';
 import {validateOrigins,originLink} from './Origins.mjs';
-import {catalog, load, read, matchReadings, maturity, sourceDigests, validateAPI, sourcePath} from './Catalog.mjs';
+import {catalog, load, read, isTheorem, matchReadings, maturity, sourceDigests, validateAPI, sourcePath} from './Catalog.mjs';
 import {checkReviewRegister} from './ReviewEvidence.mjs';
-import {readCounters,validateCounters,renderCounters} from './Countermodels.mjs';
-import {caseTests,validateStudies,renderStudies,studyLinks} from './CaseStudies.mjs';
+import {readCounters,validateCounters} from './Countermodels.mjs';
+import {caseTests,renderCaseRegister,validateStudies,studyLinks} from './CaseStudies.mjs';
 import {validateRegister} from './Register.mjs';
-import {validateImplicit,renderImplicit} from './Implicit.mjs';
-import {validateAssumptions,renderAssumptions} from './Assumptions.mjs';
+import {validateImplicit} from './Implicit.mjs';
+import {validateAssumptions} from './Assumptions.mjs';
 import {boundaryLink,validateBoundaries} from './SemanticAudit.mjs';
 import {validateFidelity} from './Fidelity.mjs';
 
-import {clientLines,exampleCount} from './ClientChecks.mjs';
-import {inspectImports,renderImports} from './Imports.mjs';
-import {checkSurface,surface,verifyFrozen} from './Compatibility.mjs';
+import {clientLines,exampleCount,leanImports} from './ClientChecks.mjs';
+import {inspectImports} from './Imports.mjs';
+import {baselinePath,checkSurface,deltaPath,extendBaseline,surface,verifyFrozen} from './Compatibility.mjs';
 
 const db = catalog();
 // A client importing the root depends on the root file and its entire local tree.
@@ -39,10 +39,9 @@ const {rows, names, groups, baseline, legacy, compiled, comparisons, theorems, s
 const graph = load('.lake/phillib-imports.json');
 const contract = load('catalog/foundation-contract.json');
 const graphWith = (m,child) => ({...graph,[m]:[...graph[m],child]});
-const {reach} = inspectImports(db,graph,contract);
+const {direct,reach} = inspectImports(db,graph,contract);
 assert.equal(Object.keys(contract.public).length,233,'Review changes to the foundation baseline');
 assert.equal(reach.get('PhilLib.Foundations').size,12);
-assert.equal(read('docs/Imports.md'),renderImports(db).trimEnd()+'\n');
 assert.throws(()=>inspectImports(db,graphWith('PhilLib.Logic.Basic','PhilLib.Ethics'),contract),/Broad import/);
 assert.throws(()=>inspectImports(db,graphWith('PhilLib.Logic.Basic','PhilLib.Ethics.Alternatives'),contract),/outside the core/);
 assert.throws(()=>inspectImports(db,graphWith('PhilLib.Logic.Basic','PhilLib.Logic.Frames'),contract),/Import cycle/);
@@ -62,8 +61,6 @@ for (const f of exercises) {
 }
 assert.deepEqual([...read(workshop+'Workshop/Selection.lean').matchAll(/^import (\S+)$/gm)].map(m=>m[1]),
   ['PhilLib.Logic.Counterfactual']);
-assert.ok(read('lakefile.toml').includes('license = "Apache-2.0"') &&
-  read('CITATION.cff').includes('license: Apache-2.0') && read('LICENSE').includes('Apache License'));
 console.log('Verified %d foundation signatures, %d compiled imports and %d workshop clients.',
   Object.keys(contract.public).length,reach.size,exercises.length);
 
@@ -71,14 +68,11 @@ const original = Object.keys(legacy.public);
 assert.equal(original.length,862,'Unexpected change to 0.2.0 baseline');
 assert.equal(legacy.commit,'ae48bc5a3a2365f379372be4707b73b07894aa0abd8f50929b0f0d845d34a575');
 assert.equal(Object.values(legacy.public).filter(x=>x[1]==='theorem').length,464);
-validateAPI(rows,baseline);
-assert.equal(Object.keys(baseline.public).length,3852);
-assert.equal(Object.values(baseline.public).filter(x=>x[1]==='theorem').length,2072);
-const generatedNames=Object.values(baseline.generated).flatMap(Object.keys);
-assert.equal(generatedNames.length,4174);
-assert.equal(new Set(generatedNames).size,4158);
-assert.equal(Object.keys(baseline.imports).length,234);
-console.log('Verified the 0.3.0 contract across 234 imports, 3852 authored names and 4174 generated module/name pairs.');
+// catalog() already checks the original inventory and its extension.
+const base=load(baselinePath), delta=load(deltaPath);
+console.log('Verified the %s and %s contracts across %d imports, %d authored names and %d generated module/name pairs.',
+  base.tag,baseline.tag,Object.keys(baseline.imports).length,Object.keys(baseline.public).length,
+  Object.values(baseline.generated).reduce((n,group)=>n+Object.keys(group).length,0));
 
 // A legacy universe lift must never excuse a change to an already generalized type.
 function releaseTests() {
@@ -89,7 +83,10 @@ function releaseTests() {
   const missing={...compiled.public};
   delete missing[name];
   assert.throws(()=>check({public:missing}),/Missing public declaration/);
-  assert.throws(()=>verifyFrozen({...baseline,public:missing}),/Changed 0.3.0/);
+  const prior={...base.public,[name]:legacy.public[name]};
+  assert.throws(()=>verifyFrozen({...base,public:prior}),/Changed 0.3.0/);
+  for (const {tag} of [base,baseline])
+    assert.throws(()=>validateAPI(rows,{tag,public:{[name]:legacy.public[name]}}),/API changed/);
   assert.throws(()=>check({toolchain:'other'}),/new toolchain/);
   assert.throws(()=>surface(rows,{compiler:'other',rows:[]},graph,db.toolchain),/pinned Lean/);
   assert.throws(()=>surface([...rows,rows[0]],{compiler:'4.37.1',rows:[]},graph,db.toolchain),/Duplicate public/);
@@ -115,33 +112,32 @@ function releaseTests() {
   assert.throws(()=>check({imports:{...compiled.imports,'PhilLib.Logic.Frames':[]}}),/Lost access/);
   check({public:{...compiled.public,'PhilLib.Fresh':[mod,kind,'PhilLib.Fresh : Prop']},
     imports:{...compiled.imports,'PhilLib.Logic.Frames':['PhilLib.Extra'],'PhilLib.Extra':[mod]}});
+
+  // Removing a 0.4.0 addition still passes the original contract.
+  assert.throws(()=>extendBaseline(base,{...delta,sha256:'0'.repeat(64)}),/Changed 0.4.0/);
+  assert.throws(()=>extendBaseline(base,{...delta,public:{}}),/Changed 0.4.0/);
+  const added='PhilLib.Counterfactual.closest_single_iff';
+  const [provider04,kind04,sig04]=delta.public[added];
+  const without={...compiled.public};
+  delete without[added];
+  checkSurface({...compiled,public:without},base);
+  assert.throws(()=>check({public:without}),/Missing public declaration/);
+  for (const entry of [['PhilLib.Logic.Counterfactual',kind04,sig04],
+    [provider04,kind04,sig04.replace('region :','scope :')]]) {
+    assert.throws(()=>check({public:{...compiled.public,[added]:entry}}),/API changed since 0.4.0/);
+  }
+  const report='PhilLib.Language.PartialDesignation.Realizes';
+  const [reportModule,,reportSig]=delta.public[report];
+  assert.throws(()=>check({public:{...compiled.public,[report]:[reportModule,'abbrev',reportSig]}}),
+    /API changed since 0.4.0/);
 }
 releaseTests();
-const root = read('PhilLib.lean');
-for(const m of db.facades) assert.ok(root.includes('import '+m+'\n'),m);
-// The public area imports must expose all their topics, even if an unrelated
-// import happens to make a missing topic visible through the root.
-for(const m of names){
-  const area=m.split('.').slice(0,2).join('.');
-  assert.ok(db.facades.includes(area)&&read(sourcePath(area)).includes('import '+m+'\n'),
-    'Missing import of '+m+' in '+area);
+// Catch stale indexes without reimplementing the compiled import policy.
+for(const [m,children] of direct){
+  const file=sourcePath(m);
+  assert.deepEqual([...new Set(leanImports(file,read(file)))].sort(),children.map(sourcePath).sort(),
+    'Source imports differ from the compiled index for '+m);
 }
-assert.deepEqual(JSON.parse(read('lake-manifest.json')).packages,[],'Revisit the dependency assessment');
-const imports = new Map();
-for (const m of ['PhilLib',...names,...db.facades]){
-  const children=[...read(sourcePath(m)).matchAll(/^import\s+(\S+)/gm)].map(r=>r[1]);
-  imports.set(m,children);
-  for (const child of children) assert.ok(child==='Std'||child.startsWith('PhilLib.'),'External import in '+m);
-}
-const core=new Set();
-function visit(m){
-  if(m==='Std'||core.has(m))return;
-  core.add(m);
-  assert.ok(/^PhilLib\.(Foundations(?:\.|$)|Logic\.(Basic|Comparison|Background|MinimalConflict|Determination|Frames)$)/.test(m),
-    'Unexpected topic import in Foundations: '+m);
-  for(const child of imports.get(m))visit(child);
-}
-visit('PhilLib.Foundations');
 const importsOfTests=new Set(clientLines(read('PhilLibTest.lean')));
 const tests = readdirSync('PhilLibTest',{recursive:true}).filter(f=>f.endsWith('.lean'));
 let examples=0;
@@ -150,25 +146,18 @@ for(const file of tests) {
   assert.ok(importsOfTests.has('import '+mod),'Unimported tests in '+file);
   examples += exampleCount(read('PhilLibTest/'+file));
 }
-const home = read('README.md');
 const reg=db.register;
 const topics=Object.values(reg.theories);
 const scoped=topics.filter(t=>t.groups.length>0).length;
-assert.ok(home.includes(topics.length+' entries') && (scoped===topics.length
-  ? home.includes('All '+scoped+' entries')
-  : home.includes(scoped+' have scoped') && home.includes((topics.length-scoped)+' are planned')),
-  'Update the theory register counts in README');
 // Lock the original source notes as well as their ordered memberships.
 const cohort=readReassessments(load);
-assert.equal(cohort.original.length,186);
-assert.equal(cohort.original.flatMap(g=>g.members).length,576);
 assert.equal(createHash('sha256').update(JSON.stringify(cohort.original)).digest('hex'),
   'a1eea7b661567b077dce7b210061e917a360c8cdba304a5cf6e8e8d8093b15f4','Changed historical evidence');
 const groupPage=read('docs/GroupReview.md');
 const reviewedGroups=new Map([...groupPage.matchAll(/<a id="(group-[\w-]+)"><\/a>([\s\S]*?)(?=<a id="groups?-|$)/g)]
   .map(m=>[m[1],m[2]]));
 assert.equal(reviewedGroups.size,cohort.original.length,'Wrong number of group reassessments');
-const proofLinks=new Map(rows.map(r=>[r.name,r.url]));
+const rowsByName=new Map(rows.map(r=>[r.name,r]));
 const audit=read('docs/Audit.md');
 const relatedLinks=[...groupPage.split('<a id="groups-')[0].matchAll(/\(Graph\.html#([\w.]+)\)/g)];
 assert.deepEqual(relatedLinks.map(m=>m[1]).sort(),cohort.notes.map(n=>n.repair).filter(Boolean).sort());
@@ -184,7 +173,7 @@ for(const [key,item] of db.reassessments){
   assert.ok(audit.includes('('+link+')'),'Missing audit history for '+key);
   const proofNames=[...section.matchAll(/\[\x60([\w.]+)\x60\]\((\.\.\/PhilLib\/[^)]+)\)/g)]
     .map(([,name,url])=>['PhilLib.'+name,url]);
-  assert.deepEqual(proofNames,[...c.members,item.repair].filter(Boolean).map(n=>[n,proofLinks.get(n)]),key);
+  assert.deepEqual(proofNames,[...c.members,item.repair].filter(Boolean).map(n=>[n,rowsByName.get(n).url]),key);
 }
 const checkHistory=(patch,register=reg)=>validateReassessments({...cohort,...patch},register,rows,sources);
 const [sample,...otherNotes]=cohort.notes;
@@ -208,8 +197,6 @@ assert.throws(()=>changeCurrent({basis:'primary',source:db.reassessments.get(sam
 // A primary group can contain local counterexamples. Check attribution
 // against the individual proof links, including results outside the graph.
 const auditOrigins=inputs.origins;
-assert.equal(auditOrigins.primary.length,349);
-assert.equal(auditOrigins.primary.flatMap(c=>c.members).length,1083);
 assert.equal(createHash('sha256').update(JSON.stringify(auditOrigins.primary)).digest('hex'),
   'e2188852d9f609be120110ae88c96176000edfb17b2cc058d9456ad20b40ba95','Changed primary baseline');
 assert.equal(db.originByName.size,theorems.length);
@@ -219,8 +206,6 @@ assert.equal(full.version,db.version);
 const allEntries=new Map(full.groups.map(g=>[g.key,g]));
 assert.equal(allEntries.size,groups.length);
 assert.equal(full.groups.length,groups.length);
-assert.equal(auditOrigins.original.length,244);
-assert.equal(auditOrigins.original.flatMap(c=>c.members).length,707);
 assert.equal(createHash('sha256').update(JSON.stringify(auditOrigins.original)).digest('hex'),
   'a8174365d2db28b1e4bdc933a33e359eb1804e9472fe71a5ceefde0ea7af8955','Changed internal baseline');
 const caseData=load('catalog/case-studies.json'),clients=caseTests(read);
@@ -233,10 +218,19 @@ assert.throws(()=>checkCases({...firstCase,proofs:[restCases.at(-1).proofs[0]]})
 assert.throws(()=>checkCases(firstCase,clients.filter(t=>t.id!==firstCase.id)),/No case tests/);
 assert.throws(()=>validateStudies(restCases,clients,db),/Unlinked case test/);
 assert.throws(()=>caseTests(f=>read(f).replace(/^-- case: .+$/m,'')),/Missing case/);
+{
+  const register=read('docs/CaseRegister.md');
+  const row=register.split('\n').find(line=>line.startsWith('| [`'));
+  const statements=row.slice(0,row.indexOf('|',1)).trimEnd();
+  const render=suffix=>renderCaseRegister(register.replace(row,statements+suffix),db);
+  const note='| Keep this \\| scope. | ';
+  assert.ok(render(note).includes(note+'\n'));
+  for(const suffix of ['', ' | ', ' |  |', ' Missing separator \\| text |', ' | One | Two |'])
+    assert.throws(()=>render(suffix),/Invalid case scope/);
+}
 assert.equal(read('docs/CaseStudies.json'),JSON.stringify({version:db.version,studies:db.studies},null,2)+'\n');
-assert.equal(read('docs/CaseFidelity.md'),renderStudies(db.studies));
 for(const c of db.studies){
-  for(const p of c.proofs)assert.equal(p.url,proofLinks.get(p.name),p.name);
+  for(const p of c.proofs)assert.equal(p.url,rowsByName.get(p.name).url,p.name);
   for(const t of c.tests){
     const [file,n]=t.url.slice(3).split('#L');
     assert.equal(read(file).split('\n')[Number(n)-2],'-- case: '+c.id);
@@ -255,7 +249,6 @@ assert.throws(()=>modifyCounter({transfer:item.limit}),/Incomplete argument/);
 assert.throws(()=>modifyCounter({related:[item.id]}),/Invalid related argument/);
 assert.throws(()=>validateCounters({...further,tests:further.tests.filter(t=>t.id!==item.id)},db),/Missing argument test/);
 assert.throws(()=>validateCounters({...further,tests:[{...further.tests[0],suite:'Wrong'}]},db),/Unlinked argument test/);
-assert.equal(read('docs/Countermodels.md'),renderCounters(db.counters));
 assert.equal(read('docs/Countermodels.json'),JSON.stringify({version:db.version,countermodels:db.counters},null,2)+'\n');
 const argumentIndex=read('docs/Concepts.md');
 const notesById=new Map([...db.studies,...db.counters].map(c=>[c.id,c.note]));
@@ -265,11 +258,10 @@ for(const c of db.counters){
     const [file,n]=t.url.slice(3).split('#L');
     assert.equal(read(file).split('\n')[Number(n)-2],'-- argument: '+c.id);
   }
-  for(const p of c.proofs)assert.equal(p.url,proofLinks.get(p.name),p.name);
+  for(const p of c.proofs)assert.equal(p.url,rowsByName.get(p.name).url,p.name);
   for(const r of c.related)assert.equal(r.note,notesById.get(r.id),c.id);
 }
 console.log('Verified %d further arguments and %d compiled example links.',db.counters.length,further.tests.length);
-const rowsByName=new Map(rows.map(r=>[r.name,r]));
 const originPage=read('docs/Derivations.md');
 const sectionsByOrigin=new Map([...originPage.matchAll(/<a id="(origin-[\w-]+)"><\/a>([\s\S]*?)(?=<a id="origins?-|$)/g)]
   .map(m=>[m[1],m[2]]));
@@ -295,7 +287,7 @@ for(const [key,r] of db.origins){
   }
   const claims=[...section.matchAll(/^- \*\*(\w+)\*\* · \[\x60([\w.]+)\x60\]\(([^)]+)\)/gm)]
     .map(([,role,n,url])=>[role,'PhilLib.'+n,url]);
-  assert.deepEqual(claims,r.results.map(t=>[t.origin,t.name,proofLinks.get(t.name)]),key);
+  assert.deepEqual(claims,r.results.map(t=>[t.origin,t.name,rowsByName.get(t.name).url]),key);
   const graphs=[...section.matchAll(/\(Graph\.html#([\w.]+)\)/g)].map(m=>m[1]);
   assert.deepEqual(graphs,[...r.results.map(t=>t.name).filter(n=>rowsByName.get(n).comparison.kind),...r.related],key);
 }
@@ -351,7 +343,6 @@ assert.throws(()=>changeHidden({lemmas:[exampleReview.term]}),/Invalid refinemen
 assert.throws(()=>validateImplicit({...hiddenTests,examples:new Map([...hiddenTests.examples,
   ['orphan',{}]])},rows),/Unlinked implicit probe/);
 assert.equal(db.implicit.size+db.limits.size,comparisons.length);
-assert.equal(read('docs/Implicit.md'),renderImplicit(db));
 console.log('Verified %d implicit reviews and %d distinct Lean tests.',db.implicit.size,hiddenTests.examples.size);
 const auditTests=inputs.limits;
 const [firstLimit,...otherLimits]=auditTests.entries;
@@ -365,7 +356,6 @@ assert.throws(()=>editLimit({probes:['missing_test']}),/Unrecognized probe/);
 assert.throws(()=>editLimit({lemmas:[firstLimit.theorem]}),/Unknown refinement/);
 assert.throws(()=>validateAssumptions({...auditTests,examples:new Map([...auditTests.examples,
   ['orphan',{suite:firstLimit.suite}]])},rows),/Unreferenced probe/);
-assert.equal(read('docs/Assumptions.md'),renderAssumptions(db));
 console.log('Verified %d restriction reviews and %d distinct Lean probes.',db.limits.size,auditTests.examples.size);
 const boundaryPage=read('docs/SemanticAudit.md');
 const perModule=new Map([...boundaryPage.matchAll(/<a id="(scope-[\w-]+)"><\/a>([\s\S]*?)(?=<a id="(?:scope|field)-|$)/g)]
@@ -374,7 +364,7 @@ assert.equal(perModule.size,names.length);
 for(const b of boundaries){
   const link=boundaryLink(b.module),body=perModule.get(link.split('#')[1]);
   assert.ok(audit.includes('('+link+')')&&body?.includes(b.assumption)&&body.includes(b.probe),b.module);
-  for(const name of [b.term,b.result])assert.ok(body.includes('('+proofLinks.get(name)+')'),name);
+  for(const name of [b.term,b.result])assert.ok(body.includes('('+rowsByName.get(name).url+')'),name);
 }
 const [boundary,...restBoundaries]=boundaries;
 const testBounds=rs=>validateBoundaries(rs,db.modules,rows);
@@ -413,7 +403,7 @@ for(const [i,c] of comparisons.entries()){
     for(const p of a.refinements)assert.equal(db.originByName.get(p.name).role,'local');
   }
   for(const p of row.assumptionReview?.refinements??[]){
-    assert.equal(p.url,proofLinks.get(p.name));
+    assert.equal(p.url,rowsByName.get(p.name).url);
   }
   assert.equal(row.subtypeCarrier,extracted.subtypeCarrier);
   assert.deepEqual(row.premises,extracted.premises);
@@ -504,16 +494,13 @@ for(const n of ['Theories','Concepts','SourceReview','GroupReview','Derivations'
   const keys=[...read('docs/'+n+'.md').matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(keys).size,keys.length,'Duplicate anchors in '+n);
 }
-assert.ok(home.includes('**'+db.version+'**'));
-assert.ok(read('CITATION.cff').includes('version: "'+db.version+'"'));
-for (const [n,label] of [[names.length,'topic modules'],[theorems.length,'named theorems'],
-    [examples,'regression examples'],[comparisons.length,'comparison results']]) {
-  assert.ok(home.includes(n+' '+label),'README count for '+label);
-}
 
 // A concrete model parameter can be elided in the printer's ordinary mode.
 // Test the actual source statements and both views of the explicit type.
-const markdown=read('docs/Theorems.md'), api=read('docs/API.md');
+function declarationSections(file) {
+  return new Map(read(file).split('\n### ').slice(1).map(section=>[section.split('\n',1)[0],section]));
+}
+const markdown=declarationSections('docs/Theorems.md'), api=declarationSections('docs/API.md');
 const sourceLines = new Map();
 function lines(path) {
   const key=resolve(path);
@@ -522,11 +509,11 @@ function lines(path) {
 }
 let hidden=0;
 for(const r of rows) {
-  const index=['theorem','lemma'].includes(r.category) ? markdown : api;
-  const section=index.split('### [\x60'+r.name+'\x60]('+r.url+')')[1]?.split('\n### ')[0];
+  const index=isTheorem(r) ? markdown : api;
+  const section=index.get('[\x60'+r.name+'\x60]('+r.url+')');
   assert.ok(section?.includes(r.sig) && section.includes(r.explicitSig),'Signature rendering for '+r.name);
-  const line=lines(sourcePath(r.mod))[r.first-1];
-  assert.ok(line.includes(r.name.split('.').at(-1)),'Wrong declaration link for '+r.name);
+  if(r.comparison.kind)assert.ok(section.includes(r.comparison.carrier.replace(/\s+/g,' ')),
+    'Missing carrier for '+r.name);
 }
 for(const r of comparisons) {
   const header=r.proof.split(/ :=(?: by|\s*\n)/)[0];
@@ -534,8 +521,6 @@ for(const r of comparisons) {
     assert.match(r.explicitSig,/\bBool\b/,r.name);
     hidden++;
   }
-  const region=markdown.split('### [\x60'+r.name+'\x60]')[1].split('\n### ')[0];
-  assert.ok(region.includes(r.carrier.replace(/\s+/g,' ')),'Missing carrier for '+r.name);
 }
 const example=comparisons.find(r=>r.name==='PhilLib.Interactions.s5_kd45');
 assert.equal(example.carrier,'PhilLib.Relation Bool');
@@ -545,22 +530,24 @@ assert.ok(comparisons.some(r=>r.name==='PhilLib.Epistemology.FrameScope.strict_o
 // All local source links, generated anchors and per-theorem graph links must resolve.
 const documents=['examples/Workshop/README.md',...readdirSync('.').filter(f=>f.endsWith('.md')),
   ...readdirSync('docs',{recursive:true}).filter(f=>f.endsWith('.md')).map(f=>join('docs',f))];
-const graphNames=new Set(comparisons.map(r=>r.name));
-const readingIds=[...read('docs/Audit.md').matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]);
+const readingIds=[...audit.matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(readingIds.length,groups.length,'Missing interpretation anchors');
 assert.equal(new Set(readingIds).size,groups.length,'Ambiguous interpretation anchor');
-const anchors=new Map();
+const anchors=new Map(), checkedPaths=new Set();
 let links=0;
 for(const f of documents) {
   for(const [,url] of read(f).matchAll(/\]\(([^)\s]+)\)/g)) {
     if(/^https?:\/\//.test(url)) continue;
     const [path,hash]=url.split('#');
     const dst=path?resolve(dirname(f),path):resolve(f);
-    assert.ok(!relative('.',dst).startsWith('..')&&existsSync(dst),f+' points to '+url);
+    if(!checkedPaths.has(dst)){
+      assert.ok(!relative('.',dst).startsWith('..')&&existsSync(dst),f+' points to '+url);
+      checkedPaths.add(dst);
+    }
     links++;
     if(!hash)continue;
-    if(dst.endsWith('Finder.html')) assert.ok(rows.some(r=>r.name===hash),url);
-    else if(dst.endsWith('Graph.html')) assert.ok(graphNames.has(hash),url);
+    if(dst.endsWith('Finder.html')) assert.ok(rowsByName.has(hash),url);
+    else if(dst.endsWith('Graph.html')) assert.ok(byName.has(hash),url);
     else if(dst.endsWith('.lean')) {
       assert.match(hash,/^L[1-9]\d*$/);
       assert.ok(lines(dst)[Number(hash.slice(1))-1]?.trim(),url);

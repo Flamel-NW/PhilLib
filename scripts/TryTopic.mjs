@@ -1,7 +1,7 @@
 // Install the published walkthrough only into a new local exercise copy.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {copyFileSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import {copyFileSync,mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {read} from './Catalog.mjs';
 import {selectedFiles} from './Snapshot.mjs';
@@ -49,7 +49,7 @@ if(!check){
   const env={...process.env};
   for(const key of ['LEAN_PATH','LEAN_SRC_PATH','LAKE_HOME','LAKE_PKG_URL_MAP'])delete env[key];
   const steps=['lake build','lake test','lake env lean scripts/Index.lean',
-    'node scripts/SyncCounts.mjs --write','node scripts/BuildDocs.mjs --check',
+    'node scripts/SyncCounts.mjs --write',
     'node scripts/CheckCatalog.mjs','node scripts/CheckTopics.mjs','node scripts/CheckPaths.mjs --source'];
   // Compare to the guide, but execute only the allowlisted commands above.
   assert.deepEqual(block('sh').trim().split('\n'),steps,'Walkthrough commands changed');
@@ -64,5 +64,8 @@ if(!check){
   for(const [view,entry] of Object.entries(expected)){
     assert.ok(read(join(root,'docs',view)).includes(entry),'Missing '+entry+' in '+view);
   }
-  console.log('Verified the full topic exercise in its isolated copy.');
+  // Keep manual exercises and failed checks available for inspection.
+  assert.equal(dirname(root),resolve('.lake'));
+  rmSync(root,{recursive:true});
+  console.log('Verified the full topic exercise and removed its temporary copy.');
 }

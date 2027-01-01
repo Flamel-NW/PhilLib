@@ -2,16 +2,20 @@
 
 [API](API.md) · [Theorems](Theorems.md) · [Imports](Imports.md) · [Workshop](Workshop.md)
 
-The [0.3.0 inventory](../catalog/api-0.3.0.json) records tag `0.3.0` at commit
-`d9d644d68667432e27271707f897a83d701dc04d`, compiled with Lean 4.37.1.
-It covers all 234 original paths, comprising the root, 17 entry points and
-216 topic modules. New declarations and modules may extend this surface.
+PhilLib checks two release contracts compiled with Lean 4.37.1.
+The [0.3.0 inventory](../catalog/api-0.3.0.json) records 3,852 authored names
+at commit `d9d644d68667432e27271707f897a83d701dc04d`, including 2,072 theorems.
+The [0.4.0 delta](../catalog/api-0.4.0-delta.json) adds 19 theorems and two
+definitions at commit `115eebf6c836bfc5cc70ddfda61039d7188f6ae9`.
+Both tags have the same generated interfaces and import lists across the root,
+17 entry points and 216 topic modules. Later versions may add declarations
+and modules.
 
 ## What a caller can check
 
-| Inventory | Release coverage | Contract |
+| Inventory | Coverage through 0.4.0 | Contract |
 | --- | --- | --- |
-| `public` | 3,852 authored names, including 2,072 theorems | Fully qualified name, defining module, source kind and normalized explicit signature |
+| `public` | 3,873 authored names, including 2,091 theorems | Fully qualified name, defining module, source kind and normalized explicit signature |
 | `generated` | 4,158 distinct names in 4,174 module/name pairs | Each provider, name, kind and normalized explicit signature |
 | `imports` | 234 compiled modules | Every old path must still reach all its former PhilLib dependencies, directly or transitively |
 
@@ -45,7 +49,8 @@ The [0.2.0 baseline](../catalog/api-0.2.0.json), the
 [former world signatures](../catalog/worlds-0.json) remain separate.
 The world generalization exception applies only to the older signatures.
 The [universe tests](../scripts/CheckUniverses.mjs) also elaborate old call
-sites and larger specializations. The 0.3.0 comparison permits no such rewrite.
+sites and larger specializations. Both the 0.3.0 and 0.4.0 comparisons
+use the recorded signatures without this rewrite.
 
 ## Verification and provenance
 
@@ -62,24 +67,31 @@ lake env node scripts/CheckUniverses.mjs
 
 The indexer writes the current authored, generated and import inventories to
 `.lake` and rebuilds the documentation. The [comparison](../scripts/Compatibility.mjs)
-checks the stored baseline digest. The [regression suite](../scripts/CheckCatalog.mjs)
+checks the digests of the frozen 0.3.0 inventory and the 0.4.0 delta.
+The delta can only add new names. Its `sha256` field covers the complete
+0.4.0 inventory, including tag, commit, toolchain, sorted authored names,
+generated names by provider and imports, serialized with `JSON.stringify`.
+The [regression suite](../scripts/CheckCatalog.mjs)
 mutates copies in memory to check missing names, changed binders and universes,
 changed ownership, missing generated interfaces, lost imports and toolchain
 drift. It also accepts additions and an equivalent transitive import.
 
-For an independent reconstruction, use a Git checkout containing the local
-tag, Git, tar, Node and the pinned Lean toolchain on the executable path.
+For an independent reconstruction, use a Git checkout with both local tags
+and make Git, tar, Node and the pinned Lean toolchain available on the
+executable path.
 
 ```sh
 node scripts/CheckBaseline.mjs
 ```
 
-The [reproduction script](../scripts/CheckBaseline.mjs) verifies the tag,
-extracts only the tagged Lean package inputs into a fresh directory below
-`.lake`, copies the current extractor and builds with inherited Lean search
-paths cleared. It prints the candidate file path and compares that file with
-the frozen inventory after line-ending normalization. It leaves the tracked
-contract untouched. This separate provenance check requires no remote fetch.
+The [reproduction script](../scripts/CheckBaseline.mjs) verifies each tag's
+commit and builds its Lean package in a separate directory under `.lake`
+using the current extractor with inherited Lean search paths cleared.
+It reproduces the 0.3.0 inventory, checks the 0.4.0 build against it and
+extracts the added names. It compares both candidate files with their frozen
+counterparts after line-ending normalization and checks that the reconstructed
+0.4.0 inventory matches the complete tagged build. This offline check leaves
+both tracked contracts untouched.
 
 ### Earlier tag correspondence
 
@@ -96,7 +108,9 @@ source equality remain unverified.
 
 ## Using the additional results
 
-The 19 new theorems and two new definitions use existing modules. All earlier definitions, import paths and declaration types are preserved. Rebuild dependents to pick up the new proofs.
+The 19 theorems and two definitions added in 0.4.0 use existing modules.
+That release preserved all earlier definitions, import paths and declaration
+types. Rebuild dependents to pick up the new proofs.
 
 - Keep `Credence.mixture_iff` for coherent books. Its prior coherence argument still accepts `hb :=`. Use [the directional rules](KnowledgeDepth.md) when the available data establish only a partition split or one cancellation factor.
 - Keep `Mereology.strong_iff` on partial orders. Use `Mereology.overlap_recovery_iff` when transitivity itself is at issue or antisymmetry is unavailable.

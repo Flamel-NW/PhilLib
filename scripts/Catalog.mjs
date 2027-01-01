@@ -3,7 +3,7 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {currentSignature,oldWorlds} from './Worlds.mjs';
-import {baselinePath,checkSurface,surface,tag,verifyFrozen} from './Compatibility.mjs';
+import {baselinePath,checkSurface,deltaPath,extendBaseline,release04,surface,tag} from './Compatibility.mjs';
 import {readPanels} from './Matrix.mjs';
 import {readCounters,validateCounters} from './Countermodels.mjs';
 import {caseTests,validateStudies} from './CaseStudies.mjs';
@@ -45,11 +45,12 @@ export const glossary = [
 
 export function validateAPI(rows, baseline) {
   const byName = new Map(rows.map(r=>[r.name,r]));
+  const literal = baseline.tag===tag || baseline.tag===release04.tag;
   assert.equal(byName.size, rows.length, 'Duplicate declarations');
   for (const [name, [mod, kind, signature]] of Object.entries(baseline.public)) {
     const r = byName.get(name);
     assert.ok(r, 'Missing baseline declaration '+name);
-    const expected = baseline.tag===tag ? signature : currentSignature(name,mod,kind,signature);
+    const expected = literal ? signature : currentSignature(name,mod,kind,signature);
     assert.deepEqual([r.mod,r.category,normalize(r.explicitSig)], [mod,kind,expected],
       'Public API changed since '+baseline.tag+' at '+name);
   }
@@ -108,11 +109,12 @@ export function catalog() {
   const sources = load('catalog/sources.json');
   const reviews = checkReviewRegister(read('catalog/reviews.json'));
   const legacy = load('catalog/api-0.2.0.json');
-  const baseline = load(baselinePath);
+  const base = load(baselinePath);
+  const baseline = extendBaseline(base,load(deltaPath));
   const toolchain = read('lean-toolchain').trim();
   const version = read('lakefile.toml').match(/^version = "([^"]+)"/m)[1];
-  verifyFrozen(baseline);
   const compiled = surface(rows,load('.lake/phillib-generated.json'),load('.lake/phillib-imports.json'),toolchain);
+  checkSurface(compiled,base);
   checkSurface(compiled,baseline);
   validateAPI(rows,legacy);
   validateAPI(rows,oldWorlds);

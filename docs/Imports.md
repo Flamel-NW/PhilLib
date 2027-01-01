@@ -4,24 +4,24 @@
 
 Use the module next to a declaration in the [API](API.md) for the narrowest direct import. Use an area entry point to explore a whole subject. The tables count distinct PhilLib topic modules including the selected topic itself. They exclude Lean and Std. Import counts measure dependency scope only.
 
-The [foundation contract](../catalog/foundation-contract.json) checks 233 named signatures across 12 modules. It supplements the [0.3.0 release baseline](Compatibility.md). The development contract records an engineering commitment to detect drift. Independent philosophical review remains separate.
+The [foundation contract](../catalog/foundation-contract.json) checks 233 named signatures across 12 modules. It supplements the [0.3.0 and 0.4.0 release contracts](Compatibility.md). The development contract records an engineering commitment to detect drift. Independent philosophical review remains separate.
 
 ## Entry points
 
 | Import | Direct modules | Topics loaded |
 | --- | ---: | ---: |
-| [`import PhilLib`](../PhilLib.lean) | 17 | 216 |
+| [`import PhilLib`](../PhilLib.lean) | 17 | 219 |
 | [`import PhilLib.Action`](../PhilLib/Action.lean) | 6 | 11 |
 | [`import PhilLib.Aesthetics`](../PhilLib/Aesthetics.lean) | 3 | 5 |
 | [`import PhilLib.Decision`](../PhilLib/Decision.lean) | 7 | 15 |
 | [`import PhilLib.Epistemology`](../PhilLib/Epistemology.lean) | 32 | 49 |
 | [`import PhilLib.Ethics`](../PhilLib/Ethics.lean) | 19 | 27 |
 | [`import PhilLib.Foundations`](../PhilLib/Foundations.lean) | 12 | 12 |
-| [`import PhilLib.Language`](../PhilLib/Language.lean) | 29 | 50 |
+| [`import PhilLib.Language`](../PhilLib/Language.lean) | 30 | 56 |
 | [`import PhilLib.Law`](../PhilLib/Law.lean) | 2 | 3 |
-| [`import PhilLib.Logic`](../PhilLib/Logic.lean) | 35 | 51 |
+| [`import PhilLib.Logic`](../PhilLib/Logic.lean) | 36 | 52 |
 | [`import PhilLib.Metaethics`](../PhilLib/Metaethics.lean) | 3 | 7 |
-| [`import PhilLib.Metaphysics`](../PhilLib/Metaphysics.lean) | 25 | 37 |
+| [`import PhilLib.Metaphysics`](../PhilLib/Metaphysics.lean) | 26 | 38 |
 | [`import PhilLib.Mind`](../PhilLib/Mind.lean) | 12 | 15 |
 | [`import PhilLib.PhilosophyOfMathematics`](../PhilLib/PhilosophyOfMathematics.lean) | 8 | 15 |
 | [`import PhilLib.Politics`](../PhilLib/Politics.lean) | 4 | 9 |
@@ -143,6 +143,7 @@ The layer column marks the closed foundation, other topics with dependencies con
 | [PhilLib.Language.BeliefContent](API.md#philliblanguagebeliefcontent) | Bridge | 13 | [PhilLib.Epistemology.Tracking](API.md#phillibepistemologytracking), [PhilLib.Language.Implicature](API.md#philliblanguageimplicature), [PhilLib.Science.Adequacy](API.md#phillibscienceadequacy) |
 | [PhilLib.Language.Boundaries](API.md#philliblanguageboundaries) | Bridge | 9 | [PhilLib.Language.Reference](API.md#philliblanguagereference), [PhilLib.Language.Vagueness](API.md#philliblanguagevagueness), [PhilLib.Logic.MinimalConflict](API.md#philliblogicminimalconflict) |
 | [PhilLib.Language.Character](API.md#philliblanguagecharacter) | Area | 7 | [PhilLib.Language.Descriptions](API.md#philliblanguagedescriptions), [PhilLib.Logic.Background](API.md#philliblogicbackground) |
+| [PhilLib.Language.CounterfactualTies](API.md#philliblanguagecounterfactualties) | Bridge | 15 | [PhilLib.Language.Vagueness](API.md#philliblanguagevagueness), [PhilLib.Logic.SelectionMaps](API.md#philliblogicselectionmaps), [PhilLib.Logic.SuccessorTests](API.md#philliblogicsuccessortests) |
 | [PhilLib.Language.DescriptionSyntax](API.md#philliblanguagedescriptionsyntax) | Area | 8 | [PhilLib.Foundations.Translation](API.md#phillibfoundationstranslation), [PhilLib.Language.Descriptions](API.md#philliblanguagedescriptions) |
 | [PhilLib.Language.Descriptions](API.md#philliblanguagedescriptions) | Area | 5 | [PhilLib.Language.Reference](API.md#philliblanguagereference), [PhilLib.Logic.Comparison](API.md#philliblogiccomparison) |
 | [PhilLib.Language.Designation](API.md#philliblanguagedesignation) | Bridge | 15 | [PhilLib.Language.PartialDesignation](API.md#philliblanguagepartialdesignation), [PhilLib.Metaphysics.Counterpart](API.md#phillibmetaphysicscounterpart) |
@@ -186,6 +187,7 @@ The layer column marks the closed foundation, other topics with dependencies con
 | [PhilLib.Logic.Basic](API.md#philliblogicbasic) | Foundation | 1 | None |
 | [PhilLib.Logic.Comparison](API.md#philliblogiccomparison) | Foundation | 1 | None |
 | [PhilLib.Logic.ConditionalCalculus](API.md#philliblogicconditionalcalculus) | Area | 6 | [PhilLib.Logic.Conditionals](API.md#philliblogicconditionals) |
+| [PhilLib.Logic.ConditionalExpressibility](API.md#philliblogicconditionalexpressibility) | Area | 7 | [PhilLib.Logic.ConditionalCalculus](API.md#philliblogicconditionalcalculus) |
 | [PhilLib.Logic.Conditionals](API.md#philliblogicconditionals) | Area | 5 | [PhilLib.Logic.Comparison](API.md#philliblogiccomparison), [PhilLib.Logic.Counterfactual](API.md#philliblogiccounterfactual) |
 | [PhilLib.Logic.Counterfactual](API.md#philliblogiccounterfactual) | Area | 3 | [PhilLib.Logic.Basic](API.md#philliblogicbasic), [PhilLib.Logic.Determination](API.md#philliblogicdetermination) |
 | [PhilLib.Logic.Defeasible](API.md#philliblogicdefeasible) | Bridge | 7 | [PhilLib.Epistemology.BeliefRevision](API.md#phillibepistemologybeliefrevision), [PhilLib.Logic.Background](API.md#philliblogicbackground) |
@@ -243,6 +245,7 @@ The layer column marks the closed foundation, other topics with dependencies con
 | [PhilLib.Metaphysics.Grounding](API.md#phillibmetaphysicsgrounding) | Area | 3 | [PhilLib.Logic.Frames](API.md#philliblogicframes) |
 | [PhilLib.Metaphysics.Identity](API.md#phillibmetaphysicsidentity) | Bridge | 8 | [PhilLib.Logic.Comparison](API.md#philliblogiccomparison), [PhilLib.Logic.Determination](API.md#philliblogicdetermination), [PhilLib.Metaphysics.Mereology](API.md#phillibmetaphysicsmereology), [PhilLib.Mind.Global](API.md#phillibmindglobal) |
 | [PhilLib.Metaphysics.Laws](API.md#phillibmetaphysicslaws) | Area | 5 | [PhilLib.Foundations.Semantics](API.md#phillibfoundationssemantics), [PhilLib.Logic.Background](API.md#philliblogicbackground), [PhilLib.Logic.Determination](API.md#philliblogicdetermination) |
+| [PhilLib.Metaphysics.MemoryEvidence](API.md#phillibmetaphysicsmemoryevidence) | Area | 8 | [PhilLib.Metaphysics.FissionScope](API.md#phillibmetaphysicsfissionscope) |
 | [PhilLib.Metaphysics.Mereology](API.md#phillibmetaphysicsmereology) | Area | 3 | [PhilLib.Logic.Frames](API.md#philliblogicframes) |
 | [PhilLib.Metaphysics.Nominalism](API.md#phillibmetaphysicsnominalism) | Bridge | 10 | [PhilLib.Logic.Background](API.md#philliblogicbackground), [PhilLib.Metaphysics.Identity](API.md#phillibmetaphysicsidentity) |
 | [PhilLib.Metaphysics.Persistence](API.md#phillibmetaphysicspersistence) | Bridge | 7 | [PhilLib.Logic.Background](API.md#philliblogicbackground), [PhilLib.Logic.Quantified](API.md#philliblogicquantified), [PhilLib.Metaphysics.Mereology](API.md#phillibmetaphysicsmereology) |

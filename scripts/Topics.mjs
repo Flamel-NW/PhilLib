@@ -107,8 +107,9 @@ function attachProbes(data,module,probes,rows,read){
 }
 
 export function topicInputs(load,read,rows,records=topicRecords(load)){
-  const data={modules:load('catalog/modules.json'),groups:load('catalog/readings.json'),
-    register:readRegister(load),origins:readOrigins(load),boundaries:readBoundaries(load),
+  const groups=load('catalog/readings.json'),origins=readOrigins(load,groups);
+  const data={modules:load('catalog/modules.json'),groups,origins,
+    register:readRegister(load,origins.additions),boundaries:readBoundaries(load),
     implicit:readImplicit(load,read),limits:readAssumptions(load,read),files:new Map()};
   const suites=new Map();
   for(const {examples} of [data.implicit,data.limits]){

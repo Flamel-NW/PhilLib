@@ -2,9 +2,9 @@
 
 [Home](../README.md) · [Finder](Finder.html) · [Theories](Theories.md) · [Concepts](Concepts.md) · [API](API.md) · [Imports](Imports.md) · [Theorems](Theorems.md) · [Comparisons](Comparisons.md) · [Audit](Audit.md) · [Bibliography](Bibliography.md)
 
-0.4.0 · 216 topic modules · 2091 theorems · 1103 comparisons
+0.5.0 · 219 topic modules · 2115 theorems · 1108 comparisons
 
-Each theorem belongs to exactly one of 714 interpretive groups. The register covers all 2072 baseline theorems and 19 additions. The interpretations and review questions are AI-assisted working notes. They require independent human assessment. Bibliography entries provide context for a module and do not attribute every theorem to those authors.
+Each theorem belongs to exactly one of 723 interpretive groups. The register covers all 2091 baseline theorems and 24 additions. The interpretations and review questions are AI-assisted working notes. They require independent human assessment. Bibliography entries provide context for a module and do not attribute every theorem to those authors.
 
 The [review policy](../FORMALIZATION_GUIDELINES.md) distinguishes machine checks, documented interpretation and independent human review. A fingerprint covers the module, imported local sources, toolchain, guide, interpretations, focal assessments and source records. Approvals refer to one fingerprint.
 
@@ -16,9 +16,9 @@ See [attribution by theorem](Derivations.md) for all groups. A primary passage c
 | --- | ---: | ---: |
 | Primary text | 454 | 1414 |
 | Secondary discussion | 0 | 0 |
-| Library derivation | 260 | 677 |
+| Library derivation | 269 | 701 |
 
-Retained · 372 / Scope narrowed · 319 / Interpretation corrected · 23
+Retained · 381 / Scope narrowed · 319 / Interpretation corrected · 23
 
 | Topic | Results | Maturity | Technical review | Philosophical review |
 | --- | ---: | --- | --- | --- |
@@ -98,6 +98,7 @@ Retained · 372 / Scope narrowed · 319 / Interpretation corrected · 23
 | [PhilLib.Language.BeliefContent](#philliblanguagebeliefcontent) | 5 | Documented | Pending | Pending |
 | [PhilLib.Language.Boundaries](#philliblanguageboundaries) | 5 | Documented | Pending | Pending |
 | [PhilLib.Language.Character](#philliblanguagecharacter) | 11 | Documented | Pending | Pending |
+| [PhilLib.Language.CounterfactualTies](#philliblanguagecounterfactualties) | 12 | Documented | Pending | Pending |
 | [PhilLib.Language.DescriptionSyntax](#philliblanguagedescriptionsyntax) | 7 | Documented | Pending | Pending |
 | [PhilLib.Language.Descriptions](#philliblanguagedescriptions) | 8 | Documented | Pending | Pending |
 | [PhilLib.Language.Designation](#philliblanguagedesignation) | 7 | Documented | Pending | Pending |
@@ -131,6 +132,7 @@ Retained · 372 / Scope narrowed · 319 / Interpretation corrected · 23
 | [PhilLib.Logic.Basic](#philliblogicbasic) | 12 | Documented | Pending | Pending |
 | [PhilLib.Logic.Comparison](#philliblogiccomparison) | 31 | Documented | Pending | Pending |
 | [PhilLib.Logic.ConditionalCalculus](#philliblogicconditionalcalculus) | 12 | Documented | Pending | Pending |
+| [PhilLib.Logic.ConditionalExpressibility](#philliblogicconditionalexpressibility) | 9 | Documented | Pending | Pending |
 | [PhilLib.Logic.Conditionals](#philliblogicconditionals) | 8 | Documented | Pending | Pending |
 | [PhilLib.Logic.Counterfactual](#philliblogiccounterfactual) | 12 | Documented | Pending | Pending |
 | [PhilLib.Logic.Defeasible](#philliblogicdefeasible) | 14 | Documented | Pending | Pending |
@@ -178,6 +180,7 @@ Retained · 372 / Scope narrowed · 319 / Interpretation corrected · 23
 | [PhilLib.Metaphysics.Grounding](#phillibmetaphysicsgrounding) | 5 | Documented | Pending | Pending |
 | [PhilLib.Metaphysics.Identity](#phillibmetaphysicsidentity) | 16 | Documented | Pending | Pending |
 | [PhilLib.Metaphysics.Laws](#phillibmetaphysicslaws) | 14 | Documented | Pending | Pending |
+| [PhilLib.Metaphysics.MemoryEvidence](#phillibmetaphysicsmemoryevidence) | 3 | Documented | Pending | Pending |
 | [PhilLib.Metaphysics.Mereology](#phillibmetaphysicsmereology) | 9 | Documented | Pending | Pending |
 | [PhilLib.Metaphysics.Nominalism](#phillibmetaphysicsnominalism) | 11 | Documented | Pending | Pending |
 | [PhilLib.Metaphysics.Persistence](#phillibmetaphysicspersistence) | 9 | Documented | Pending | Pending |
@@ -249,7 +252,7 @@ Fixed plans under varying awareness of the prowler.
 
 **Source context**  [davidson-1963](Bibliography.md#davidson-1963)
 
-**Review fingerprint**  `c684784f549fc46aae19a11f9e7f87e8d0c67ed24fe8308ccdf27909c456b5d4`
+**Review fingerprint**  `9fb97cef2d4207f240dfedb04d83c522806fca0e1c9859ec0ce599beef7c0b5b`
 
 <a id="phillibintentionsame_plan"></a>
 
@@ -281,7 +284,7 @@ Actions projected from continuations with fixed pasts and laws, and an attributi
 
 **Source context**  [sep-determinism-causal](Bibliography.md#sep-determinism-causal) · [sep-freewill](Bibliography.md#sep-freewill) · [frankfurt-1969](Bibliography.md#frankfurt-1969) · [inwagen-1975](Bibliography.md#inwagen-1975) · [frankfurt-1969-2](Bibliography.md#frankfurt-1969-2)
 
-**Review fingerprint**  `9f16d9687dbd0363f01bccb4f441aaefe9aacd764f7859602a3d0a0a3bd5b94c`
+**Review fingerprint**  `28f59b0b2fa27c581f0b59c5122772c987d2c7e68b4246b3d59704a3253fa2d4`
 
 <a id="phillibhistoriessettled_iff"></a>
 
@@ -355,7 +358,7 @@ A graph distinguishes direct agent production from event links, using nonempty c
 
 **Source context**  [sep-incompatibilism-theories](Bibliography.md#sep-incompatibilism-theories) · [chisholm-1964](Bibliography.md#chisholm-1964)
 
-**Review fingerprint**  `cb769cfee0ac8b74f2cecbdbedc0c71815c86f732cef34b33803d76f8ae2151d`
+**Review fingerprint**  `62ed40907971db5cea311e376d6285ff6def016b35d4248bbc47192f6f9f7b33`
 
 <a id="phillibinitiationevent_iff"></a>
 
@@ -407,7 +410,7 @@ Descriptions of one completed act, its ends and adopted means, with foresight as
 
 **Source context**  [sep-action](Bibliography.md#sep-action) · [sep-intention](Bibliography.md#sep-intention) · [bratman-1990](Bibliography.md#bratman-1990) · [davidson-1963](Bibliography.md#davidson-1963)
 
-**Review fingerprint**  `088925d08d2316f47f1ac3b8573c8fe7f108e6030a5233445d818492ab2a1a33`
+**Review fingerprint**  `2c1b64db94b0f9245e28c864c352d519ca41a0118596434520bf7f2c074a4d66`
 
 <a id="phillibintentionleast"></a>
 
@@ -497,7 +500,7 @@ Prior intentions and persistent elaborations under further deliberation.
 
 **Source context**  [bratman-1990](Bibliography.md#bratman-1990)
 
-**Review fingerprint**  `1109121bf46c40cdab9f0313b967999e40366e105890737afc8065958411f6a8`
+**Review fingerprint**  `86aee53199a4811b53c0c6875bb80b25104225db690b5cb9482f62b3ab17e74d`
 
 <a id="phillibintentionkeeps"></a>
 
@@ -545,7 +548,7 @@ Normative support, uptake and nondeviant guidance for considerations associated 
 
 **Source context**  [sep-reasons-just-vs-expl](Bibliography.md#sep-reasons-just-vs-expl) · [sep-action](Bibliography.md#sep-action) · [davidson-1963](Bibliography.md#davidson-1963)
 
-**Review fingerprint**  `7946d897e00ae9b727db3cc70191c100bcff9afdd0fc879e3ed4e9019f83c77c`
+**Review fingerprint**  `2812149d026c46f20f72bfe55b5220479da73972c2ece40f4106cac951c377b2`
 
 <a id="phillibreasonsnondeviance"></a>
 
@@ -617,7 +620,7 @@ An artworld candidacy test and an intentional relation to prior correct modes of
 
 **Source context**  [sep-art-definition](Bibliography.md#sep-art-definition) · [levinson-1979](Bibliography.md#levinson-1979) · [dickie-what-is-art](Bibliography.md#dickie-what-is-art)
 
-**Review fingerprint**  `adb090fb0cb934b10f195b05e2324ff2d54af809699e7a81d35092833f359974`
+**Review fingerprint**  `a2547c65c7b4376535e7084473d4ed239cfa95ede44a5edadb8ec661b87c2f40`
 
 <a id="phillibartleast_iff"></a>
 
@@ -671,7 +674,7 @@ Shared evaluative standards, divergent responses and the dependence of value on 
 
 **Source context**  [sep-aesthetic-concept](Bibliography.md#sep-aesthetic-concept) · [sep-aesthetic-judgment](Bibliography.md#sep-aesthetic-judgment) · [walton-1970](Bibliography.md#walton-1970) · [hume-1757](Bibliography.md#hume-1757)
 
-**Review fingerprint**  `877959240d68c6d324763b46c1ef6bb823cd2287cabaf72b8a3a81fe73bebf4e`
+**Review fingerprint**  `caf92d296c0d2ffcde759d7d8066424ecb68cd69f4ebf5a8c6ba8b9daa2869e1`
 
 <a id="phillibtasteformal_context"></a>
 
@@ -745,7 +748,7 @@ Rights in an art history and qualification for a panel of critics.
 
 **Source context**  [levinson-1979](Bibliography.md#levinson-1979) · [hume-1757](Bibliography.md#hume-1757)
 
-**Review fingerprint**  `ac7bef5006fe9d3970e3b5cf9b2d2673ad3a7ee702aa2f92624d855e374ae027`
+**Review fingerprint**  `5607a43b63bc98762e90cfeb83d820d0fc48184b1139691e0f642048ce2b71fa`
 
 <a id="phillibartforget"></a>
 
@@ -797,7 +800,7 @@ Common-consequence cancellation and the lower expectation of a set of distributi
 
 **Source context**  [sep-rivals-utility](Bibliography.md#sep-rivals-utility) · [sep-rationality-normative-utility](Bibliography.md#sep-rationality-normative-utility) · [ellsberg-1961](Bibliography.md#ellsberg-1961)
 
-**Review fingerprint**  `6bd67c7c43c4c04cd02fac879def620a76b39b349782cd22b2a0bdbcae61719e`
+**Review fingerprint**  `cbcbfb06da7c907342870f487a3be3ba3c7ba20b63aa65c0825a5b7de9ddb23b`
 
 <a id="phillibdecisionrisk_iff"></a>
 
@@ -885,7 +888,7 @@ Compare act-conditional expected payoffs and intervention rankings with unequal 
 
 **Source context**  [nozick-1969](Bibliography.md#nozick-1969) · [lewis-1981](Bibliography.md#lewis-1981) · [sep-decision-causal](Bibliography.md#sep-decision-causal)
 
-**Review fingerprint**  `dd5905ec5e4a5eee4587442b16ac26d77363ed7abda6cf246b61dc7afc1b5a30`
+**Review fingerprint**  `ec3c90863065ab123005639ca49d99d12e0bfb145967aa9837a4c09eb0134d5c`
 
 <a id="phillibconditionalchoicemass"></a>
 
@@ -1003,7 +1006,7 @@ Normalization, independence and affine changes of scale under objective risk.
 
 **Source context**  [sep-rationality-normative-utility](Bibliography.md#sep-rationality-normative-utility) · [anscombe-1963](Bibliography.md#anscombe-1963)
 
-**Review fingerprint**  `840404f01ca30e1029be724f22bfe1529cecea967f55d937c6d06fddafe84da3`
+**Review fingerprint**  `20d454a31f2cfd55eaadb551944d31c1584107e0d3216fbc49481e488e8c0118`
 
 <a id="phillibdecisioncertain_iff"></a>
 
@@ -1075,7 +1078,7 @@ Two acts have equal positive mass in a finite payoff table. Evidential choice co
 
 **Source context**  [nozick-1969](Bibliography.md#nozick-1969) · [sep-decision-causal](Bibliography.md#sep-decision-causal) · [sep-rationality-normative-utility](Bibliography.md#sep-rationality-normative-utility)
 
-**Review fingerprint**  `d999617bd3baf7c4dce4487b7baeabc46f9f8cb93fc54e622aeb736e32891f0a`
+**Review fingerprint**  `77d311dc3cb14b044954ecd644ecf24e0dffa71c0cd96cdef71be50db1141b4a`
 
 <a id="phillibnewcombstatewise_gain"></a>
 
@@ -1319,7 +1322,7 @@ Finite additive act scores, normalized utility and recovery of state weights.
 
 **Source context**  [sep-rationality-normative-utility](Bibliography.md#sep-rationality-normative-utility) · [anscombe-1963](Bibliography.md#anscombe-1963)
 
-**Review fingerprint**  `008d77dcdf289632a639f5c1bed908f64a66d15a3554dca196bbee77110e8159`
+**Review fingerprint**  `e9f64d8ece56dd58914b1fce328f85422ab9ec897137986a7b9e8f48b19d22ac`
 
 <a id="phillibdecisionisolate"></a>
 
@@ -1369,7 +1372,7 @@ Two agents condition a shared, strictly positive integer weighting of finitely m
 
 **Source context**  [aumann-1976](Bibliography.md#aumann-1976) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic)
 
-**Review fingerprint**  `7360fe34b851fa7457772760dd3ed5a92d7aef7afca7e88bda8eac94b73c768a`
+**Review fingerprint**  `3e43d7b7718ef2d8c91eb24604510fdc7d0e9dc3a096839548e6d7c4071266b0`
 
 <a id="phillibagreementmass_positive"></a>
 
@@ -1455,7 +1458,7 @@ A thought attribution and an environmental condition are both actual. The availa
 
 **Source context**  [sep-self-knowledge-externalism](Bibliography.md#sep-self-knowledge-externalism) · [sep-closure-epistemic](Bibliography.md#sep-closure-epistemic) · [putnam-1973](Bibliography.md#putnam-1973) · [mckinsey-1991](Bibliography.md#mckinsey-1991)
 
-**Review fingerprint**  `cb978241ac0f3afa5ad332cae958b1bb70cd85ea3065e42e8a1e60228ee27c6b`
+**Review fingerprint**  `7965c2d620169041228217b52affb9ac45dc44b1a503e52677623c538acede43`
 
 <a id="phillibarmchairreductio"></a>
 
@@ -1525,7 +1528,7 @@ Propositional fit, suitable basing and mentalism.
 
 **Source context**  [sep-evidence](Bibliography.md#sep-evidence) · [feldman-1985](Bibliography.md#feldman-1985)
 
-**Review fingerprint**  `b372eb6064db2d196060937cdf1be2d2ce4bd1bd826f94f8753d186db9ccb3e8`
+**Review fingerprint**  `21d56fe02eb0627b0c0353a53ce140a1d2797f584401c8b28a6eb044f607cafa`
 
 <a id="phillibevidencestandard_iff"></a>
 
@@ -1593,7 +1596,7 @@ Live worlds represent a belief state. Levi and Harper act on arbitrary change op
 
 **Source context**  [agm-1985](Bibliography.md#agm-1985) · [sep-logic-belief-revision](Bibliography.md#sep-logic-belief-revision)
 
-**Review fingerprint**  `a21cafc5f6b2dfcece671403766304bdfa543292188d6e17d68148562c970c4f`
+**Review fingerprint**  `ad2cb366a2a0611fa4d54740fec62b4db2609e3563e7b91b106a13ca043d0e71`
 
 <a id="phillibbeliefrevisionharper_acceptance"></a>
 
@@ -1697,7 +1700,7 @@ Knowledge and belief range over two relations on the very same world type. KD45 
 
 **Source context**  [halpern-samet-segev-2009](Bibliography.md#halpern-samet-segev-2009) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [wisniewski-2025](Bibliography.md#wisniewski-2025)
 
-**Review fingerprint**  `23f8884ab4613bc90a3d791f2f3a20205c1b631617217d50d632a964f9319f7b`
+**Review fingerprint**  `f5eeb17cf466d7e4168ecb32dcae11987c80a8760096b3a178142cb2dd5b395d`
 
 <a id="phillibepistemologybeliefscopelower_box"></a>
 
@@ -1855,7 +1858,7 @@ Finite directed routes and common-cause forks connect fact and belief. Link elig
 
 **Source context**  [goldman-1967](Bibliography.md#goldman-1967)
 
-**Review fingerprint**  `af9c48f2685e6199e5e3b420ac7b2fd25701b2ba12e7157e59b6919510deae33`
+**Review fingerprint**  `044dfea1fd5ae14a3555a2cfa5824302dabff51ba0b24220f588357a35342897`
 
 <a id="phillibcausalknowledgepathappend"></a>
 
@@ -1941,7 +1944,7 @@ Each analysis classifies propositions at a fixed point. Modus ponens closure sep
 
 **Source context**  [dretske-1970](Bibliography.md#dretske-1970) · [gettier-1963](Bibliography.md#gettier-1963) · [sep-closure-epistemic](Bibliography.md#sep-closure-epistemic) · [halpern-1991](Bibliography.md#halpern-1991)
 
-**Review fingerprint**  `c4295b90105887d8bb9ab7a4b87235825b92c24c47f4e84e01287a33130ddc1f`
+**Review fingerprint**  `ae24ce930132d874921fa965763d9135f64cc7a504cc998053e40b407dbf96c0`
 
 <a id="phillibepistemologyrelevant_closed"></a>
 
@@ -2011,7 +2014,7 @@ Joint satisfiability and collective deductive support in indexed families of pro
 
 **Source context**  [sep-justep-coherence](Bibliography.md#sep-justep-coherence) · [rescher-1973](Bibliography.md#rescher-1973) · [bonjour-1976](Bibliography.md#bonjour-1976)
 
-**Review fingerprint**  `c961ab80a9b25bcd4f855ae8a677ca105b016ce0546fb3805de7d76f130679ae`
+**Review fingerprint**  `cd6ebceb5818b6e0f685f87f72a3e9b43245de478a11e8187ef0987dc10c250c`
 
 <a id="phillibcoherencedeletion_iff"></a>
 
@@ -2083,7 +2086,7 @@ Update conditions on exhaustive evidence of positive prior price. Compare replac
 
 **Source context**  [sep-epistemology-bayesian](Bibliography.md#sep-epistemology-bayesian) · [aumann-1976](Bibliography.md#aumann-1976) · [jeffrey-2004](Bibliography.md#jeffrey-2004)
 
-**Review fingerprint**  `e6803e74b68be8bcd13195d3a2fc876fb305dba5a639b9b1aaa419ef445f2056`
+**Review fingerprint**  `0b80dec23bc8da0b5fd9271538a5a138c886dfe54d88075957082f2bf7e1ed2d`
 
 <a id="phillibcredenceupdate_iff"></a>
 
@@ -2225,7 +2228,7 @@ Nonnegative rational event prices are represented at a common positive scale. Co
 
 **Source context**  [sep-epistemology-bayesian](Bibliography.md#sep-epistemology-bayesian) · [aumann-1976](Bibliography.md#aumann-1976) · [kemeny-1955](Bibliography.md#kemeny-1955) · [jeffrey-2004](Bibliography.md#jeffrey-2004)
 
-**Review fingerprint**  `87cd66c251f487db9c6f18c4b2b33b2e7d3cb8bcff95fa7ce375d31bcb1b8399`
+**Review fingerprint**  `7d16eacd1091ed11bae334f9b57bb31e552e6846582e49582685dad3bc885233`
 
 <a id="phillibcredencecomplement"></a>
 
@@ -2293,7 +2296,7 @@ A price book admits purchases and sales of unit bets in finite packages. Net los
 
 **Source context**  [sep-dutch-book](Bibliography.md#sep-dutch-book) · [sep-epistemology-bayesian](Bibliography.md#sep-epistemology-bayesian) · [jeffrey-2004](Bibliography.md#jeffrey-2004) · [kemeny-1955](Bibliography.md#kemeny-1955)
 
-**Review fingerprint**  `6a374d568fa64d965b440e2f1842c7bba5525c3608d9f8dd62f4b954b5c141ff`
+**Review fingerprint**  `c8679d15fd7664075d5614833121f2549c79692653d0eadaf87cae341b1b7dbf`
 
 <a id="phillibcredencesame_price"></a>
 
@@ -2383,7 +2386,7 @@ Primitive factive knowledge and propositional total evidence across cases with a
 
 **Source context**  [sep-evidence](Bibliography.md#sep-evidence) · [feldman-1985](Bibliography.md#feldman-1985) · [williamson-1997](Bibliography.md#williamson-1997) · [conee-2001](Bibliography.md#conee-2001)
 
-**Review fingerprint**  `a6bd3003f204a1d48b6f0997052c54972a8d3d995e53e66203bd0a48de360b90`
+**Review fingerprint**  `8a51e1dde5daac3d1cf8e7151a7fdc5eabf9b8d6347f4bb63ca8d8e76f11a7d4`
 
 <a id="phillibevidencefit_evidentialist"></a>
 
@@ -2491,7 +2494,7 @@ Under E = K, a description determines evidence exactly when it determines knowle
 
 **Source context**  [williamson-1997](Bibliography.md#williamson-1997)
 
-**Review fingerprint**  `27c18194a83957ef381e1f6c4920b26bcf9a129fba793e958bc342681048bea9`
+**Review fingerprint**  `f812ca2042fadcf8e1b204def29b06ddbaf8d48be618bac0b1f78c2e7351a1b6`
 
 <a id="phillibevidencebase_iff"></a>
 
@@ -2523,7 +2526,7 @@ Premise use, actual acceptance and relevance in both Gettier cases, with an inde
 
 **Source context**  [gettier-1963](Bibliography.md#gettier-1963) · [sep-knowledge-analysis](Bibliography.md#sep-knowledge-analysis) · [goldman-1976](Bibliography.md#goldman-1976) · [goldman-1967](Bibliography.md#goldman-1967)
 
-**Review fingerprint**  `93405dad7313dad97df2deaa5d574c3b3f29e3982c148c94e2572f9759d01ab1`
+**Review fingerprint**  `74981bd3b221268a3bec0d19a5cbe32f113abbe7180f836ad1a83c7f0f4fe2c3`
 
 <a id="phillibfalselemmasclean_iff"></a>
 
@@ -2737,7 +2740,7 @@ A fixed history with several observers and dates. Change which true contents can
 
 **Source context**  [fitch-1963](Bibliography.md#fitch-1963)
 
-**Review fingerprint**  `06264792642cbce6c60ac1076a2f003f8bca37fd60de3b370f791046dc2f09c5`
+**Review fingerprint**  `e64a645babcc97d0ec06452a98197878e9f0ab69299c0a321bd89c7a15730c93`
 
 <a id="phillibepistemologyfitchscopedistribute"></a>
 
@@ -2785,7 +2788,7 @@ S5 and KD45 are frame conditions on one common world type with all predicates av
 
 **Source context**  [halpern-samet-segev-2009](Bibliography.md#halpern-samet-segev-2009) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic) · [sep-logic-modal](Bibliography.md#sep-logic-modal)
 
-**Review fingerprint**  `21395d31950ed5c246e9767cd4d34ab9ba69e1bac3f3207f41c2cb2d3f2c80d2`
+**Review fingerprint**  `313cc8b78dd63afd11ffc26410f06c9ece6152760a10060efaabea995b731222`
 
 <a id="phillibepistemologyframescopeinclusion"></a>
 
@@ -2833,7 +2836,7 @@ Belief, evidential normality and relevance are separate relations. Case II uses 
 
 **Source context**  [gettier-1963](Bibliography.md#gettier-1963) · [sep-knowledge-analysis](Bibliography.md#sep-knowledge-analysis)
 
-**Review fingerprint**  `05f40871d0338e2ff6c8fcff90c8db753054b079c8569f3635d12e2a8f0268f9`
+**Review fingerprint**  `97a30fe33d3fbcbe263560adde12f9803c992313ff7b25329db89183e33b2575`
 
 <a id="phillibgettierjtb_of_knows"></a>
 
@@ -2899,7 +2902,7 @@ Conditional reliability among true-input trials and justified actual premises, c
 
 **Source context**  [goldman-1979](Bibliography.md#goldman-1979) · [sep-reliabilism](Bibliography.md#sep-reliabilism)
 
-**Review fingerprint**  `e77271cac033fbcf2e9fd0ed0d5c71e052000fe70e890795f7488f86d8a4ed1a`
+**Review fingerprint**  `bde9fde63960f7417b9ef71f4a243b5d088ad2cb3e9c3e62404a699a03784f55`
 
 <a id="phillibinferencereliabilityall_true"></a>
 
@@ -3015,7 +3018,7 @@ Fitch’s argument ranges over all predicates of worlds with a factive, conjunct
 
 **Source context**  [fitch-1963](Bibliography.md#fitch-1963) · [sep-fitch-paradox](Bibliography.md#sep-fitch-paradox) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic) · [artemov-protopopescu-2016](Bibliography.md#artemov-protopopescu-2016) · [halpern-1991](Bibliography.md#halpern-1991)
 
-**Review fingerprint**  `bb8928c7c001235365d0e7fda9093d07ec67404fd3d0aefb484b6aca4b9fa731`
+**Review fingerprint**  `564b96f3e08b91cfdb997456fd7967a5fff29faf9343a9f231b5c1406d6b1099`
 
 <a id="phillibepistemologyof_reflexive"></a>
 
@@ -3103,7 +3106,7 @@ Knowledge and belief quantify over separate accessibility relations. Collapse us
 
 **Source context**  [halpern-samet-segev-2009](Bibliography.md#halpern-samet-segev-2009) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic) · [sep-logic-modal](Bibliography.md#sep-logic-modal)
 
-**Review fingerprint**  `37e3cbdf951c2447dcd26281e0ad1d97f1cf70ec133204ca45ebe5e591b81b6c`
+**Review fingerprint**  `8d3283f23f4c9f395d6756c932b2067750172ec7a893110f03b016741dc99af1`
 
 <a id="phillibepistemologyknowledge_belief_iff"></a>
 
@@ -3171,7 +3174,7 @@ Learning a true content and settling its truth after a truthful restriction.
 
 **Source context**  [ditmarsch-hoek-iliev](Bibliography.md#ditmarsch-hoek-iliev) · [fitch-1963](Bibliography.md#fitch-1963) · [sep-fitch-paradox](Bibliography.md#sep-fitch-paradox)
 
-**Review fingerprint**  `ba25ddbc4a10200ada58f0f88f3af98a656e3240e6ff5b6b4deaedf9babd62fb`
+**Review fingerprint**  `018cc6f4f090a80068a9df8bd8d778251b86afb00cf7aa53deffa0b8cbca4cd9`
 
 <a id="phillibpublicannouncementsuccess_learns"></a>
 
@@ -3261,7 +3264,7 @@ Recompute closest worlds for continued use of the actual observation method. Com
 
 **Source context**  [nozick-1981](Bibliography.md#nozick-1981) · [sosa-apt](Bibliography.md#sosa-apt)
 
-**Review fingerprint**  `9de6dcae49983559b1eff0e9cd09af4143cef82e9cf8fc619c5999079c5be4af`
+**Review fingerprint**  `b1f8606fe26337b74e092ca53c8a8f512c72944b94d55361331a6710538129c5`
 
 <a id="phillibmethodtrackingconstant_iff"></a>
 
@@ -3313,7 +3316,7 @@ Truthful announcement deletes edges incident on excluded worlds and retains the 
 
 **Source context**  [sep-dynamic-epistemic](Bibliography.md#sep-dynamic-epistemic) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic) · [van-ditmarsch-hoek-kooi-2005](Bibliography.md#van-ditmarsch-hoek-kooi-2005) · [ditmarsch-2005](Bibliography.md#ditmarsch-2005)
 
-**Review fingerprint**  `b31fe5d36d39a0bfe68ba44c24487c1606de71558087f1f661d853db531d0579`
+**Review fingerprint**  `ca6573e353146b3e4be2ce183401213cee9018d50c92fcf35dd166f64d95dd2c`
 
 <a id="phillibpublicannouncementseriality_iff_reflexive"></a>
 
@@ -3423,7 +3426,7 @@ Nonempty networks of available reasons with terminal basic claims and potentiall
 
 **Source context**  [sep-justep-foundational](Bibliography.md#sep-justep-foundational) · [sep-skepticism](Bibliography.md#sep-skepticism) · [bonjour-1978](Bibliography.md#bonjour-1978) · [klein-1999](Bibliography.md#klein-1999)
 
-**Review fingerprint**  `4e68b4f6f55ae37ebb62ab3b3d5b69e69de76dd46c4f670456d3b447f92a6e12`
+**Review fingerprint**  `506c30b4f6ac8ec557ee635e135c741d031d78bd7c328a3030c0e0442e1781a9`
 
 <a id="phillibregresschain_of_extension"></a>
 
@@ -3515,7 +3518,7 @@ Finite non-inferential process samples, rational cutoffs and justification super
 
 **Source context**  [sep-reliabilism](Bibliography.md#sep-reliabilism) · [sep-justep-intext](Bibliography.md#sep-justep-intext) · [goldman-1979](Bibliography.md#goldman-1979) · [conee-2001](Bibliography.md#conee-2001) · [madison-2021](Bibliography.md#madison-2021) · [cohen-1984](Bibliography.md#cohen-1984)
 
-**Review fingerprint**  `cd3d2156018e20cae862a89b5f9a4c734dea3b986b17eab7f0e7909109c22f39`
+**Review fingerprint**  `3d8e376a3450170c6df874315250f64c91dea695c1c7853f3248f94610c17852`
 
 <a id="phillibreliabilitylower_cutoff"></a>
 
@@ -3609,7 +3612,7 @@ Context-sensitive additions to relevance with fixed belief and normal support, a
 
 **Source context**  [sep-closure-epistemic](Bibliography.md#sep-closure-epistemic) · [sep-skepticism](Bibliography.md#sep-skepticism) · [cohen-2005](Bibliography.md#cohen-2005) · [dretske-1970](Bibliography.md#dretske-1970)
 
-**Review fingerprint**  `e6dff5b6103738f5199eb08b5b67c27228b5c46213e717666b7ec5097f42b631`
+**Review fingerprint**  `d1ad452dc9019b0c64ba3477b9f979bdcbdaafd6612efac822a0488844f52c19`
 
 <a id="phillibskepticismfixed_closed"></a>
 
@@ -3751,7 +3754,7 @@ Networks track knowledge and propositional justification on a single report cont
 
 **Source context**  [sep-testimony-episprob](Bibliography.md#sep-testimony-episprob) · [sep-reliabilism](Bibliography.md#sep-reliabilism) · [lackey-2017](Bibliography.md#lackey-2017) · [owens-2017](Bibliography.md#owens-2017) · [lackey-2006-words](Bibliography.md#lackey-2006-words)
 
-**Review fingerprint**  `3aab0b5e46b455f2dec052c996b7315a2fb02c1fd15c22060c8805d93c0ece39`
+**Review fingerprint**  `33fd488541c5d89ccd7177199f5fd9837d960a0ff57345b84779082b9b7d370f`
 
 <a id="phillibtestimonynecessity_iff"></a>
 
@@ -3881,7 +3884,7 @@ A fixed observation method supplies a perceived world. Sensitivity and adherence
 
 **Source context**  [dretske-1970](Bibliography.md#dretske-1970) · [nozick-1981](Bibliography.md#nozick-1981) · [sep-closure-epistemic](Bibliography.md#sep-closure-epistemic) · [sosa-apt](Bibliography.md#sosa-apt)
 
-**Review fingerprint**  `aa9b61aa458b3837e521d68d39ddcbddaf0daa47c9f14337855c93075837febc`
+**Review fingerprint**  `972144e12f82f5c029b58ae1aee5cddec1856dfca30bbc00dd55e3d3a9a91d11`
 
 <a id="phillibtrackingbelief_mp"></a>
 
@@ -3967,7 +3970,7 @@ Vary the location of the required knower and the number of speaker grounds retai
 
 **Source context**  [carter-nickel-2014](Bibliography.md#carter-nickel-2014) · [sep-testimony-episprob](Bibliography.md#sep-testimony-episprob) · [owens-2017](Bibliography.md#owens-2017)
 
-**Review fingerprint**  `a0d8c6b7e669e834721cc2739a90288b4138d93d5324842a411e71c617a07520`
+**Review fingerprint**  `17d0e3beb2a686cd390359b42539e6d5f0025ca629b9b4ab40b599d9929ecbec`
 
 <a id="phillibtestimonyupstream_strict"></a>
 
@@ -4015,7 +4018,7 @@ A fixed basis, a strong normal-case competence test and an explanatory graph dis
 
 **Source context**  [sosa-apt](Bibliography.md#sosa-apt) · [sep-epistemology-virtue](Bibliography.md#sep-epistemology-virtue)
 
-**Review fingerprint**  `0e4382322c97e61e75d2886d440bf91364e3abb4bd4ea3d1aec6d2ef39e9db99`
+**Review fingerprint**  `caf49134238a1a1cb981ef19626cdbad039113f1126ff2447aa9d30b49cd68ac`
 
 <a id="phillibvirtueadroit_accurate"></a>
 
@@ -4121,7 +4124,7 @@ A binary decision varies under a fixed controller policy. Alternative possibilit
 
 **Source context**  [frankfurt-1969](Bibliography.md#frankfurt-1969) · [sep-incompatibilism-arguments](Bibliography.md#sep-incompatibilism-arguments) · [capes-swenson-2017](Bibliography.md#capes-swenson-2017)
 
-**Review fingerprint**  `1bc8d73287e8dff3c6024be7cff16a3ea1f00c651b0e21f01cd5fd72627e6b2a`
+**Review fingerprint**  `335d58e322e5d0d5363c559e84cbc07ed74306aa773e16d8ac3b6035d5f5d507`
 
 <a id="phillibagencyfrankfurt"></a>
 
@@ -4243,7 +4246,7 @@ Profiles of outward conduct, understanding and motivation over a range of circum
 
 **Source context**  [aristotle-en](Bibliography.md#aristotle-en) · [sep-ethics-virtue](Bibliography.md#sep-ethics-virtue)
 
-**Review fingerprint**  `de25cd4c02a371104965444de93a7de85ca81f2cce77de86f1a1d534efd3b520`
+**Review fingerprint**  `ae6b87c635d297c8933a0de139a63981d7ee494953a1a8e7aab269890fca4a35`
 
 <a id="phillibcharactermotive_strict"></a>
 
@@ -4293,7 +4296,7 @@ Two-context rules with a cost for teaching the code.
 
 **Source context**  [hooker-fletcher-2008](Bibliography.md#hooker-fletcher-2008)
 
-**Review fingerprint**  `e391ffb0bcb5eb58108c6338ff0acf559496e89489b7b72081ea7e2c7cd384b0`
+**Review fingerprint**  `7b880cf58643b122468b229168b8f28e4cc29abb65e0025d79c808259274b5ad`
 
 <a id="phillibconsequencesconstant_cost"></a>
 
@@ -4359,7 +4362,7 @@ Individual objections to principles ordered by natural strength, with an explici
 
 **Source context**  [sep-contractualism](Bibliography.md#sep-contractualism) · [sep-consequentialism](Bibliography.md#sep-consequentialism) · [bentham-1789](Bibliography.md#bentham-1789) · [scanlon-1998](Bibliography.md#scanlon-1998)
 
-**Review fingerprint**  `a97b9fd087eae96acb1988a173c53f84c4c891b8ced88aecd56db883770110ba`
+**Review fingerprint**  `44b0b047e8562da8a714134a4df3708b810077f908083a6ae435c19367b1eff4`
 
 <a id="phillibcomplaintsmatched"></a>
 
@@ -4429,7 +4432,7 @@ A fixed menu, deterministic consequences, equally weighted pairs of contexts and
 
 **Source context**  [sep-consequentialism](Bibliography.md#sep-consequentialism) · [sep-consequentialism-rule](Bibliography.md#sep-consequentialism-rule) · [bentham-1789](Bibliography.md#bentham-1789) · [hooker-fletcher-2008](Bibliography.md#hooker-fletcher-2008) · [portmore-2007](Bibliography.md#portmore-2007) · [parfit-1984](Bibliography.md#parfit-1984)
 
-**Review fingerprint**  `69fe2e9eea5e35ab56119160d7c5d468c6133b79278835a9d43348f4d0d32e8f`
+**Review fingerprint**  `5ba5caac417e1e24550f7332708f4439da76fca3b141c8ef5e3bee1e4d66df38`
 
 <a id="phillibconsequencesinvariant"></a>
 
@@ -4519,7 +4522,7 @@ Distinguish attainable outcomes from choices that secure the requirement.
 
 **Source context**  [berkel-lyon-oic](Bibliography.md#berkel-lyon-oic)
 
-**Review fingerprint**  `aa3aa35bd7b5ce2fa1ebe0cb13f0c4c3a5d3157e7dba666dbb7a4463545a4794`
+**Review fingerprint**  `7fe045842d8180d0e17fae86e4395ccac08732c35a8cd8c718463bdb910addf5`
 
 <a id="phillibdeonticcontrol_iff"></a>
 
@@ -4567,7 +4570,7 @@ One model relates ideal successors to feasible successors. A second uses arbitra
 
 **Source context**  [sep-logic-deontic](Bibliography.md#sep-logic-deontic) · [sep-moral-dilemmas](Bibliography.md#sep-moral-dilemmas) · [berkel-lyon-oic](Bibliography.md#berkel-lyon-oic) · [williams-1981](Bibliography.md#williams-1981)
 
-**Review fingerprint**  `521b8f09a13f30e7260af22e82c942845b3247037a5f82d1ff65444df422c668`
+**Review fingerprint**  `1ac81ec05a351347ffa81704180917dbd1aaf96e95099fa8f5e04246c943cda0`
 
 <a id="phillibdeonticability_iff"></a>
 
@@ -4623,7 +4626,7 @@ Two identified individuals receive nonnegative integer welfare levels on a commo
 
 **Source context**  [parfit-priority-2000](Bibliography.md#parfit-priority-2000) · [sep-justice-distributive](Bibliography.md#sep-justice-distributive) · [sep-prioritarianism](Bibliography.md#sep-prioritarianism) · [hammond-1998](Bibliography.md#hammond-1998) · [atkinson-1970](Bibliography.md#atkinson-1970)
 
-**Review fingerprint**  `f859ba66d77ad9c9292b5b3d720108aa99f8cb3bbb5ccc734432c20a1b3f86c1`
+**Review fingerprint**  `daa885aba02aefff2e20695fa9e178680fc378358b01c55c4b8925e5e1870857`
 
 <a id="phillibdistributionpareto_total"></a>
 
@@ -4715,7 +4718,7 @@ An eligible act with a good aim and a foreseen harm, assessed for proportionalit
 
 **Source context**  [aquinas-defense](Bibliography.md#aquinas-defense) · [sep-double-effect](Bibliography.md#sep-double-effect) · [quinn-1989](Bibliography.md#quinn-1989)
 
-**Review fingerprint**  `4da1eddc52f49de577ac399ac29484e351c4170798f9ffd062227282f07e2273`
+**Review fingerprint**  `533fe5d9e37618f9b271d020e73ba24aeaf2bca49373bbaeaf66c063b4351987`
 
 <a id="phillibdoubleeffectmeans_block"></a>
 
@@ -4785,7 +4788,7 @@ Victims can be involved more than once in the same action. Deliberate use and co
 
 **Source context**  [quinn-1989](Bibliography.md#quinn-1989)
 
-**Review fingerprint**  `eef446b0d7d2b312f66d20907c2d66a6b439616f7deda2cb11f08c17b7cddf52`
+**Review fingerprint**  `a1cd97cb343b153e3697a77b94de350b04dca963fb17dbb658923f70af19f876`
 
 <a id="phillibdoubleeffectcommon"></a>
 
@@ -4815,7 +4818,7 @@ One two-person, three-alternative reading profile gives each person decisiveness
 
 **Source context**  [sen-1970](Bibliography.md#sen-1970) · [sep-social-choice](Bibliography.md#sep-social-choice)
 
-**Review fingerprint**  `7696f709b87d589f76dfd19c00654e51961014cc5f06ee79cc165f9c1a6158f5`
+**Review fingerprint**  `c92523c246a7e397ebc3be74e1333995845d001e4531a51c3c204d66f4be51fc`
 
 <a id="phillibsocialchoicesensame_constraints"></a>
 
@@ -4847,7 +4850,7 @@ Chisholm’s four statements are translated using a single ideal relation or a b
 
 **Source context**  [chisholm-1963](Bibliography.md#chisholm-1963) · [sep-logic-deontic](Bibliography.md#sep-logic-deontic) · [ddl-hol](Bibliography.md#ddl-hol)
 
-**Review fingerprint**  `779b68c0236de297a77fa1612e2929aa36b9dd5a493c666bece16827e5728a02`
+**Review fingerprint**  `04e02a77fa246f7ea0aa909e2679421d9f22092e7f1b3c0f4a11fbd2f4c21135`
 
 <a id="phillibdeonticno_ideal"></a>
 
@@ -4879,7 +4882,7 @@ Nonempty populations are represented by size and total nonnegative integer welfa
 
 **Source context**  [parfit-1984](Bibliography.md#parfit-1984) · [sep-repugnant-conclusion](Bibliography.md#sep-repugnant-conclusion) · [duclos-2015](Bibliography.md#duclos-2015)
 
-**Review fingerprint**  `b69bfb05021388381c694cf404465df599c1c342996dd064fe3d5b6d5630d747`
+**Review fingerprint**  `4a0e4febfd8735a743ca084cdff4e48b723592967c1485c1c80e3b47ce97db0f`
 
 <a id="phillibpopulationfixed_average"></a>
 
@@ -5007,7 +5010,7 @@ Optimal alternatives and conditional obligations after a violation.
 
 **Source context**  [chisholm-1963](Bibliography.md#chisholm-1963) · [ddl-hol](Bibliography.md#ddl-hol)
 
-**Review fingerprint**  `10e0fb71a34c556944dc09d75414ff5ee4dd712ba3ef26616227beecf13a3481`
+**Review fingerprint**  `cf86273ed83961b77333ff01b0146c4832ffbf46fc487483c94e20520c283512`
 
 <a id="phillibdeonticdetach_iff"></a>
 
@@ -5057,7 +5060,7 @@ The role of numbers when the worst complaint ties.
 
 **Source context**  [scanlon-1998](Bibliography.md#scanlon-1998)
 
-**Review fingerprint**  `c5dd0001e4af5637ee52a3c3dbc87768ceb1327f71e614d846928334a5d924af`
+**Review fingerprint**  `d2a772b7df7fdd3fdbce4233f0a7e552e7bda6857a252c04bfb80099d1829069`
 
 <a id="phillibcomplaintsequal_peak"></a>
 
@@ -5107,7 +5110,7 @@ Two strict individual orders on three book outcomes determine personal rights on
 
 **Source context**  [cina-endriss-2016](Bibliography.md#cina-endriss-2016) · [sen-1970](Bibliography.md#sen-1970) · [sep-social-choice](Bibliography.md#sep-social-choice) · [arrow-1950](Bibliography.md#arrow-1950)
 
-**Review fingerprint**  `815343d53029e5e61ae13b016f4b8d2efdaf7e36a9c40795f39e623532dc6051`
+**Review fingerprint**  `12539a12ce0835762e166926d13bf19cf198010317abc4799c1c2f2622269638`
 
 <a id="phillibsocialchoicesenrightsscopeleast_relation"></a>
 
@@ -5249,7 +5252,7 @@ Pairwise majority aggregates three strict preferences. A cyclic profile on three
 
 **Source context**  [sep-social-choice](Bibliography.md#sep-social-choice) · [arrow-1950](Bibliography.md#arrow-1950)
 
-**Review fingerprint**  `79c54fcb20c3cbebe1087764b211b827982e8ac88b30613521ef9c0af3813ce8`
+**Review fingerprint**  `2970e4d9ded53c827202c16ab4405ee032effaadaadfd4fa190eb38014e6ede2`
 
 <a id="phillibsocialchoicestrictrankingasym"></a>
 
@@ -5337,7 +5340,7 @@ Two-person transfers with and without switches in relative position.
 
 **Source context**  [atkinson-1970](Bibliography.md#atkinson-1970)
 
-**Review fingerprint**  `12e3543fa518c6fa6731f2d60c2b6922394ca97c92a1680a084e778d319b394f`
+**Review fingerprint**  `4a760a6f70e39d38a5b4918855502e21c789488c26a14646019f2ee187d4feef`
 
 <a id="phillibdistributionaligned_or_swap"></a>
 
@@ -5367,7 +5370,7 @@ One practical self-defeat test on maxims, adoption patterns and a trust-sensitiv
 
 **Source context**  [kant-1785](Bibliography.md#kant-1785) · [sep-kant-moral](Bibliography.md#sep-kant-moral)
 
-**Review fingerprint**  `78879012daad36b4d499798bbd83c320d73929a0103ff5a7ac11d9cfe03f2e5e`
+**Review fingerprint**  `4213ece1fcd9a6bae3a734c354ea26bc1617ebc1d2c63a158d62e16e0e374ea1`
 
 <a id="phillibuniversallawviable_iff"></a>
 
@@ -5519,7 +5522,7 @@ Conservativity requires interpretation and a target counterexample for each fail
 
 **Source context**  [mossakowski-kutz-2011](Bibliography.md#mossakowski-kutz-2011)
 
-**Review fingerprint**  `ddc4040747094935b79a75f3f1416b3208bf26f2f22f0bd603f508fbbe8f8773`
+**Review fingerprint**  `f4e8333d980e4de3893fbfbde1a8e7160b2c954abcd8cdfe65642c8f75e7f3e0`
 
 <a id="phillibsemanticstranslationconservative_iff"></a>
 
@@ -5681,7 +5684,7 @@ A translation acts on sentences and takes target models back to source models. T
 
 **Source context**  [goguen-burstall-1992](Bibliography.md#goguen-burstall-1992) · [mossakowski-kutz-2011](Bibliography.md#mossakowski-kutz-2011)
 
-**Review fingerprint**  `00a6610f1cf5f7e5b58490363781aa25876bc1d4aa75b74feca720747b457d99`
+**Review fingerprint**  `7e9efded181d21d9efcbe3f1f62afe2dc06d35cb5c15a1b78b7b12a39d59295b`
 
 <a id="phillibsemanticstranslationmodels_image"></a>
 
@@ -5879,7 +5882,7 @@ Referential substitution and finite tolerance tests.
 
 **Source context**  [frege-1892](Bibliography.md#frege-1892) · [sep-frege](Bibliography.md#sep-frege) · [sep-sorites-paradox](Bibliography.md#sep-sorites-paradox) · [fine-1975](Bibliography.md#fine-1975)
 
-**Review fingerprint**  `965feb4c382285ee26147df9d943a9582d3225f35daf0fa07f4f33c4b987e0f5`
+**Review fingerprint**  `cda0b263c2a58284959b71772ab73d089083e5bb15e88452a9d34513203ac6a8`
 
 <a id="philliblanguageextensional_iff"></a>
 
@@ -5949,7 +5952,7 @@ Two dimensions separate context of use from circumstance. Terms supply objects o
 
 **Source context**  [sep-indexicals](Bibliography.md#sep-indexicals) · [sep-reference](Bibliography.md#sep-reference) · [sep-rigid-designators](Bibliography.md#sep-rigid-designators) · [kaplan-1989](Bibliography.md#kaplan-1989)
 
-**Review fingerprint**  `23d61a69efd8e75aa9ddab5831952e61224120541181fb8f31d69ce473deb434`
+**Review fingerprint**  `5b6a0c4bbdbb98cf6e0f50277ff35adc6f734212f968e116c8090885c8f7014a`
 
 <a id="philliblanguagecharacterspeaker_constant"></a>
 
@@ -6049,6 +6052,90 @@ For context-independent truth conditions, coverage suffices for the two truth te
 
 [`PhilLib.Language.Character.coverage_iff`](../PhilLib/Language/Character.lean#L134) · [`PhilLib.Language.Character.constant_equivalence`](../PhilLib/Language/Character.lean#L146)
 
+## PhilLib.Language.CounterfactualTies
+
+[Source](../PhilLib/Language/CounterfactualTies.lean) · [Guide](CounterfactualTies.md) · [Topic record](../catalog/topics/Language.CounterfactualTies.json) · [Semantic boundary](SemanticAudit.md#scope-philliblanguagecounterfactualties) · comparison · Documented
+
+At one world and antecedent, compare universal truth on a selected set with support over a family of single choices.
+
+**Review question**  Can every eligible world be chosen, and must both disjuncts use the same choice?
+
+**Source context**  [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973) · [stalnaker-1968](Bibliography.md#stalnaker-1968) · [fraassen-1966](Bibliography.md#fraassen-1966) · [fine-1975](Bibliography.md#fine-1975)
+
+**Review fingerprint**  `fb5c98bb1fe17a58cbebe46099c8613b5141fbdd5613d31f5f993956a6119350`
+
+<a id="phillibcounterfactualresolves_iff"></a>
+
+### When choices reproduce a selection
+
+A universal verdict passes to every pick exactly when each pick is eligible. The converse for all consequents needs coverage. The subtype construction indexes the eligible worlds directly.
+
+**Limit**  Verdicts range over all predicates. The claims concern one input and impose no joint constraints on choices made for other antecedents.
+
+**Basis**  Library derivation · Counterfactual.Would and Resolves, with the selected row and the image as test predicates.
+
+**Scope check**  Retained. One direction tests membership of the row, the other membership of the image. Repeated picks leave both unchanged.
+
+[Attribution by theorem](Derivations.md#origin-phillibcounterfactualresolves_iff) · Background only · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
+
+**Register**  [Single-selection counterfactuals](Theories.md#topic-stalnaker) · [Closest-set counterfactuals](Theories.md#topic-lewis)
+
+[`PhilLib.Counterfactual.resolves_iff`](../PhilLib/Language/CounterfactualTies.lean#L54) · [`PhilLib.Counterfactual.resolves_subtype`](../PhilLib/Language/CounterfactualTies.lean#L26) · [`PhilLib.Counterfactual.would_to_all_iff`](../PhilLib/Language/CounterfactualTies.lean#L32) · [`PhilLib.Counterfactual.all_to_would_iff`](../PhilLib/Language/CounterfactualTies.lean#L37) · [`PhilLib.Counterfactual.Resolves.would_iff`](../PhilLib/Language/CounterfactualTies.lean#L48)
+
+<a id="phillibcounterfactualresolves_for_iff"></a>
+
+### Checking coverage in a restricted language
+
+Agreement on a fixed family of tests certifies the exact image for all selections and families of picks precisely when necessity reports recover arbitrary rows.
+
+**Limit**  The index may vary with the competing row. Restricting the size of the family or imposing laws on selectors can block this argument.
+
+**Basis**  Library derivation · SuccessorTests.RecoversRows and Counterfactual.resolves_subtype.
+
+**Scope check**  Retained. Present a competing row by the projection from its subtype. In the other direction compare the report of the row with the report of the image.
+
+[Attribution by theorem](Derivations.md#origin-phillibcounterfactualresolves_for_iff)
+
+**Register**  [Single-selection counterfactuals](Theories.md#topic-stalnaker) · [Modal correspondence for D, T, B, 4 and 5](Theories.md#topic-frames)
+
+[`PhilLib.Counterfactual.resolves_for_iff`](../PhilLib/Language/CounterfactualTies.lean#L64)
+
+<a id="phillibcounterfactualsingle_iff_neg_would"></a>
+
+### Moving negation into the consequent
+
+Negation exchange at a test needs a uniform answer and a selected witness. All predicates force a singleton. For an empty vocabulary there is no instance requiring a witness.
+
+**Limit**  External negation denies universal truth on the row. It need not express superfalsity. The singleton condition does not require centering or cross-antecedent consistency.
+
+**Basis**  Library derivation · Counterfactual.single_iff, CEMFor and Would.
+
+**Scope check**  Retained. On an empty row both conditionals hold. A selected witness rules out their conjunction, and the ability to move negation supplies the disjunction.
+
+[Attribution by theorem](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would) · Background only · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
+
+**Register**  [Single-selection counterfactuals](Theories.md#topic-stalnaker) · [Closest-set counterfactuals](Theories.md#topic-lewis)
+
+[`PhilLib.Counterfactual.single_iff_neg_would`](../PhilLib/Language/CounterfactualTies.lean#L109) · [`PhilLib.Counterfactual.neg_would_iff`](../PhilLib/Language/CounterfactualTies.lean#L85) · [`PhilLib.Counterfactual.neg_would_for_iff`](../PhilLib/Language/CounterfactualTies.lean#L100)
+
+<a id="phillibcounterfactualresolvessupport_iff"></a>
+
+### One disjunction across resolutions
+
+With exactly the eligible worlds represented, positive and negative support give the two universal conditionals. A split is precisely what makes their disjunction supertrue without a uniform disjunct.
+
+**Limit**  Both occurrences share one resolution and the consequent has a fixed extension. An empty index gives both supports vacuously. The support interface uses small index types.
+
+**Basis**  Library derivation · Vagueness.support, super_em and disagreement_iff applied to the consequent composed with the pick function.
+
+**Scope check**  Retained. Transport positive and negative support along exact coverage, then test each admitted consequent separately.
+
+[Attribution by theorem](Derivations.md#origin-phillibcounterfactualresolvessupport_iff) · Background only · [fraassen-1966](Bibliography.md#fraassen-1966)
+
+**Register**  [Supervaluationism](Theories.md#topic-supervaluation) · [Single-selection counterfactuals](Theories.md#topic-stalnaker) · [Closest-set counterfactuals](Theories.md#topic-lewis)
+
+[`PhilLib.Counterfactual.Resolves.support_iff`](../PhilLib/Language/CounterfactualTies.lean#L122) · [`PhilLib.Counterfactual.Resolves.disagreement_iff`](../PhilLib/Language/CounterfactualTies.lean#L129) · [`PhilLib.Counterfactual.Resolves.cemFor_iff`](../PhilLib/Language/CounterfactualTies.lean#L138)
+
 ## PhilLib.Language.DescriptionSyntax
 
 [Source](../PhilLib/Language/DescriptionSyntax.lean) · [Guide](Semantics.md) · [Semantic boundary](SemanticAudit.md#scope-philliblanguagedescriptionsyntax) · reconstruction · Documented
@@ -6059,7 +6146,7 @@ A deeply embedded monadic language with equality binds a new variable with Optio
 
 **Source context**  [russell-1905](Bibliography.md#russell-1905) · [goguen-burstall-1992](Bibliography.md#goguen-burstall-1992)
 
-**Review fingerprint**  `5ea9e8f23f87560946bc256ee771da7ac2c233a52d92ae447e0df6e6840991bd`
+**Review fingerprint**  `d9cc64c1e4493c8b699280af3bfe7dfa472aad59ec0b6b5176d4e03b43927118`
 
 <a id="philliblanguagemonadicrename_eval"></a>
 
@@ -6127,7 +6214,7 @@ Partial descriptions take unique existence as a presupposition. A separate modal
 
 **Source context**  [kripke-1980](Bibliography.md#kripke-1980) · [sep-descriptions](Bibliography.md#sep-descriptions) · [sep-presupposition](Bibliography.md#sep-presupposition) · [sep-rigid-designators](Bibliography.md#sep-rigid-designators) · [strawson-1950](Bibliography.md#strawson-1950)
 
-**Review fingerprint**  `3a8a47861f8e6462cfdb30aa9eb9436d0092259f69c617d152657a1aa7dc72c7`
+**Review fingerprint**  `cebe85ceeae12dde31c38b0e7d132d4d4d4e5076b48c548d8f03aabc1c41646d`
 
 <a id="philliblanguagedefined_iff"></a>
 
@@ -6245,7 +6332,7 @@ Profiles distinguish narrow psychological state, lexical meaning and extension o
 
 **Source context**  [putnam-1973](Bibliography.md#putnam-1973) · [sep-indexicals](Bibliography.md#sep-indexicals) · [chalmers-twins](Bibliography.md#chalmers-twins)
 
-**Review fingerprint**  `8798ccfef9decc2c96e8e33b5bc281a8b95f883697d7b79c016e5f63a40c860e`
+**Review fingerprint**  `fb6f97736be652aed5815ed4015a757652996c54f678401a1f4e173cb54ddf41`
 
 <a id="philliblanguageexternalismvariation_iff"></a>
 
@@ -6367,7 +6454,7 @@ The monadic language embeds into a first-order signature extended by binary pred
 
 **Source context**  [sep-logic-classical](Bibliography.md#sep-logic-classical) · [sep-descriptions](Bibliography.md#sep-descriptions) · [goguen-burstall-1992](Bibliography.md#goguen-burstall-1992) · [feferman-if](Bibliography.md#feferman-if)
 
-**Review fingerprint**  `795d0dbef40fa65d3afc5fd05bb479e43b0585b05806c3aedc78013141c1314b`
+**Review fingerprint**  `eda80c5e6c520b358847ad9515d98677a175d19875cf695548668e09e4822a6b`
 
 <a id="philliblanguagemonadicintofo_truth"></a>
 
@@ -6419,7 +6506,7 @@ Names designate finite propositional sentences containing ground letters and tru
 
 **Source context**  [kripke-1975](Bibliography.md#kripke-1975) · [sep-liar-paradox](Bibliography.md#sep-liar-paradox)
 
-**Review fingerprint**  `005f4e4f6fb4812fe41308cc8f58550faa6517f7b29a4fa473f589e56ddb9483`
+**Review fingerprint**  `c43e0f8705778ac5dc979924e7cc0b46aa8005bd48ca82bc7feb6e1a092c2682`
 
 <a id="philliblanguagefixedpointtruthrefinesrefl"></a>
 
@@ -6573,7 +6660,7 @@ Competing utterances must strictly strengthen the literal assertion. A relevance
 
 **Source context**  [grice-1975](Bibliography.md#grice-1975) · [sep-implicature](Bibliography.md#sep-implicature) · [sep-assertion](Bibliography.md#sep-assertion) · [sauerland-2004](Bibliography.md#sauerland-2004) · [marsili-2018](Bibliography.md#marsili-2018)
 
-**Review fingerprint**  `b3237d08639dddfe03d30d51b3d73694b92c887b8920f911add4f3df63b35bc3`
+**Review fingerprint**  `ba49d30aa4a0092d773b53b53f290048c004f3b915af9c68f1b934d15bfb3eed`
 
 <a id="philliblanguageimplicaturefewer_alternatives"></a>
 
@@ -6663,7 +6750,7 @@ An inferential practice is a preorder of single-premise licenses. Its tests for 
 
 **Source context**  [sep-meaning](Bibliography.md#sep-meaning) · [sep-davidson](Bibliography.md#sep-davidson) · [brandom-2000](Bibliography.md#brandom-2000) · [awodey-bauer-2024](Bibliography.md#awodey-bauer-2024)
 
-**Review fingerprint**  `df9db4040d8a1f933555f012dbeb8c736438f72bb16207b6182653581797548c`
+**Review fingerprint**  `b8a06716335fc8a59edfbfce36199434a53970e5ee76f4f526ad7bd72b3179f4`
 
 <a id="philliblanguageinferentialrolerole_iff"></a>
 
@@ -6733,7 +6820,7 @@ Recover joint material licenses from closed sets of commitments and compare them
 
 **Source context**  [brandom-2000](Bibliography.md#brandom-2000) · [sep-meaning](Bibliography.md#sep-meaning)
 
-**Review fingerprint**  `e40555e0f2215f6154b9c84f56950536e566e3dc5bbef3882a8974b0751055a8`
+**Review fingerprint**  `34bb5d04e1d40e2e3e37afb281e4cb5a3b577dec00bb5bea0a67963168511049`
 
 <a id="philliblanguagematerialinferencemonotone"></a>
 
@@ -6783,7 +6870,7 @@ Separate identity, availability and accessibility in scope tests. Translate guar
 
 **Source context**  [kripke-1980](Bibliography.md#kripke-1980) · [sep-indexicals](Bibliography.md#sep-indexicals)
 
-**Review fingerprint**  `765a7aa89010f661d75472d2d23312191e972a9aec2ccf2aacf34a08a0c975b5`
+**Review fingerprint**  `867285387c4280f740b3e3ee20622487304e3f165ddf54b7fac8861dd504815d`
 
 <a id="philliblanguagepartialdesignationguarded_iff"></a>
 
@@ -6869,7 +6956,7 @@ Three conjunctions on consistent partial truth values determine when gaps surviv
 
 **Source context**  [sep-presupposition](Bibliography.md#sep-presupposition) · [krahmer-1998](Bibliography.md#krahmer-1998) · [schlenker-2010](Bibliography.md#schlenker-2010)
 
-**Review fingerprint**  `a932e1dee78378a7142bbebeaad6f7fe10d8acabfdf1f952766a5b6090bac292`
+**Review fingerprint**  `d63944316343405c91358289f6ca10d1bba4e4c129b9d2598e5dc3f9b721aa1b`
 
 <a id="philliblanguageprojectionweak_iff"></a>
 
@@ -6955,7 +7042,7 @@ Compare sequential presupposition checks and symmetric strong evaluation through
 
 **Source context**  [schlenker-2010](Bibliography.md#schlenker-2010) · [sep-presupposition](Bibliography.md#sep-presupposition)
 
-**Review fingerprint**  `32d382aa5f7f6c399c35c4771b9e4b45497000ab8042a71d253879092c735989`
+**Review fingerprint**  `c66948861fc8fef7c87d55589c933f86a87c917c307d50ae780782ed8e5b8820`
 
 <a id="philliblanguageprojectionorderspreserves"></a>
 
@@ -7021,7 +7108,7 @@ One formula category has atomic triggers, negation and ordered conjunction. Poin
 
 **Source context**  [sep-compositionality](Bibliography.md#sep-compositionality) · [sep-presupposition](Bibliography.md#sep-presupposition) · [hodges-2005](Bibliography.md#hodges-2005) · [schlenker-2010](Bibliography.md#schlenker-2010)
 
-**Review fingerprint**  `adbe296bf40bb2ebec10c0a6665a9bf4304eabc9cea937859612210cb0dd53d5`
+**Review fingerprint**  `6303805c18d2ff531f1df6fcc296c691f064d31c8bcb5ba3dfebf2ee2ca98ee0`
 
 <a id="philliblanguageprojectioneval_subst"></a>
 
@@ -7093,7 +7180,7 @@ Total reference functions share one fixed domain of objects. Distinct modes of p
 
 **Source context**  [frege-1892](Bibliography.md#frege-1892) · [kripke-1980](Bibliography.md#kripke-1980) · [russell-1905](Bibliography.md#russell-1905) · [sep-descriptions](Bibliography.md#sep-descriptions) · [sep-frege](Bibliography.md#sep-frege) · [sep-rigid-designators](Bibliography.md#sep-rigid-designators)
 
-**Review fingerprint**  `fbadfa79dcd1567275eb83429e2b0f35a6efe0693ed1afa08da7d328437e72cc`
+**Review fingerprint**  `dd115b574637eb68e4312adb0595d720eb7a35f331b3c03c119657b2c268059b`
 
 <a id="philliblanguagenecessary_identity"></a>
 
@@ -7159,7 +7246,7 @@ Bivalent hypotheses undergo revision at natural-number stages on the same syntax
 
 **Source context**  [sep-truth-revision](Bibliography.md#sep-truth-revision) · [kripke-1975](Bibliography.md#kripke-1975) · [belnap-1982](Bibliography.md#belnap-1982) · [campbell-moore-2019](Bibliography.md#campbell-moore-2019)
 
-**Review fingerprint**  `e362d53a75f682aee3f6942be2fbc7b462ddd8ee88ac97244448f1cf00e627aa`
+**Review fingerprint**  `0f5136e63333a5d25fbd25bde71406656c152d9591ea69b36a79fd34d17a74ce`
 
 <a id="philliblanguagerevisiontruthjump_crisp"></a>
 
@@ -7285,7 +7372,7 @@ Test each proposed strengthening against all primary inferences in a common none
 
 **Source context**  [sauerland-2004](Bibliography.md#sauerland-2004) · [sep-implicature](Bibliography.md#sep-implicature)
 
-**Review fingerprint**  `7a913b0fa2330627fa88486910662be9d1a09cbfd1e900cbaaca5b1ab5535bf9`
+**Review fingerprint**  `8aa015a0eae8248e2b49da37809db9644afa5a0b70a730b275bebb0ae089ee0a`
 
 <a id="philliblanguagesecondaryimplicaturechoice"></a>
 
@@ -7351,7 +7438,7 @@ Four forces combine with content. Content eligibility, preparation, sincerity an
 
 **Source context**  [sep-speech-acts](Bibliography.md#sep-speech-acts) · [sep-assertion](Bibliography.md#sep-assertion) · [gettier-1963](Bibliography.md#gettier-1963) · [searle-1976](Bibliography.md#searle-1976) · [marsili-2018](Bibliography.md#marsili-2018)
 
-**Review fingerprint**  `25110ea0a4ea57725f21855268d6e2c8f311ea8c6db5c860b2fdc6a022fa5223`
+**Review fingerprint**  `ac84180d23a1c38811ff663b4357d747e7607d61c4dc1345cb6b87cebbb98225`
 
 <a id="philliblanguagespeechactscommand_iff"></a>
 
@@ -7443,7 +7530,7 @@ Positive and negative support encode partial truth and supervaluation alongside 
 
 **Source context**  [sep-liar-paradox](Bibliography.md#sep-liar-paradox) · [sep-presupposition](Bibliography.md#sep-presupposition) · [sep-sorites-paradox](Bibliography.md#sep-sorites-paradox) · [fraassen-1966](Bibliography.md#fraassen-1966)
 
-**Review fingerprint**  `25262534add5975d09086515fd64e77f94288d937b2d2304eb2f7e6e619e1e22`
+**Review fingerprint**  `e98b5909228eeb390176cc06cefc1206efa9ab2961698d9d33558adcf2a36094`
 
 <a id="phillibsemanticsupportgap_iff"></a>
 
@@ -7491,7 +7578,7 @@ Object formulas serve as names at a new level. Truth ascriptions in that metalan
 
 **Source context**  [tarski-1944](Bibliography.md#tarski-1944) · [sep-tarski-truth](Bibliography.md#sep-tarski-truth) · [kripke-1975](Bibliography.md#kripke-1975) · [sep-truth-revision](Bibliography.md#sep-truth-revision)
 
-**Review fingerprint**  `08440c25d9d09953ab4b7e4fbc3970bdcc5a663feb2ff692a75b2f4f37bd9f53`
+**Review fingerprint**  `c3134acd8f5dfbe5f22950028e9447f5c05641e678b44e484f8f78d3120d53ec`
 
 <a id="philliblanguagetarskicopy_truth"></a>
 
@@ -7559,7 +7646,7 @@ Uses of a name form a directed graph of proposed borrowing links and dubbings. C
 
 **Source context**  [sep-reference](Bibliography.md#sep-reference) · [kripke-1980](Bibliography.md#kripke-1980)
 
-**Review fingerprint**  `1e47c3aa92c7627115c6476eba370f312dd5518947f33d66231a23aa515b7d6c`
+**Review fingerprint**  `0ebb2e1eb842c099637b4622ed61ab6a8aaf272d5803500062a4204e04ae9128`
 
 <a id="philliblanguagetransmissionpropagation"></a>
 
@@ -7649,7 +7736,7 @@ The liar is a fixed point of support-swapping negation. The gap and glut classif
 
 **Source context**  [sep-liar-paradox](Bibliography.md#sep-liar-paradox) · [sep-truth-values](Bibliography.md#sep-truth-values) · [tarski-1944](Bibliography.md#tarski-1944) · [hazen-pelletier-2019](Bibliography.md#hazen-pelletier-2019)
 
-**Review fingerprint**  `0d7af7efbf50a9487becc4086b2029c696db20146aac85b2985aba60b3498656`
+**Review fingerprint**  `e36c847e30266fc9bedd5553fd01553d61902f2b2af2c045c8289147e65eb613`
 
 <a id="phillibtruthfixed_iff"></a>
 
@@ -7703,7 +7790,7 @@ Classical truth conditions for negation, conjunction and disjunction follow from
 
 **Source context**  [davidson-1967](Bibliography.md#davidson-1967) · [sep-davidson](Bibliography.md#sep-davidson) · [sep-compositionality](Bibliography.md#sep-compositionality)
 
-**Review fingerprint**  `2398000ad0365676716c395c4e895ea733193a4cf70e9f908f7240e4bfc6d534`
+**Review fingerprint**  `df26a2630f75cbb0f809305eec2ddb2d2c854d6c96b1489ff51b6e11752461c5`
 
 <a id="philliblanguagetruthconditionsclassical_eval"></a>
 
@@ -7773,7 +7860,7 @@ Consistent fixed points agree on grounded names. Grounding all names implies uni
 
 **Source context**  [kripke-1975](Bibliography.md#kripke-1975)
 
-**Review fingerprint**  `079b57482c413c2574e217f43cb2ee455f5b6fa6a613f1d45be3e47666f53d09`
+**Review fingerprint**  `891dabcd92eac0f8f1cde5d32f2d3ae666d5dc85d20a91fd5a66963529c11eb9`
 
 <a id="philliblanguagefixedpointtruthfixed_on_grounded"></a>
 
@@ -7803,7 +7890,7 @@ Compare recognition of content and force with certainty, satisfaction and the ex
 
 **Source context**  [austin-uptake](Bibliography.md#austin-uptake) · [sep-speech-acts](Bibliography.md#sep-speech-acts)
 
-**Review fingerprint**  `e20df0381fab22a4d2fe846962e8a4f55785462b03c91ba576ff6dd77659a85d`
+**Review fingerprint**  `0f175fecc2e2ebd7a1649d796b0349766c9930c059ba674b6b8f9827fa58aec7`
 
 <a id="philliblanguageuptakecoordinates"></a>
 
@@ -7871,7 +7958,7 @@ Supervaluation quantifies over classical precisifications. Compositional disjunc
 
 **Source context**  [fine-1975](Bibliography.md#fine-1975) · [sep-sorites-paradox](Bibliography.md#sep-sorites-paradox) · [sep-truth-values](Bibliography.md#sep-truth-values) · [fraassen-1966](Bibliography.md#fraassen-1966) · [wright-1975](Bibliography.md#wright-1975)
 
-**Review fingerprint**  `d5d3e045331732348f49a29bda49cbd16fce636b92e785765abc1b7c755d4d44`
+**Review fingerprint**  `41c27d1375c1785e74807427f363f23b24a88a8491c4de78eb7646a77cbd5510`
 
 <a id="phillibvaguenessconsistent"></a>
 
@@ -7943,7 +8030,7 @@ Many admissible readings for one provision, with additional purpose and intent c
 
 **Source context**  [sep-legal-interpretation](Bibliography.md#sep-legal-interpretation) · [appeals-1889](Bibliography.md#appeals-1889)
 
-**Review fingerprint**  `8661a3fc070253962f2b0e6dc3a9c8a8f8d85a05b46a8e25e78ea77a509c0ef4`
+**Review fingerprint**  `1d5a37672483f3690cd59bfd5dbc6411d16b886fd0637ba51fb645adc366a362`
 
 <a id="phillibstatutescope_iff"></a>
 
@@ -8013,7 +8100,7 @@ Pedigree, incorporated moral tests, systemic membership and defeasible presumpti
 
 **Source context**  [sep-legal-positivism](Bibliography.md#sep-legal-positivism) · [sep-natural-law-theories](Bibliography.md#sep-natural-law-theories) · [aquinas-law](Bibliography.md#aquinas-law) · [hart-1958](Bibliography.md#hart-1958)
 
-**Review fingerprint**  `886936ce1a3740dc2f54217ce914bfd3949dc09cf1ad7ad83393227b67972a8c`
+**Review fingerprint**  `010fe8c949af8a22076276db40a5d7f8591ad5e6dbbf28dff89df9c366d71e3f`
 
 <a id="phillibrecognitionincorporation_iff"></a>
 
@@ -8219,7 +8306,7 @@ Propositions are extensional predicates over an arbitrary carrier. A binary rela
 
 **Source context**  [sep-logic-modal](Bibliography.md#sep-logic-modal) · [benzmuller-2015](Bibliography.md#benzmuller-2015)
 
-**Review fingerprint**  `eda2179714d6fbe8cceb70d8a16cd8f2cf32530e0a82d617a839411dcf607431`
+**Review fingerprint**  `d4cbe442cebedfbc0fdabce2a99bd205836b7df1964d457b0cf61ce8ff19c908`
 
 <a id="phillibnecessitate"></a>
 
@@ -8443,7 +8530,7 @@ CK with propositional tautologies, modus ponens, RCEA and finite RCK uses extens
 
 **Source context**  [herzig-1996](Bibliography.md#herzig-1996) · [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · [olivetti-2004](Bibliography.md#olivetti-2004)
 
-**Review fingerprint**  `38761d83b7affd1014e0af2204240d53f9a66d52dc0092e45c27c3b2a7bb0656`
+**Review fingerprint**  `e02e9b616e88c639f587e7adfd7d82a95c489c19f5d544152495901c8a63940c`
 
 <a id="phillibckprop_eval"></a>
 
@@ -8503,6 +8590,72 @@ The two selection restrictions and the corresponding theorem sets each have four
 
 [`PhilLib.CK.selection_independence`](../PhilLib/Logic/ConditionalCalculus.lean#L166) · [`PhilLib.CK.extensions_independent`](../PhilLib/Logic/ConditionalCalculus.lean#L176) · [`PhilLib.CK.no_strengthening`](../PhilLib/Logic/ConditionalCalculus.lean#L188)
 
+## PhilLib.Logic.ConditionalExpressibility
+
+[Source](../PhilLib/Logic/ConditionalExpressibility.lean) · [Guide](LogicCompletion.md) · [Topic record](../catalog/topics/Logic.ConditionalExpressibility.json) · [Semantic boundary](SemanticAudit.md#scope-philliblogicconditionalexpressibility) · comparison · Documented
+
+Compare atomic, propositional and unrestricted CK consequents at fixed interpretations. A four-world ranking tests whether nesting reveals disagreement between tied alternatives.
+
+**Review question**  Which changes to the ranking or the valuation would remove the difference between the two fragments?
+
+**Source context**  [olivetti-2004](Bibliography.md#olivetti-2004) · [lewis-1973](Bibliography.md#lewis-1973)
+
+**Review fingerprint**  `6bd382db82eacc6fc1194678179f7e3963f65bef71c81e8a8c7000c873bdc475`
+
+<a id="phillibckcemfor_propositional_iff"></a>
+
+### Testing a tie with conditional-free formulas
+
+The selected worlds agree on every formula built from letters, falsity and material implication exactly when they agree on every letter. This gives the same restricted conditional excluded middle for every antecedent.
+
+**Limit**  The valuation stays fixed. Reassigning a letter can separate the selected worlds. An empty selection passes either test without witnessing a closest world.
+
+**Basis**  Library derivation · PhilLib.Logic.ConditionalCalculus, CK.eval and PhilLib.Logic.Counterfactual, cemFor_iff.
+
+**Scope check**  Retained. Induct on a conditional-free formula, then apply the agreement criterion for restricted conditional excluded middle. The reverse direction uses the atom constructor.
+
+[Attribution by theorem](Derivations.md#origin-phillibckcemfor_propositional_iff) · Background only · [olivetti-2004](Bibliography.md#olivetti-2004)
+
+**Register**  [Strict and variably strict conditionals](Theories.md#topic-conditional) · [Conditional proof systems](Theories.md#topic-conditional-calculi)
+
+[`PhilLib.CK.cemFor_propositional_iff`](../PhilLib/Logic/ConditionalExpressibility.lean#L40) · [`PhilLib.CK.Formula.ConditionalFree.agree`](../PhilLib/Logic/ConditionalExpressibility.lean#L24)
+
+<a id="phillibckagree_of_center"></a>
+
+### A sufficient condition for agreement under nesting
+
+With strict centering, two worlds that agree on every atom and assign equal ranks to each world outside the pair agree on every CK formula.
+
+**Limit**  The condition uses exact equality of the outside ranks. It is sufficient and leaves open weaker conditions on the relative order of alternatives.
+
+**Basis**  Library derivation · PhilLib.Logic.Conditionals, true_antecedent_iff and PhilLib.Logic.Counterfactual, closest.
+
+**Scope check**  Retained. By induction the antecedent holds at both points or at neither. In the first case strict centering reduces the conditional to its consequent. In the second case both rows give the same minima on the antecedent.
+
+[Attribution by theorem](Derivations.md#origin-phillibckagree_of_center)
+
+**Register**  [Strict and variably strict conditionals](Theories.md#topic-conditional) · [Closest-set counterfactuals](Theories.md#topic-lewis)
+
+[`PhilLib.CK.agree_of_center`](../PhilLib/Logic/ConditionalExpressibility.lean#L50)
+
+<a id="phillibckfourworldsnested_failure"></a>
+
+### A nested conditional that separates tied worlds
+
+At t the two closest p-worlds agree on both letters. Their closest worlds satisfying the negation of p differ on q. Testing the resulting inner conditional defeats both disjuncts of the outer instance of conditional excluded middle.
+
+**Limit**  The comparison varies the evaluation point in one strictly centered ranked model. At each step all closest alternatives count. A single resolution applied throughout a nested formula would pose a different question.
+
+**Basis**  Library derivation · PhilLib.Logic.ConditionalExpressibility, FourWorlds.rankAt, valuation and inner.
+
+**Scope check**  Retained. Check all three relevant selections. At t the propositional tests pass by atomic agreement, but the inner test is true at x and false at y. At x strict centering provides a nonempty positive case for the stronger schema.
+
+[Attribution by theorem](Derivations.md#origin-phillibckfourworldsnested_failure) · Background only · [lewis-1973](Bibliography.md#lewis-1973)
+
+**Register**  [Strict and variably strict conditionals](Theories.md#topic-conditional) · [Closest-set counterfactuals](Theories.md#topic-lewis) · [Conditional proof systems](Theories.md#topic-conditional-calculi)
+
+[`PhilLib.CK.FourWorlds.nested_failure`](../PhilLib/Logic/ConditionalExpressibility.lean#L130) · [`PhilLib.CK.FourWorlds.centered`](../PhilLib/Logic/ConditionalExpressibility.lean#L101) · [`PhilLib.CK.FourWorlds.outer_row`](../PhilLib/Logic/ConditionalExpressibility.lean#L106) · [`PhilLib.CK.FourWorlds.inner_rows`](../PhilLib/Logic/ConditionalExpressibility.lean#L112) · [`PhilLib.CK.FourWorlds.nested_split`](../PhilLib/Logic/ConditionalExpressibility.lean#L121) · [`PhilLib.CK.FourWorlds.nested_strict`](../PhilLib/Logic/ConditionalExpressibility.lean#L143)
+
 ## PhilLib.Logic.Conditionals
 
 [Source](../PhilLib/Logic/Conditionals.lean) · [Guide](Interactions.md) · [Semantic boundary](SemanticAudit.md#scope-philliblogicconditionals) · comparison · Documented
@@ -8513,7 +8666,7 @@ One case fixes a point, an antecedent and a consequent. Tests use all worlds, th
 
 **Source context**  [lewis-1973](Bibliography.md#lewis-1973) · [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · [stalnaker-1968](Bibliography.md#stalnaker-1968) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
-**Review fingerprint**  `5b4300d28432946aedfd402f9645bbcfa62794b9d406bce6e235312eae67c613`
+**Review fingerprint**  `789569c9a4e486d817899f178f6119e5cdf6ed61c06961bc3cc3294d0f6e7215`
 
 <a id="phillibcounterfactualuniversal_implies_ranked"></a>
 
@@ -8563,7 +8716,7 @@ At one world and antecedent, CEM tests all consequent predicates. CEMFor tests a
 
 **Source context**  [lewis-1973](Bibliography.md#lewis-1973) · [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · [sep-counterfactuals-debates](Bibliography.md#sep-counterfactuals-debates) · [stalnaker-1968](Bibliography.md#stalnaker-1968) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
-**Review fingerprint**  `1ba550732f9a57357d3114dd6c7a4ec2638152dfe7b5512bd8192e148faaed10`
+**Review fingerprint**  `26f4b3e3cf5408d2baf499c9ae8b376e9cba7cc72a3fe60f9c149aa450af5653`
 
 <a id="phillibcounterfactualcem_iff_atmostone"></a>
 
@@ -8651,7 +8804,7 @@ A row of a conditional selection determines defeasible consequence. Rules are co
 
 **Source context**  [klm-1990](Bibliography.md#klm-1990) · [lehmann-magidor-1992](Bibliography.md#lehmann-magidor-1992) · [sep-logic-belief-revision](Bibliography.md#sep-logic-belief-revision)
 
-**Review fingerprint**  `0ebac3afb21a75a666d3aacb6807e120ad855b4e94237382dc6719381d25d2a8`
+**Review fingerprint**  `500f222c8100cd561b12cb8235dc1b897e8ed83641b2bad620f0e8acdfb72843`
 
 <a id="phillibdefeasiblerow"></a>
 
@@ -8737,7 +8890,7 @@ Equality of base observations must imply equality of target observations. Factor
 
 **Source context**  [sep-causal-models](Bibliography.md#sep-causal-models) · [sep-supervenience](Bibliography.md#sep-supervenience) · [kim-1993](Bibliography.md#kim-1993)
 
-**Review fingerprint**  `89d8c8a7bb0e15e9160bba5d0e27d6f630eb9e487d9f26f71366b858cb884187`
+**Review fingerprint**  `5ab059955f076868b937856ae650c3ce778c33254b35ab91dabb7a26fef62fea`
 
 <a id="phillibdeterminesrefl"></a>
 
@@ -8859,7 +9012,7 @@ Among regular choices rational monotonicity implies that a conclusion accepted o
 
 **Source context**  [lehmann-magidor-1992](Bibliography.md#lehmann-magidor-1992)
 
-**Review fingerprint**  `f32bb18e93021f35776d23c065c3abb206480ae201665f25af4f8e3ac483d5e4`
+**Review fingerprint**  `3019d7f695c37ff7adb8919f92b47f8a7ef29a0ba6dcd049b9ea693fe2fe34f4`
 
 <a id="phillibdefeasiblerational_disjunctive"></a>
 
@@ -8957,7 +9110,7 @@ All predicates of worlds are available to test T, D, B, 4 and 5 against frame pr
 
 **Source context**  [kripke-1963](Bibliography.md#kripke-1963) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [benzmuller-2015](Bibliography.md#benzmuller-2015)
 
-**Review fingerprint**  `48a497514296d96540ea7f8b31f62ddab6172824a6dffcbd1dd6828985d52591`
+**Review fingerprint**  `6d4fc0964969eabc648e02790ad3a0c0a9dc6da6a1f9e44a9ba8644830d18a96`
 
 <a id="phillibframet_iff"></a>
 
@@ -9043,7 +9196,7 @@ Terms take outer values. Positive, strict negative and strong Kleene neutral pol
 
 **Source context**  [sep-logic-free](Bibliography.md#sep-logic-free) · [sep-logic-classical](Bibliography.md#sep-logic-classical) · [pavlovic-2021](Bibliography.md#pavlovic-2021) · [assadian-2024](Bibliography.md#assadian-2024)
 
-**Review fingerprint**  `ac54939970cfbf22aa213f35b008e7b5f271527a160a4d02ae7072b05f47f8f0`
+**Review fingerprint**  `c8a0225086464e99ca2fb1dd88886e1e21317a1e4f1882757a34e1dcfeb1af3a`
 
 <a id="phillibfofreeconsistent_atom"></a>
 
@@ -9115,7 +9268,7 @@ Translate propositional forcing into S4 semantics on the same preorder. The moda
 
 **Source context**  [schurz-2021](Bibliography.md#schurz-2021) · [sep-logic-intuitionistic](Bibliography.md#sep-logic-intuitionistic) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [almeida-2024](Bibliography.md#almeida-2024) · [lavicka-2022](Bibliography.md#lavicka-2022)
 
-**Review fingerprint**  `827432baf249531e9b7656d04486c3e190bd9bfef7945093453054b7f9f2523a`
+**Review fingerprint**  `1a796a225cee62e6ad41656205484a2eec960f653101cf29ed6bc354e3f85a0f`
 
 <a id="phillibipcinterior_atom"></a>
 
@@ -9185,7 +9338,7 @@ Transfer theorems identify a ranking for revision and conditionals or a relation
 
 **Source context**  [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · [sep-fitch-paradox](Bibliography.md#sep-fitch-paradox) · [sep-logic-belief-revision](Bibliography.md#sep-logic-belief-revision) · [sep-logic-deontic](Bibliography.md#sep-logic-deontic) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [benzmuller-2015](Bibliography.md#benzmuller-2015) · [tennant-2001](Bibliography.md#tennant-2001)
 
-**Review fingerprint**  `a53ae1e65bbf312087b48327d637733543ea96619fc61ad59940aa1da6d4b84b`
+**Review fingerprint**  `8b499205629854df9137d6eddf417fd1f10df53d5d85aff9d56fae2d4d01dc08`
 
 <a id="phillibinteractionsrevision_conditional"></a>
 
@@ -9277,7 +9430,7 @@ Persistent valuations on preorders interpret intuitionistic implication, negatio
 
 **Source context**  [sep-logic-intuitionistic](Bibliography.md#sep-logic-intuitionistic) · [jankov-1968](Bibliography.md#jankov-1968) · [sorbi-2015](Bibliography.md#sorbi-2015) · [robles-2021](Bibliography.md#robles-2021) · [lavicka-2022](Bibliography.md#lavicka-2022)
 
-**Review fingerprint**  `659d6d0d0b68c3ca60cdfc29ef90b13afddcaf3ed417ea77e4cec7fb3f7a2338`
+**Review fingerprint**  `c77872b430306438dc17fa5af873978a522c4eecca89397078435c7c67387dbc`
 
 <a id="phillibipcpersistence"></a>
 
@@ -9369,7 +9522,7 @@ Compare threshold and minimum readings of counterfactuals on a total preorder, i
 
 **Source context**  [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · [sep-counterfactuals-debates](Bibliography.md#sep-counterfactuals-debates) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
-**Review fingerprint**  `f9cecae17e7ae4806cbcf2f668bf3bdbd64b56cecc7d1a35a6ee2171af32cced`
+**Review fingerprint**  `cca27bce419e395afcf92601f284aeb127533bc69a5eef718f9e2b05eee507fd`
 
 <a id="phillibclosenessdefeats"></a>
 
@@ -9459,7 +9612,7 @@ The live positions of a trace form a nonempty initial segment of natural time. S
 
 **Source context**  [sep-logic-temporal](Bibliography.md#sep-logic-temporal) · [degiacomo-vardi-2013](Bibliography.md#degiacomo-vardi-2013)
 
-**Review fingerprint**  `145248480a0c6937eb3bb469cf0c1e5e9c59c98bc6127344d867bba5e0913ffb`
+**Review fingerprint**  `b4bb65f8ed4b4a48eee9e0877ec8631ea6f2e6a3e8a8904043011dd818dead8a`
 
 <a id="phillibltltrace_ext"></a>
 
@@ -9565,7 +9718,7 @@ Classical logic, K3, LP and FDE vary admissible atomic support pairs for negatio
 
 **Source context**  [blomet-egre-2024](Bibliography.md#blomet-egre-2024) · [sep-liar-paradox](Bibliography.md#sep-liar-paradox) · [sep-logic-paraconsistent](Bibliography.md#sep-logic-paraconsistent) · [sep-truth-values](Bibliography.md#sep-truth-values) · [hazen-pelletier-2019](Bibliography.md#hazen-pelletier-2019) · [moore-2021](Bibliography.md#moore-2021)
 
-**Review fingerprint**  `8a75ca68dc64e2d901d7ed495a6a03979dd02e072b5f9a4517c8cd8e63489a12`
+**Review fingerprint**  `c0a2bc18cc850ac32369309f9fe57652bc50746cb7de0edc8059956976509702`
 
 <a id="phillibmanyvaluednoglut_eval"></a>
 
@@ -9759,7 +9912,7 @@ Vary the premise and conclusion standards on one Strong Kleene matrix and compar
 
 **Source context**  [blomet-egre-2024](Bibliography.md#blomet-egre-2024) · [sep-logic-paraconsistent](Bibliography.md#sep-logic-paraconsistent) · [hazen-pelletier-2019](Bibliography.md#hazen-pelletier-2019)
 
-**Review fingerprint**  `b6cc0da3f1a778f5df402b5bebc01b7f78cc8615d87a3fa9bf6e135f2ef22cba`
+**Review fingerprint**  `9ffdac3d28992919bec3aee25acba8bc51fa6118dc27baf03c4d78fa8c41df2e`
 
 <a id="phillibmixedstandardsstrict_iff"></a>
 
@@ -9831,7 +9984,7 @@ Hilbert extensions use all substitution instances of the designated additional s
 
 **Source context**  [sep-logic-modal](Bibliography.md#sep-logic-modal) · [blackburn-2001](Bibliography.md#blackburn-2001) · [benzmuller-2015](Bibliography.md#benzmuller-2015)
 
-**Review fingerprint**  `dbe1e21b81a9ff0165cf8e835cf6ba7f0d7b9f513f4be83f6cb9c7f262b59870`
+**Review fingerprint**  `9ac60152e12d20782abc20e7282fd2c493826cabc16fcd791bbb67ae2a383ff7`
 
 <a id="phillibmodalpossible_iff"></a>
 
@@ -9925,7 +10078,7 @@ A unary modal language is interpreted at a point or throughout a model with a fi
 
 **Source context**  [blackburn-2001](Bibliography.md#blackburn-2001) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [jerabek-2009](Bibliography.md#jerabek-2009) · [bacon-2022](Bibliography.md#bacon-2022)
 
-**Review fingerprint**  `81dd863057d830fb4d11dcd770ab99b4bcac7cfd72947474f8dbf1a130c5e675`
+**Review fingerprint**  `7a211f496748989f94c9da8c3fd4747b46144641f3062e64290bea4b2148b725`
 
 <a id="phillibmodallocal_to_global"></a>
 
@@ -9995,7 +10148,7 @@ Compare LP, FDE, K3 and classical support semantics on one syntax. Relate the on
 
 **Source context**  [sep-logic-paraconsistent](Bibliography.md#sep-logic-paraconsistent) · [sep-logic-relevance](Bibliography.md#sep-logic-relevance) · [berto-jago-2019](Bibliography.md#berto-jago-2019) · [priest-2006](Bibliography.md#priest-2006) · [standefer-2025](Bibliography.md#standefer-2025) · [moore-2021](Bibliography.md#moore-2021)
 
-**Review fingerprint**  `e507913e7a034ea39cd11e2f6743df9790b9c588793d5b807ce6ff0a0c5d5e3d`
+**Review fingerprint**  `fbfad31cca1efe735f1df876cd698dd18e520dbfd61ace1047a582d6a4d883ce`
 
 <a id="phillibmanyvaluedlocal_detach"></a>
 
@@ -10067,7 +10220,7 @@ A Hilbert calculus combines classical tautologies, K, extra axioms, modus ponens
 
 **Source context**  [sep-logic-modal](Bibliography.md#sep-logic-modal) · [jerabek-2009](Bibliography.md#jerabek-2009) · [benzmuller-2015](Bibliography.md#benzmuller-2015)
 
-**Review fingerprint**  `f98a7b6fd6adf6cdaa4e7b7c0da369257427b045d3701710c2ad82c18d3a95b6`
+**Review fingerprint**  `030d866a8f78fa828f5676dcb406658fb453bebadb94e43b31fc5c2364222ff4`
 
 <a id="phillibmodaleval_propositional"></a>
 
@@ -10119,7 +10272,7 @@ Objects retain their identities across worlds. Existence restricts local quantif
 
 **Source context**  [barcan-1946](Bibliography.md#barcan-1946) · [schwarz-modal](Bibliography.md#schwarz-modal) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [lyon-2023](Bibliography.md#lyon-2023)
 
-**Review fingerprint**  `aaa04f3b8bd879df2654a1e20a0a65737c5ab9d95b29fbb704916c419c94fa9f`
+**Review fingerprint**  `1bb26dcfe72f7954ff8637f576718d500d8d7a11b0d689f06096428bd6bbd2cb`
 
 <a id="phillibquantifiedbarcan_iff"></a>
 
@@ -10207,7 +10360,7 @@ Matching ties suffice for two equivalences between ranked conditionals and revis
 
 **Source context**  [lewis-1973](Bibliography.md#lewis-1973) · [agm-1985](Bibliography.md#agm-1985)
 
-**Review fingerprint**  `e32531cb0d28dd6d9c571a911adc16c5e691977fc45e9c863bb6abffa4c79628`
+**Review fingerprint**  `e0ca4d6545b995d35cf21fb867ad355960db47db2b844c40b8844416a848bfcd`
 
 <a id="phillibinteractionsties_flat"></a>
 
@@ -10237,7 +10390,7 @@ Simplified Routley–Meyer semantics for B on pointed frames with a diagonal at 
 
 **Source context**  [berto-jago-2019](Bibliography.md#berto-jago-2019) · [sep-logic-relevance](Bibliography.md#sep-logic-relevance) · [restall-1993](Bibliography.md#restall-1993) · [standefer-2026](Bibliography.md#standefer-2026)
 
-**Review fingerprint**  `8a7b6feb8806e6e65e0c35b67a8803370e0a55a48c5462c684956db28e3b5189`
+**Review fingerprint**  `95f613016d89b5d91fb824aaf3ed263edd07825b3419adff2f8d970117991ae5`
 
 <a id="phillibrelevancenormal_iff"></a>
 
@@ -10309,7 +10462,7 @@ Compare factual and unrestricted knowability with distinct epistemic and possibi
 
 **Source context**  [tennant-2001](Bibliography.md#tennant-2001) · [sep-fitch-paradox](Bibliography.md#sep-fitch-paradox)
 
-**Review fingerprint**  `0b55d317a2774bb78523f5b96f56af3b3e3875dcf36dd567157361344c0f9a35`
+**Review fingerprint**  `123c35b5e0858fedab75d79f0ea5615e2b4997b5df1065998098a8458f8e676e`
 
 <a id="phillibrestrictedfitchunrestricted"></a>
 
@@ -10375,7 +10528,7 @@ Selection size at a fixed input, expressibility on equal-rank pairs, global moda
 
 **Source context**  [stalnaker-1968](Bibliography.md#stalnaker-1968) · [sep-counterfactuals](Bibliography.md#sep-counterfactuals) · [blackburn-2001](Bibliography.md#blackburn-2001) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973) · [mossakowski-kutz-2011](Bibliography.md#mossakowski-kutz-2011) · [goranko-otto-2007](Bibliography.md#goranko-otto-2007) · [lavicka-2022](Bibliography.md#lavicka-2022) · [lewis-1973](Bibliography.md#lewis-1973)
 
-**Review fingerprint**  `77088763f10b7a580911cd7066a967de314960e75f7a3f7bb7cf850c85a154fd`
+**Review fingerprint**  `3bd83c973a5f238d064ad8def3ec544d1e9b99dfed869b84dcaa7c4d186763bf`
 
 <a id="phillibcounterfactualsingle_iff"></a>
 
@@ -10617,7 +10770,7 @@ Two applications use separate temporal carriers for inventories at dates and tru
 
 **Source context**  [sep-logic-temporal](Bibliography.md#sep-logic-temporal) · [sep-time](Bibliography.md#sep-time) · [belnap-1982](Bibliography.md#belnap-1982)
 
-**Review fingerprint**  `b1166bacc097783b0d2d3f3c097e74a5816f6b074fbbb439d051b1a565280e88`
+**Review fingerprint**  `e3316e3779e80f23e71f3a03b8338cc9ad969a2ab6c248d4b098b6c2776a5ef4`
 
 <a id="phillibtenseever_iff"></a>
 
@@ -10683,7 +10836,7 @@ Prior tense operators and a Hilbert calculus for Kt share one relation. Addition
 
 **Source context**  [sep-logic-temporal](Bibliography.md#sep-logic-temporal) · [wolter-1998](Bibliography.md#wolter-1998) · [jongh-2004](Bibliography.md#jongh-2004)
 
-**Review fingerprint**  `645354653b2cb6949937c5878345ea9955cd62d4ab7aa260319ec6acdc95042f`
+**Review fingerprint**  `b46c84fa72a355c0aa8c1cf3e4a06c4a4bd686bc99c04bd82c91aaf714f61495`
 
 <a id="phillibtenseconverse_iff"></a>
 
@@ -10757,7 +10910,7 @@ A future cone at one moment represents histories by indexed maximal chains cover
 
 **Source context**  [sep-branching-time](Bibliography.md#sep-branching-time) · [sep-logic-temporal](Bibliography.md#sep-logic-temporal) · [rumberg-2023](Bibliography.md#rumberg-2023) · [thomason-2007](Bibliography.md#thomason-2007)
 
-**Review fingerprint**  `5fc5848654863c553618ce3a8f59772670ee207851c27f614e7c68bc132fce87`
+**Review fingerprint**  `525f97bdb9bf99bc0fefef35b6d3104046c8e7e96aaa14d3ab56b38514d635a8`
 
 <a id="phillibtimefuture_em_equivalent_intersection"></a>
 
@@ -10903,7 +11056,7 @@ Mixed factual and normative syntax with complete world-standard pairs and nonemp
 
 **Source context**  [sep-moral-cognitivism](Bibliography.md#sep-moral-cognitivism) · [geach-1965](Bibliography.md#geach-1965) · [gibbard-2003](Bibliography.md#gibbard-2003)
 
-**Review fingerprint**  `9220915c2939102e7f34f676d63df91eede1cb5d3e0d56cbe8f7a15766090848`
+**Review fingerprint**  `5397dae40f6dd2d899979d31e146b50f625330aacfea89830f9984d7ebb21815`
 
 <a id="phillibnormembeddingstates_iff"></a>
 
@@ -10973,7 +11126,7 @@ Positive predications with missing verdicts.
 
 **Source context**  [mackie-1977](Bibliography.md#mackie-1977) · [sep-moral-cognitivism](Bibliography.md#sep-moral-cognitivism)
 
-**Review fingerprint**  `026ca1ce65bac459f902b25efa8b2833071bf849814572c5b613d4ff295a0ed9`
+**Review fingerprint**  `087ec77fc73ead3593e589365c4d279a4f4b3317aa10663137e06664bf2d9ce1`
 
 <a id="phillibmoralclaimsbivalence_iff"></a>
 
@@ -11025,7 +11178,7 @@ Bivalent reports about positive moral predications at a fixed factual background
 
 **Source context**  [sep-moral-realism](Bibliography.md#sep-moral-realism) · [sep-moral-anti-realism](Bibliography.md#sep-moral-anti-realism) · [sep-moral-cognitivism](Bibliography.md#sep-moral-cognitivism) · [mackie-1977](Bibliography.md#mackie-1977) · [railton-1986](Bibliography.md#railton-1986) · [ayer-language-truth-and](Bibliography.md#ayer-language-truth-and)
 
-**Review fingerprint**  `6bd573b80eed547191a71f873d6569506f65a30cdd5ed27ef7510980c124b736`
+**Review fingerprint**  `8b283a8a33c6d1ef90746d1d995566404f2cffc54f0ac97bd85c8234b58394a8`
 
 <a id="phillibmoralclaimserror_iff"></a>
 
@@ -11121,7 +11274,7 @@ Local occurrence and the range of quantification are distinguished. All local oc
 
 **Source context**  [sep-possibilism-actualism](Bibliography.md#sep-possibilism-actualism) · [linsky-1994](Bibliography.md#linsky-1994)
 
-**Review fingerprint**  `fd5b6d5182a35f81b16cb477a8bbcb74282055c2ae0947e90b28d85934cba9db`
+**Review fingerprint**  `58a1413539f4ce45526fbd2c1d2e83cd03f5a17dd734bd719a01904b5757b2e0`
 
 <a id="phillibinventoryall_iff"></a>
 
@@ -11211,7 +11364,7 @@ Parthood is a partial order. Atoms have no proper parts. A model of nonempty reg
 
 **Source context**  [sep-fundamentality](Bibliography.md#sep-fundamentality) · [sep-mereology](Bibliography.md#sep-mereology) · [sider-gunk-1993](Bibliography.md#sider-gunk-1993) · [dixon-2020](Bibliography.md#dixon-2020)
 
-**Review fingerprint**  `ca00e627dded23d00e4de1a1dd700bf4ffe55550cc8365ea5478de8f85632365`
+**Review fingerprint**  `e140193752fe59075f4c7851acbbd75b9ab49e4eb64a640e107302438b5ca1d0`
 
 <a id="phillibmereologyproper_strict"></a>
 
@@ -11321,7 +11474,7 @@ A binary tree of regions with strong supplementation, atomlessness and the fusio
 
 **Source context**  [sider-gunk-1993](Bibliography.md#sider-gunk-1993) · [sep-mereology](Bibliography.md#sep-mereology)
 
-**Review fingerprint**  `0d1f1f513a43b537b40af9b333caa8ddb67f90a6e2f797914b991764136bc184`
+**Review fingerprint**  `75e67e828d0e6a08971d43088e925c75326dc6209b67a1615531fc4b84ab0d26`
 
 <a id="phillibmereologybinarypartsorder"></a>
 
@@ -11369,7 +11522,7 @@ Two independently settable binary inputs determine a binary outcome. But-for dep
 
 **Source context**  [halpern-2015](Bibliography.md#halpern-2015) · [sep-causal-models](Bibliography.md#sep-causal-models) · [sep-causation-regularity](Bibliography.md#sep-causation-regularity)
 
-**Review fingerprint**  `b2b7f3474d46b1c8d074ea5ce4f319f35a0ef08840d0a723663884a37b2e8354`
+**Review fingerprint**  `aa0f0aa09f7fa96f12483b3602100e81e59fe8f87c3e1f18b21d8547a2d6d685`
 
 <a id="phillibcausationbutfor_equivalent_intervention"></a>
 
@@ -11457,7 +11610,7 @@ Minimal changes to two independently settable inputs with Boolean outcome and a 
 
 **Source context**  [halpern-2015](Bibliography.md#halpern-2015)
 
-**Review fingerprint**  `298db53b930bc04bb01f93d1b000a19491c919c9f91fd60dfdd98f378b1d25c0`
+**Review fingerprint**  `d2f1cf72f5b122a77214b8cf76e9633f2121b9207236c6c8e1ee31060cfc865f`
 
 <a id="phillibcausemembershippart_iff"></a>
 
@@ -11507,7 +11660,7 @@ A constitution relation, a pair of rigidly designated objects and optional mater
 
 **Source context**  [sep-material-constitution](Bibliography.md#sep-material-constitution) · [gibbard-1975](Bibliography.md#gibbard-1975)
 
-**Review fingerprint**  `c0d908be852272cb9e79a6bceae66816d8677e0afbf8914ac03d2d3dc1ff08fa`
+**Review fingerprint**  `94448857a42968c61b47fb910cccf84b9d1c5567a34ebff02b5794861827d26c`
 
 <a id="phillibconstitutionhistorical_iff"></a>
 
@@ -11577,7 +11730,7 @@ One subject is evaluated using a relation to candidates inhabiting the target wo
 
 **Source context**  [lewis-1968](Bibliography.md#lewis-1968) · [sep-identity-transworld](Bibliography.md#sep-identity-transworld)
 
-**Review fingerprint**  `b1e38c2ec3d29e8db7da19a2cda2c92031236f4dcf1eccb88b282357499eacd0`
+**Review fingerprint**  `a17c4968f60062725f4def86e31a64aed84373dee9a94cc4fbd056ba95cb4158`
 
 <a id="phillibcounterpartidentity_iff"></a>
 
@@ -11645,7 +11798,7 @@ World-indexed existence on an outer domain supports rigid, generic and one-sided
 
 **Source context**  [sep-dependence-ontological](Bibliography.md#sep-dependence-ontological) · [koslicki-2018](Bibliography.md#koslicki-2018)
 
-**Review fingerprint**  `f4820dcd4ebb3c802b1a14eebdb074225dcaf2338ac206875d6e415da83a5629`
+**Review fingerprint**  `cc43bf8a888f05605253de34ce9fc09e90f4c19602e90c1d27fe94b641c013ec`
 
 <a id="phillibdependencerigid_self"></a>
 
@@ -11717,7 +11870,7 @@ Property labels carry extension profiles separately from primitive judgments of 
 
 **Source context**  [fine-1994](Bibliography.md#fine-1994) · [sep-essential-accidental](Bibliography.md#sep-essential-accidental) · [plantinga-1976](Bibliography.md#plantinga-1976) · [zalta-2006](Bibliography.md#zalta-2006)
 
-**Review fingerprint**  `2f281e821aa3aeb1c393bc326c6849c50f66b31f274943768ddf3cd18af64646`
+**Review fingerprint**  `103b441990c5ad2b7504c35dd01441dd02282f66f85e53d7e9bffd44528912e3`
 
 <a id="phillibessencecategorical_implies"></a>
 
@@ -11805,7 +11958,7 @@ Directed links between dated stages generate chains and undirected walks. Identi
 
 **Source context**  [francescotti-2008](Bibliography.md#francescotti-2008) · [parfit-1984](Bibliography.md#parfit-1984) · [sep-identity-ethics](Bibliography.md#sep-identity-ethics) · [sep-identity-personal](Bibliography.md#sep-identity-personal)
 
-**Review fingerprint**  `528cbf6a11c1f930a028d0628e08460c5f3ba1a0299422c8a5bf0880a6eed570`
+**Review fingerprint**  `5d5ad6499af97865d8924c40bb26f735f1f8524a3d3d55b9e6a589d94e5b0c36`
 
 <a id="phillibpersonalidentityfissionscopewalkequal"></a>
 
@@ -11895,7 +12048,7 @@ A forward five-stage diagram passes both bans even on all chains while two coeva
 
 **Register**  [Nonbranching criteria for persistence](Theories.md#topic-nonbranching)
 
-[`PhilLib.PersonalIdentity.FissionScope.Crossed.forward`](../PhilLib/Metaphysics/FissionScope.lean#L247) · [`PhilLib.PersonalIdentity.FissionScope.Crossed.no_rivals`](../PhilLib/Metaphysics/FissionScope.lean#L253) · [`PhilLib.PersonalIdentity.FissionScope.Crossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L265) · [`PhilLib.PersonalIdentity.FissionScope.Crossed.strict`](../PhilLib/Metaphysics/FissionScope.lean#L276)
+[`PhilLib.PersonalIdentity.FissionScope.Crossed.forward`](../PhilLib/Metaphysics/FissionScope.lean#L250) · [`PhilLib.PersonalIdentity.FissionScope.Crossed.no_rivals`](../PhilLib/Metaphysics/FissionScope.lean#L256) · [`PhilLib.PersonalIdentity.FissionScope.Crossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L265) · [`PhilLib.PersonalIdentity.FissionScope.Crossed.strict`](../PhilLib/Metaphysics/FissionScope.lean#L276)
 
 <a id="phillibpersonalidentityfissionscopecrossedjoint_iff"></a>
 
@@ -11967,7 +12120,7 @@ Every forward graph that passes the two local bans yet fails to fit needs at lea
 
 **Register**  [Nonbranching criteria for persistence](Theories.md#topic-nonbranching)
 
-[`PhilLib.PersonalIdentity.FissionScope.four_needed`](../PhilLib/Metaphysics/FissionScope.lean#L438) · [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.forward`](../PhilLib/Metaphysics/FissionScope.lean#L479) · [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.no_rivals`](../PhilLib/Metaphysics/FissionScope.lean#L484) · [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L497)
+[`PhilLib.PersonalIdentity.FissionScope.four_needed`](../PhilLib/Metaphysics/FissionScope.lean#L438) · [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.forward`](../PhilLib/Metaphysics/FissionScope.lean#L479) · [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.no_rivals`](../PhilLib/Metaphysics/FissionScope.lean#L484) · [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L494)
 
 ## PhilLib.Metaphysics.FoundationsAndParts
 
@@ -11979,7 +12132,7 @@ Well-foundedness, overlap, and existence of fusions.
 
 **Source context**  [sep-fundamentality](Bibliography.md#sep-fundamentality) · [sep-grounding](Bibliography.md#sep-grounding) · [sep-mereology](Bibliography.md#sep-mereology) · [rabin-rabern-2016](Bibliography.md#rabin-rabern-2016) · [blumson-2021](Bibliography.md#blumson-2021)
 
-**Review fingerprint**  `961808b7fb183f15f9b4ba84b6a5adf18258679e765da1c48a239a10cd644f74`
+**Review fingerprint**  `870df347421945766e069626432dd49d0eb254212939e25da983f9b2d354d555`
 
 <a id="phillibgroundingdescent"></a>
 
@@ -12031,7 +12184,7 @@ Binary partial grounding relates facts. Transitivity and well-foundedness are ex
 
 **Source context**  [sep-fundamentality](Bibliography.md#sep-fundamentality) · [sep-grounding](Bibliography.md#sep-grounding) · [schaffer-2009](Bibliography.md#schaffer-2009)
 
-**Review fingerprint**  `1bcd24c0e63b0010e67301bc052fe4f8ff329339c0953da695d2eea4df3207b6`
+**Review fingerprint**  `f612d9a122165ab22a986c2471de92e8b1e9493966db67c8794ba2eded1938d4`
 
 <a id="phillibgroundingasymmetry"></a>
 
@@ -12083,7 +12236,7 @@ Indiscernibility is relative to a family of unary tests. Families may include in
 
 **Source context**  [black-1952](Bibliography.md#black-1952) · [sep-identity-indiscernible](Bibliography.md#sep-identity-indiscernible) · [sep-medieval-haecceity](Bibliography.md#sep-medieval-haecceity) · [blumson-2021](Bibliography.md#blumson-2021)
 
-**Review fingerprint**  `d5d306f6296793c221402eb7c2ec89d7a6cf62ebce6357bbad376a026d0c76d9`
+**Review fingerprint**  `fbe56ea5958e5a7aedd1ca3a284470a7b49ae3588b6ef6a68930b2cd21a15861`
 
 <a id="phillibidentityleibniz"></a>
 
@@ -12209,7 +12362,7 @@ The language consists of universal predicate inclusions. A ranking compares true
 
 **Source context**  [sep-laws-of-nature](Bibliography.md#sep-laws-of-nature) · [lewis-1983](Bibliography.md#lewis-1983) · [lewis-1994](Bibliography.md#lewis-1994)
 
-**Review fingerprint**  `612d5a63469f70d1523b0ad50979bbdba8017d64014ac1fd0a92601aa6eb1e70`
+**Review fingerprint**  `ab6f29079087a06d9d9a1eb24d8edbd77346b0d63fc2fd2973a5afa9eeda0d3b`
 
 <a id="philliblawslaw_some"></a>
 
@@ -12291,6 +12444,54 @@ When local facts determine the ranking and candidate systems, they determine all
 
 [`PhilLib.Laws.supervenes`](../PhilLib/Metaphysics/Laws.lean#L176) · [`PhilLib.Laws.incompatible`](../PhilLib/Metaphysics/Laws.lean#L192) · [`PhilLib.Laws.governance_conflict`](../PhilLib/Metaphysics/Laws.lean#L202)
 
+## PhilLib.Metaphysics.MemoryEvidence
+
+[Source](../PhilLib/Metaphysics/MemoryEvidence.lean) · [Guide](MetaphysicsCompletion.md) · [Topic record](../catalog/topics/Metaphysics.MemoryEvidence.json) · [Semantic boundary](SemanticAudit.md#scope-phillibmetaphysicsmemoryevidence) · comparison · Documented
+
+Hold candidate memory evidence fixed, vary causal eligibility before forming chains and compare sufficiency for identity with exact representation.
+
+**Review question**  Which combinations of apparent memories could jointly have the required causal history, and is it legitimate to vary eligibility independently for each pair of stages?
+
+**Source context**  [parfit-1984](Bibliography.md#parfit-1984)
+
+**Review fingerprint**  `aa78d08e5e8ae58ba29fe123020b4750afe4d4a81b77fed6e7b6ff85fa63d02a`
+
+<a id="phillibpersonalidentitymemoryevidencefits_of_refinement"></a>
+
+### When a causal restriction preserves sufficiency
+
+A labeling that respects every qualifying chain still works under tighter causal requirements. Sufficiency under every policy therefore amounts to consistency of the full evidence graph.
+
+**Limit**  The unrestricted policy admits all candidate links together. If some links cannot jointly qualify, testing only the admissible policies may leave a conflict in the full graph undetected.
+
+**Basis**  Library derivation · PersonalIdentity.FissionScope.fits_continuous and PersonalIdentity.MemoryEvidence.qualified.
+
+**Scope check**  Retained. Any label assignment preserving all accepted links preserves a subset. Pass between direct links and chains in both directions and instantiate the policy accepting every link.
+
+[Attribution by theorem](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement) · Background only · [parfit-1984](Bibliography.md#parfit-1984)
+
+**Register**  [Psychological continuity](Theories.md#topic-continuity) · [Nonbranching criteria for persistence](Theories.md#topic-nonbranching)
+
+[`PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement`](../PhilLib/Metaphysics/MemoryEvidence.lean#L22) · [`PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L31)
+
+<a id="phillibpersonalidentitymemoryevidenceexact_all_iff"></a>
+
+### Exact representation under every causal policy
+
+For strictly forward evidence, every choice of eligible links permits an exact representation of continuity on earlier and later pairs precisely when each stage has at most one incoming and one outgoing candidate link. Labels may vary with the policy.
+
+**Limit**  Testing every subrelation allows a policy to isolate a common source or a common target. A theory assessing whole histories may disallow those choices. The one-stage-per-person-per-date constraint remains in force.
+
+**Basis**  Library derivation · PersonalIdentity.FissionScope.Walk.equal, reduce_walk and component_preserves, with PersonalIdentity.continuous_forward.
+
+**Scope check**  Retained. Two distinct targets retained at a common source must share a label. Forwardness rules out chains between them under that policy. The same argument isolates competing sources. Conversely, each retained partial injection reduces any walk to equality or a directed chain, so component labels give an exact representation.
+
+[Attribution by theorem](Derivations.md#origin-phillibpersonalidentitymemoryevidenceexact_all_iff)
+
+**Register**  [Psychological continuity](Theories.md#topic-continuity) · [Nonbranching criteria for persistence](Theories.md#topic-nonbranching)
+
+[`PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L58)
+
 ## PhilLib.Metaphysics.Mereology
 
 [Source](../PhilLib/Metaphysics/Mereology.lean) · [Guide](Models.md) · [Semantic boundary](SemanticAudit.md#scope-phillibmetaphysicsmereology) · reconstruction · Documented
@@ -12301,7 +12502,7 @@ Parthood is a partial order. A separate calculation for arbitrary relations iden
 
 **Source context**  [sep-mereology](Bibliography.md#sep-mereology) · [smid-2021](Bibliography.md#smid-2021) · [blumson-2021](Bibliography.md#blumson-2021)
 
-**Review fingerprint**  `763bc67413c0d73ba3494f0c8d1e3109c6d27eb546989971578657bb4f03b285`
+**Review fingerprint**  `8d0d47a38cdedd85588bfeb68f6bd1c9b679487c67cb6a527caa4777d91edecb`
 
 <a id="phillibmereologyoverlap_recovery_iff"></a>
 
@@ -12389,7 +12590,7 @@ One family of classifications consists of extensions of supplied predicates. Ano
 
 **Source context**  [sep-nominalism-metaphysics](Bibliography.md#sep-nominalism-metaphysics) · [rodriguez-pereyra-1999](Bibliography.md#rodriguez-pereyra-1999) · [rodriguez-pereyra-2002](Bibliography.md#rodriguez-pereyra-2002)
 
-**Review fingerprint**  `38e9be9ac733239eeb34cbf9ad2c2ab3dd9f5c994bb5f8c3042a7dc91514431b`
+**Review fingerprint**  `b6a9649f29aac9026f61c6c61d1c19a472cbfe8443037dbce7e1a52e665a7096`
 
 <a id="phillibnominalismmaximal_iff"></a>
 
@@ -12459,7 +12660,7 @@ A persisting subject has atemporal parts with nonempty lifespans included in tho
 
 **Source context**  [sider-1997](Bibliography.md#sider-1997) · [sep-temporal-parts](Bibliography.md#sep-temporal-parts)
 
-**Review fingerprint**  `8183f681b29c429b7230b4cf7a52a027ad9ea0a5d1aca6c8573984ef95528704`
+**Review fingerprint**  `dd3e3fb18f1209dcdb86f50b0949b233cb93585e230ecd2aff378b0e6745b0bd`
 
 <a id="phillibpersistencesliced_fusion"></a>
 
@@ -12531,7 +12732,7 @@ Dated stages share an identity exactly when their person labels agree. Psycholog
 
 **Source context**  [parfit-1984](Bibliography.md#parfit-1984) · [reid-1785](Bibliography.md#reid-1785) · [sep-identity-ethics](Bibliography.md#sep-identity-ethics) · [sep-identity-personal](Bibliography.md#sep-identity-personal) · [francescotti-2008](Bibliography.md#francescotti-2008)
 
-**Review fingerprint**  `8482c1e51d975376284348bdd4ba0801f761f6fcb87436b20ba3cac263c7308d`
+**Review fingerprint**  `40e16ca51de9222a557e343f0396640369ea5ba39a77a087f33fb391250542fe`
 
 <a id="phillibpersonalidentitycontinuous_transitive"></a>
 
@@ -12673,7 +12874,7 @@ A bearer-quality relation and an equivalence of exact resemblance support bundle
 
 **Source context**  [sep-properties](Bibliography.md#sep-properties) · [sep-tropes](Bibliography.md#sep-tropes) · [williams-1953](Bibliography.md#williams-1953)
 
-**Review fingerprint**  `b43868b51d39409f46a9249403c25e55135ad14d82d91a2ed52c15b956db1381`
+**Review fingerprint**  `b2ebd70c7f9b864ea5bcf3bb24dc2fdbc0f371027d7e182ca8fed29be4f18673`
 
 <a id="phillibqualitiesinstantiates_iff"></a>
 
@@ -12769,7 +12970,7 @@ Access to fundamental grounds and the stronger exclusion of endless descent.
 
 **Source context**  [schaffer-2009](Bibliography.md#schaffer-2009) · [sep-grounding](Bibliography.md#sep-grounding) · [rabin-rabern-2016](Bibliography.md#rabin-rabern-2016)
 
-**Review fingerprint**  `14f3a106cc30ac2bd39a398070ca3ba1ba397e2a28b9aa2d8415a2f4c6cd6f6b`
+**Review fingerprint**  `175284d40690ccef07cea09a6dd864cbe41c06585d982b42dd3e335ce172293b`
 
 <a id="phillibgroundingladder_strict"></a>
 
@@ -12819,7 +13020,7 @@ Stages along one history. Freshness, persistence and proper inclusion of the rep
 
 **Source context**  [loss-2021](Bibliography.md#loss-2021)
 
-**Review fingerprint**  `e01e6db084c27220453cd9b1c6bad33532710a0ad4283c3a36732d0f1b79400f`
+**Review fingerprint**  `24196f9b6d20e4f4a5efe3d11a327c71c4229af1a01d13c4aeb08055026afe39`
 
 <a id="phillibtemporalontologyproper_of_fresh"></a>
 
@@ -12849,7 +13050,7 @@ A history assigns a bearer and a date to each record. A same-kind criterion is t
 
 **Source context**  [sep-substance](Bibliography.md#sep-substance) · [wiggins-1967](Bibliography.md#wiggins-1967)
 
-**Review fingerprint**  `8049a36d62669e77f44965d48b551de88ae3f0b58ac6e32c3d5881f230c07d9a`
+**Review fingerprint**  `ab09b9e0932650f33f11132830e0839fb80501c91d4944588fdca249a7d5bd2b`
 
 <a id="phillibsubstanceall_iff"></a>
 
@@ -12919,7 +13120,7 @@ Only temporal individuals are represented. A time of location is distinguished f
 
 **Source context**  [sep-time](Bibliography.md#sep-time) · [loss-2021](Bibliography.md#loss-2021)
 
-**Review fingerprint**  `fd5e9d166ac2b8dc37af1616f8943d8c9436532fd793123642a25f0f69b5843b`
+**Review fingerprint**  `0acc5cfd3377c593fa7831273985cb41a8ea230f26e7a1a4889f979ff08b2653`
 
 <a id="phillibtemporalontologyscope_iff"></a>
 
@@ -13075,7 +13276,7 @@ Inhabited worlds are extensional by their individual members. A primitive tie an
 
 **Source context**  [sep-possible-worlds](Bibliography.md#sep-possible-worlds) · [lewis-1968](Bibliography.md#lewis-1968) · [lewis-1986](Bibliography.md#lewis-1986)
 
-**Review fingerprint**  `88d5f3d325d6e0792ea64ff209adfa6c20cb7bc0bfb9cf70c314e4c714ee6aa2`
+**Review fingerprint**  `50328916503535824a0714dd83834d81397a59030c87c4e235130fdba9db714d`
 
 <a id="phillibworldsworldbound"></a>
 
@@ -13213,7 +13414,7 @@ Permitting selected pairs of sufficient causes while preserving causal closure f
 
 **Source context**  [sep-mental-causation](Bibliography.md#sep-mental-causation) · [kim-1989](Bibliography.md#kim-1989)
 
-**Review fingerprint**  `0c8760279af2df63e6d258a9a1c7be4be6de7d6c5c2759cdf21e12a2b9020a1f`
+**Review fingerprint**  `7aefb389aaf790908214182e076944b6eae83592994ab43ff478e1a330501f2d`
 
 <a id="phillibexclusionabsolute_iff"></a>
 
@@ -13265,7 +13466,7 @@ Compare failed descriptive theories, indeterminate reference and local identific
 
 **Source context**  [sep-materialism-eliminative](Bibliography.md#sep-materialism-eliminative) · [lewis-terms-1970](Bibliography.md#lewis-terms-1970)
 
-**Review fingerprint**  `53f35ef826d0a2003228ae2d4fe5b6d78a4ba6688d6d5c96091608c2cd7d94e2`
+**Review fingerprint**  `8916f327c0e3c1cf574614ee8a67632ed0c1ee8f5b785a58b880334c9142437d`
 
 <a id="phillibfolktheoryrefers_iff"></a>
 
@@ -13317,7 +13518,7 @@ Sufficient causes of a single physical effect and one proposed sufficient kind a
 
 **Source context**  [sep-mental-causation](Bibliography.md#sep-mental-causation) · [sep-functionalism](Bibliography.md#sep-functionalism) · [putnam-1967](Bibliography.md#putnam-1967) · [kim-1989](Bibliography.md#kim-1989)
 
-**Review fingerprint**  `f7739469bf63a2b3e0c2fb1d936718676b638c1dcc58a045e6391c783e01d7e7`
+**Review fingerprint**  `1dbd3b3e66e92841ba677b79f0ac1cc2e64fd09d0e486564437de5460475df04`
 
 <a id="phillibexclusionsufficient_physical"></a>
 
@@ -13369,7 +13570,7 @@ Worlds share individuals with unary physical and mental profiles. Global compari
 
 **Source context**  [sep-supervenience](Bibliography.md#sep-supervenience) · [shagrir-2002](Bibliography.md#shagrir-2002)
 
-**Review fingerprint**  `1f66bd4a38d138c472d2b8d2ff6a1158a5d7bbebba433efaaa93e1d308d95f2c`
+**Review fingerprint**  `0fcfa3a0c3a5e0cdf7ace9384193269522ba6bd899604659e42c5f745c5842db`
 
 <a id="phillibsupervenienceintermediate_of_isomorphic"></a>
 
@@ -13387,7 +13588,7 @@ Individual cross-world determination preserves every physical matching. That yie
 
 **Register**  [Weak and strong supervenience](Theories.md#topic-individual) · [Global supervenience](Theories.md#topic-global)
 
-[`PhilLib.Supervenience.intermediate_of_isomorphic`](../PhilLib/Mind/Global.lean#L44) · [`PhilLib.Supervenience.weakGlobal_of_intermediate`](../PhilLib/Mind/Global.lean#L50) · [`PhilLib.Supervenience.isomorphic_of_strong`](../PhilLib/Mind/Global.lean#L57) · [`PhilLib.Supervenience.global_of_isomorphic`](../PhilLib/Mind/Global.lean#L62) · [`PhilLib.Supervenience.weak_of_isomorphic`](../PhilLib/Mind/Global.lean#L67)
+[`PhilLib.Supervenience.intermediate_of_isomorphic`](../PhilLib/Mind/Global.lean#L44) · [`PhilLib.Supervenience.weakGlobal_of_intermediate`](../PhilLib/Mind/Global.lean#L50) · [`PhilLib.Supervenience.isomorphic_of_strong`](../PhilLib/Mind/Global.lean#L57) · [`PhilLib.Supervenience.global_of_isomorphic`](../PhilLib/Mind/Global.lean#L62) · [`PhilLib.Supervenience.weak_of_isomorphic`](../PhilLib/Mind/Global.lean#L70)
 
 <a id="phillibsupervenienceprofileweak_global_independent"></a>
 
@@ -13423,7 +13624,7 @@ Strong individual determination strictly implies preservation by every physical 
 
 **Register**  [Global supervenience](Theories.md#topic-global)
 
-[`PhilLib.Supervenience.Profile.individual_strict_invariant`](../PhilLib/Mind/Global.lean#L172) · [`PhilLib.Supervenience.Profile.invariant_strict_joint`](../PhilLib/Mind/Global.lean#L177) · [`PhilLib.Supervenience.Profile.individual_strict_joint`](../PhilLib/Mind/Global.lean#L182)
+[`PhilLib.Supervenience.Profile.individual_strict_invariant`](../PhilLib/Mind/Global.lean#L168) · [`PhilLib.Supervenience.Profile.invariant_strict_joint`](../PhilLib/Mind/Global.lean#L173) · [`PhilLib.Supervenience.Profile.individual_strict_joint`](../PhilLib/Mind/Global.lean#L178)
 
 <a id="phillibsupervenienceprofileinvariant_strict_shared"></a>
 
@@ -13443,7 +13644,7 @@ Preserving every matching is strictly stronger than finding a joint matching. A 
 
 **Competing readings**  [Global supervenience](SourceReview.md#review-global)
 
-[`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L186) · [`PhilLib.Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L195)
+[`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L182) · [`PhilLib.Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L191)
 
 ## PhilLib.Mind.Identity
 
@@ -13455,7 +13656,7 @@ Distinguish particular bearers, instantiated property kinds and sufficient physi
 
 **Source context**  [sep-dualism](Bibliography.md#sep-dualism) · [sep-physicalism](Bibliography.md#sep-physicalism) · [sep-mind-identity](Bibliography.md#sep-mind-identity) · [descartes-1641](Bibliography.md#descartes-1641) · [kim-1989](Bibliography.md#kim-1989) · [chalmers-1995](Bibliography.md#chalmers-1995)
 
-**Review fingerprint**  `67bf91cfc8bf0c93580f944a5c89e8f0663f04f642cc6176892ac3d7955823c7`
+**Review fingerprint**  `19aaaf31c5475f3928af605ffb70ceabb373a2da498c45bfbbc733ac119e35ab`
 
 <a id="phillibmindbodydual_failure"></a>
 
@@ -13549,7 +13750,7 @@ Global assignment of reference compared to the values shared by all exact realiz
 
 **Source context**  [lewis-terms-1970](Bibliography.md#lewis-terms-1970)
 
-**Review fingerprint**  `692c325e1f8227d23503f5df2767852537c582c9ada269453c35fcb0ef4f2dc4`
+**Review fingerprint**  `8a7e07658b5b6bd41baca5831e3a372b1ab2b2e4351625ea1f6fece1b50ed1bb`
 
 <a id="phillibfolktheoryjoint_iff"></a>
 
@@ -13663,7 +13864,7 @@ Compare class-relative sufficiency, an unqualified realizer and a structure-spec
 
 **Source context**  [kim-1989](Bibliography.md#kim-1989)
 
-**Review fingerprint**  `6e7a44201c09fa738089cb11b18673ffb8988848fb6dd3f5e3e5dd91dc57572e`
+**Review fingerprint**  `3b1d5e853b72ae4939ea818c4e26224ed053c064b3ffe45556249204140cec55`
 
 <a id="phillibmindbodylaws_realize"></a>
 
@@ -13747,7 +13948,7 @@ Compare deterministic machine roles, mental classifications, physical state part
 
 **Source context**  [putnam-1967](Bibliography.md#putnam-1967) · [sep-functionalism](Bibliography.md#sep-functionalism) · [sep-mind-identity](Bibliography.md#sep-mind-identity) · [sep-supervenience](Bibliography.md#sep-supervenience) · [moyer-2008](Bibliography.md#moyer-2008)
 
-**Review fingerprint**  `9850f53a8a9a61e545b1fd7bca4ac3dc7983e4c220a06e25117490a00a5b4270`
+**Review fingerprint**  `a86b918d89d49e84014fa59cb2ee3c55d6dcd7f86f61de19b6cde4d231da257d`
 
 <a id="phillibmachinetrace_role"></a>
 
@@ -13817,7 +14018,7 @@ Physical and mental profiles share a fixed domain of individuals. Weak superveni
 
 **Source context**  [sep-supervenience](Bibliography.md#sep-supervenience) · [moyer-2008](Bibliography.md#moyer-2008)
 
-**Review fingerprint**  `73698dfd98c1781b3da5cefcf1373dc2368ac8382ab00a238b9cafc2d7755b33`
+**Review fingerprint**  `21651c0e341b39a1f44a1eec0ec47c2823c270eefde36750207a9d28afe01dca`
 
 <a id="phillibsupervenienceweak_of_strong"></a>
 
@@ -13849,7 +14050,7 @@ Local assignment functions, uniformity across worlds and dependence on machine r
 
 **Source context**  [moyer-2008](Bibliography.md#moyer-2008) · [shagrir-2002](Bibliography.md#shagrir-2002)
 
-**Review fingerprint**  `b16ee6b0e0ffb4fa542bfe38a296401ab5ff6f84d3dc8585fcf4e2a1725dc691`
+**Review fingerprint**  `a111a7fc869f062a5ee353f08a472c396a2984c27dded92bf48666c69777efc3`
 
 <a id="phillibsupervenienceclassify_weak"></a>
 
@@ -13917,7 +14118,7 @@ All unary predicates count as concepts. Quotienting by equinumerosity yields a s
 
 **Source context**  [frege-reader-1997](Bibliography.md#frege-reader-1997) · [sep-frege-theorem](Bibliography.md#sep-frege-theorem) · [sep-russell-paradox](Bibliography.md#sep-russell-paradox) · [frege-1884](Bibliography.md#frege-1884)
 
-**Review fingerprint**  `b6ce06fa30fa86e79c529885c42ba5010e918b7792900ca4c02eca857333686c`
+**Review fingerprint**  `b02d07fcc9a1971de5990dd4fc94a967cf31192458ea431c3b4cabe46a30c8d3`
 
 <a id="phillibabstractionequinumerous_equivalence"></a>
 
@@ -13965,7 +14166,7 @@ Object realism, abstractness, mind independence and the causal access objection.
 
 **Source context**  [sep-platonism-mathematics](Bibliography.md#sep-platonism-mathematics) · [piazza-2009](Bibliography.md#piazza-2009) · [benacerraf-1973](Bibliography.md#benacerraf-1973)
 
-**Review fingerprint**  `7c526de5c33a5deca12807439456b3305025ec3d1dd7b8d33af01046a72db991`
+**Review fingerprint**  `148478b51c99b39bf0b7875a6f94e8b9bf8cb5dc1d803084b50df96b59aabc07`
 
 <a id="phillibmathaccesssample_iff"></a>
 
@@ -14019,7 +14220,7 @@ Derivability, consistency and truth for a formal production game with signed tok
 
 **Source context**  [sep-formalism-mathematics](Bibliography.md#sep-formalism-mathematics) · [hilbert-1926](Bibliography.md#hilbert-1926)
 
-**Review fingerprint**  `385ff1752e644a5a0e3d38da10d6752e4ab41d4260d3cddae91a75e045026aa1`
+**Review fingerprint**  `706b43bb6f8e7e9b24065b5ede2b76c2e181cd7688ab7f4d09d4b56456d83142`
 
 <a id="phillibformalgameexplosion_iff"></a>
 
@@ -14071,7 +14272,7 @@ Generated pointed successor systems, transport of positions and invariance of nu
 
 **Source context**  [dedekind-1888](Bibliography.md#dedekind-1888) · [sep-structuralism-mathematics](Bibliography.md#sep-structuralism-mathematics)
 
-**Review fingerprint**  `45b216f0b7b2a5988491f20161c687fd15af77c585eb78163e266eb1afc77f97`
+**Review fingerprint**  `6d2e6bf751fd3a1e4eef4ef199495ac11361918c0658f90b7a6eb3ecc2b4f1ab`
 
 <a id="phillibpositionsinduction_iff"></a>
 
@@ -14141,7 +14342,7 @@ A mathematical community’s accepted sentences, allowable exceptions and the po
 
 **Source context**  [sep-platonism-mathematics](Bibliography.md#sep-platonism-mathematics) · [baras-2016](Bibliography.md#baras-2016)
 
-**Review fingerprint**  `3dd8219501e4f3b5943576110b7765d1956bfaf7de21b36a49e97b9d7a047fa3`
+**Review fingerprint**  `11329e3428983f7408c114306dfc64cde9c41357f4173f56b763238eda50a7a6`
 
 <a id="phillibmathaccessreliable_iff"></a>
 
@@ -14193,7 +14394,7 @@ The deletion definition of predecessor for numbers abstracted by equinumerosity 
 
 **Source context**  [sep-frege-theorem](Bibliography.md#sep-frege-theorem) · [frege-1884](Bibliography.md#frege-1884)
 
-**Review fingerprint**  `0ca0ef0179bc770771cb7254a30369120f142bdf27c4da4080c3e6c84ce8f5dd`
+**Review fingerprint**  `4a18f11822b49eec6f6f6ab6ad35f041df40b3d144cced230a92c79c872c7857`
 
 <a id="phillibfregestepremove"></a>
 
@@ -14263,7 +14464,7 @@ Abstraction criteria govern equality of outputs on concepts. Comparisons disting
 
 **Source context**  [sep-frege-theorem](Bibliography.md#sep-frege-theorem) · [sep-russell-paradox](Bibliography.md#sep-russell-paradox) · [frege-1893](Bibliography.md#frege-1893) · [walsh-2014](Bibliography.md#walsh-2014) · [walsh-ebels-duggan-2015](Bibliography.md#walsh-ebels-duggan-2015)
 
-**Review fingerprint**  `8b6666b257b01c44633aac6296ad320c263549eb9254b73a153dcab46de06754`
+**Review fingerprint**  `808b5df043a29b8d4d12f77bc867d2e612db24e9bb7534c549ff18a3e2bb5374`
 
 <a id="phillibabstractiondetermines_iff"></a>
 
@@ -14335,7 +14536,7 @@ Constant-domain witnesses in intuitionistic forcing, delayed verification and br
 
 **Source context**  [sep-intuitionism](Bibliography.md#sep-intuitionism) · [sep-logic-intuitionistic](Bibliography.md#sep-logic-intuitionistic) · [kripke-1965](Bibliography.md#kripke-1965)
 
-**Review fingerprint**  `c3800966f93c6d5c4687584125b073a1987310bbfdec86ab2a4a635418d28bf8`
+**Review fingerprint**  `dc7270cbacb4cf20d26115b6a4139b0c7ef9c90adb479962144c0843c18769ac`
 
 <a id="phillibwitnessesnone_iff"></a>
 
@@ -14387,7 +14588,7 @@ Priority among institutional requirements and distributive comparisons over two 
 
 **Source context**  [rawls-1985](Bibliography.md#rawls-1985) · [sep-justice-distributive](Bibliography.md#sep-justice-distributive) · [sep-equality](Bibliography.md#sep-equality) · [sen-1979](Bibliography.md#sen-1979)
 
-**Review fingerprint**  `9eb42b521d5df6a2aef40830671dceafa5527ee7250ced3a6320657f525bfaa7`
+**Review fingerprint**  `36a79d8041ef8c5ce14293c3503a10a49e157da32bac97e6c521933e2135dd8d`
 
 <a id="phillibfairnesseligible_iff"></a>
 
@@ -14459,7 +14660,7 @@ One holding traced through acquisition and a finite chain of purported transfers
 
 **Source context**  [nozick-1974](Bibliography.md#nozick-1974) · [sep-libertarianism](Bibliography.md#sep-libertarianism)
 
-**Review fingerprint**  `cc030d7a5cd7e1e0ff616db1c782e55b810543675ab67f183db0a9b3198725d0`
+**Review fingerprint**  `cd5dedcb8bdaab62d08d685e37dec03d36bc4b15354a0f5d839090601f290ce2`
 
 <a id="phillibtitleinitial"></a>
 
@@ -14509,7 +14710,7 @@ A common schedule of basic liberties and approval by holders of diverse public r
 
 **Source context**  [sep-rawls](Bibliography.md#sep-rawls) · [rawls-1985](Bibliography.md#rawls-1985) · [sen-1970](Bibliography.md#sen-1970)
 
-**Review fingerprint**  `9202ec2e9d5d038e925aefd403325316dcd891a7e2990f15d5372ab4caeee639`
+**Review fingerprint**  `69a0c20d2f59d13821364b7bd2c9e655d66666fca1e8204501ae9dbfbf08a30a`
 
 <a id="phillibcivicscheme_iff"></a>
 
@@ -14579,7 +14780,7 @@ Disagreement among admissible counterfactual reconstructions of title.
 
 **Source context**  [nozick-1974](Bibliography.md#nozick-1974)
 
-**Review fingerprint**  `0ca704e73e35fa9f43dba493c0559813eb3fc6b120ff0da8f1163f05f4d34341`
+**Review fingerprint**  `071ae107e2cb561fb45afb204df2f426ca4a756a5e487e22020e2efa34d03da0`
 
 <a id="phillibtitlesecure_implies_possible"></a>
 
@@ -14611,7 +14812,7 @@ A restricted principle of sufficient reason and well-founded explanation for exi
 
 **Source context**  [sep-cosmological-argument](Bibliography.md#sep-cosmological-argument) · [sep-grounding](Bibliography.md#sep-grounding) · [leibniz-1714](Bibliography.md#leibniz-1714)
 
-**Review fingerprint**  `df3ea6d8176a956ecf81108850a2108b81f0827b89eff14b919f964f3d75ebb9`
+**Review fingerprint**  `6babaebdee27fef08906e03487224e6ccc680d6712296471da796b4e11297a1f`
 
 <a id="phillibcosmologicalpsr_iff"></a>
 
@@ -14663,7 +14864,7 @@ Likelihood comparisons for a design hypothesis and a disjoint family of rival ex
 
 **Source context**  [sep-teleological-arguments](Bibliography.md#sep-teleological-arguments) · [sep-confirmation](Bibliography.md#sep-confirmation) · [sober-2004](Bibliography.md#sober-2004)
 
-**Review fingerprint**  `fe6a6f2315f73d96a617b55771fc3293fb4d39cf8507c3a3384809b33439ce88`
+**Review fingerprint**  `33c0bc3fb44dd39e063a4ba134659c2e28e2bd4dc1a0808ec9ebbfaa9672d9a8`
 
 <a id="phillibdesignodds"></a>
 
@@ -14715,7 +14916,7 @@ Distinguish the conflict involving a gratuitous evil from an evidential challeng
 
 **Source context**  [sep-evil](Bibliography.md#sep-evil) · [sep-confirmation](Bibliography.md#sep-confirmation) · [rowe-1979](Bibliography.md#rowe-1979) · [draper-1989](Bibliography.md#draper-1989)
 
-**Review fingerprint**  `3fea59e0bd65209ea4461196dee833bbab4fab374304a03de2e2a709e2b8d625`
+**Review fingerprint**  `0cb66568cfc6d0b672026893ca2365e1f3980eab106a938d1979afafbcb72b75`
 
 <a id="phillibevilobstacle"></a>
 
@@ -14787,7 +14988,7 @@ Separate the likelihood advantage of indifference over theism from the effect of
 
 **Source context**  [draper-1989](Bibliography.md#draper-1989)
 
-**Review fingerprint**  `9c3f9a19cb6925ac39eb847dfa1d879213e0a31e134f5a7822d90509ed28993b`
+**Review fingerprint**  `02de555ca25c9a9dc2df2d7554233555aa6c774d71a0be3a4212744d9e498e39`
 
 <a id="phillibevilpooled_iff"></a>
 
@@ -14835,7 +15036,7 @@ The modal argument treats existence as a proposition. Local and global stability
 
 **Source context**  [plantinga-necessity-1978](Bibliography.md#plantinga-necessity-1978) · [sep-logic-modal](Bibliography.md#sep-logic-modal) · [sep-ontological-arguments](Bibliography.md#sep-ontological-arguments) · [benzmuller-2015](Bibliography.md#benzmuller-2015) · [inwagen-2009](Bibliography.md#inwagen-2009)
 
-**Review fingerprint**  `1e68c586c0fb18502fb2c9a4e453d9f04e1422e9a9ace206248c415b3fb85202`
+**Review fingerprint**  `4f14083325d7f249faa0a2debbf71ae1c1236b165a8dc5f749bbae2855361584`
 
 <a id="phillibontologicalactual_iff_symmetric"></a>
 
@@ -14939,7 +15140,7 @@ Possible interventions, greater goods foregone and evils at least as bad allowed
 
 **Source context**  [rowe-1979](Bibliography.md#rowe-1979) · [sep-evil](Bibliography.md#sep-evil)
 
-**Review fingerprint**  `844ff164d0b47d30e071607441675597690aa43f30ebe7aa4a03ccd5147fe627`
+**Review fingerprint**  `e8cbcfdee02171f2d8f37125cd5a7b603067ec0229e00831cd4411cb9bb396ca`
 
 <a id="phillibpreventioncost_iff"></a>
 
@@ -14989,7 +15190,7 @@ Compare live candidates for a given sample, a unique winner, a quality threshold
 
 **Source context**  [sep-abduction](Bibliography.md#sep-abduction) · [sep-constructive-empiricism](Bibliography.md#sep-constructive-empiricism) · [harman-1965](Bibliography.md#harman-1965)
 
-**Review fingerprint**  `8b42742e0523bfeb19330a90cf7d2f0599248756093511d6f9528a16dd0a3aeb`
+**Review fingerprint**  `9aff8962c65ce58c847f92fff13fa3a4ec9d5ee49b936ef5ef7e44255d293ce0`
 
 <a id="phillibabductionwins_best"></a>
 
@@ -15041,7 +15242,7 @@ Agreement of a complete model with actuality, all observable answers or a record
 
 **Source context**  [sep-constructive-empiricism](Bibliography.md#sep-constructive-empiricism) · [sep-scientific-realism](Bibliography.md#sep-scientific-realism) · [van-fraassen-1980](Bibliography.md#van-fraassen-1980) · [fraassen-the-scientific-image](Bibliography.md#fraassen-the-scientific-image)
 
-**Review fingerprint**  `9c083ea44c66e1f053748f111334cd1c0e66b20a1c678d543443f94aab5f3549`
+**Review fingerprint**  `cd200437924314d728e6d4dafa60a84be5e85bdaab80d007d641155635fb9cb7`
 
 <a id="phillibscienceadequacydomain"></a>
 
@@ -15113,7 +15314,7 @@ Four exact counts represent a hypothesis, its complement and evidence in a finit
 
 **Source context**  [sep-confirmation](Bibliography.md#sep-confirmation) · [fitelson-2007](Bibliography.md#fitelson-2007)
 
-**Review fingerprint**  `37dd7c8c41cf8dfd8c4ac7c8dd5b1d6dfc5d9cf13ab906c4d3db0039284f5da1`
+**Review fingerprint**  `17a286cc392841ca5f75b2d4a854ab48cf48672d92ce99e708a5badb4a1b703f`
 
 <a id="phillibconfirmationraises_iff"></a>
 
@@ -15187,7 +15388,7 @@ A one-law semantic test of deductive-nomological explanation and an intervention
 
 **Source context**  [hempel-oppenheim-1948](Bibliography.md#hempel-oppenheim-1948) · [sep-hempel](Bibliography.md#sep-hempel) · [sep-causal-models](Bibliography.md#sep-causal-models) · [woodward-2022](Bibliography.md#woodward-2022)
 
-**Review fingerprint**  `c2c5c106ab92d4e28df7fe182e47ec5d839d21767706f20416afeba5e1f2abcc`
+**Review fingerprint**  `e643cd7a520b1751a7956156cdeeb8c53b2bb59cdd5a82c82ca9b4d6fb84d485`
 
 <a id="phillibexplanationtestability"></a>
 
@@ -15255,7 +15456,7 @@ A deductive prediction from a theory and an arbitrary family of auxiliaries, and
 
 **Source context**  [sep-popper](Bibliography.md#sep-popper) · [popper-1959](Bibliography.md#popper-1959)
 
-**Review fingerprint**  `6fa1d0aa244781c1f40b6bc3518ef08eca37007e5408cef061a59649a43a91cf`
+**Review fingerprint**  `f5ac998f458c40925eef9df2e4cdb22e468b6635b73b8e058512cc2a9c9667fe`
 
 <a id="phillibfalsificationdisjunction"></a>
 
@@ -15307,7 +15508,7 @@ Structural parents and intervention in a deterministic three-node graph, with ex
 
 **Source context**  [sep-causal-models](Bibliography.md#sep-causal-models) · [pearl-2009](Bibliography.md#pearl-2009) · [westreich-cole-2010](Bibliography.md#westreich-cole-2010)
 
-**Review fingerprint**  `88b90feb4120d472ca0aade94fc22c26523d85592bec72d6e5d1d43f013d3921`
+**Review fingerprint**  `a21dd996b293700a9df4ecfca2f44156169e806191a119862e2d7b13f10a749c`
 
 <a id="phillibsciencegraphdirect_iff"></a>
 
@@ -15377,7 +15578,7 @@ Equality of observational records induces an S5 information partition. Knowledge
 
 **Source context**  [pearl-2009](Bibliography.md#pearl-2009) · [sep-causal-models](Bibliography.md#sep-causal-models) · [sep-logic-epistemic](Bibliography.md#sep-logic-epistemic) · [sep-supervenience](Bibliography.md#sep-supervenience) · [aumann-1976](Bibliography.md#aumann-1976) · [moyer-2008](Bibliography.md#moyer-2008)
 
-**Review fingerprint**  `e999aeb4ceecfa3b750047c645a7ca5fc69a3b64e6ad72fdc41df2b54cdb956c`
+**Review fingerprint**  `07dad44680e2e689ff4267cee5dbdb57cf72706eca0b9ecca94a8aee1b5a1823`
 
 <a id="phillibidentificationobservation_s5"></a>
 
@@ -15467,7 +15668,7 @@ Deterministic equations assign a treatment and response for each background stat
 
 **Source context**  [pearl-2009](Bibliography.md#pearl-2009) · [sep-causal-models](Bibliography.md#sep-causal-models)
 
-**Review fingerprint**  `23859afc84d3a864f7240bf6620f9e312dc67c6ad98f54fff2828c1ffeab331e`
+**Review fingerprint**  `397edad0e577de913e264e9842894fa2102b2d01efd8c606768e95d6eb26a7ee`
 
 <a id="phillibscienceconsistency"></a>
 
@@ -15515,7 +15716,7 @@ Separate a direct intervention contrast from a total change after substituting a
 
 **Source context**  [pearl-2009](Bibliography.md#pearl-2009)
 
-**Review fingerprint**  `cd113654147493ad71c7ea366394399ddabb1f6bcfbfe7ee8124160659a5f199`
+**Review fingerprint**  `ef135511d0ad9d2d24f33f08e406287080abac1cc535a7e99fe95d13a5aaaeb6`
 
 <a id="phillibsciencemediationreduced_iff"></a>
 
@@ -15581,7 +15782,7 @@ Separate support directly supplied by a positive instance from support mediated 
 
 **Source context**  [nicod-1924](Bibliography.md#nicod-1924) · [hempel-1945](Bibliography.md#hempel-1945)
 
-**Review fingerprint**  `59fd94236d34aa50caf7db4ae768c6d0e397d72515d5cc71185a278bf6c94338`
+**Review fingerprint**  `1d5c2155182697ec332ac5c400ac1912cf2f5531df914f20ed66cf9ab63ee536`
 
 <a id="phillibnicodextensive"></a>
 
@@ -15649,7 +15850,7 @@ One law on four observation types is tested against a common seven-cell frequenc
 
 **Source context**  [fitelson-hawthorne-2010](Bibliography.md#fitelson-hawthorne-2010) · [hempel-1945](Bibliography.md#hempel-1945) · [sep-confirmation](Bibliography.md#sep-confirmation) · [sep-hempel](Bibliography.md#sep-hempel) · [hawthorne-2010](Bibliography.md#hawthorne-2010) · [quiggin-2025](Bibliography.md#quiggin-2025)
 
-**Review fingerprint**  `354a729ac98e18b3ed6a970473bd04afe7d5990c0150beabb1cf8641f61d4a2f`
+**Review fingerprint**  `3f4f891060400532ed8ce0397c12f664b6c0bde4115833741b055edb85c8c27a`
 
 <a id="phillibravensscopeextend_weak"></a>
 
@@ -15791,7 +15992,7 @@ Positive support rules compare contraposition with full pointwise invariance on 
 
 **Source context**  [fitelson-hawthorne-2010](Bibliography.md#fitelson-hawthorne-2010) · [hempel-1945](Bibliography.md#hempel-1945) · [sep-confirmation](Bibliography.md#sep-confirmation) · [sep-hempel](Bibliography.md#sep-hempel) · [hawthorne-2010](Bibliography.md#hawthorne-2010)
 
-**Review fingerprint**  `9dc062a3c9e9017aa5f263ccd54a653474d5685c108f9c30f8b1cbd643f65f5a`
+**Review fingerprint**  `76b26a98f61604431f207a4a690833a374d7a2639b92680fb0ccb0e8a44212a2`
 
 <a id="phillibravenscontraposition"></a>
 
@@ -15957,7 +16158,7 @@ Structural fit on observable and full domains using one common permutation of a 
 
 **Source context**  [van-fraassen-1980](Bibliography.md#van-fraassen-1980) · [worrall-1989](Bibliography.md#worrall-1989)
 
-**Review fingerprint**  `0d566dbaee4af6c5e89df4c3ea465d058cae5942eb3fdf049baade1998a38753`
+**Review fingerprint**  `576851690f57928dec80c51abea5df5181354e76ede4eed2a3463bf50a40e9d6`
 
 <a id="phillibsciencestructurefitfixed"></a>
 
@@ -16027,7 +16228,7 @@ Finite electorates with unrestricted strict ballots and weak social orderings re
 
 **Source context**  [sep-social-choice](Bibliography.md#sep-social-choice) · [arrow-1950](Bibliography.md#arrow-1950) · [list-polak-2010](Bibliography.md#list-polak-2010)
 
-**Review fingerprint**  `68968a57649c7089d58fb7d3f6bdaa5f64e84a19992135e2a4d8f44a51ddfa3a`
+**Review fingerprint**  `cbb7cb400c8dd2e998084faeefb6e941767fd16353d52359b2075145c6203824`
 
 <a id="phillibsocialchoiceagendaspare"></a>
 
@@ -16097,7 +16298,7 @@ Three strict ballots on a common axis and the information in weak comparisons.
 
 **Source context**  [black-1948](Bibliography.md#black-1948) · [arrow-1950](Bibliography.md#arrow-1950)
 
-**Review fingerprint**  `45822eb1cdaf1d878583d23700a55e736f7dcbca4042a0e3e81658937ce74f15`
+**Review fingerprint**  `6c9af84aa5af9e5582f0c102a97c02730d52e4b351581ff8a5f4caec56df11b0`
 
 <a id="phillibsocialchoicepeaks_protect"></a>
 
@@ -16233,7 +16434,7 @@ Attainable alternatives, incentives outside the range and a two-outcome exceptio
 
 **Source context**  [gibbard-1973](Bibliography.md#gibbard-1973) · [sep-social-choice](Bibliography.md#sep-social-choice)
 
-**Review fingerprint**  `f7e1966c5063f5a1669fedf8d0e47daf9ee0259299fd5bfef265639bf70a2ddf`
+**Review fingerprint**  `856210c19bad4c8af4764cc618b5eeeacade43c55669c62fcc87ef56ade3eb28`
 
 <a id="phillibsocialchoiceballotextend_iff"></a>
 
@@ -16319,7 +16520,7 @@ Resolute choice on unrestricted strict profiles, with an explicit reduction from
 
 **Source context**  [gibbard-1973](Bibliography.md#gibbard-1973) · [sep-social-choice](Bibliography.md#sep-social-choice)
 
-**Review fingerprint**  `d8f5025574f8ca8a59654708590abc9c294fc4196f8375937a959b88d81beea0`
+**Review fingerprint**  `63a4820cfe1977dba8c68656055191672cd0b37543cf7b6cc5eb116fac18763e`
 
 <a id="phillibsocialchoiceswitch_list"></a>
 
@@ -16405,7 +16606,7 @@ A weak-order aggregation theorem with independence for the entire pair.
 
 **Source context**  [arrow-1950](Bibliography.md#arrow-1950)
 
-**Review fingerprint**  `07ddbe0603ac34492c5195bd62274e309763f24f94010f2c0172ac6c16e27b44`
+**Review fingerprint**  `f6a5263507e6a91cdb3bba088059c4e8017628ec97502e4ff3356ee9eb4504ae`
 
 <a id="phillibsocialchoiceweakrestrict_rule"></a>
 

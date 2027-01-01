@@ -58,7 +58,7 @@ export function renderImports(db) {
     'including the selected topic itself. They exclude Lean and Std. Import counts measure dependency scope only.','',
     'The [foundation contract](../catalog/foundation-contract.json) checks ' + Object.keys(contract.public).length +
     ' named signatures across ' + foundations.size + ' modules. It supplements the ' +
-    '[0.3.0 release baseline](Compatibility.md). ' +
+    '[0.3.0 and 0.4.0 release contracts](Compatibility.md). ' +
     'The development contract records an engineering commitment to detect drift. Independent philosophical review remains separate.','',
     '## Entry points','',
     '| Import | Direct modules | Topics loaded |','| --- | ---: | ---: |'

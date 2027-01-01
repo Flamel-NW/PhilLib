@@ -2,14 +2,14 @@
 
 [Home](../README.md) · [Finder](Finder.html) · [Theories](Theories.md) · [Concepts](Concepts.md) · [API](API.md) · [Imports](Imports.md) · [Theorems](Theorems.md) · [Comparisons](Comparisons.md) · [Audit](Audit.md) · [Bibliography](Bibliography.md)
 
-1103 checked results. [Browse offline](Explorer.html) · [Explore diagrams](Graph.html) · [Read the graph guide](GraphGuide.md)
+1108 checked results. [Browse offline](Explorer.html) · [Explore diagrams](Graph.html) · [Read the graph guide](GraphGuide.md)
 
 Each result has a comparison as its outer conclusion in an application module. Hypotheses and carriers belong to the individual theorem. Rules of the comparison calculus appear in the full theorem index.
 
 [Machine-readable relationships](Relationships.json) include full signatures and topic tags. The tags index results and never assert an unproved implication between entire theories.
 
-- [Strict](#strict) (235)
-- [Equivalent](#equivalent) (491)
+- [Strict](#strict) (236)
+- [Equivalent](#equivalent) (495)
 - [Conflict](#conflict) (76)
 - [Trilemma](#trilemma) (30)
 - [MinimalConflict](#minimalconflict) (5)
@@ -145,6 +145,58 @@ PhilLib.Art.standing_strict :
 </details>
 
 [Interpretation and limits](Audit.md#phillibartforget) · [Attribution · adapted](Derivations.md#origin-phillibartforget) · [Module guide](PracticeReview.md)
+
+### [`PhilLib.CK.FourWorlds.nested_strict`](../PhilLib/Logic/ConditionalExpressibility.lean#L143)
+
+Vary only the evaluation point. At t the propositional tests pass
+and the conditional test fails. At x the outer selection is a singleton.
+
+**Compared over** `PhilLib.CK.FourWorlds.Site` · [Diagram](Graph.html#PhilLib.CK.FourWorlds.nested_strict)
+
+```lean
+PhilLib.CK.FourWorlds.nested_strict :
+  PhilLib.Comparison.Strict
+    (fun w =>
+      PhilLib.Counterfactual.CEMFor
+        (PhilLib.CK.eval (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation)
+        (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt) w
+        (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p))
+    fun w =>
+    PhilLib.Counterfactual.CEMFor
+      (PhilLib.CK.propTests (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation)
+      (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt) w
+      (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.nested_strict :
+  @PhilLib.Comparison.Strict PhilLib.CK.FourWorlds.Site
+    (fun w =>
+      @PhilLib.Counterfactual.CEMFor PhilLib.CK.FourWorlds.Site
+        (PhilLib.CK.Formula PhilLib.CK.FourWorlds.TestLetter)
+        (@PhilLib.CK.eval PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+          (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation)
+        (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt) w
+        (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p))
+    fun w =>
+    @PhilLib.Counterfactual.CEMFor PhilLib.CK.FourWorlds.Site
+      (@Subtype (PhilLib.CK.Formula PhilLib.CK.FourWorlds.TestLetter) fun f =>
+        @PhilLib.CK.Formula.ConditionalFree PhilLib.CK.FourWorlds.TestLetter f)
+      (@PhilLib.CK.propTests PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+        (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation)
+      (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt) w
+      (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p)
+```
+
+</details>
+
+[Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure) · [Module guide](LogicCompletion.md)
 
 ### [`PhilLib.CausalKnowledge.appropriate_strict`](../PhilLib/Epistemology/CausalKnowledge.lean#L174)
 
@@ -5975,7 +6027,7 @@ PhilLib.SuccessorTests.rows_strict :
 
 [Interpretation and limits](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Attribution · local](Derivations.md#origin-phillibsuccessortestsrecoverscem_of_rows) · [Module guide](SuccessorTests.md)
 
-### [`PhilLib.Supervenience.Profile.individual_strict_invariant`](../PhilLib/Mind/Global.lean#L172)
+### [`PhilLib.Supervenience.Profile.individual_strict_invariant`](../PhilLib/Mind/Global.lean#L168)
 
 Strong individual supervenience strictly implies preservation under all physical isomorphisms.
 
@@ -5999,7 +6051,7 @@ PhilLib.Supervenience.Profile.individual_strict_invariant :
 
 [Interpretation and limits](Audit.md#phillibsupervenienceprofileindividual_strict_invariant) · [Attribution · local](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant) · [Module guide](Bridges.md)
 
-### [`PhilLib.Supervenience.Profile.individual_strict_joint`](../PhilLib/Mind/Global.lean#L182)
+### [`PhilLib.Supervenience.Profile.individual_strict_joint`](../PhilLib/Mind/Global.lean#L178)
 
 Even the conjunction of weak and fixed-label global supervenience falls short of strong.
 
@@ -6023,7 +6075,7 @@ PhilLib.Supervenience.Profile.individual_strict_joint :
 
 [Interpretation and limits](Audit.md#phillibsupervenienceprofileindividual_strict_invariant) · [Attribution · local](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant) · [Module guide](Bridges.md)
 
-### [`PhilLib.Supervenience.Profile.invariant_strict_joint`](../PhilLib/Mind/Global.lean#L177)
+### [`PhilLib.Supervenience.Profile.invariant_strict_joint`](../PhilLib/Mind/Global.lean#L173)
 
 Isomorphism preservation strictly implies weak and fixed-label global supervenience together.
 
@@ -6047,7 +6099,7 @@ PhilLib.Supervenience.Profile.invariant_strict_joint :
 
 [Interpretation and limits](Audit.md#phillibsupervenienceprofileindividual_strict_invariant) · [Attribution · local](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant) · [Module guide](Bridges.md)
 
-### [`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L186)
+### [`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L182)
 
 Identity witnesses a joint matching, while exchanging physical duplicates can change mental labels.
 
@@ -6071,7 +6123,7 @@ PhilLib.Supervenience.Profile.invariant_strict_shared :
 
 [Interpretation and limits](Audit.md#phillibsupervenienceprofileinvariant_strict_shared) · [Attribution · adapted](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared) · [Module guide](Bridges.md)
 
-### [`PhilLib.Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L195)
+### [`PhilLib.Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L191)
 
 A physical swap and a mental identity match separately but cannot work as a single matching.
 
@@ -7218,6 +7270,36 @@ PhilLib.BeliefRevision.vacuity {W : Type} (r : W → W → Nat) (w : W) (p : Phi
 
 [Interpretation and limits](Audit.md#phillibbeliefrevisionranked_success) · [Attribution · adapted](Derivations.md#origin-phillibbeliefrevisionranked_success) · [Module guide](BeliefChange.md)
 
+### [`PhilLib.CK.cemFor_propositional_iff`](../PhilLib/Logic/ConditionalExpressibility.lean#L40)
+
+Restricted conditional excluded middle for the fragment reduces to
+the atomic tests, including when the selection or the alphabet is empty.
+
+**Compared over** `PhilLib.Intension W` · [Diagram](Graph.html#PhilLib.CK.cemFor_propositional_iff)
+
+```lean
+PhilLib.CK.cemFor_propositional_iff {A W : Type} (s : PhilLib.Counterfactual.Selection W)
+  (v : A → PhilLib.Intension W) (w : W) :
+  PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.CEMFor (PhilLib.CK.propTests s v) s w)
+    (PhilLib.Counterfactual.CEMFor v s w)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.cemFor_propositional_iff {A W : Type} (s : PhilLib.Counterfactual.Selection W)
+  (v : A → PhilLib.Intension W) (w : W) :
+  @PhilLib.Comparison.Equivalent (PhilLib.Intension W)
+    (@PhilLib.Counterfactual.CEMFor W
+      (@Subtype (PhilLib.CK.Formula A) fun f => @PhilLib.CK.Formula.ConditionalFree A f)
+      (@PhilLib.CK.propTests A W s v) s w)
+    (@PhilLib.Counterfactual.CEMFor W A v s w)
+```
+
+</details>
+
+[Interpretation and limits](Audit.md#phillibckcemfor_propositional_iff) · [Attribution · local](Derivations.md#origin-phillibckcemfor_propositional_iff) · [Module guide](LogicCompletion.md)
+
 ### [`PhilLib.CK.id_iff`](../PhilLib/Logic/ConditionalCalculus.lean#L134)
 
 The identity extension is sound on a selection exactly when it is successful.
@@ -8271,6 +8353,34 @@ PhilLib.Counterfactual.single_iff.{u} {W : Type u} (w : W) (p : PhilLib.Intensio
 </details>
 
 [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff) · [Module guide](CoreRelations.md)
+
+### [`PhilLib.Counterfactual.single_iff_neg_would`](../PhilLib/Language/CounterfactualTies.lean#L109)
+
+With all predicates, exchange of negation is equivalent to actual single selection.
+
+**Compared over** `PhilLib.Counterfactual.Selection W` · [Diagram](Graph.html#PhilLib.Counterfactual.single_iff_neg_would)
+
+```lean
+PhilLib.Counterfactual.single_iff_neg_would.{u} {W : Type u} (w : W) (p : PhilLib.Intension W) :
+  PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.Single w p) fun s =>
+    ∀ (q : PhilLib.Intension W),
+      ¬PhilLib.Counterfactual.Would s p q w ↔ PhilLib.Counterfactual.Would s p (fun x => ¬q x) w
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.single_iff_neg_would.{u} {W : Type u} (w : W) (p : PhilLib.Intension W) :
+  @PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.Selection W) (@PhilLib.Counterfactual.Single W w p)
+    fun s =>
+    ∀ (q : PhilLib.Intension W),
+      Iff (Not (@PhilLib.Counterfactual.Would W s p q w))
+        (@PhilLib.Counterfactual.Would W s p (fun x => Not (q x)) w)
+```
+
+</details>
+
+[Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_neg_would) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would) · [Module guide](CounterfactualTies.md)
 
 ### [`PhilLib.Counterfactual.true_antecedent_iff`](../PhilLib/Logic/Conditionals.lean#L53)
 
@@ -16414,6 +16524,79 @@ PhilLib.PersonalIdentity.FissionScope.fits_iff {S : Type} (date : S → Nat) :
 
 [Interpretation and limits](Audit.md#phillibpersonalidentityfissionscopefits_iff) · [Attribution · local](Derivations.md#origin-phillibpersonalidentityfissionscopefits_iff) · [Module guide](FissionScope.md)
 
+### [`PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L58)
+
+On forward evidence, every causal policy permits an exact representation
+of continuity precisely for a partial injection. Different policies may use
+different labels. The necessity proof isolates common sources and targets,
+including rival links spanning different numbers of dates.
+
+**Compared over** `{ x // PhilLib.PersonalIdentity.Forward date x }` · [Diagram](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff)
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff {S : Type} (date : S → Nat) :
+  PhilLib.Comparison.Equivalent
+    (PhilLib.Comparison.restrict (PhilLib.PersonalIdentity.Forward date) fun M =>
+      ∀ (C : PhilLib.Relation S),
+        PhilLib.PersonalIdentity.FissionScope.Exact date
+          (PhilLib.PersonalIdentity.Continuous
+            (PhilLib.PersonalIdentity.MemoryEvidence.qualified M C)))
+    (PhilLib.Comparison.restrict (PhilLib.PersonalIdentity.Forward date) fun M =>
+      (∀ (a b c : S), M a b → M a c → b = c) ∧ ∀ (a b c : S), M a c → M b c → a = b)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff {S : Type} (date : S → Nat) :
+  @PhilLib.Comparison.Equivalent
+    (@Subtype (PhilLib.Relation S) fun x => @PhilLib.PersonalIdentity.Forward S date x)
+    (@PhilLib.Comparison.restrict (PhilLib.Relation S) (@PhilLib.PersonalIdentity.Forward S date) fun M =>
+      ∀ (C : PhilLib.Relation S),
+        @PhilLib.PersonalIdentity.FissionScope.Exact S date
+          (@PhilLib.PersonalIdentity.Continuous S (@PhilLib.PersonalIdentity.MemoryEvidence.qualified S M C)))
+    (@PhilLib.Comparison.restrict (PhilLib.Relation S) (@PhilLib.PersonalIdentity.Forward S date) fun M =>
+      And (∀ (a b c : S), M a b → M a c → @Eq S b c) (∀ (a b c : S), M a c → M b c → @Eq S a b))
+```
+
+</details>
+
+[Interpretation and limits](Audit.md#phillibpersonalidentitymemoryevidenceexact_all_iff) · [Attribution · local](Derivations.md#origin-phillibpersonalidentitymemoryevidenceexact_all_iff) · [Module guide](MetaphysicsCompletion.md)
+
+### [`PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L31)
+
+Testing every eligibility policy for sufficiency amounts to testing the
+whole evidence graph. The unrestricted policy is among those tested.
+
+**Compared over** `PhilLib.Relation S` · [Diagram](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff)
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff {S : Type} (date : S → Nat) :
+  PhilLib.Comparison.Equivalent
+    (fun M =>
+      ∀ (C : PhilLib.Relation S),
+        PhilLib.PersonalIdentity.FissionScope.Fits date
+          (PhilLib.PersonalIdentity.Continuous
+            (PhilLib.PersonalIdentity.MemoryEvidence.qualified M C)))
+    (PhilLib.PersonalIdentity.FissionScope.Fits date)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff {S : Type} (date : S → Nat) :
+  @PhilLib.Comparison.Equivalent (PhilLib.Relation S)
+    (fun M =>
+      ∀ (C : PhilLib.Relation S),
+        @PhilLib.PersonalIdentity.FissionScope.Fits S date
+          (@PhilLib.PersonalIdentity.Continuous S (@PhilLib.PersonalIdentity.MemoryEvidence.qualified S M C)))
+    (@PhilLib.PersonalIdentity.FissionScope.Fits S date)
+```
+
+</details>
+
+[Interpretation and limits](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement) · [Attribution · local](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement) · [Module guide](MetaphysicsCompletion.md)
+
 ### [`PhilLib.PersonalIdentity.direct_iff_transitive`](../PhilLib/Metaphysics/PersonalIdentity.lean#L44)
 
 The chain analysis coincides with direct connectedness exactly when
@@ -22608,7 +22791,7 @@ PhilLib.PersonalIdentity.FissionScope.Crossed.conflict :
 
 [Interpretation and limits](Audit.md#phillibpersonalidentityfissionscopecrossedforward) · [Attribution · local](Derivations.md#origin-phillibpersonalidentityfissionscopecrossedforward) · [Module guide](FissionScope.md)
 
-### [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L497)
+### [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L494)
 
 Preserving the three links identifies both middle stages, meeting the
 lower bound for a forward graph that passes both local bans.

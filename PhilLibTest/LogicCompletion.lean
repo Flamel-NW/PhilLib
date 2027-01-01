@@ -132,9 +132,10 @@ example (n : Nat) : ¬ Next (through n) (fun _ => True) n :=
 example (n : Nat) : WeakNext (through n) (fun _ => False) n :=
   Nat.not_succ_le_self _
 
-example : WeakUntil infinite (fun _ => True) (fun _ => False) 0 ∧
-    ¬ Until infinite (fun _ => True) (fun _ => False) 0 :=
-  ⟨.inr fun _ _ _ => trivial, fun ⟨_, _, _, b, _⟩ => b⟩
+-- A witness just beyond the final instant cannot fulfill strong until.
+example (n : Nat) : WeakUntil (through n) (fun _ => True) (fun k => n < k) n ∧
+    ¬ Until (through n) (fun _ => True) (fun k => n < k) n :=
+  ⟨.inr fun _ _ _ => trivial, fun h => Nat.lt_irrefl n ((last_until n _ _).mp h)⟩
 
 example (n : Nat) : Until (through n) (fun _ => False) (fun k => k = n) n :=
   (last_until n _ _).mpr rfl

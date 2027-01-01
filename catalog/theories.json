@@ -627,7 +627,7 @@
       "PhilLib.Counterfactual.cemFor_equivalent",
       "PhilLib.Counterfactual.single_iff_cemFor"
     ],
-    "next": "Compare single selection with supervaluation over equally eligible tie breakers."
+    "next": "Which local resolutions extend to a single coherent choice policy across different antecedents and nested conditionals?"
   },
   "lewis": {
     "discipline": "Logic",
@@ -963,7 +963,7 @@
       "PhilLib.Theseus.service_model",
       "PhilLib.Theseus.reassembly_trilemma"
     ],
-    "next": "Separate memory evidence, causal inheritance and the identity criterion."
+    "next": "Compare eligibility of individual links with causal requirements on whole histories or on bundles of psychological connections."
   },
   "nonbranching": {
     "discipline": "Metaphysics",

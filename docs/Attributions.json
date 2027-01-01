@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "groups": [
     {
       "key": "PhilLib.Abstraction.criterion_conflict",
@@ -19874,6 +19874,207 @@
       ]
     },
     {
+      "key": "PhilLib.Counterfactual.resolves_iff",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibcounterfactualresolves_iff",
+      "reference": "lewis-comparative-1973",
+      "locator": "Analyses 2 and 1½, pp. 422–423.",
+      "passage": "Lewis compares truth at all closest worlds with supertruth over arbitrary choices. The two one-way criteria for general families of picks and the empty family convention are local.",
+      "assessment": "One direction tests membership of the row, the other membership of the image. Repeated picks leave both unchanged.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.resolves_iff",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        },
+        {
+          "name": "PhilLib.Counterfactual.resolves_subtype",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        },
+        {
+          "name": "PhilLib.Counterfactual.would_to_all_iff",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        },
+        {
+          "name": "PhilLib.Counterfactual.all_to_would_iff",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        },
+        {
+          "name": "PhilLib.Counterfactual.Resolves.would_iff",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.Counterfactual.resolves_for_iff",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibcounterfactualresolves_for_iff",
+      "reference": null,
+      "locator": "SuccessorTests.RecoversRows and Counterfactual.resolves_subtype.",
+      "assessment": "Present a competing row by the projection from its subtype. In the other direction compare the report of the row with the report of the image.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.resolves_for_iff",
+          "role": "local",
+          "source": null,
+          "context": null
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.Counterfactual.single_iff_neg_would",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would",
+      "reference": "lewis-comparative-1973",
+      "locator": "Discussion of counterfactual negation, pp. 422–423.",
+      "passage": "Lewis contrasts denying the conditional with negating its consequent. The tests for arbitrary selectors and vocabularies are local.",
+      "assessment": "On an empty row both conditionals hold. A selected witness rules out their conjunction, and the ability to move negation supplies the disjunction.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.single_iff_neg_would",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        },
+        {
+          "name": "PhilLib.Counterfactual.neg_would_iff",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        },
+        {
+          "name": "PhilLib.Counterfactual.neg_would_for_iff",
+          "role": "local",
+          "source": null,
+          "context": "lewis-comparative-1973"
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.Counterfactual.Resolves.support_iff",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibcounterfactualresolvessupport_iff",
+      "reference": "fraassen-1966",
+      "locator": "Definition 10 and the valuation table on PDF p. 8.",
+      "passage": "The original valuations complete interpretations involving empty names. Here the index ranges over resolutions of a tie. The application to counterfactuals draws on Lewis's Analysis 1½.",
+      "assessment": "Transport positive and negative support along exact coverage, then test each admitted consequent separately.",
+      "results": [
+        {
+          "name": "PhilLib.Counterfactual.Resolves.support_iff",
+          "role": "local",
+          "source": null,
+          "context": "fraassen-1966"
+        },
+        {
+          "name": "PhilLib.Counterfactual.Resolves.disagreement_iff",
+          "role": "local",
+          "source": null,
+          "context": "fraassen-1966"
+        },
+        {
+          "name": "PhilLib.Counterfactual.Resolves.cemFor_iff",
+          "role": "local",
+          "source": null,
+          "context": "fraassen-1966"
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.CK.cemFor_propositional_iff",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibckcemfor_propositional_iff",
+      "reference": "olivetti-2004",
+      "locator": "Section 2, pp. 4–5, selection-function semantics as used in the CK reading.",
+      "passage": "The semantics supplies the background for evaluating CK formulas. The restriction of the consequent tests and the agreement argument are local.",
+      "assessment": "Induct on a conditional-free formula, then apply the agreement criterion for restricted conditional excluded middle. The reverse direction uses the atom constructor.",
+      "results": [
+        {
+          "name": "PhilLib.CK.cemFor_propositional_iff",
+          "role": "local",
+          "source": null,
+          "context": "olivetti-2004"
+        },
+        {
+          "name": "PhilLib.CK.Formula.ConditionalFree.agree",
+          "role": "local",
+          "source": null,
+          "context": "olivetti-2004"
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.CK.agree_of_center",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibckagree_of_center",
+      "reference": null,
+      "locator": "PhilLib.Logic.Conditionals, true_antecedent_iff and PhilLib.Logic.Counterfactual, closest.",
+      "assessment": "By induction the antecedent holds at both points or at neither. In the first case strict centering reduces the conditional to its consequent. In the second case both rows give the same minima on the antecedent.",
+      "results": [
+        {
+          "name": "PhilLib.CK.agree_of_center",
+          "role": "local",
+          "source": null,
+          "context": null
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.CK.FourWorlds.nested_failure",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibckfourworldsnested_failure",
+      "reference": "lewis-1973",
+      "locator": "Section 2.7, p. 58, set selection and the limit assumption as discussed in the model guide.",
+      "passage": "The warning about missing minima motivates checking attainment. The matrix, valuation and comparison of fragments are PhilLib constructions.",
+      "assessment": "Check all three relevant selections. At t the propositional tests pass by atomic agreement, but the inner test is true at x and false at y. At x strict centering provides a nonempty positive case for the stronger schema.",
+      "results": [
+        {
+          "name": "PhilLib.CK.FourWorlds.nested_failure",
+          "role": "local",
+          "source": null,
+          "context": "lewis-1973"
+        },
+        {
+          "name": "PhilLib.CK.FourWorlds.centered",
+          "role": "local",
+          "source": null,
+          "context": "lewis-1973"
+        },
+        {
+          "name": "PhilLib.CK.FourWorlds.outer_row",
+          "role": "local",
+          "source": null,
+          "context": "lewis-1973"
+        },
+        {
+          "name": "PhilLib.CK.FourWorlds.inner_rows",
+          "role": "local",
+          "source": null,
+          "context": "lewis-1973"
+        },
+        {
+          "name": "PhilLib.CK.FourWorlds.nested_split",
+          "role": "local",
+          "source": null,
+          "context": "lewis-1973"
+        },
+        {
+          "name": "PhilLib.CK.FourWorlds.nested_strict",
+          "role": "local",
+          "source": null,
+          "context": "lewis-1973"
+        }
+      ]
+    },
+    {
       "key": "PhilLib.SuccessorTests.report_box",
       "round": "extensions",
       "note": "Derivations.md#origin-phillibsuccessortestsreport_box",
@@ -19946,6 +20147,45 @@
         },
         {
           "name": "PhilLib.SuccessorTests.finite_equivalent",
+          "role": "local",
+          "source": null,
+          "context": null
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement",
+      "reference": "parfit-1984",
+      "locator": "Part Three, chapter 10, §78, pp. 205–208, strong connectedness and the causal condition in the Psychological Criterion.",
+      "passage": "Parfit distinguishes the strength of psychological connections from requirements on the cause of continuity. The graph treats candidate evidence as already meeting a chosen threshold and tests causal eligibility separately for each link.",
+      "assessment": "Any label assignment preserving all accepted links preserves a subset. Pass between direct links and chains in both directions and instantiate the policy accepting every link.",
+      "results": [
+        {
+          "name": "PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement",
+          "role": "local",
+          "source": null,
+          "context": "parfit-1984"
+        },
+        {
+          "name": "PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff",
+          "role": "local",
+          "source": null,
+          "context": "parfit-1984"
+        }
+      ]
+    },
+    {
+      "key": "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
+      "round": "extensions",
+      "note": "Derivations.md#origin-phillibpersonalidentitymemoryevidenceexact_all_iff",
+      "reference": null,
+      "locator": "PersonalIdentity.FissionScope.Walk.equal, reduce_walk and component_preserves, with PersonalIdentity.continuous_forward.",
+      "assessment": "Two distinct targets retained at a common source must share a label. Forwardness rules out chains between them under that policy. The same argument isolates competing sources. Conversely, each retained partial injection reduces any walk to equality or a directed chain, so component labels give an exact representation.",
+      "results": [
+        {
+          "name": "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
           "role": "local",
           "source": null,
           "context": null

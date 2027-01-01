@@ -2,9 +2,9 @@
 
 [Relation graph](Graph.html) · [Semantic boundaries](SemanticAudit.md) · [Source attributions](Derivations.md) · [Download records](Relationships.json)
 
-This review covers 246 of 1103 comparisons. Lean exposed a proof argument, a direct subtype carrier or both. The [complementary review](Implicit.md) examines assumptions in definitions, structure fields and model choices for the remaining comparisons. The numbers below count statements, not independent philosophical theses.
+This review covers 247 of 1108 comparisons. Lean exposed a proof argument, a direct subtype carrier or both. The [complementary review](Implicit.md) examines assumptions in definitions, structure fields and model choices for the remaining comparisons. The numbers below count statements, not independent philosophical theses.
 
-Each entry links the public proof to one or more of 272 distinct Lean examples. A test may illuminate several comparisons. The new tests are local deductions. An attribution link concerns the original theorem. The connection to a philosophical reading awaits independent review.
+Each entry links the public proof to one or more of 276 distinct Lean examples. A test may illuminate several comparisons. The new tests are local deductions. An attribution link concerns the original theorem. The connection to a philosophical reading awaits independent review.
 
 ## Reading the tests
 
@@ -56,7 +56,7 @@ The library includes the following deductions as named theorems. Their original 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Compatible | 1 | 0 | 1 | 0 | 1 |
 | Conflict | 25 | 5 | 15 | 5 | 44 |
-| Equivalent | 113 | 53 | 49 | 11 | 153 |
+| Equivalent | 114 | 53 | 50 | 11 | 157 |
 | Implies | 34 | 19 | 15 | 0 | 46 |
 | Independent | 12 | 1 | 10 | 1 | 10 |
 | MinimalConflict | 1 | 1 | 0 | 0 | 2 |
@@ -67,7 +67,7 @@ The library includes the following deductions as named theorems. Their original 
 
 ## By field
 
-[Action (5)](#area-action) · [Aesthetics (3)](#area-aesthetics) · [Decision (6)](#area-decision) · [Epistemology (58)](#area-epistemology) · [Ethics (17)](#area-ethics) · [Foundations (1)](#area-foundations) · [Language (26)](#area-language) · [Law (3)](#area-law) · [Logic (24)](#area-logic) · [Metaethics (1)](#area-metaethics) · [Metaphysics (66)](#area-metaphysics) · [Mind (8)](#area-mind) · [PhilosophyOfMathematics (6)](#area-philosophyofmathematics) · [Politics (2)](#area-politics) · [Religion (8)](#area-religion) · [Science (12)](#area-science)
+[Action (5)](#area-action) · [Aesthetics (3)](#area-aesthetics) · [Decision (6)](#area-decision) · [Epistemology (58)](#area-epistemology) · [Ethics (17)](#area-ethics) · [Foundations (1)](#area-foundations) · [Language (26)](#area-language) · [Law (3)](#area-law) · [Logic (24)](#area-logic) · [Metaethics (1)](#area-metaethics) · [Metaphysics (67)](#area-metaphysics) · [Mind (8)](#area-mind) · [PhilosophyOfMathematics (6)](#area-philosophyofmathematics) · [Politics (2)](#area-politics) · [Religion (8)](#area-religion) · [Science (12)](#area-science)
 
 ## Conflicts
 
@@ -89,7 +89,7 @@ Fixing the entire future fixes the act under any coding. The converse needs acts
 
 Two such histories can differ in the future while a constant action map hides the difference. The action is settled and the future remains undetermined.
 
-[Lean · coarse acts](../PhilLibTest/PracticalLimits.lean#L400)
+[Lean · coarse acts](../PhilLibTest/PracticalLimits.lean#L424)
 
 <a id="limit-phillibhistoriessource_strict"></a>
 
@@ -106,7 +106,7 @@ Adding alternatives entails the source condition by projection. Ownership in the
 
 The exact witness requirements allow any owned unblocked decision with an alternative and any owned unblocked decision without one. The model does not infer ownership from the absence of intervention.
 
-[Lean · ownership](../PhilLibTest/PracticalLimits.lean#L407)
+[Lean · ownership](../PhilLibTest/PracticalLimits.lean#L431)
 
 <a id="limit-phillibinitiationorigin_iff"></a>
 
@@ -120,7 +120,7 @@ An immediate agent cause always supplies a source. The no-event restriction elim
 
 A relay provides an agent source and an event cause without direct production by an agent. This obstruction concerns mediation rather than multiple simultaneous direct causes.
 
-[Lean · relay](../PhilLibTest/PracticalLimits.lean#L421)
+[Lean · relay](../PhilLibTest/PracticalLimits.lean#L445)
 
 <a id="limit-phillibintentionleast"></a>
 
@@ -137,7 +137,7 @@ Every goal must lie in the proposed upper bound. Full means closure also tests e
 
 Restrict the closure step to intended ends. The resulting conditions are jointly necessary and sufficient. Foreseeing an effect supplies neither constructor.
 
-[Lean · means closure](../PhilLibTest/PracticalLimits.lean#L427)
+[Lean · means closure](../PhilLibTest/PracticalLimits.lean#L451)
 
 <a id="limit-phillibreasonsno_deviance"></a>
 
@@ -153,7 +153,7 @@ A guiding motive already causes the action. The converse in the theorem promotes
 
 In one episode a guided motive and a deviant taken cause coexist. Both existential descriptions hold without universal nondeviance. The reasons need not be identical.
 
-[Lean · mixed motives](../PhilLibTest/PracticalLimits.lean#L440)
+[Lean · mixed motives](../PhilLibTest/PracticalLimits.lean#L464)
 
 <a id="area-aesthetics"></a>
 
@@ -173,7 +173,7 @@ A qualified anchor lets pairwise consensus identify the value reported by the de
 
 For proposition-valued reports the exact condition requires the anchor to qualify whenever any judge does. With a nonempty panel use qualification itself as the report. With an empty panel both tests pass vacuously.
 
-[Lean · anchor exact](../PhilLibTest/LogicLimits.lean#L303)
+[Lean · anchor exact](../PhilLibTest/LogicLimits.lean#L321)
 
 <a id="limit-phillibtasteconsensus_iff"></a>
 
@@ -189,7 +189,7 @@ When all descriptions coincide, determination forces all verdicts to coincide. A
 
 When verdicts can use the description type, take the description itself as the verdict. This forces consensus of descriptions. For a singleton verdict type there is no such separating test for distinct descriptions.
 
-[Lean · consensus exact](../PhilLibTest/LogicLimits.lean#L298)
+[Lean · consensus exact](../PhilLibTest/LogicLimits.lean#L316)
 
 <a id="limit-phillibtastecorrectness_conflict"></a>
 
@@ -205,7 +205,7 @@ Disagreement prevents a panel from both repeating its responses and reporting a 
 
 For a given target, conflict is equivalent to at least one response differing from it. Unanimous responses can therefore suffice for conflict, and unanimous agreement with the target yields a common verdict function.
 
-[Lean · verdict exact](../PhilLibTest/LogicLimits.lean#L288)
+[Lean · verdict exact](../PhilLibTest/LogicLimits.lean#L306)
 
 <a id="area-decision"></a>
 
@@ -223,7 +223,7 @@ Cancellation transports the first comparison to the yellow-prize pair. Only a ba
 
 Replace asymmetry by irreflexivity. Inequality of payouts on red satisfies cancellation and the Ellsberg pattern. Such a relation fails to be a strict preference.
 
-[Lean · urn pair](../PhilLibTest/PracticalLimits.lean#L73) · [Lean · urn joint](../PhilLibTest/PracticalLimits.lean#L80)
+[Lean · urn pair](../PhilLibTest/PracticalLimits.lean#L97) · [Lean · urn joint](../PhilLibTest/PracticalLimits.lean#L104)
 
 <a id="limit-phillibdecisionaffine_iff"></a>
 
@@ -239,7 +239,7 @@ Positive slope permits reflection of inequalities after translation cancels by c
 
 The sure outcomes zero and one are tied by a flat transformation. The transformed comparison no longer implies the original comparison.
 
-[Lean · flat scale](../PhilLibTest/PracticalLimits.lean#L255)
+[Lean · flat scale](../PhilLibTest/PracticalLimits.lean#L279)
 
 <a id="limit-phillibdecisionindependence"></a>
 
@@ -255,7 +255,7 @@ Equal list lengths ensure a common pooling proportion. Appending the same list t
 
 One ticket paying one and two tickets paying one initially tie. Appending one losing ticket to each breaks the tie. The mixing weights changed, so this does not refute independence for fixed weights.
 
-[Lean · uneven pool](../PhilLibTest/PracticalLimits.lean#L262)
+[Lean · uneven pool](../PhilLibTest/PracticalLimits.lean#L286)
 
 <a id="limit-phillibdecisionranking_iff"></a>
 
@@ -271,7 +271,7 @@ The proof rewrites both weighted totals by a common score multiplier and uses po
 
 The proof works with any positive common multiplier and the score equations alone. This is an ordinal consequence, without a converse identifying the weights from the preorder.
 
-[Lean · scale only](../PhilLibTest/PracticalLimits.lean#L268)
+[Lean · scale only](../PhilLibTest/PracticalLimits.lean#L292)
 
 <a id="limit-phillibnewcombrecommendation_conflict"></a>
 
@@ -289,7 +289,7 @@ Holding contents fixed makes two boxes causally preferable. A strict evidential 
 
 On these two acts conflict holds exactly above the threshold. At a tie the causal order extends the strict evidential part. Allow both directions between distinct acts and even above threshold a joint recommendation exists.
 
-[Lean · threshold exact](../PhilLibTest/PracticalLimits.lean#L57) · [Lean · opposite acts](../PhilLibTest/PracticalLimits.lean#L64)
+[Lean · threshold exact](../PhilLibTest/PracticalLimits.lean#L81) · [Lean · opposite acts](../PhilLibTest/PracticalLimits.lean#L88)
 
 <a id="limit-phillibsleepingbeautypositive_tuesday_conflict"></a>
 
@@ -1222,7 +1222,7 @@ A largest complainant at the chosen act bounds any reason to reject it. At a riv
 
 If the selector misses the sole nonzero complaint, both selected burdens tie although the zero-burden alternative rejects the act. The selector is part of the numerical test.
 
-[Lean · missed peak](../PhilLibTest/PracticalLimits.lean#L208)
+[Lean · missed peak](../PhilLibTest/PracticalLimits.lean#L232)
 
 <a id="limit-phillibcomplaintsutility_iff"></a>
 
@@ -1238,7 +1238,7 @@ Subtracting each complaint from a common ceiling converts comparison of welfare 
 
 Clipping individual complaints at one gives equal welfare to two uniformly different burdens. The welfare maximizer can then fail to minimize total complaint.
 
-[Lean · clipped](../PhilLibTest/PracticalLimits.lean#L215)
+[Lean · clipped](../PhilLibTest/PracticalLimits.lean#L239)
 
 <a id="limit-phillibconsequencesconstant_cost"></a>
 
@@ -1254,7 +1254,7 @@ Only approved codes are compared. Equal implementation costs cancel on those com
 
 With equal gross scores and a fee for a mixed code, the mixed code is gross-optimal but loses to a cheaper uniform code. Cost variation can matter even on a full menu.
 
-[Lean · unequal costs](../PhilLibTest/PracticalLimits.lean#L235)
+[Lean · unequal costs](../PhilLibTest/PracticalLimits.lean#L259)
 
 <a id="limit-phillibconsequencesfixed"></a>
 
@@ -1270,7 +1270,7 @@ On positive populations equal sizes allow cancellation in comparing mean welfare
 
 The two-act menu changes size from one to two and total welfare from ten to eleven. It separates the optima in both directions. This leaves open variable-size menus that happen to agree.
 
-[Lean · different sizes](../PhilLibTest/PracticalLimits.lean#L241)
+[Lean · different sizes](../PhilLibTest/PracticalLimits.lean#L265)
 
 <a id="limit-phillibconsequencesnet_separable"></a>
 
@@ -1286,7 +1286,7 @@ Availability of each unilateral substitution allows cancellation of the unchange
 
 Even zero costs leave the implication to local optimality false when only uniform codes are available. The improvement in the first coordinate cannot be made alone.
 
-[Lean · coupled](../PhilLibTest/PracticalLimits.lean#L226)
+[Lean · coupled](../PhilLibTest/PracticalLimits.lean#L250)
 
 <a id="limit-phillibconsequencesrepresentation"></a>
 
@@ -1300,7 +1300,7 @@ A permitted act calibrates the indicator valuation at one for the construction f
 
 On a singleton menu the empty permission set is extensional but every valuation has a maximizer. This illustrates the need for a witness in a uniform representation claim.
 
-[Lean · no permission](../PhilLibTest/PracticalLimits.lean#L247)
+[Lean · no permission](../PhilLibTest/PracticalLimits.lean#L271)
 
 <a id="limit-phillibconsequencesseparable"></a>
 
@@ -1316,7 +1316,7 @@ Global optimality must be tested against unilateral changes to recover both unre
 
 With only equal components feasible, the optimum can sacrifice the first component. Keeping the same menu and adding zero costs shows the same issue for net optimality.
 
-[Lean · coupled](../PhilLibTest/PracticalLimits.lean#L226)
+[Lean · coupled](../PhilLibTest/PracticalLimits.lean#L250)
 
 <a id="limit-phillibdistributionanonymous_transfer"></a>
 
@@ -1330,7 +1330,7 @@ Pigou–Dalton implies the aligned restriction without anonymity. To remove a cr
 
 Only the implication from acceptance of the swapped proposal back to the original on relevant improvements is needed. The public crossing_strict witness shows that no transfer back at all can fail.
 
-[Lean · directed swap](../PhilLibTest/PracticalLimits.lean#L285)
+[Lean · directed swap](../PhilLibTest/PracticalLimits.lean#L309)
 
 <a id="limit-phillibdistributionfixed_sum"></a>
 
@@ -1344,7 +1344,7 @@ The maximin comparison always implies the leximin comparison. At equal totals a 
 
 For an ordered pair the exact condition is that a tie at the bottom preclude a strict gain at the top. It leaves pairs with distinct minima unrestricted.
 
-[Lean · tied worst](../PhilLibTest/PracticalLimits.lean#L279)
+[Lean · tied worst](../PhilLibTest/PracticalLimits.lean#L303)
 
 <a id="limit-phillibdoubleeffectagency_independent"></a>
 
@@ -1358,7 +1358,7 @@ The side-effect restriction keeps the harmful outcome outside the plan while the
 
 Forgetting the restriction lifts all four witnesses to unrestricted involvements. The result there alone would not establish independence with intention fixed.
 
-[Lean · agency unrestricted](../PhilLibTest/PracticalLimits.lean#L329)
+[Lean · agency unrestricted](../PhilLibTest/PracticalLimits.lean#L353)
 
 <a id="limit-phillibdoubleeffectmediation_iff"></a>
 
@@ -1372,7 +1372,7 @@ Permission already contains eligibility, a side effect and proportionality. In t
 
 An eligible proportionate route through foreseen harm that is never adopted as a means passes the three tests but fails directness. Causal mediation alone cannot license attribution of intent.
 
-[Lean · injury](../PhilLibTest/PracticalLimits.lean#L316)
+[Lean · injury](../PhilLibTest/PracticalLimits.lean#L340)
 
 <a id="limit-phillibdoubleeffectunique_involvement"></a>
 
@@ -1386,7 +1386,7 @@ A strategic contributing episode supplies its own common victim. To infer direct
 
 Only pairs with the relevant roles require identification. Global injectivity is stronger. The library’s common_strict example assigns two episodes involving one victim different roles.
 
-[Lean · local victim](../PhilLibTest/PracticalLimits.lean#L321)
+[Lean · local victim](../PhilLibTest/PracticalLimits.lean#L345)
 
 <a id="limit-phillibpopulationcritical_total_reversal"></a>
 
@@ -1404,7 +1404,7 @@ The original reversal adds one person with one unit of welfare. The strict bound
 
 Across arbitrary pairs the threshold is positive c. Compare size three and welfare one against size one and welfare zero. At zero both orders coincide. The example uses aggregate populations only.
 
-[Lean · critical exact](../PhilLibTest/PracticalLimits.lean#L339)
+[Lean · critical exact](../PhilLibTest/PracticalLimits.lean#L363)
 
 <a id="limit-phillibpopulationlarger_critical_total"></a>
 
@@ -1422,7 +1422,7 @@ On larger populations the critical charge cannot favor the larger side. Positive
 
 Strictness on the larger-population subtype is equivalent to positivity of the critical level. At zero the separating witness is impossible by zero_critical.
 
-[Lean · larger exact](../PhilLibTest/PracticalLimits.lean#L343)
+[Lean · larger exact](../PhilLibTest/PracticalLimits.lean#L367)
 
 <a id="limit-phillibsocialchoicesenrightsscopesafe_trilemma"></a>
 
@@ -1436,7 +1436,7 @@ The Pareto subtype constrains all three original pair witnesses. The contradicti
 
 Forget Pareto and lift the pair witnesses. The same cross-profile contradiction remains. Relaxing strict ranking to viability instead admits a joint rule even with Pareto on the safe domain.
 
-[Lean · remove pareto](../PhilLibTest/PracticalLimits.lean#L452) · [Lean · viable escape](../PhilLibTest/PracticalLimits.lean#L465)
+[Lean · remove pareto](../PhilLibTest/PracticalLimits.lean#L476) · [Lean · viable escape](../PhilLibTest/PracticalLimits.lean#L489)
 
 <a id="limit-phillibuniversallawtrust_iff"></a>
 
@@ -1450,7 +1450,7 @@ An actual need lets viability instantiate the loan maxim and yields a nonadopter
 
 For arbitrary domains viability means that no one needs funds or someone does not adopt. The first disjunct handles vacuity, including an empty population.
 
-[Lean · trust population](../PhilLibTest/PracticalLimits.lean#L472)
+[Lean · trust population](../PhilLibTest/PracticalLimits.lean#L496)
 
 <a id="limit-phillibuniversallawviable_iff"></a>
 
@@ -1464,7 +1464,7 @@ Viability excludes self-defeat directly. The converse uses effectiveness in isol
 
 A uniformly ineffective maxim with one triggered person has no contrast between private success and public failure. It avoids self-defeat yet fails viability.
 
-[Lean · futile](../PhilLibTest/PracticalLimits.lean#L484)
+[Lean · futile](../PhilLibTest/PracticalLimits.lean#L508)
 
 <a id="area-foundations"></a>
 
@@ -1484,7 +1484,7 @@ Expansions plus interpretation always imply conservativity. In the converse proo
 
 Deleting any one premise model changes some consequence exactly when each premise model is isolable. This tests why the fragment in expansion_strict may lose its all-true model without gaining a consequence. Isolation is sufficient for the uniform proof and may be unnecessary for a particular translation.
 
-[Lean · isolation deletion](../PhilLibTest/LogicLimits.lean#L795)
+[Lean · isolation deletion](../PhilLibTest/LogicLimits.lean#L813)
 
 <a id="area-language"></a>
 
@@ -1504,7 +1504,7 @@ Truth throughout entails truth at use unconditionally. The reverse uses coverage
 
 One context at true misses a false circumstance even for constant content. With actual circumstances given by identity, a diagonal sentence is true at every use and fails off the diagonal. Empty contexts make both universal tests vacuous.
 
-[Lean · context coverage](../PhilLibTest/LogicLimits.lean#L152)
+[Lean · context coverage](../PhilLibTest/LogicLimits.lean#L170)
 
 <a id="limit-philliblanguagedesignationrequired_strict"></a>
 
@@ -1550,7 +1550,7 @@ Across-environment variation immediately gives variation. Only the converse invo
 
 Fix a constant narrow state and environment while lexical meaning copies a Boolean input. Meaning varies and no environments differ. The controls alone do not establish environmental causation.
 
-[Lean · content without reverse](../PhilLibTest/LogicLimits.lean#L125)
+[Lean · content without reverse](../PhilLibTest/LogicLimits.lean#L143)
 
 <a id="limit-philliblanguageexternalismdirect_variation"></a>
 
@@ -1564,7 +1564,7 @@ Direct contribution gives fixed-use rigidity, which ensures that equal contribut
 
 Replace direct contribution with rigidity. This admits rigid descriptions such as those from rigid_descriptive_copy. A nonrigid description with fixed content defeats unrestricted transfer in descriptive_twins.
 
-[Lean · term rigidity](../PhilLibTest/LogicLimits.lean#L147)
+[Lean · term rigidity](../PhilLibTest/LogicLimits.lean#L165)
 
 <a id="limit-philliblanguageexternalismtests_equivalent"></a>
 
@@ -1578,7 +1578,7 @@ A twin difference yields lexical variation by preservation of extension under eq
 
 The two bridges suffice on narrow duplicates alone. Fixed meaning with changing extension defeats the first transfer and fixed extension with changing meaning defeats the other, each retaining the opposite bridge.
 
-[Lean · content within state](../PhilLibTest/LogicLimits.lean#L137) · [Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L116) · [Lean · content without reverse](../PhilLibTest/LogicLimits.lean#L125)
+[Lean · content within state](../PhilLibTest/LogicLimits.lean#L155) · [Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L134) · [Lean · content without reverse](../PhilLibTest/LogicLimits.lean#L143)
 
 <a id="limit-philliblanguageexternalismtwin_conflict"></a>
 
@@ -1592,7 +1592,7 @@ The contradiction chains state-to-meaning determination with meaning-to-extensio
 
 Drop the extension principle and two narrow duplicates can share lexical meaning while differing in extension. The model retains determination of meaning by extension. A forward bridge on duplicates alone restores the obstruction.
 
-[Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L116)
+[Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L134)
 
 <a id="limit-philliblanguageexternalismtwins_strict"></a>
 
@@ -1606,7 +1606,7 @@ On the two-use carrier, meaning fixing extension gives the forward direction. Co
 
 Dropping the bridge admits internal twins without meaning variation. Imposing the converse determination excludes the original separation witness, while leaving the case where both codes vary admissible.
 
-[Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L116) · [Lean · content without reverse](../PhilLibTest/LogicLimits.lean#L125)
+[Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L134) · [Lean · content without reverse](../PhilLibTest/LogicLimits.lean#L143)
 
 <a id="limit-philliblanguageexternalismtwins_variation"></a>
 
@@ -1620,7 +1620,7 @@ Only equality of meanings at the two narrow duplicates has to carry over to equa
 
 Allow a constant meaning to have distinct extensions. Twins then coexist with internalism and no meaning variation. The within-state test isolates the direction needed on duplicate pairs.
 
-[Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L116) · [Lean · content within state](../PhilLibTest/LogicLimits.lean#L137)
+[Lean · content without fixes](../PhilLibTest/LogicLimits.lean#L134) · [Lean · content within state](../PhilLibTest/LogicLimits.lean#L155)
 
 <a id="limit-philliblanguageimplicaturefewer_alternatives"></a>
 
@@ -1636,7 +1636,7 @@ An alternative affects choice only when strictly stronger than the utterance. Fu
 
 For arbitrary permission tests, inclusion on strictly stronger alternatives alone is exact. Permit just the utterance and a missing stronger rival to distinguish the policies.
 
-[Lean · quantity filter](../PhilLibTest/LogicLimits.lean#L319)
+[Lean · quantity filter](../PhilLibTest/LogicLimits.lean#L337)
 
 <a id="limit-philliblanguageimplicaturequantity_iff"></a>
 
@@ -1652,7 +1652,7 @@ Strict strength makes the single alternative a live defeater. Settled opinion tu
 
 For all nonempty views the equivalence holds exactly when the alternative is stronger or the two sentences cannot jointly hold. If they overlap without strict strength, take a single shared world as the entire information state. The utterance is permitted there alongside belief in the rival.
 
-[Lean · quantity settled](../PhilLibTest/LogicLimits.lean#L349)
+[Lean · quantity settled](../PhilLibTest/LogicLimits.lean#L367)
 
 <a id="limit-philliblanguageimplicaturerelevance_strict"></a>
 
@@ -1669,7 +1669,7 @@ Removing relevance always relaxes the choice rule. A stronger rival realized som
 
 Strictness recovers both strength and possibility from the failed-converse witness. With no world satisfying the rival, no nonempty information state could believe it. The relevance policy would then have no effect.
 
-[Lean · quantity strict](../PhilLibTest/LogicLimits.lean#L378)
+[Lean · quantity strict](../PhilLibTest/LogicLimits.lean#L396)
 
 <a id="limit-philliblanguageimplicaturesingleton_iff"></a>
 
@@ -1685,7 +1685,7 @@ A salient competitor excludes a choice only if strictly stronger. The reverse im
 
 Strict strength is necessary when permission tests range freely. A test permitting everything would pass choice for a rival failing the strength condition while violating explicit exclusion.
 
-[Lean · quantity singleton](../PhilLibTest/LogicLimits.lean#L336)
+[Lean · quantity singleton](../PhilLibTest/LogicLimits.lean#L354)
 
 <a id="limit-philliblanguageinferentialrolecomplete_transfer"></a>
 
@@ -1701,7 +1701,7 @@ The implication needs mutual licensing for truth-equivalent sentences. Completen
 
 Oppositely ordered two-sentence practices can agree on exactly which pairs are equivalent while missing a one-way semantic inference. The identity-only practice in sound_strict shows why even the restricted mutual condition cannot simply be omitted.
 
-[Lean · role one way](../PhilLibTest/LogicLimits.lean#L424)
+[Lean · role one way](../PhilLibTest/LogicLimits.lean#L442)
 
 <a id="limit-philliblanguageinferentialrolesound_transfer"></a>
 
@@ -1717,7 +1717,7 @@ Both licenses in a mutual pair must preserve truth to transport role identity. S
 
 Invert the truth ordering of a two-sentence practice. Agreement of roles still matches agreement of truth conditions while a one-way license fails soundness. In complete_strict the local practice instead identifies pairs that differ in truth elsewhere.
 
-[Lean · role one way](../PhilLibTest/LogicLimits.lean#L424)
+[Lean · role one way](../PhilLibTest/LogicLimits.lean#L442)
 
 <a id="limit-philliblanguagematerialinferencemonotone"></a>
 
@@ -1733,7 +1733,7 @@ The inclusion proof uses generalized cut and the license to repeat any premise. 
 
 The exact condition is that the larger stock licenses every premise of the smaller one. The necessity direction uses premise inclusion and the converse uses composition alone. This concerns sets of premises in the structural practice.
 
-[Lean · material exact](../PhilLibTest/LogicLimits.lean#L412)
+[Lean · material exact](../PhilLibTest/LogicLimits.lean#L430)
 
 <a id="limit-philliblanguagemonadicnarrow_strict"></a>
 
@@ -1749,7 +1749,7 @@ Narrow negation still asserts a unique bearer. Nonemptiness supplies a positive 
 
 Strictness yields an individual by unpacking the narrow witness. On an empty domain wide negation always succeeds and narrow always fails, so the positive witness disappears even though the converse still fails.
 
-[Lean · description domain](../PhilLibTest/LogicLimits.lean#L400)
+[Lean · description domain](../PhilLibTest/LogicLimits.lean#L418)
 
 <a id="limit-philliblanguagespeechactsbelief_felicity"></a>
 
@@ -1765,7 +1765,7 @@ The assertion clauses make preparation and content automatic, leaving the stipul
 
 Functional and propositional extensionality recover the stated equality from equivalence for all contents. This tests calibration of the two belief encodings and cannot independently justify a philosophical assertion norm.
 
-[Lean · speaker alignment](../PhilLibTest/LogicLimits.lean#L439)
+[Lean · speaker alignment](../PhilLibTest/LogicLimits.lean#L457)
 
 <a id="limit-philliblanguagetransmissiondescriptive_agreement"></a>
 
@@ -1782,7 +1782,7 @@ A rooted use has an inherited object. Local preservation plus unique descriptive
 
 In the relay a universally true description applies to every origin but identifies nothing uniquely. The historical assignment survives. Replacing it with a description uniquely selecting the inherited object permits both assignments to coincide.
 
-[Lean · transmission ambiguity](../PhilLibTest/LogicLimits.lean#L216) · [Lean · transmission matching](../PhilLibTest/LogicLimits.lean#L212)
+[Lean · transmission ambiguity](../PhilLibTest/LogicLimits.lean#L234) · [Lean · transmission matching](../PhilLibTest/LogicLimits.lean#L230)
 
 <a id="limit-philliblanguagetransmissiondescriptive_conflict"></a>
 
@@ -1801,7 +1801,7 @@ An origin excluded by the description rules out a common assignment through fini
 
 Under rootedness and separate realizability, conflict is equivalent to some excluded inherited object. Test each antecedent separately. Accurate descriptions in the relay allow a shared assignment. Unconnected dubbings permit an excluded non-origin. Conflicting dubbings or empty descriptions remove one witness each.
 
-[Lean · transmission mismatch](../PhilLibTest/LogicLimits.lean#L193) · [Lean · transmission matching](../PhilLibTest/LogicLimits.lean#L212) · [Lean · transmission ambiguity](../PhilLibTest/LogicLimits.lean#L216) · [Lean · transmission no description](../PhilLibTest/LogicLimits.lean#L230) · [Lean · transmission no history](../PhilLibTest/LogicLimits.lean#L237) · [Lean · transmission no chain](../PhilLibTest/LogicLimits.lean#L245)
+[Lean · transmission mismatch](../PhilLibTest/LogicLimits.lean#L211) · [Lean · transmission matching](../PhilLibTest/LogicLimits.lean#L230) · [Lean · transmission ambiguity](../PhilLibTest/LogicLimits.lean#L234) · [Lean · transmission no description](../PhilLibTest/LogicLimits.lean#L248) · [Lean · transmission no history](../PhilLibTest/LogicLimits.lean#L255) · [Lean · transmission no chain](../PhilLibTest/LogicLimits.lean#L263)
 
 <a id="limit-philliblanguagetransmissionlocal_iff"></a>
 
@@ -1817,7 +1817,7 @@ Local preservation implies inheritance by induction on finite chains. The conver
 
 Requiring origins only for lenders suffices. This admits disconnected isolated uses. The rootless_strict example with an unanchored edge shows why leaving arbitrary disconnected borrowing links unchecked defeats the converse.
 
-[Lean · transmission agents](../PhilLibTest/LogicLimits.lean#L166)
+[Lean · transmission agents](../PhilLibTest/LogicLimits.lean#L184)
 
 <a id="limit-philliblanguagetransmissionrealization_iff"></a>
 
@@ -1831,7 +1831,7 @@ A local assignment forces agreement of converging chains without any existence p
 
 A lender with no origin lends to two recipients dubbed differently. Each recipient has one origin, so all convergent chains agree. The two outgoing links nonetheless demand distinct referents for the same lender. This failure persists with a nonempty referent domain.
 
-[Lean · transmission rootless](../PhilLibTest/LogicLimits.lean#L179)
+[Lean · transmission rootless](../PhilLibTest/LogicLimits.lean#L197)
 
 <a id="limit-phillibsemanticsupportborderline_fixed"></a>
 
@@ -1847,7 +1847,7 @@ The fixed-point equation allows gaps and gluts. A nonempty space of precisificat
 
 The uniform equivalence forces a nonempty carrier. Otherwise the constantly true proposition also receives universal negative support, making its support fixed without any disagreeing precisifications.
 
-[Lean · support empty](../PhilLibTest/LogicLimits.lean#L457)
+[Lean · support empty](../PhilLibTest/LogicLimits.lean#L475)
 
 <a id="limit-phillibsemanticsupportconsistent_fixed"></a>
 
@@ -1863,7 +1863,7 @@ Consistency removes the glut solution from the fixed-point equation. A gap gives
 
 Uniform equivalence on the range of the support assignment forces consistency there. Any glut gives a negation-fixed value violating the gap criterion. Values outside the range remain unrestricted.
 
-[Lean · support glut](../PhilLibTest/LogicLimits.lean#L452)
+[Lean · support glut](../PhilLibTest/LogicLimits.lean#L470)
 
 <a id="limit-phillibvaguenesssorites"></a>
 
@@ -1879,7 +1879,7 @@ Propagation through the finite series conflicts with opposing endpoint requireme
 
 At length zero the endpoint pair alone is contradictory. Recover strict positivity from the endpoint witness in the trilemma converted from the minimal family. This is a constraint on series length rather than on local cut placement.
 
-[Lean · sorites length](../PhilLibTest/LogicLimits.lean#L471)
+[Lean · sorites length](../PhilLibTest/LogicLimits.lean#L489)
 
 <a id="limit-phillibvaguenesssorites_minimal"></a>
 
@@ -1895,7 +1895,7 @@ The deletion test concerns a family with three members. Tolerance through all st
 
 Positivity is equivalent to minimal conflict for that grouping. Separating tolerance into individual steps changes the test. A cut immediately after any omitted step realizes all the remaining individual steps together with both endpoints.
 
-[Lean · sorites length](../PhilLibTest/LogicLimits.lean#L471) · [Lean · sorites step](../PhilLibTest/LogicLimits.lean#L481)
+[Lean · sorites length](../PhilLibTest/LogicLimits.lean#L489) · [Lean · sorites step](../PhilLibTest/LogicLimits.lean#L499)
 
 <a id="area-law"></a>
 
@@ -1915,7 +1915,7 @@ A grave defect is one way to block authority. It enters only the deduction of a 
 
 Across all circumstances absence of authority is exact. Test necessity by setting collateral demands and bars both empty. An unsourced act can meet the weaker condition even without a grave defect.
 
-[Lean · authority exact](../PhilLibTest/LogicLimits.lean#L281)
+[Lean · authority exact](../PhilLibTest/LogicLimits.lean#L299)
 
 <a id="limit-phillibrecognitionincorporation_conflict"></a>
 
@@ -1931,7 +1931,7 @@ The two rules compete for the same membership predicate. Each can be realized se
 
 The failing enactment is necessary as well as sufficient. Without it, source status itself realizes both criteria. An incorporated norm need not exist for the conflict between criteria to hold.
 
-[Lean · membership exact](../PhilLibTest/LogicLimits.lean#L259)
+[Lean · membership exact](../PhilLibTest/LogicLimits.lean#L277)
 
 <a id="limit-phillibrecognitionpedigree_strict"></a>
 
@@ -1948,7 +1948,7 @@ Incorporated status implies source status by projection. The passing rule witnes
 
 Extract both witnesses from strictness. If every sourced rule fails, the criteria can still disagree but positive realization of incorporation fails. If none fails, the reverse implication also holds.
 
-[Lean · pedigree exact](../PhilLibTest/LogicLimits.lean#L271)
+[Lean · pedigree exact](../PhilLibTest/LogicLimits.lean#L289)
 
 <a id="area-logic"></a>
 
@@ -1970,7 +1970,7 @@ The restricted-to-full direction uses separation by the entire test profile. For
 
 A single positive Boolean test succeeds. Replace it by a constant test without changing the input or the selector class and the converse fails.
 
-[Lean · cem separating](../PhilLibTest/LogicLimits.lean#L848) · [Lean · cem constant](../PhilLibTest/LogicLimits.lean#L859)
+[Lean · cem separating](../PhilLibTest/LogicLimits.lean#L866) · [Lean · cem constant](../PhilLibTest/LogicLimits.lean#L877)
 
 <a id="limit-phillibcounterfactualcemfor_strict"></a>
 
@@ -1988,7 +1988,7 @@ Distinct worlds with identical test results can be selected together regardless 
 
 Hold the constant test fixed and require success. A singleton antecedent restores the converse. For an impossible antecedent success still allows an empty selection and prevents a singleton witness.
 
-[Lean · cem constant](../PhilLibTest/LogicLimits.lean#L859) · [Lean · cem success](../PhilLibTest/LogicLimits.lean#L868) · [Lean · cem success impossible](../PhilLibTest/LogicLimits.lean#L878)
+[Lean · cem constant](../PhilLibTest/LogicLimits.lean#L877) · [Lean · cem success](../PhilLibTest/LogicLimits.lean#L886) · [Lean · cem success impossible](../PhilLibTest/LogicLimits.lean#L896)
 
 <a id="limit-phillibdefeasiblecumulative_strict"></a>
 
@@ -2002,7 +2002,7 @@ Regularity guarantees success and a nonempty selection on live unions. Cumulativ
 
 Cumulativity makes every refinement of an empty choice empty. An unrestricted predicate language also lets one retain an outside world while restricting the union to a single disjunct. Thus cumulativity alone alongside rationality suffices for this implication, and the original strictness witnesses survive.
 
-[Lean · cumulative void](../PhilLibTest/LogicLimits.lean#L573) · [Lean · disjunction survival](../PhilLibTest/LogicLimits.lean#L619)
+[Lean · cumulative void](../PhilLibTest/LogicLimits.lean#L591) · [Lean · disjunction survival](../PhilLibTest/LogicLimits.lean#L637)
 
 <a id="limit-phillibdefeasibledisjunctive_strict"></a>
 
@@ -2016,7 +2016,7 @@ The proof selects a disjunct containing a chosen world. A regular one-edge selec
 
 The successful singleton-only selector chooses nothing on the full input, so falsity is accepted after union but fails on both singleton disjuncts. Conversely, upward preservation of nonempty choice suffices with rationality even when success fails.
 
-[Lean · selection void](../PhilLibTest/LogicLimits.lean#L553) · [Lean · cumulative void](../PhilLibTest/LogicLimits.lean#L573) · [Lean · disjunction survival](../PhilLibTest/LogicLimits.lean#L619) · [Lean · selection outside](../PhilLibTest/LogicLimits.lean#L645)
+[Lean · selection void](../PhilLibTest/LogicLimits.lean#L571) · [Lean · cumulative void](../PhilLibTest/LogicLimits.lean#L591) · [Lean · disjunction survival](../PhilLibTest/LogicLimits.lean#L637) · [Lean · selection outside](../PhilLibTest/LogicLimits.lean#L663)
 
 <a id="limit-phillibdefeasiblemonotone_strict"></a>
 
@@ -2030,7 +2030,7 @@ Strengthening by conjunction entails the old input. Monotonicity therefore yield
 
 Forget the regularity proofs on both the ranked counterexample and the positive witness. Strictness survives over unrestricted choice operations on the same three worlds.
 
-[Lean · unrestricted monotonicity](../PhilLibTest/LogicLimits.lean#L594)
+[Lean · unrestricted monotonicity](../PhilLibTest/LogicLimits.lean#L612)
 
 <a id="limit-phillibdefeasiblerational_cautious"></a>
 
@@ -2044,7 +2044,7 @@ To use rational monotonicity for an accepted addition, the proof requires a sele
 
 The singleton-only selector accepts falsity on the full input and loses it on restriction to one point. Under rationality the exact condition for cautious monotonicity is that nonempty strengthened choice imply nonempty old choice. This can hold even when success fails.
 
-[Lean · selection void](../PhilLibTest/LogicLimits.lean#L553) · [Lean · selection survival](../PhilLibTest/LogicLimits.lean#L600) · [Lean · survival necessary](../PhilLibTest/LogicLimits.lean#L608) · [Lean · selection outside](../PhilLibTest/LogicLimits.lean#L645)
+[Lean · selection void](../PhilLibTest/LogicLimits.lean#L571) · [Lean · selection survival](../PhilLibTest/LogicLimits.lean#L618) · [Lean · survival necessary](../PhilLibTest/LogicLimits.lean#L626) · [Lean · selection outside](../PhilLibTest/LogicLimits.lean#L663)
 
 <a id="limit-phillibdefeasiblerational_disjunctive"></a>
 
@@ -2058,7 +2058,7 @@ Success places a chosen member of the union in at least one disjunct. Compatibil
 
 Singleton-only choice blocks transfer without regular existence. It suffices for nonempty choice to propagate from the strengthened input back to the union. A selected point outside the union can be kept by adjoining the complement of one disjunct to the other. This uses the full predicate language.
 
-[Lean · selection void](../PhilLibTest/LogicLimits.lean#L553) · [Lean · cumulative void](../PhilLibTest/LogicLimits.lean#L573) · [Lean · disjunction survival](../PhilLibTest/LogicLimits.lean#L619)
+[Lean · selection void](../PhilLibTest/LogicLimits.lean#L571) · [Lean · cumulative void](../PhilLibTest/LogicLimits.lean#L591) · [Lean · disjunction survival](../PhilLibTest/LogicLimits.lean#L637)
 
 <a id="limit-phillibdefeasiblerational_strict"></a>
 
@@ -2072,7 +2072,7 @@ A one-edge partial order supplies a regular cautious but nonrational choice. Ran
 
 The survival condition is necessary for cautious monotonicity and is sufficient under rationality. Both original witnesses satisfy it. A singleton-only selector blocks unrestricted transfer even though widening the class preserves both witnesses.
 
-[Lean · selection void](../PhilLibTest/LogicLimits.lean#L553) · [Lean · selection survival](../PhilLibTest/LogicLimits.lean#L600) · [Lean · survival necessary](../PhilLibTest/LogicLimits.lean#L608)
+[Lean · selection void](../PhilLibTest/LogicLimits.lean#L571) · [Lean · selection survival](../PhilLibTest/LogicLimits.lean#L618) · [Lean · survival necessary](../PhilLibTest/LogicLimits.lean#L626)
 
 <a id="limit-phillibinteractionsfitch_collapse"></a>
 
@@ -2086,7 +2086,7 @@ A single relation interprets both knowledge by a box and possibility by a diamon
 
 On a two-cycle every truth can be known at the opposite world and collapse fails. On a dead end every truth is necessary and none is knowable. These failures concern unrestricted transfers. A fixed frame may satisfy the equivalence vacuously.
 
-[Lean · collapse cycle](../PhilLibTest/LogicLimits.lean#L657) · [Lean · collapse dead](../PhilLibTest/LogicLimits.lean#L666)
+[Lean · collapse cycle](../PhilLibTest/LogicLimits.lean#L675) · [Lean · collapse dead](../PhilLibTest/LogicLimits.lean#L684)
 
 <a id="limit-phillibinteractionsties_conflict"></a>
 
@@ -2103,7 +2103,7 @@ Flat similarity forces plausibility ties under the common-ties background. Two d
 
 For incompatibility one distinct pair and preservation of its tie in one direction at the selected point suffice. Remove that bridge while keeping both size assumptions and flat similarity can coexist with decisive revision. Original witnesses also meet the weaker bridge.
 
-[Lean · rank one tie](../PhilLibTest/LogicLimits.lean#L53) · [Lean · rank split](../PhilLibTest/LogicLimits.lean#L62)
+[Lean · rank one tie](../PhilLibTest/LogicLimits.lean#L71) · [Lean · rank split](../PhilLibTest/LogicLimits.lean#L80)
 
 <a id="limit-phillibinteractionsties_decisive"></a>
 
@@ -2117,7 +2117,7 @@ Only ties at the specified point matter. Decisiveness and unrestricted condition
 
 Agreement at the chosen row alone suffices. A plausibility rank distinguishing two worlds tied by similarity can give a decisive row where conditional excluded middle fails on some antecedent.
 
-[Lean · rank local](../PhilLibTest/LogicLimits.lean#L80) · [Lean · rank split](../PhilLibTest/LogicLimits.lean#L62)
+[Lean · rank local](../PhilLibTest/LogicLimits.lean#L98) · [Lean · rank split](../PhilLibTest/LogicLimits.lean#L80)
 
 <a id="limit-phillibinteractionsties_flat"></a>
 
@@ -2131,7 +2131,7 @@ The global tests respectively ask whether every similarity row and every plausib
 
 A split ranking realizes flat similarity and nonmonotone revision. For an individual pair, agreement of the two global flatness verdicts is exact even without identification of all ties.
 
-[Lean · rank split](../PhilLibTest/LogicLimits.lean#L62) · [Lean · rank flat](../PhilLibTest/LogicLimits.lean#L89)
+[Lean · rank split](../PhilLibTest/LogicLimits.lean#L80) · [Lean · rank flat](../PhilLibTest/LogicLimits.lean#L107)
 
 <a id="limit-phillibinteractionsuntied_independent"></a>
 
@@ -2148,7 +2148,7 @@ Independence permits separate similarity and plausibility rankings. An injective
 
 Recover both size conditions from independence. Its joint witness has flat similarity and decisive revision, a combination excluded if the rankings must agree on ties.
 
-[Lean · rank split](../PhilLibTest/LogicLimits.lean#L62) · [Lean · rank size](../PhilLibTest/LogicLimits.lean#L95)
+[Lean · rank split](../PhilLibTest/LogicLimits.lean#L80) · [Lean · rank size](../PhilLibTest/LogicLimits.lean#L113)
 
 <a id="limit-phillibmanyvaluedrestrict_values"></a>
 
@@ -2164,7 +2164,7 @@ A valuation admitted by the target logic must be admissible for the source valid
 
 With two atoms and these four matrices, the converse follows by testing explosion and excluded middle. These recognize exclusion of gluts and gaps respectively. This exact result need not extend to other connectives or vocabularies.
 
-[Lean · matrix exact](../PhilLibTest/LogicLimits.lean#L774)
+[Lean · matrix exact](../PhilLibTest/LogicLimits.lean#L792)
 
 <a id="limit-phillibmodalimage_iff"></a>
 
@@ -2180,7 +2180,7 @@ A bounded map gives pointwise preservation and reflection. Forth and back handle
 
 Use identity between a one-point dead frame and a one-point loop with the same valuation. One edge condition holds in each orientation and boxed falsity changes truth. The test also separates the reverse truth direction by negating boxed falsity.
 
-[Lean · bounded direction](../PhilLibTest/LogicLimits.lean#L728)
+[Lean · bounded direction](../PhilLibTest/LogicLimits.lean#L746)
 
 <a id="limit-phillibmodalreplay"></a>
 
@@ -2196,7 +2196,7 @@ Target derivability of each extra source axiom is the only nonstructural premise
 
 The converse holds for arbitrary axiom predicates because an axiom is already provable in the source. Equality of axiom sets is unnecessary. Requiring even one unreproducible source axiom would defeat inclusion.
 
-[Lean · replay exact](../PhilLibTest/LogicLimits.lean#L708)
+[Lean · replay exact](../PhilLibTest/LogicLimits.lean#L726)
 
 <a id="limit-phillibmodalseparate"></a>
 
@@ -2213,7 +2213,7 @@ Target validity on the chosen frame transfers every target derivation to validit
 
 Both frame facts are needed for this unrestricted argument. With the two systems identical to S4 a reflexive singleton satisfies the positive premise and a dead singleton satisfies the negative premise separately. The identical theorem sets cannot be separated.
 
-[Lean · frame split](../PhilLibTest/LogicLimits.lean#L714)
+[Lean · frame split](../PhilLibTest/LogicLimits.lean#L732)
 
 <a id="limit-phillibmodalstrict_of_missed"></a>
 
@@ -2231,7 +2231,7 @@ A bounded map transfers all target global truths. A source truth failing in the 
 
 An inclusion missing a duplicate dead component is bounded and non-surjective, yet projection back proves equal global theories. The loop test keeps a distinguishing formula but loses forward inclusion when edge preservation fails.
 
-[Lean · bounded duplicate](../PhilLibTest/LogicLimits.lean#L738) · [Lean · bounded direction](../PhilLibTest/LogicLimits.lean#L728)
+[Lean · bounded duplicate](../PhilLibTest/LogicLimits.lean#L756) · [Lean · bounded direction](../PhilLibTest/LogicLimits.lean#L746)
 
 <a id="limit-phillibquantifiedsymmetric_equivalence"></a>
 
@@ -2249,7 +2249,7 @@ Domain decrease and increase can each be transported along finite paths. The sym
 
 For any inhabited outer domain the schema equivalence is exact when each edge has a finite return path. A directed three-cycle meets this weaker condition without symmetry. Necessity uses potentially empty local domains. The existing step examples with a permanent object also separate the two schemata on populated domains.
 
-[Lean · barcan return](../PhilLibTest/LogicLimits.lean#L753) · [Lean · barcan cycle](../PhilLibTest/LogicLimits.lean#L759)
+[Lean · barcan return](../PhilLibTest/LogicLimits.lean#L771) · [Lean · barcan cycle](../PhilLibTest/LogicLimits.lean#L777)
 
 <a id="limit-phillibrestrictedfitchclosure"></a>
 
@@ -2266,7 +2266,7 @@ Closure under the Moore construction is fixed on both sides. Factivity and conju
 
 It suffices to block knowledge of admissible Moore constructions and require an accessible truth-preserving point for each admissible truth. This leaves knowledge on unrelated contents unconstrained. The dead-end example defeats reverse transfer for the full vocabulary with identity knowledge.
 
-[Lean · closure local](../PhilLibTest/LogicLimits.lean#L673) · [Lean · closure dead](../PhilLibTest/LogicLimits.lean#L695)
+[Lean · closure local](../PhilLibTest/LogicLimits.lean#L691) · [Lean · closure dead](../PhilLibTest/LogicLimits.lean#L713)
 
 <a id="limit-phillibrestrictedfitchrestricted_strict"></a>
 
@@ -2280,7 +2280,7 @@ Restriction to factual propositions weakens the knowability demand by inclusion.
 
 Both S5 witnesses remain available after forgetting the frame proofs. The implication is independent of the frame restriction, so strictness persists over arbitrary epistemic relations on the same four states.
 
-[Lean · restricted all](../PhilLibTest/LogicLimits.lean#L689)
+[Lean · restricted all](../PhilLibTest/LogicLimits.lean#L707)
 
 <a id="limit-phillibsuccessortestsfinite_equivalent"></a>
 
@@ -2314,7 +2314,7 @@ Comparability gives every occurrence a past, present or future location relative
 
 For the implication from tensed counting to eternalism, one possible individual already forces comparability uniformly over models. Place it at a single date and count it exactly at comparable dates. A fixed occurrence pattern may be less discriminating.
 
-[Lean · tense exact](../PhilLibTest/LogicLimits.lean#L820)
+[Lean · tense exact](../PhilLibTest/LogicLimits.lean#L838)
 
 <a id="limit-phillibtenselinearities"></a>
 
@@ -2328,7 +2328,7 @@ The four witnesses satisfy both irreflexivity and transitivity, so the two local
 
 Erase the strict-flow certificates and all four witnesses remain on the same four dates. This preserves independence for unrestricted relations. Requiring global comparability instead would force both local tests.
 
-[Lean · linearity free](../PhilLibTest/LogicLimits.lean#L837)
+[Lean · linearity free](../PhilLibTest/LogicLimits.lean#L855)
 
 <a id="area-metaethics"></a>
 
@@ -2348,7 +2348,7 @@ Projection of a surviving joint point always yields a live factual assignment. R
 
 The standard witness is necessary exactly when some factual assignment is live. With no such assignment equality is vacuous. The public correlation case separately tests loss of the product assumption.
 
-[Lean · standard witness](../PhilLibTest/PracticalLimits.lean#L490)
+[Lean · standard witness](../PhilLibTest/PracticalLimits.lean#L514)
 
 <a id="area-metaphysics"></a>
 
@@ -3005,6 +3005,20 @@ The same obstruction works on the full relation space. The example keeps forward
 
 [Lean · fusion unrestricted](../PhilLibTest/MetaphysicalLimits.lean#L672)
 
+<a id="limit-phillibpersonalidentitymemoryevidenceexact_all_iff"></a>
+
+### Equivalent · `PersonalIdentity.MemoryEvidence.exact_all_iff`
+
+[Original proof](../PhilLib/Metaphysics/MemoryEvidence.lean#L58) · [Diagram](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff) · [Attribution](Derivations.md#origin-phillibpersonalidentitymemoryevidenceexact_all_iff)
+
+**Carrier**  `{ x // PhilLib.PersonalIdentity.Forward date x }` (restricted)
+
+Strict time increase makes every target different from its source. Keeping just the links from a common source rules out chains among those targets. Conversely, time increase orients a reduced walk even if a link skips a date.
+
+Add a self-link to the earlier stage of a two-date path. Every policy still admits an exact representation despite two outgoing targets. For forward evidence test both incoming and outgoing competition, and also a chain that skips dates.
+
+[Lean · memory loop](../PhilLibTest/Metaphysics/MemoryEvidence.lean#L85) · [Lean · memory skipped](../PhilLibTest/Metaphysics/MemoryEvidence.lean#L33) · [Lean · memory incoming](../PhilLibTest/Metaphysics/MemoryEvidence.lean#L57) · [Lean · memory every other](../PhilLibTest/Metaphysics/MemoryEvidence.lean#L71)
+
 <a id="limit-phillibpersonalidentityuniqueness_iff_no_fission"></a>
 
 ### Equivalent · `PersonalIdentity.uniqueness_iff_no_fission`
@@ -3330,7 +3344,7 @@ Exclusive sufficiency vacuously satisfies every exception policy. Strictness nee
 
 Recover a mutually permitted pair from failure of exclusivity. Its existence exactly characterizes strictness independently of which individuals were designated.
 
-[Lean · exceptions](../PhilLibTest/PracticalLimits.lean#L352)
+[Lean · exceptions](../PhilLibTest/PracticalLimits.lean#L376)
 
 <a id="limit-phillibfolktheorysingle_iff"></a>
 
@@ -3346,7 +3360,7 @@ Joint uniqueness fixes each named component. The converse requires that agreemen
 
 Require injectivity of evaluation at that name only among realizers. The partialTuple model in the library fixes one component while leaving another free when this condition fails.
 
-[Lean · anchored tuple](../PhilLibTest/PracticalLimits.lean#L371)
+[Lean · anchored tuple](../PhilLibTest/PracticalLimits.lean#L395)
 
 <a id="limit-phillibfolktheoryuniqueness"></a>
 
@@ -3362,7 +3376,7 @@ Universal component reference gives pointwise agreement. Extracting a realizatio
 
 On the empty vocabulary let the theory reject even the empty assignment. All names refer vacuously but realization fails.
 
-[Lean · empty names](../PhilLibTest/PracticalLimits.lean#L366)
+[Lean · empty names](../PhilLibTest/PracticalLimits.lean#L390)
 
 <a id="limit-phillibmachinemany"></a>
 
@@ -3378,7 +3392,7 @@ A repeated role forces a repeated mental value whenever roles determine mentalit
 
 For mental values in the role type itself the converse follows by testing the role map. A smaller chosen codomain could force repetition on its own.
 
-[Lean · role exact](../PhilLibTest/PracticalLimits.lean#L380)
+[Lean · role exact](../PhilLibTest/PracticalLimits.lean#L404)
 
 <a id="limit-phillibmaryknowledge_trilemma"></a>
 
@@ -3420,7 +3434,7 @@ A local biconditional supplies a sufficient realizer at the instance. The conver
 
 Two separate physical kinds suffice locally for one mental type but fail to provide a single law on a common class. The counterexample keeps token realization.
 
-[Lean · split kinds](../PhilLibTest/PracticalLimits.lean#L386)
+[Lean · split kinds](../PhilLibTest/PracticalLimits.lean#L410)
 
 <a id="limit-phillibmindbodyrefine_laws"></a>
 
@@ -3436,7 +3450,7 @@ A fine class contained in the coarse class permits reuse of its law. Only agreem
 
 In splitKinds each singleton class has a law. Merging the two classes destroys coverage by a single physical kind. The constant classifier cannot determine identity.
 
-[Lean · split kinds](../PhilLibTest/PracticalLimits.lean#L386)
+[Lean · split kinds](../PhilLibTest/PracticalLimits.lean#L410)
 
 <a id="area-philosophyofmathematics"></a>
 
@@ -3456,7 +3470,7 @@ The commitments give biconditionals for a single identity relation on concepts. 
 
 Conflict is equivalent to having at least two individuals. Otherwise a bijection carries any instance to that same individual and coextension realizes both criteria. Encoding extensions as individuals is a separate issue.
 
-[Lean · abstraction size](../PhilLibTest/LogicLimits.lean#L14)
+[Lean · abstraction size](../PhilLibTest/LogicLimits.lean#L32)
 
 <a id="limit-phillibabstractionstrict_criteria"></a>
 
@@ -3472,7 +3486,7 @@ Forward refinement holds on every domain. Two empty concepts supply positive sat
 
 Extract a distinct pair from the failed converse. With at most one individual every bijection of instances preserves underlying individuals. This makes the size condition exact.
 
-[Lean · abstraction strict](../PhilLibTest/LogicLimits.lean#L31)
+[Lean · abstraction strict](../PhilLibTest/LogicLimits.lean#L49)
 
 <a id="limit-phillibformalgamemodel_consistent"></a>
 
@@ -3489,7 +3503,7 @@ Soundness is used only for derivations of the designated absurdity. Uniform fals
 
 Given uniform falsity, the implication is equivalent to soundness restricted to absurdity. Two unrestricted games defeat it independently. The always-derivable token can be true everywhere with a sound game or false everywhere with an unsound one.
 
-[Lean · game local](../PhilLibTest/LogicLimits.lean#L496) · [Lean · game true bot](../PhilLibTest/LogicLimits.lean#L516) · [Lean · game unsound](../PhilLibTest/LogicLimits.lean#L522)
+[Lean · game local](../PhilLibTest/LogicLimits.lean#L514) · [Lean · game true bot](../PhilLibTest/LogicLimits.lean#L534) · [Lean · game unsound](../PhilLibTest/LogicLimits.lean#L540)
 
 <a id="limit-phillibformalgamerefutation_iff"></a>
 
@@ -3505,7 +3519,7 @@ Given model existence for consistent theories, the existence of an unrefuted mod
 
 Uniform falsity is exact over all calculi. A game deriving every expression precisely on unsatisfiable inputs passes the model-existence test. If a model satisfies absurdity, the singleton theory containing it defeats completeness of that game.
 
-[Lean · game refutation](../PhilLibTest/LogicLimits.lean#L504)
+[Lean · game refutation](../PhilLibTest/LogicLimits.lean#L522)
 
 <a id="limit-phillibmathaccessexplanatory_trilemma"></a>
 
@@ -3519,7 +3533,7 @@ A reliable record with at least one unexcepted acceptance ensures the examples c
 
 Forget the record proofs in the three witnesses and rederive the contradiction directly. The trilemma survives on all practices, including ones with no successful acceptances. Retain the record when interpreting the result as a challenge about actual reliability.
 
-[Lean · explanatory scope](../PhilLibTest/LogicLimits.lean#L533)
+[Lean · explanatory scope](../PhilLibTest/LogicLimits.lean#L551)
 
 <a id="limit-phillibmathaccessundercut"></a>
 
@@ -3533,7 +3547,7 @@ Justification would trigger the explanatory demand and platonism would block its
 
 The final implication in the unrestricted trilemma works for an arbitrary practice of the given types, without reliability evidence. A direct polymorphic test removes the record even when there are no statements to accept.
 
-[Lean · undercut free](../PhilLibTest/LogicLimits.lean#L539)
+[Lean · undercut free](../PhilLibTest/LogicLimits.lean#L557)
 
 <a id="area-politics"></a>
 
@@ -3553,7 +3567,7 @@ An eligible proposal beats each ineligible rival by priority of liberty or oppor
 
 Compare a liberty-denying proposal with itself. The rival is ineligible but Beats is false. The minimum comparison cannot rescue the proposed equivalence.
 
-[Lean · ineligible](../PhilLibTest/PracticalLimits.lean#L300)
+[Lean · ineligible](../PhilLibTest/PracticalLimits.lean#L324)
 
 <a id="limit-phillibfairnessfeasible_iff"></a>
 
@@ -3569,7 +3583,7 @@ An eligible menu item eliminates any ineligible candidate from the unbeaten set.
 
 On a singleton ineligible menu the unique choice survives despite failing eligibility. The converse proof obtains its menu witness from the candidate and therefore needs no external feasibility assumption.
 
-[Lean · ineligible](../PhilLibTest/PracticalLimits.lean#L300) · [Lean · choice reverse](../PhilLibTest/PracticalLimits.lean#L307)
+[Lean · ineligible](../PhilLibTest/PracticalLimits.lean#L324) · [Lean · choice reverse](../PhilLibTest/PracticalLimits.lean#L331)
 
 <a id="area-religion"></a>
 
@@ -3589,7 +3603,7 @@ The inhabited type supplies a starting existent. Well-founded induction yields a
 
 In the empty domain PSR and well-foundedness hold vacuously while there is no root. Given a root instead, psr_iff already settles its noncontingency without induction.
 
-[Lean · empty explanation](../PhilLibTest/PracticalLimits.lean#L200)
+[Lean · empty explanation](../PhilLibTest/PracticalLimits.lean#L224)
 
 <a id="limit-phillibevilneutral_iff"></a>
 
@@ -3603,7 +3617,7 @@ Pooling adds the residual block’s cross-product difference to the specific com
 
 The contest family has both kinds of disagreement and an agreement with a nonneutral residual. Neutrality gives uniform cancellation but an individual comparison can survive reinforcement.
 
-[Lean · residual variation](../PhilLibTest/PracticalLimits.lean#L177)
+[Lean · residual variation](../PhilLibTest/PracticalLimits.lean#L201)
 
 <a id="limit-phillibontologicalforward_equivalent"></a>
 
@@ -3622,7 +3636,7 @@ Possibility to necessity uses local stability and Euclideanness. Necessity to po
 
 At a fixed point the exact condition is a nonempty row whose worlds agree on the content. A two-cycle works for every content without Euclideanness. A dead end invalidates the converse.
 
-[Lean · row unanimity](../PhilLibTest/PracticalLimits.lean#L31) · [Lean · cycle](../PhilLibTest/PracticalLimits.lean#L20)
+[Lean · row unanimity](../PhilLibTest/PracticalLimits.lean#L55) · [Lean · cycle](../PhilLibTest/PracticalLimits.lean#L44)
 
 <a id="limit-phillibontologicalpremises_conflict"></a>
 
@@ -3641,7 +3655,7 @@ Global stability propagates truth along finite paths. Seriality supplies the sep
 
 The exact condition is a nonempty successor set with every member reachable from every other. If a path is missing, the forward closure of its origin is a stable proposition realizing both possibilities. This criterion uses global stability.
 
-[Lean · stable conflict](../PhilLibTest/PracticalLimits.lean#L13)
+[Lean · stable conflict](../PhilLibTest/PracticalLimits.lean#L37)
 
 <a id="limit-phillibontologicalreverse_equivalent"></a>
 
@@ -3660,7 +3674,7 @@ A possible negation contradicts any positive successor once local stability and 
 
 Negating the content preserves row unanimity. The exact condition is the same as for the positive content, even without frame laws. A non-Euclidean cycle witnesses the weakening.
 
-[Lean · row unanimity](../PhilLibTest/PracticalLimits.lean#L31) · [Lean · cycle](../PhilLibTest/PracticalLimits.lean#L20)
+[Lean · row unanimity](../PhilLibTest/PracticalLimits.lean#L55) · [Lean · cycle](../PhilLibTest/PracticalLimits.lean#L44)
 
 <a id="limit-phillibontologicalstable_forward"></a>
 
@@ -3680,7 +3694,7 @@ From actual stable truth a single edge yields possible truth. For the return dir
 
 Uniformly over stable propositions, a successor must exist and every successor must have a finite return path. The reachable set of a successor with no return separates possibility from actuality.
 
-[Lean · possible actual](../PhilLibTest/PracticalLimits.lean#L39)
+[Lean · possible actual](../PhilLibTest/PracticalLimits.lean#L63)
 
 <a id="limit-phillibontologicalstable_reverse"></a>
 
@@ -3700,7 +3714,7 @@ Actual truth already propagates forward, excluding possible negation. Producing 
 
 For all stable contents the precise condition is one returning successor. The converse tests the union of forward closures of successors. A return from every successor is unnecessary.
 
-[Lean · negative actual](../PhilLibTest/PracticalLimits.lean#L45)
+[Lean · negative actual](../PhilLibTest/PracticalLimits.lean#L69)
 
 <a id="limit-phillibpreventionunique_iff"></a>
 
@@ -3716,7 +3730,7 @@ A uniform reason always covers each plan. For the reverse, at most one available
 
 Uniformity amounts to excluding an available plan without harm together with an available plan without loss. This permits several plans. In the library’s crossed menu both plans are costly but the kinds of cost differ.
 
-[Lean · no split](../PhilLibTest/PracticalLimits.lean#L185)
+[Lean · no split](../PhilLibTest/PracticalLimits.lean#L209)
 
 <a id="area-science"></a>
 
@@ -3737,7 +3751,7 @@ Transfer preserves every direct judgment. Strictness needs a positive witness an
 
 Recover both existential premises from strictness. Any transferred but indirect instance must be outside the antecedent since transfer here amounts to material satisfaction.
 
-[Lean · strict direct](../PhilLibTest/PracticalLimits.lean#L96)
+[Lean · strict direct](../PhilLibTest/PracticalLimits.lean#L120)
 
 <a id="limit-phillibravensscoperaven_only_iff"></a>
 
@@ -3751,7 +3765,7 @@ Fixed raven frequency balances the combined shoe columns. Positive white-raven m
 
 Drop frequency balance. Counts (5,3,4) against (1,1,1,1) leave a black shoe neutral while a white shoe confirms. The reverse implication fails.
 
-[Lean · two shoes](../PhilLibTest/PracticalLimits.lean#L126)
+[Lean · two shoes](../PhilLibTest/PracticalLimits.lean#L150)
 
 <a id="limit-phillibravensscopeselection_reversal"></a>
 
@@ -3765,7 +3779,7 @@ The selected population contains only white objects. Its hypothesis row has prec
 
 With zero white shoes under the hypothesis, no admissible table can have the required selected first row. The restriction concerns definedness. The original reversal uses one population for both updates.
 
-[Lean · lost row](../PhilLibTest/PracticalLimits.lean#L137)
+[Lean · lost row](../PhilLibTest/PracticalLimits.lean#L161)
 
 <a id="limit-phillibravensscopeselection_strict"></a>
 
@@ -3779,7 +3793,7 @@ Given selection and the row restriction, positive relevance follows from predict
 
 A zero count makes the selected test undefined under this table interface. The existing selection_reversal supplies the converse countermodel within the defined domain.
 
-[Lean · lost row](../PhilLibTest/PracticalLimits.lean#L137)
+[Lean · lost row](../PhilLibTest/PracticalLimits.lean#L161)
 
 <a id="limit-phillibravensscopeshoe_reversal"></a>
 
@@ -3793,7 +3807,7 @@ Raven neutrality makes the two normalized shoe differences sum to zero. Either s
 
 In the off-balance sample a white shoe confirms and a black shoe is neutral. The complement is not raised. This defeats the forward implication while preserving all positive margins.
 
-[Lean · two shoes](../PhilLibTest/PracticalLimits.lean#L126)
+[Lean · two shoes](../PhilLibTest/PracticalLimits.lean#L150)
 
 <a id="limit-phillibravenscontraposition_trilemma"></a>
 
@@ -3810,7 +3824,7 @@ Contraposition moves an observation satisfying neither predicate into a positive
 
 A false antecedent and true consequent everywhere leave matching compatible with all three requirements. Full pointwise invariance changes that verdict.
 
-[Lean · transfer scope](../PhilLibTest/PracticalLimits.lean#L107)
+[Lean · transfer scope](../PhilLibTest/PracticalLimits.lean#L131)
 
 <a id="limit-phillibravenshempel_trilemma"></a>
 
@@ -3827,7 +3841,7 @@ The inherited proof uses a double negative observation to invoke the weaker cont
 
 On a singleton with false antecedent and true consequent the full trilemma still holds. The weaker package has a joint model there.
 
-[Lean · transfer scope](../PhilLibTest/PracticalLimits.lean#L107)
+[Lean · transfer scope](../PhilLibTest/PracticalLimits.lean#L131)
 
 <a id="limit-phillibravensmatching_least"></a>
 
@@ -3844,7 +3858,7 @@ The positive clause covers the true-true half of matching. Transferring it from 
 
 On a law with two false predicates the direct rule preserves positivity alone and the empty rule preserves contraposition alone. Both omit the matching judgment.
 
-[Lean · matching deletions](../PhilLibTest/PracticalLimits.lean#L114)
+[Lean · matching deletions](../PhilLibTest/PracticalLimits.lean#L138)
 
 <a id="limit-phillibravensnonraising_conflict"></a>
 
@@ -3862,7 +3876,7 @@ A nonraising table rejects the exact judgment forced by positivity and invarianc
 
 Even with just contraposition invariance conflict is equivalent to failure to raise probability. Removing either qualitative requirement admits agreement. A raising table admits the stronger invariant rule as well.
 
-[Lean · white shoe](../PhilLibTest/PracticalLimits.lean#L90)
+[Lean · white shoe](../PhilLibTest/PracticalLimits.lean#L114)
 
 <a id="limit-phillibravenspointwise_trilemma"></a>
 
@@ -3878,7 +3892,7 @@ Full invariance forces support at every materially satisfying observation. A non
 
 The one-object test keeps the trilemma with a true consequent. If every object satisfies the antecedent then irrelevance imposes no restriction and material satisfaction meets all three clauses.
 
-[Lean · transfer scope](../PhilLibTest/PracticalLimits.lean#L107)
+[Lean · transfer scope](../PhilLibTest/PracticalLimits.lean#L131)
 
 <a id="limit-phillibscienceadequacydomain"></a>
 
@@ -3894,7 +3908,7 @@ One model matching the larger domain also matches a subdomain. The proof never c
 
 For Boolean answers and arbitrary theories the inclusion is necessary. A singleton theory can flip exactly one omitted answer. A one-valued answer type would prevent this construction.
 
-[Lean · fit exact](../PhilLibTest/PracticalLimits.lean#L159)
+[Lean · fit exact](../PhilLibTest/PracticalLimits.lean#L183)
 
 <a id="limit-phillibsciencemediationstable_iff"></a>
 
@@ -3908,4 +3922,4 @@ Equal mediator settings identify the two contrasts at each unit and treatment pa
 
 It suffices that the outcome at the second treatment be insensitive to replacing its mediator by the baseline value. The library’s independent witnesses exhibit pure mediation and cancellation without this protection.
 
-[Lean · mediator response](../PhilLibTest/PracticalLimits.lean#L148)
+[Lean · mediator response](../PhilLibTest/PracticalLimits.lean#L172)

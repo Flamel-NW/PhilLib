@@ -2,11 +2,11 @@
 
 [Fidelity review](Fidelity.md) · [Attribution by theorem](Derivations.md) · [Explicit restrictions](Assumptions.md) · [Implicit assumptions](Implicit.md) · [Classic cases](CaseFidelity.md) · [Tests](../PhilLibTest/SemanticsAudit.lean) · [All comparison records](Relationships.json)
 
-Each of the 216 modules has one focused check linking a definition to a result. A probe asks how to test the boundary. Only linked Lean statements and compiled examples carry machine verification. These notes do not certify every possible reading or establish minimality of every hypothesis.
+Each of the 219 modules has one focused check linking a definition to a result. A probe asks how to test the boundary. Only linked Lean statements and compiled examples carry machine verification. These notes do not certify every possible reading or establish minimality of every hypothesis.
 
 ## What the extractor checks
 
-Of 1103 indexed comparisons, 119 bind at least one proof argument before the comparison. 145 use a subtype directly as the comparison carrier. These counts overlap. The [graph](Graph.html) shows the carrier and each proof argument. The position counts every outer binder, including implicit ones.
+Of 1108 indexed comparisons, 119 bind at least one proof argument before the comparison. 146 use a subtype directly as the comparison carrier. These counts overlap. The [graph](Graph.html) shows the carrier and each proof argument. The position counts every outer binder, including implicit ones.
 
 The extractor finds 170 proposition-valued premises. 0 have no occurrence after the proof is applied to its binders and reduced at the head. An occurrence can reflect a dependent type, an auxiliary lemma or a redundant proof step. Absence of a separate binder leaves assumptions in structures, subtypes, definitions and the choice of carrier. Inspect the full signature before changing a premise.
 
@@ -26,11 +26,11 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 | [Epistemology](#field-epistemology) | 32 | 162 | 32 | 37 |
 | [Ethics](#field-ethics) | 19 | 96 | 8 | 9 |
 | [Foundations](#field-foundations) | 6 | 3 | 1 | 0 |
-| [Language](#field-language) | 29 | 155 | 17 | 10 |
+| [Language](#field-language) | 30 | 156 | 17 | 10 |
 | [Law](#field-law) | 2 | 18 | 3 | 0 |
-| [Logic](#field-logic) | 35 | 154 | 13 | 13 |
+| [Logic](#field-logic) | 36 | 156 | 13 | 13 |
 | [Metaethics](#field-metaethics) | 3 | 24 | 1 | 0 |
-| [Metaphysics](#field-metaphysics) | 25 | 145 | 9 | 57 |
+| [Metaphysics](#field-metaphysics) | 26 | 147 | 9 | 58 |
 | [Mind](#field-mind) | 12 | 60 | 5 | 3 |
 | [PhilosophyOfMathematics](#field-philosophyofmathematics) | 8 | 30 | 4 | 2 |
 | [Politics](#field-politics) | 4 | 23 | 2 | 0 |
@@ -808,7 +808,7 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ## Language
 
-[BeliefContent](SemanticAudit.md#scope-philliblanguagebeliefcontent) · [Boundaries](SemanticAudit.md#scope-philliblanguageboundaries) · [Character](SemanticAudit.md#scope-philliblanguagecharacter) · [DescriptionSyntax](SemanticAudit.md#scope-philliblanguagedescriptionsyntax) · [Descriptions](SemanticAudit.md#scope-philliblanguagedescriptions) · [Designation](SemanticAudit.md#scope-philliblanguagedesignation) · [Externalism](SemanticAudit.md#scope-philliblanguageexternalism) · [FirstOrderBridge](SemanticAudit.md#scope-philliblanguagefirstorderbridge) · [FixedPointTruth](SemanticAudit.md#scope-philliblanguagefixedpointtruth) · [GodelSchmidt](SemanticAudit.md#scope-philliblanguagegodelschmidt) · [Implicature](SemanticAudit.md#scope-philliblanguageimplicature) · [InferentialRole](SemanticAudit.md#scope-philliblanguageinferentialrole) · [MaterialInference](SemanticAudit.md#scope-philliblanguagematerialinference) · [PartialDesignation](SemanticAudit.md#scope-philliblanguagepartialdesignation) · [Projection](SemanticAudit.md#scope-philliblanguageprojection) · [ProjectionOrders](SemanticAudit.md#scope-philliblanguageprojectionorders) · [ProjectionSyntax](SemanticAudit.md#scope-philliblanguageprojectionsyntax) · [Reference](SemanticAudit.md#scope-philliblanguagereference) · [RevisionTruth](SemanticAudit.md#scope-philliblanguagerevisiontruth) · [SecondaryImplicature](SemanticAudit.md#scope-philliblanguagesecondaryimplicature) · [SpeechActs](SemanticAudit.md#scope-philliblanguagespeechacts) · [Support](SemanticAudit.md#scope-philliblanguagesupport) · [Tarski](SemanticAudit.md#scope-philliblanguagetarski) · [Transmission](SemanticAudit.md#scope-philliblanguagetransmission) · [Truth](SemanticAudit.md#scope-philliblanguagetruth) · [TruthConditions](SemanticAudit.md#scope-philliblanguagetruthconditions) · [TruthSupport](SemanticAudit.md#scope-philliblanguagetruthsupport) · [Uptake](SemanticAudit.md#scope-philliblanguageuptake) · [Vagueness](SemanticAudit.md#scope-philliblanguagevagueness)
+[BeliefContent](SemanticAudit.md#scope-philliblanguagebeliefcontent) · [Boundaries](SemanticAudit.md#scope-philliblanguageboundaries) · [Character](SemanticAudit.md#scope-philliblanguagecharacter) · [CounterfactualTies](SemanticAudit.md#scope-philliblanguagecounterfactualties) · [DescriptionSyntax](SemanticAudit.md#scope-philliblanguagedescriptionsyntax) · [Descriptions](SemanticAudit.md#scope-philliblanguagedescriptions) · [Designation](SemanticAudit.md#scope-philliblanguagedesignation) · [Externalism](SemanticAudit.md#scope-philliblanguageexternalism) · [FirstOrderBridge](SemanticAudit.md#scope-philliblanguagefirstorderbridge) · [FixedPointTruth](SemanticAudit.md#scope-philliblanguagefixedpointtruth) · [GodelSchmidt](SemanticAudit.md#scope-philliblanguagegodelschmidt) · [Implicature](SemanticAudit.md#scope-philliblanguageimplicature) · [InferentialRole](SemanticAudit.md#scope-philliblanguageinferentialrole) · [MaterialInference](SemanticAudit.md#scope-philliblanguagematerialinference) · [PartialDesignation](SemanticAudit.md#scope-philliblanguagepartialdesignation) · [Projection](SemanticAudit.md#scope-philliblanguageprojection) · [ProjectionOrders](SemanticAudit.md#scope-philliblanguageprojectionorders) · [ProjectionSyntax](SemanticAudit.md#scope-philliblanguageprojectionsyntax) · [Reference](SemanticAudit.md#scope-philliblanguagereference) · [RevisionTruth](SemanticAudit.md#scope-philliblanguagerevisiontruth) · [SecondaryImplicature](SemanticAudit.md#scope-philliblanguagesecondaryimplicature) · [SpeechActs](SemanticAudit.md#scope-philliblanguagespeechacts) · [Support](SemanticAudit.md#scope-philliblanguagesupport) · [Tarski](SemanticAudit.md#scope-philliblanguagetarski) · [Transmission](SemanticAudit.md#scope-philliblanguagetransmission) · [Truth](SemanticAudit.md#scope-philliblanguagetruth) · [TruthConditions](SemanticAudit.md#scope-philliblanguagetruthconditions) · [TruthSupport](SemanticAudit.md#scope-philliblanguagetruthsupport) · [Uptake](SemanticAudit.md#scope-philliblanguageuptake) · [Vagueness](SemanticAudit.md#scope-philliblanguagevagueness)
 
 <a id="scope-philliblanguagebeliefcontent"></a>
 
@@ -839,6 +839,16 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 **Language and metalanguage**  Directness inspects a content constructor. Rigidity inspects the denotation across circumstances while holding the context fixed.
 
 **Probe**  Replace an object contribution by a singleton description of that same object. Denotational tests agree, but the constructor test separates them in any available context.
+
+<a id="scope-philliblanguagecounterfactualties"></a>
+
+### PhilLib.Language.CounterfactualTies
+
+[`Counterfactual.Resolves`](../PhilLib/Language/CounterfactualTies.lean#L22) · [`Counterfactual.Resolves.disagreement_iff`](../PhilLib/Language/CounterfactualTies.lean#L129) · [Attribution](Derivations.md#origin-phillibcounterfactualresolvessupport_iff)
+
+**Language and metalanguage**  A single decision about which world to select governs both occurrences of the antecedent inside the disjunction.
+
+**Probe**  Use the two changes in the alarm example. Let the first conditional use the silent change and the second use the audible change. Both disjuncts then fail.
 
 <a id="scope-philliblanguagedescriptionsyntax"></a>
 
@@ -1130,7 +1140,7 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ## Logic
 
-[AtomScope](SemanticAudit.md#scope-philliblogicatomscope) · [Background](SemanticAudit.md#scope-philliblogicbackground) · [Basic](SemanticAudit.md#scope-philliblogicbasic) · [Comparison](SemanticAudit.md#scope-philliblogiccomparison) · [ConditionalCalculus](SemanticAudit.md#scope-philliblogicconditionalcalculus) · [Conditionals](SemanticAudit.md#scope-philliblogicconditionals) · [Counterfactual](SemanticAudit.md#scope-philliblogiccounterfactual) · [Defeasible](SemanticAudit.md#scope-philliblogicdefeasible) · [Determination](SemanticAudit.md#scope-philliblogicdetermination) · [Disjunctive](SemanticAudit.md#scope-philliblogicdisjunctive) · [FirstOrder](SemanticAudit.md#scope-philliblogicfirstorder) · [Frames](SemanticAudit.md#scope-philliblogicframes) · [Free](SemanticAudit.md#scope-philliblogicfree) · [Goedel](SemanticAudit.md#scope-philliblogicgoedel) · [Interactions](SemanticAudit.md#scope-philliblogicinteractions) · [Intuitionistic](SemanticAudit.md#scope-philliblogicintuitionistic) · [Limit](SemanticAudit.md#scope-philliblogiclimit) · [LinearTime](SemanticAudit.md#scope-philliblogiclineartime) · [ManyValued](SemanticAudit.md#scope-philliblogicmanyvalued) · [MinimalConflict](SemanticAudit.md#scope-philliblogicminimalconflict) · [MixedStandards](SemanticAudit.md#scope-philliblogicmixedstandards) · [ModalSystems](SemanticAudit.md#scope-philliblogicmodalsystems) · [ModalTranslation](SemanticAudit.md#scope-philliblogicmodaltranslation) · [Paraconsistency](SemanticAudit.md#scope-philliblogicparaconsistency) · [ProofSystem](SemanticAudit.md#scope-philliblogicproofsystem) · [Quantified](SemanticAudit.md#scope-philliblogicquantified) · [RankingAgreement](SemanticAudit.md#scope-philliblogicrankingagreement) · [Relevance](SemanticAudit.md#scope-philliblogicrelevance) · [RestrictedFitch](SemanticAudit.md#scope-philliblogicrestrictedfitch) · [SelectionMaps](SemanticAudit.md#scope-philliblogicselectionmaps) · [SuccessorTests](SemanticAudit.md#scope-philliblogicsuccessortests) · [SupportSemantics](SemanticAudit.md#scope-philliblogicsupportsemantics) · [TemporalApplications](SemanticAudit.md#scope-philliblogictemporalapplications) · [Tense](SemanticAudit.md#scope-philliblogictense) · [Time](SemanticAudit.md#scope-philliblogictime)
+[AtomScope](SemanticAudit.md#scope-philliblogicatomscope) · [Background](SemanticAudit.md#scope-philliblogicbackground) · [Basic](SemanticAudit.md#scope-philliblogicbasic) · [Comparison](SemanticAudit.md#scope-philliblogiccomparison) · [ConditionalCalculus](SemanticAudit.md#scope-philliblogicconditionalcalculus) · [ConditionalExpressibility](SemanticAudit.md#scope-philliblogicconditionalexpressibility) · [Conditionals](SemanticAudit.md#scope-philliblogicconditionals) · [Counterfactual](SemanticAudit.md#scope-philliblogiccounterfactual) · [Defeasible](SemanticAudit.md#scope-philliblogicdefeasible) · [Determination](SemanticAudit.md#scope-philliblogicdetermination) · [Disjunctive](SemanticAudit.md#scope-philliblogicdisjunctive) · [FirstOrder](SemanticAudit.md#scope-philliblogicfirstorder) · [Frames](SemanticAudit.md#scope-philliblogicframes) · [Free](SemanticAudit.md#scope-philliblogicfree) · [Goedel](SemanticAudit.md#scope-philliblogicgoedel) · [Interactions](SemanticAudit.md#scope-philliblogicinteractions) · [Intuitionistic](SemanticAudit.md#scope-philliblogicintuitionistic) · [Limit](SemanticAudit.md#scope-philliblogiclimit) · [LinearTime](SemanticAudit.md#scope-philliblogiclineartime) · [ManyValued](SemanticAudit.md#scope-philliblogicmanyvalued) · [MinimalConflict](SemanticAudit.md#scope-philliblogicminimalconflict) · [MixedStandards](SemanticAudit.md#scope-philliblogicmixedstandards) · [ModalSystems](SemanticAudit.md#scope-philliblogicmodalsystems) · [ModalTranslation](SemanticAudit.md#scope-philliblogicmodaltranslation) · [Paraconsistency](SemanticAudit.md#scope-philliblogicparaconsistency) · [ProofSystem](SemanticAudit.md#scope-philliblogicproofsystem) · [Quantified](SemanticAudit.md#scope-philliblogicquantified) · [RankingAgreement](SemanticAudit.md#scope-philliblogicrankingagreement) · [Relevance](SemanticAudit.md#scope-philliblogicrelevance) · [RestrictedFitch](SemanticAudit.md#scope-philliblogicrestrictedfitch) · [SelectionMaps](SemanticAudit.md#scope-philliblogicselectionmaps) · [SuccessorTests](SemanticAudit.md#scope-philliblogicsuccessortests) · [SupportSemantics](SemanticAudit.md#scope-philliblogicsupportsemantics) · [TemporalApplications](SemanticAudit.md#scope-philliblogictemporalapplications) · [Tense](SemanticAudit.md#scope-philliblogictense) · [Time](SemanticAudit.md#scope-philliblogictime)
 
 <a id="scope-philliblogicatomscope"></a>
 
@@ -1181,6 +1191,16 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 **Language and metalanguage**  A condition on all derivable instances is compared with a condition on the selection itself. The converse needs independently assignable letters.
 
 **Probe**  Assign one atom the antecedent and another its selected set. A singleton alphabet cannot support this assignment in general.
+
+<a id="scope-philliblogicconditionalexpressibility"></a>
+
+### PhilLib.Logic.ConditionalExpressibility
+
+[`CK.Formula.ConditionalFree`](../PhilLib/Logic/ConditionalExpressibility.lean#L18) · [`CK.FourWorlds.nested_failure`](../PhilLib/Logic/ConditionalExpressibility.lean#L130) · [Attribution](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+**Language and metalanguage**  A fixed valuation interprets both fragments. The propositional grammar excludes every occurrence of the conditional, including one embedded in a material implication.
+
+**Probe**  Keep the ranking unchanged and make q true at x as well as at t. Check which fragment first detects the disagreement. Restore the valuation and change only the relative ranks of t and u at y.
 
 <a id="scope-philliblogicconditionals"></a>
 
@@ -1522,7 +1542,7 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ## Metaphysics
 
-[Actualism](SemanticAudit.md#scope-phillibmetaphysicsactualism) · [Atomism](SemanticAudit.md#scope-phillibmetaphysicsatomism) · [BinaryParts](SemanticAudit.md#scope-phillibmetaphysicsbinaryparts) · [Causation](SemanticAudit.md#scope-phillibmetaphysicscausation) · [CauseMembership](SemanticAudit.md#scope-phillibmetaphysicscausemembership) · [Constitution](SemanticAudit.md#scope-phillibmetaphysicsconstitution) · [Counterpart](SemanticAudit.md#scope-phillibmetaphysicscounterpart) · [Dependence](SemanticAudit.md#scope-phillibmetaphysicsdependence) · [Essence](SemanticAudit.md#scope-phillibmetaphysicsessence) · [FissionScope](SemanticAudit.md#scope-phillibmetaphysicsfissionscope) · [FoundationsAndParts](SemanticAudit.md#scope-phillibmetaphysicsfoundationsandparts) · [Grounding](SemanticAudit.md#scope-phillibmetaphysicsgrounding) · [Identity](SemanticAudit.md#scope-phillibmetaphysicsidentity) · [Laws](SemanticAudit.md#scope-phillibmetaphysicslaws) · [Mereology](SemanticAudit.md#scope-phillibmetaphysicsmereology) · [Nominalism](SemanticAudit.md#scope-phillibmetaphysicsnominalism) · [Persistence](SemanticAudit.md#scope-phillibmetaphysicspersistence) · [PersonalIdentity](SemanticAudit.md#scope-phillibmetaphysicspersonalidentity) · [Qualities](SemanticAudit.md#scope-phillibmetaphysicsqualities) · [RootedDescent](SemanticAudit.md#scope-phillibmetaphysicsrooteddescent) · [StageGrowth](SemanticAudit.md#scope-phillibmetaphysicsstagegrowth) · [Substance](SemanticAudit.md#scope-phillibmetaphysicssubstance) · [TemporalOntology](SemanticAudit.md#scope-phillibmetaphysicstemporalontology) · [Theseus](SemanticAudit.md#scope-phillibmetaphysicstheseus) · [Worlds](SemanticAudit.md#scope-phillibmetaphysicsworlds)
+[Actualism](SemanticAudit.md#scope-phillibmetaphysicsactualism) · [Atomism](SemanticAudit.md#scope-phillibmetaphysicsatomism) · [BinaryParts](SemanticAudit.md#scope-phillibmetaphysicsbinaryparts) · [Causation](SemanticAudit.md#scope-phillibmetaphysicscausation) · [CauseMembership](SemanticAudit.md#scope-phillibmetaphysicscausemembership) · [Constitution](SemanticAudit.md#scope-phillibmetaphysicsconstitution) · [Counterpart](SemanticAudit.md#scope-phillibmetaphysicscounterpart) · [Dependence](SemanticAudit.md#scope-phillibmetaphysicsdependence) · [Essence](SemanticAudit.md#scope-phillibmetaphysicsessence) · [FissionScope](SemanticAudit.md#scope-phillibmetaphysicsfissionscope) · [FoundationsAndParts](SemanticAudit.md#scope-phillibmetaphysicsfoundationsandparts) · [Grounding](SemanticAudit.md#scope-phillibmetaphysicsgrounding) · [Identity](SemanticAudit.md#scope-phillibmetaphysicsidentity) · [Laws](SemanticAudit.md#scope-phillibmetaphysicslaws) · [MemoryEvidence](SemanticAudit.md#scope-phillibmetaphysicsmemoryevidence) · [Mereology](SemanticAudit.md#scope-phillibmetaphysicsmereology) · [Nominalism](SemanticAudit.md#scope-phillibmetaphysicsnominalism) · [Persistence](SemanticAudit.md#scope-phillibmetaphysicspersistence) · [PersonalIdentity](SemanticAudit.md#scope-phillibmetaphysicspersonalidentity) · [Qualities](SemanticAudit.md#scope-phillibmetaphysicsqualities) · [RootedDescent](SemanticAudit.md#scope-phillibmetaphysicsrooteddescent) · [StageGrowth](SemanticAudit.md#scope-phillibmetaphysicsstagegrowth) · [Substance](SemanticAudit.md#scope-phillibmetaphysicssubstance) · [TemporalOntology](SemanticAudit.md#scope-phillibmetaphysicstemporalontology) · [Theseus](SemanticAudit.md#scope-phillibmetaphysicstheseus) · [Worlds](SemanticAudit.md#scope-phillibmetaphysicsworlds)
 
 <a id="scope-phillibmetaphysicsactualism"></a>
 
@@ -1663,6 +1683,16 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 **Strength of assumptions**  Fixed standards require the actual distribution to determine both the candidate axioms and their ranking. This already rules out a change of standards at the same distribution.
 
 **Probe**  Vary governance alone while keeping the relevant regularity true in both situations. The inference to instances survives, but agreement with the fixed best-system verdict cannot hold in both.
+
+<a id="scope-phillibmetaphysicsmemoryevidence"></a>
+
+### PhilLib.Metaphysics.MemoryEvidence
+
+[`PersonalIdentity.MemoryEvidence.qualified`](../PhilLib/Metaphysics/MemoryEvidence.lean#L18) · [`PersonalIdentity.MemoryEvidence.exact_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L58) · [Attribution](Derivations.md#origin-phillibpersonalidentitymemoryevidenceexact_all_iff) · [Equivalent](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff)
+
+**Model class**  Any subset of the candidate links may qualify. A link that bypasses an intermediate stage can survive when a link from that stage fails.
+
+**Probe**  Allow all three forward links over three successive dates. Remove only the last link. The remaining fork identifies stages one and two but supplies no chain from one to two.
 
 <a id="scope-phillibmetaphysicsmereology"></a>
 
@@ -1824,7 +1854,7 @@ With universal possibility on two worlds, [dropping factivity](../PhilLibTest/Se
 
 ### PhilLib.Mind.Global
 
-[`Supervenience.Intermediate`](../PhilLib/Mind/Global.lean#L36) · [`Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L195) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared) · [Strict](Graph.html#PhilLib.Supervenience.Profile.shared_strict_separate)
+[`Supervenience.Intermediate`](../PhilLib/Mind/Global.lean#L36) · [`Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L191) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared) · [Strict](Graph.html#PhilLib.Supervenience.Profile.shared_strict_separate)
 
 **Strength of assumptions**  Intermediate global supervenience requires a single bijection preserving both profiles. Separate physical and mental matches may use different bijections.
 

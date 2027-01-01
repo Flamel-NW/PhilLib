@@ -38,7 +38,9 @@ Try an empty type, a singleton and the smallest informative countermodel when me
 
 ## 4. Record the evidence
 
-Each source file under `PhilLib/<Area>/` has a record in [modules.json](catalog/modules.json). The record supplies a model scope, guide, question for review, kind and bibliography keys. Infrastructure may use an empty source list for internal constructions. [readings.json](catalog/readings.json) maps every named theorem exactly once to a related group in its own module. Write a specific interpretation and a limit for each group. Split a group if the limit cannot be applied to all members.
+Register each topic once. For a new topic, keep the module metadata, readings and evidence together in a [topic record](docs/ContributeTopic.md) under `catalog/topics/`. For a [centrally registered topic](CONTRIBUTING.md#register-a-reading), maintain the metadata in [modules.json](catalog/modules.json) and the reading groups in [readings.json](catalog/readings.json).
+
+Each module record supplies a model scope, guide, question for review, kind and bibliography keys. Infrastructure may use an empty source list for internal constructions. Once the catalog combines both sources, every named theorem must belong to exactly one reading group in its own module. Write a specific interpretation and a limit for each group. Split a group if the limit cannot be applied to all members.
 
 The machine audit permits only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. Keep proof checking in Lean. Rendered prose and diagrams add no logical authority. A successful build cannot certify that a chosen primitive is historically or philosophically adequate.
 

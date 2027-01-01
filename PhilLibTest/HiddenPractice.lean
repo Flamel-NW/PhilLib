@@ -1,4 +1,24 @@
-import PhilLib
+import PhilLib.Action.Histories
+import PhilLib.Action.Initiation
+import PhilLib.Action.PartialPlans
+import PhilLib.Action.Reasons
+import PhilLib.Aesthetics.Standing
+import PhilLib.Ethics.Character
+import PhilLib.Ethics.CodeCost
+import PhilLib.Ethics.Control
+import PhilLib.Ethics.Involvement
+import PhilLib.Ethics.Reparation
+import PhilLib.Ethics.Rescue
+import PhilLib.Ethics.RightsScope
+import PhilLib.Ethics.Transfers
+import PhilLib.Ethics.UniversalLaw
+import PhilLib.Law.Interpretation
+import PhilLib.Law.Validity
+import PhilLib.Metaethics.Embedding
+import PhilLib.Metaethics.Partial
+import PhilLib.Politics.Distribution
+import PhilLib.Politics.Liberties
+import PhilLib.Politics.Rectification
 
 /-! Tests of assumptions in action, ethics, the arts, politics and law.
 Unbundled predicates below test which fields do the work. Each witness

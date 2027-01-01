@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {load, read} from './Catalog.mjs';
+import {pilotModules as cases,roleLetters as letters} from './CaseStudies.mjs';
 import {currentSignature,liftWorlds} from './Worlds.mjs';
 
 const api = load('.lake/phillib-api.json');
@@ -10,20 +11,11 @@ const all = api.filter(isResult);
 const byName = new Map(all.map(t => [t.name, t]));
 const groups = load('docs/Attributions.json').groups;
 const origins = new Map(groups.flatMap(g => g.results.map(r => [r.name, r.role])));
-const letters = {attested:'A', adapted:'R', local:'L', unresolved:'U'};
-const cases = ['Epistemology.BeliefScope', 'Science.RavenScope',
-  'Metaphysics.FissionScope', 'Ethics.RightsScope'].map(m => 'PhilLib.' + m);
 const selected = all.filter(t => cases.includes(t.mod));
 const names = new Set(selected.map(t => t.name));
 const pilotGroups = groups.filter(g => g.results.some(r => names.has(r.name)));
-const link = t => '[`' + t.name.split('Scope.').at(-1) + '`](../' +
-  t.mod.replaceAll('.', '/') + '.lean#L' + t.first + ') ' + letters[origins.get(t.name)] +
-  (t.comparison.kind ? '†' : '');
-const lines = read('docs/CaseRegister.md').split('\n').filter(l => l.startsWith('| [`'));
-const expected = pilotGroups.map(g => g.results.map(r => link(byName.get(r.name))).join(' · '));
-assert.deepEqual(lines.map(l => l.split(' | ')[0].slice(2)).sort(), expected.sort());
-assert.equal(pilotGroups.flatMap(g => g.results).length, selected.length);
-console.log('Checked %d register groups and %d result links.', lines.length, selected.length);
+assert.deepEqual(pilotGroups.flatMap(g=>g.results.map(r=>r.name)).sort(),[...names].sort());
+console.log('Checked %d attribution groups and %d pilot results.', pilotGroups.length, selected.length);
 
 // A digest of the listed topic sources only, independent of docs and checkout paths.
 const hash = createHash('sha256');

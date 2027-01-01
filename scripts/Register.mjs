@@ -1,14 +1,15 @@
 // Validate links between the philosophical register and the extracted Lean declarations.
 import {strict as assert} from 'node:assert';
 import {readdirSync} from 'node:fs';
+import {readFollowups} from './Origins.mjs';
 
 const text = x => typeof x==='string' && x.trim().length>0;
 const key = x => /^[a-z][a-z0-9-]*$/.test(x);
 const unique = xs => Array.isArray(xs) && new Set(xs).size===xs.length;
 
-export function readRegister(load) {
+export function readRegister(load,additions=readFollowups(load)) {
   const checks=readdirSync('catalog/checks').filter(f=>f.endsWith('.json')).sort()
-    .flatMap(f=>load('catalog/checks/'+f));
+    .flatMap(f=>f==='origins.json'?additions:load('catalog/checks/'+f));
   return {checks,disciplines:load('catalog/disciplines.json'),theories:load('catalog/theories.json'),
     people:load('catalog/philosophers.json'),cases:load('catalog/arguments.json'),
     concepts:load('catalog/concepts.json')};

@@ -2,6 +2,7 @@ import PhilLib.Logic.Background
 import PhilLib.Logic.Basic
 import PhilLib.Logic.Comparison
 import PhilLib.Logic.ConditionalCalculus
+import PhilLib.Logic.ConditionalExpressibility
 import PhilLib.Logic.Conditionals
 import PhilLib.Logic.Counterfactual
 import PhilLib.Logic.Defeasible

@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "kind": "comparison",
+    "scope": "Hold candidate memory evidence fixed, vary causal eligibility before forming chains and compare sufficiency for identity with exact representation.",
+    "reviewQuestion": "Which combinations of apparent memories could jointly have the required causal history, and is it legitimate to vary eligibility independently for each pair of stages?",
+    "guide": "MetaphysicsCompletion.md",
+    "sources": ["parfit-1984"]
+  },
+  "readings": [
+    {
+      "label": "When a causal restriction preserves sufficiency",
+      "topics": ["continuity", "nonbranching"],
+      "interpretation": "A labeling that respects every qualifying chain still works under tighter causal requirements. Sufficiency under every policy therefore amounts to consistency of the full evidence graph.",
+      "limit": "The unrestricted policy admits all candidate links together. If some links cannot jointly qualify, testing only the admissible policies may leave a conflict in the full graph undetected.",
+      "results": [
+        {"name": "PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement", "origin": "local"},
+        {"name": "PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff", "origin": "local"}
+      ],
+      "evidence": {
+        "locator": "PersonalIdentity.FissionScope.fits_continuous and PersonalIdentity.MemoryEvidence.qualified.",
+        "scope": "Any label assignment preserving all accepted links preserves a subset. Pass between direct links and chains in both directions and instantiate the policy accepting every link.",
+        "action": "retain",
+        "context": {
+          "source": "parfit-1984",
+          "locator": "Part Three, chapter 10, §78, pp. 205–208, strong connectedness and the causal condition in the Psychological Criterion."
+        },
+        "passage": "Parfit distinguishes the strength of psychological connections from requirements on the cause of continuity. The graph treats candidate evidence as already meeting a chosen threshold and tests causal eligibility separately for each link."
+      },
+      "related": ["PhilLib.PersonalIdentity.FissionScope.fits_continuous"]
+    },
+    {
+      "label": "Exact representation under every causal policy",
+      "topics": ["continuity", "nonbranching"],
+      "interpretation": "For strictly forward evidence, every choice of eligible links permits an exact representation of continuity on earlier and later pairs precisely when each stage has at most one incoming and one outgoing candidate link. Labels may vary with the policy.",
+      "limit": "Testing every subrelation allows a policy to isolate a common source or a common target. A theory assessing whole histories may disallow those choices. The one-stage-per-person-per-date constraint remains in force.",
+      "results": [
+        {"name": "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff", "origin": "local"}
+      ],
+      "evidence": {
+        "locator": "PersonalIdentity.FissionScope.Walk.equal, reduce_walk and component_preserves, with PersonalIdentity.continuous_forward.",
+        "scope": "Two distinct targets retained at a common source must share a label. Forwardness rules out chains between them under that policy. The same argument isolates competing sources. Conversely, each retained partial injection reduces any walk to equality or a directed chain, so component labels give an exact representation.",
+        "action": "retain"
+      },
+      "related": ["PhilLib.PersonalIdentity.FissionScope.adjacent_exact"]
+    }
+  ],
+  "boundary": {
+    "risk": "domain",
+    "term": "PhilLib.PersonalIdentity.MemoryEvidence.qualified",
+    "result": "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
+    "assumption": "Any subset of the candidate links may qualify. A link that bypasses an intermediate stage can survive when a link from that stage fails.",
+    "probe": "Allow all three forward links over three successive dates. Remove only the last link. The remaining fork identifies stages one and two but supplies no chain from one to two."
+  },
+  "comparisons": [
+    {
+      "theorem": "PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff",
+      "kind": "model",
+      "term": "PhilLib.PersonalIdentity.MemoryEvidence.qualified",
+      "analysis": "A single policy accepting one branch can avoid the full graph's contradiction. Testing every policy includes accepting both. With distinct dates the collision test is vacuous even when incoming links defeat exactness.",
+      "probes": ["memory_split", "memory_incoming"],
+      "lemmas": ["PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement"]
+    },
+    {
+      "theorem": "PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff",
+      "analysis": "Strict time increase makes every target different from its source. Keeping just the links from a common source rules out chains among those targets. Conversely, time increase orients a reduced walk even if a link skips a date.",
+      "test": "Add a self-link to the earlier stage of a two-date path. Every policy still admits an exact representation despite two outgoing targets. For forward evidence test both incoming and outgoing competition, and also a chain that skips dates.",
+      "probes": ["memory_loop", "memory_skipped", "memory_incoming", "memory_every_other"]
+    }
+  ]
+}

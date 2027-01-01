@@ -1,0 +1,113 @@
+{
+  "tag": "0.4.0",
+  "commit": "115eebf6c836bfc5cc70ddfda61039d7188f6ae9",
+  "base": "0.3.0",
+  "sha256": "cd1ad24c8cf3851593cfaa6897fd0d3b4235b9c2c0f0a8f72618c515354c0ff2",
+  "public": {
+    "PhilLib.Comparison.uniform_implies_pointwise": [
+      "PhilLib.Logic.Comparison",
+      "theorem",
+      "PhilLib.Comparison.uniform_implies_pointwise.{u, v} {I : Type u} {K : Type v} : @PhilLib.Comparison.Implies (I → K → Prop) (fun r => @Exists K fun k => ∀ (i : I), r i k) fun r => ∀ (i : I), @Exists K fun k => r i k"
+    ],
+    "PhilLib.Comparison.uniform_strict_iff": [
+      "PhilLib.Logic.Comparison",
+      "theorem",
+      "PhilLib.Comparison.uniform_strict_iff.{u, v} {I : Type u} {K : Type v} : Iff (@PhilLib.Comparison.Strict (I → K → Prop) (fun r => @Exists K fun k => ∀ (i : I), r i k) fun r => ∀ (i : I), @Exists K fun k => r i k) (And (@Exists I fun i => @Exists I fun j => @Ne I i j) (@Exists K fun a => @Exists K fun b => @Ne K a b))"
+    ],
+    "PhilLib.Comparison.uniform_strict_of_split": [
+      "PhilLib.Logic.Comparison",
+      "theorem",
+      "PhilLib.Comparison.uniform_strict_of_split.{u, v} {I : Type u} {K : Type v} (f : I → K) {i j : I} (split : @Ne K (f i) (f j)) : @PhilLib.Comparison.Strict (I → K → Prop) (fun r => @Exists K fun k => ∀ (x : I), r x k) fun r => ∀ (x : I), @Exists K fun k => r x k"
+    ],
+    "PhilLib.Counterfactual.closest_refinement_iff": [
+      "PhilLib.Logic.SelectionMaps",
+      "theorem",
+      "PhilLib.Counterfactual.closest_refinement_iff.{u, v, z} {W : Type u} {I : Type v} {J : Type z} (test : I → PhilLib.Intension W) (extra : J → PhilLib.Intension W) (rank : W → W → Nat) (w : W) (region : PhilLib.Intension W) : Iff (∀ (p : PhilLib.Intension W), @PhilLib.Entails W p region → @PhilLib.Counterfactual.CEMFor W I test (@PhilLib.Counterfactual.closest W rank) w p → @PhilLib.Counterfactual.CEMFor W J extra (@PhilLib.Counterfactual.closest W rank) w p) (∀ (x y : W), region x → region y → @Eq Nat (rank w x) (rank w y) → (∀ (i : I), Iff (test i x) (test i y)) → ∀ (j : J), Iff (extra j x) (extra j y))"
+    ],
+    "PhilLib.Counterfactual.closest_single_iff": [
+      "PhilLib.Logic.SelectionMaps",
+      "theorem",
+      "PhilLib.Counterfactual.closest_single_iff.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W) (rank : W → W → Nat) (w : W) (region : PhilLib.Intension W) : Iff (∀ (p : PhilLib.Intension W), @PhilLib.Entails W p region → (@Exists W fun x => p x) → @PhilLib.Counterfactual.CEMFor W I test (@PhilLib.Counterfactual.closest W rank) w p → @PhilLib.Counterfactual.Single W w p (@PhilLib.Counterfactual.closest W rank)) (∀ (x y : W), region x → region y → @Eq Nat (rank w x) (rank w y) → (∀ (i : I), Iff (test i x) (test i y)) → @Eq W x y)"
+    ],
+    "PhilLib.Counterfactual.single_iff_cemFor": [
+      "PhilLib.Logic.SelectionMaps",
+      "theorem",
+      "PhilLib.Counterfactual.single_iff_cemFor.{u, v} {W : Type u} {I : Type v} (test : I → PhilLib.Intension W) (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (separate : ∀ (x y : W), s w p x → s w p y → (∀ (i : I), Iff (test i x) (test i y)) → @Eq W x y) : Iff (@PhilLib.Counterfactual.Single W w p s) (And (@PhilLib.Counterfactual.CEMFor W I test s w p) (@Exists W fun x => s w p x))"
+    ],
+    "PhilLib.Credence.Mixture.stableCells": [
+      "PhilLib.Epistemology.Jeffrey",
+      "theorem",
+      "PhilLib.Credence.Mixture.stableCells {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W} (h : @PhilLib.Credence.Mixture W b e c) : And (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.outside W e)) → @PhilLib.Credence.StableCell W b e c) (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@PhilLib.Credence.Book.quote W b e) → @PhilLib.Credence.StableCell W b (@PhilLib.Credence.outside W e) c)"
+    ],
+    "PhilLib.Credence.Rigid.mixture": [
+      "PhilLib.Epistemology.Jeffrey",
+      "theorem",
+      "PhilLib.Credence.Rigid.mixture {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W} (h : @PhilLib.Credence.Rigid W b e c) (split : ∀ (a : PhilLib.Credence.Event W), @Eq Nat (@PhilLib.Credence.Book.quote W c a) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@PhilLib.Credence.Book.quote W c (@PhilLib.Credence.meet W a e)) (@PhilLib.Credence.Book.quote W c (@PhilLib.Credence.meet W a (@PhilLib.Credence.outside W e))))) : @PhilLib.Credence.Mixture W b e c"
+    ],
+    "PhilLib.Credence.Update.agree_iff": [
+      "PhilLib.Epistemology.Conditionalization",
+      "theorem",
+      "PhilLib.Credence.Update.agree_iff {W : Type} {b c d : PhilLib.Credence.Book W} {e f : PhilLib.Credence.Event W} (u : @PhilLib.Credence.Update W b e c) (v : @PhilLib.Credence.Update W b f d) (hc : @PhilLib.Credence.Coherent W c) (hd : @PhilLib.Credence.Coherent W d) : Iff (@PhilLib.Credence.Agree W c d) (And (@PhilLib.Credence.Certain W f c) (@PhilLib.Credence.Certain W e d))"
+    ],
+    "PhilLib.Credence.Update.certain_iff": [
+      "PhilLib.Epistemology.Conditionalization",
+      "theorem",
+      "PhilLib.Credence.Update.certain_iff {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W} (u : @PhilLib.Credence.Update W b e c) (f : PhilLib.Credence.Event W) : Iff (@PhilLib.Credence.Certain W f c) (@Eq Nat (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.meet W f e)) (@PhilLib.Credence.Book.quote W b e))"
+    ],
+    "PhilLib.Credence.Update.change_iff": [
+      "PhilLib.Epistemology.Conditionalization",
+      "theorem",
+      "PhilLib.Credence.Update.change_iff {W : Type} {b c : PhilLib.Credence.Book W} {e : PhilLib.Credence.Event W} (u : @PhilLib.Credence.Update W b e c) (hb : @PhilLib.Credence.Coherent W b) (f : PhilLib.Credence.Event W) : Iff (@PhilLib.Credence.Update W b f c) (And (@Eq Nat (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.meet W f e)) (@PhilLib.Credence.Book.quote W b e)) (@Eq Nat (@PhilLib.Credence.Book.quote W b (@PhilLib.Credence.meet W f e)) (@PhilLib.Credence.Book.quote W b f)))"
+    ],
+    "PhilLib.Credence.cell_agree_iff": [
+      "PhilLib.Epistemology.Conditionalization",
+      "theorem",
+      "PhilLib.Credence.cell_agree_iff {W : Type} (μ : PhilLib.Agreement.Prior W) (A B : PhilLib.Agreement.Partition W) (x : W) : Iff (@PhilLib.Credence.Agree W (@PhilLib.Credence.condition W (@PhilLib.Credence.priorBook W μ x) (@PhilLib.Agreement.Partition.cell W A x) (@PhilLib.Agreement.cell_positive W μ A x)) (@PhilLib.Credence.condition W (@PhilLib.Credence.priorBook W μ x) (@PhilLib.Agreement.Partition.cell W B x) (@PhilLib.Agreement.cell_positive W μ B x))) (@Eq (W → Bool) (@PhilLib.Agreement.Partition.cell W A x) (@PhilLib.Agreement.Partition.cell W B x))"
+    ],
+    "PhilLib.Language.PartialDesignation.Realizes": [
+      "PhilLib.Language.PartialDesignation",
+      "def",
+      "PhilLib.Language.PartialDesignation.Realizes {W D I : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W) (read : W → D → I) (i : I) : Prop"
+    ],
+    "PhilLib.Language.PartialDesignation.TotalAt": [
+      "PhilLib.Language.PartialDesignation",
+      "def",
+      "PhilLib.Language.PartialDesignation.TotalAt {W D : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W) : Prop"
+    ],
+    "PhilLib.Language.PartialDesignation.guarded_transfer_iff": [
+      "PhilLib.Language.PartialDesignation",
+      "theorem",
+      "PhilLib.Language.PartialDesignation.guarded_transfer_iff {W D V E I : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W) (read : W → D → I) (s : PhilLib.Relation V) (c : V → Option E) (u : V) (interpret : V → E → I) : Iff (∀ (p : I → Prop), (@PhilLib.Language.PartialDesignation.Guarded W D r b w fun v d => p (read v d)) → @PhilLib.Language.PartialDesignation.Guarded V E s c u fun v d => p (interpret v d)) (∀ (i : I), @PhilLib.Language.PartialDesignation.Realizes V E I s c u interpret i → @PhilLib.Language.PartialDesignation.Realizes W D I r b w read i)"
+    ],
+    "PhilLib.Language.PartialDesignation.required_iff_guarded": [
+      "PhilLib.Language.PartialDesignation",
+      "theorem",
+      "PhilLib.Language.PartialDesignation.required_iff_guarded {W D : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W) (g : W → D → Prop) : Iff (@PhilLib.Language.PartialDesignation.Required W D r b w g) (And (@PhilLib.Language.PartialDesignation.Guarded W D r b w g) (@PhilLib.Language.PartialDesignation.TotalAt W D r b w))"
+    ],
+    "PhilLib.Language.PartialDesignation.required_transfer_iff": [
+      "PhilLib.Language.PartialDesignation",
+      "theorem",
+      "PhilLib.Language.PartialDesignation.required_transfer_iff {W D V E I : Type} (r : PhilLib.Relation W) (b : W → Option D) (w : W) (read : W → D → I) (s : PhilLib.Relation V) (c : V → Option E) (u : V) (interpret : V → E → I) : Iff (∀ (p : I → Prop), (@PhilLib.Language.PartialDesignation.Required W D r b w fun v d => p (read v d)) → @PhilLib.Language.PartialDesignation.Required V E s c u fun v d => p (interpret v d)) (@PhilLib.Language.PartialDesignation.TotalAt W D r b w → And (@PhilLib.Language.PartialDesignation.TotalAt V E s c u) (∀ (i : I), @PhilLib.Language.PartialDesignation.Realizes V E I s c u interpret i → @PhilLib.Language.PartialDesignation.Realizes W D I r b w read i))"
+    ],
+    "PhilLib.Mereology.Fusion.part_iff": [
+      "PhilLib.Metaphysics.Mereology",
+      "theorem",
+      "PhilLib.Mereology.Fusion.part_iff {A : Type} (P : PhilLib.Relation A) {F : A → Prop} {x : A} (f : @PhilLib.Mereology.Fusion A P F x) (tr : @PhilLib.Frame.Transitive A P) (s : @PhilLib.Mereology.StrongSupplementation A P) (u : A) : Iff (P x u) (∀ (y : A), F y → P y u)"
+    ],
+    "PhilLib.Mereology.exists_fusion_iff_covered": [
+      "PhilLib.Metaphysics.Mereology",
+      "theorem",
+      "PhilLib.Mereology.exists_fusion_iff_covered {A : Type} (P : PhilLib.Relation A) (tr : @PhilLib.Frame.Transitive A P) (s : @PhilLib.Mereology.StrongSupplementation A P) {F : A → Prop} {u : A} (upper : ∀ (y : A), F y → P y u) (least : ∀ (v : A), (∀ (y : A), F y → P y v) → P u v) : Iff (@Exists A fun x => @PhilLib.Mereology.Fusion A P F x) (∀ (z : A), P z u → @Exists A fun y => And (F y) (@PhilLib.Mereology.Overlap A P z y))"
+    ],
+    "PhilLib.Mereology.fusion_iff_covered": [
+      "PhilLib.Metaphysics.Mereology",
+      "theorem",
+      "PhilLib.Mereology.fusion_iff_covered {A : Type} (P : PhilLib.Relation A) (refl : @PhilLib.Frame.Reflexive A P) (tr : @PhilLib.Frame.Transitive A P) {F : A → Prop} {x : A} (upper : ∀ (y : A), F y → P y x) : Iff (@PhilLib.Mereology.Fusion A P F x) (∀ (z : A), P z x → @Exists A fun y => And (F y) (@PhilLib.Mereology.Overlap A P z y))"
+    ],
+    "PhilLib.Mereology.overlap_recovery_iff": [
+      "PhilLib.Metaphysics.Mereology",
+      "theorem",
+      "PhilLib.Mereology.overlap_recovery_iff {A : Type} (P : PhilLib.Relation A) : Iff (∀ (x y : A), Iff (P x y) (∀ (z : A), @PhilLib.Mereology.Overlap A P z x → @PhilLib.Mereology.Overlap A P z y)) (And (@PhilLib.Frame.Transitive A P) (@PhilLib.Mereology.StrongSupplementation A P))"
+    ]
+  }
+}

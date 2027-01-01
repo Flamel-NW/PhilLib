@@ -9,7 +9,7 @@ import {censusRights} from './CensusRights.mjs';
 import {vocabularyData,renderVocabulary} from './Vocabulary.mjs';
 import {matrixData,renderPanels,panelLinks} from './Matrix.mjs';
 import {renderCounters} from './Countermodels.mjs';
-import {renderStudies,studyLinks} from './CaseStudies.mjs';
+import {renderCaseRegister,renderStudies,studyLinks} from './CaseStudies.mjs';
 import {renderImplicit} from './Implicit.mjs';
 import {renderAssumptions} from './Assumptions.mjs';
 import {renderRegister} from './BuildRegister.mjs';
@@ -157,6 +157,7 @@ const output={
   'Finder.html':renderFinder(db),
   'Imports.md':renderImports(db),
   'CaseFidelity.md':renderStudies(db.studies),
+  'CaseRegister.md':renderCaseRegister(read('docs/CaseRegister.md'),db),
   'Vocabulary.md':renderVocabulary(vocabulary),
   'Vocabulary.json':JSON.stringify(vocabulary,null,2),
   'Matrix.html':html('Matrix.html','__MATRIX__'),

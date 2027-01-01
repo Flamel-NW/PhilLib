@@ -80,7 +80,7 @@ Passage · 108 / Searchable transcript · 18
 - [`PublicAnnouncement.moore_success_iff`](../PhilLib/Epistemology/PublicAnnouncement.lean#L140) · [Equivalent](Graph.html#PhilLib.PublicAnnouncement.moore_success_iff)
 - [`PublicAnnouncement.knowability_iff_moore_success`](../PhilLib/Epistemology/PublicAnnouncement.lean#L162) · [Equivalent](Graph.html#PhilLib.PublicAnnouncement.knowability_iff_moore_success)
 
-- [Test · One accessible counterinstance already makes a Moore report executable and unsuccessful.](../PhilLibTest/CounterLogic.lean#L11)
+- [Test · One accessible counterinstance already makes a Moore report executable and unsuccessful.](../PhilLibTest/CounterLogic.lean#L27)
 
 Compare with [Knowability and the Moore conjunction](Countermodels.md#counter-fitch) · [Normality alone does not yield reflexivity](Countermodels.md#counter-t)
 
@@ -105,7 +105,7 @@ Compare with [Knowability and the Moore conjunction](Countermodels.md#counter-fi
 - [`Language.negation_agreement`](../PhilLib/Language/Descriptions.lean#L43) · [Equivalent](Graph.html#PhilLib.Language.negation_agreement)
 - [`Language.Monadic.narrow_strict`](../PhilLib/Language/DescriptionSyntax.lean#L117) · [Strict](Graph.html#PhilLib.Language.Monadic.narrow_strict)
 
-- [Test · Two kings suffice to reproduce both the scope split and the presupposition gap.](../PhilLibTest/CounterLogic.lean#L22)
+- [Test · Two kings suffice to reproduce both the scope split and the presupposition gap.](../PhilLibTest/CounterLogic.lean#L38)
 
 Compare with [Conjunct order and a definite description](Countermodels.md#counter-filtering) · [An empty name and the two quantifier rules](Countermodels.md#counter-empty-term)
 
@@ -130,7 +130,7 @@ Compare with [Conjunct order and a definite description](Countermodels.md#counte
 - [`Language.contingent_coreference`](../PhilLib/Language/Reference.lean#L24)
 - [`Language.necessary_identity`](../PhilLib/Language/Reference.lean#L19)
 
-- [Test · No object predicate can reproduce a guise-sensitive response, even with just one referent.](../PhilLibTest/CounterLogic.lean#L33)
+- [Test · No object predicate can reproduce a guise-sensitive response, even with just one referent.](../PhilLibTest/CounterLogic.lean#L49)
 
 Compare with [Borrowed names and identifying descriptions](Countermodels.md#counter-borrowing) · [A bearer that disappears without changing identity](Countermodels.md#counter-absent-bearer)
 
@@ -155,7 +155,7 @@ Compare with [Borrowed names and identifying descriptions](Countermodels.md#coun
 - [`Truth.lp_iff`](../PhilLib/Language/Truth.lean#L69) · [Equivalent](Graph.html#PhilLib.Truth.lp_iff)
 - [`Language.FixedPointTruth.denial_iff`](../PhilLib/Language/TruthSupport.lean#L37) · [Equivalent](Graph.html#PhilLib.Language.FixedPointTruth.denial_iff)
 
-- [Test · A solution admissible under both three-valued policies would have to be both gap and glut.](../PhilLibTest/CounterLogic.lean#L41)
+- [Test · A solution admissible under both three-valued policies would have to be both gap and glut.](../PhilLibTest/CounterLogic.lean#L57)
 
 Compare with [The liar, the truth teller and delayed reports](Countermodels.md#counter-revision) · [Typed truth, a partial fixed point and classical revision](Countermodels.md#counter-truth-hierarchy) · [Material detachment with a glut](Countermodels.md#counter-detach)
 
@@ -179,7 +179,7 @@ Compare with [The liar, the truth teller and delayed reports](Countermodels.md#c
 - [`Vagueness.no_uniform_boundary`](../PhilLib/Language/Vagueness.lean#L83)
 - [`Vagueness.borderline_iff`](../PhilLib/Language/Vagueness.lean#L31) · [Equivalent](Graph.html#PhilLib.Vagueness.borderline_iff)
 
-- [Test · One step forces a shared boundary even for an arbitrary family of precisifications.](../PhilLibTest/CounterLogic.lean#L47)
+- [Test · One step forces a shared boundary even for an arbitrary family of precisifications.](../PhilLibTest/CounterLogic.lean#L63)
 
 Compare with [A shared witness and the diagonal relation](Countermodels.md#counter-quantifier-order) · [Two worlds requiring opposite orders](Countermodels.md#counter-uniform-order)
 
@@ -202,7 +202,7 @@ Compare with [A shared witness and the diagonal relation](Countermodels.md#count
 - [`Modal.valid_T_iff`](../PhilLib/Logic/ProofSystem.lean#L72)
 - [`Modal.not_provable_T`](../PhilLib/Logic/ProofSystem.lean#L79)
 
-- [Test · Replacing the dead end with a constant successor preserves failure of T despite seriality.](../PhilLibTest/CounterLogic.lean#L53)
+- [Test · Replacing the dead end with a constant successor preserves failure of T despite seriality.](../PhilLibTest/CounterLogic.lean#L69)
 
 Compare with [Comparing S4 and KD45 theorem sets](Countermodels.md#counter-axiom-inclusion) · [The self-defeating announcement](Countermodels.md#counter-announcement)
 
@@ -228,7 +228,7 @@ Compare with [Comparing S4 and KD45 theorem sets](Countermodels.md#counter-axiom
 - [`Quantified.symmetric_equivalence`](../PhilLib/Logic/Quantified.lean#L81) · [Equivalent](Graph.html#PhilLib.Quantified.symmetric_equivalence)
 - [`Quantified.both_iff`](../PhilLib/Logic/Quantified.lean#L67) · [Equivalent](Graph.html#PhilLib.Quantified.both_iff)
 
-- [Test · A growing edge separates Barcan from its converse until the reverse edge is added.](../PhilLibTest/CounterLogic.lean#L62)
+- [Test · A growing edge separates Barcan from its converse until the reverse edge is added.](../PhilLibTest/CounterLogic.lean#L78)
 
 Compare with [A bearer that disappears without changing identity](Countermodels.md#counter-absent-bearer) · [Local and unrestricted modal quantifiers](Countermodels.md#counter-inventory)
 
@@ -252,7 +252,7 @@ Compare with [A bearer that disappears without changing identity](Countermodels.
 - [`Abstraction.extensional_model`](../PhilLib/PhilosophyOfMathematics/Principles.lean#L58)
 - [`Abstraction.strict_criteria`](../PhilLib/PhilosophyOfMathematics/Principles.lean#L66) · [Strict](Graph.html#PhilLib.Abstraction.strict_criteria)
 
-- [Test · Recovering only the membership verdict at the shared code already yields the diagonal.](../PhilLibTest/CounterLogic.lean#L77)
+- [Test · Recovering only the membership verdict at the shared code already yields the diagonal.](../PhilLibTest/CounterLogic.lean#L93)
 
 Compare with [Zero and one with no successor of one](Countermodels.md#counter-singleton-domain)
 
@@ -276,7 +276,7 @@ Compare with [Zero and one with no successor of one](Countermodels.md#counter-si
 - [`Modal.fresh_conservative`](../PhilLib/Logic/ModalTranslation.lean#L86)
 - [`Modal.merging_not_conservative`](../PhilLib/Logic/ModalTranslation.lean#L94)
 
-- [Test · No reduct identifying two letters can realize a world distinguishing the pair.](../PhilLibTest/CounterLogic.lean#L88)
+- [Test · No reduct identifying two letters can realize a world distinguishing the pair.](../PhilLibTest/CounterLogic.lean#L104)
 
 Compare with [A component outside a bounded map’s image](Countermodels.md#counter-omitted-world)
 
@@ -299,7 +299,7 @@ Compare with [A component outside a bounded map’s image](Countermodels.md#coun
 - [`Language.Monadic.orders`](../PhilLib/Language/FirstOrderBridge.lean#L89)
 - [`Language.Monadic.quantifier_strict`](../PhilLib/Language/FirstOrderBridge.lean#L97) · [Strict](Graph.html#PhilLib.Language.Monadic.quantifier_strict)
 
-- [Test · Any two distinct elements transport the diagonal witness to an arbitrary domain.](../PhilLibTest/CounterLogic.lean#L96)
+- [Test · Any two distinct elements transport the diagonal witness to an arbitrary domain.](../PhilLibTest/CounterLogic.lean#L112)
 
 Compare with [A shifting boundary](Countermodels.md#counter-sorites) · [Two worlds requiring opposite orders](Countermodels.md#counter-uniform-order)
 
@@ -324,7 +324,7 @@ Compare with [A shifting boundary](Countermodels.md#counter-sorites) · [Two wor
 - [`FO.Free.eg_iff`](../PhilLib/Logic/Free.lean#L136) · [Equivalent](Graph.html#PhilLib.FO.Free.eg_iff)
 - [`FO.Free.ui_eg`](../PhilLib/Logic/Free.lean#L148) · [Equivalent](Graph.html#PhilLib.FO.Free.ui_eg)
 
-- [Test · Enlarging the inner range to include the term repairs both rules at a fixed assignment.](../PhilLibTest/CounterLogic.lean#L107)
+- [Test · Enlarging the inner range to include the term repairs both rules at a fixed assignment.](../PhilLibTest/CounterLogic.lean#L123)
 
 Compare with [Empty descriptions and negation](Countermodels.md#counter-king) · [Local and unrestricted modal quantifiers](Countermodels.md#counter-inventory)
 
@@ -349,7 +349,7 @@ Compare with [Empty descriptions and negation](Countermodels.md#counter-king) ·
 - [`IPC.weak_convergence`](../PhilLib/Logic/Goedel.lean#L112) · [Equivalent](Graph.html#PhilLib.IPC.weak_convergence)
 - [`IPC.branching_conflict`](../PhilLib/Logic/Intuitionistic.lean#L200) · [Conflict](Graph.html#PhilLib.IPC.branching_conflict)
 
-- [Test · A common top and two incomparable successors suffice for the diamond separation.](../PhilLibTest/CounterLogic.lean#L116)
+- [Test · A common top and two incomparable successors suffice for the diamond separation.](../PhilLibTest/CounterLogic.lean#L132)
 
 Compare with [Delayed evidence and branch-dependent witnesses](Countermodels.md#counter-delayed-witness) · [Comparing S4 and KD45 theorem sets](Countermodels.md#counter-axiom-inclusion)
 
@@ -373,7 +373,7 @@ Compare with [Delayed evidence and branch-dependent witnesses](Countermodels.md#
 - [`Modal.kd45_frames`](../PhilLib/Logic/ModalSystems.lean#L123) · [Equivalent](Graph.html#PhilLib.Modal.kd45_frames)
 - [`Modal.systems_independent`](../PhilLib/Logic/ModalSystems.lean#L208) · [Independent](Graph.html#PhilLib.Modal.systems_independent)
 
-- [Test · The same serial nonreflexive frame separates KD45 validation from S4 validation.](../PhilLibTest/CounterLogic.lean#L124)
+- [Test · The same serial nonreflexive frame separates KD45 validation from S4 validation.](../PhilLibTest/CounterLogic.lean#L140)
 
 Compare with [Normality alone does not yield reflexivity](Countermodels.md#counter-t) · [The chain, the diamond and the fork](Countermodels.md#counter-information-growth)
 
@@ -397,7 +397,7 @@ Compare with [Normality alone does not yield reflexivity](Countermodels.md#count
 - [`Language.Transmission.descriptive_conflict`](../PhilLib/Language/Transmission.lean#L111) · [Conflict](Graph.html#PhilLib.Language.Transmission.descriptive_conflict)
 - [`Language.Transmission.descriptive_agreement`](../PhilLib/Language/Transmission.lean#L97) · [Equivalent](Graph.html#PhilLib.Language.Transmission.descriptive_agreement)
 
-- [Test · A single path to the disputed use suffices for incompatibility, without global rootedness.](../PhilLibTest/CounterLogic.lean#L134)
+- [Test · A single path to the disputed use suffices for incompatibility, without global rootedness.](../PhilLibTest/CounterLogic.lean#L150)
 
 Compare with [Gödel and Schmidt](CaseFidelity.md#case-godel-schmidt) · [The morning and evening star](Countermodels.md#counter-venus)
 
@@ -421,7 +421,7 @@ Compare with [Gödel and Schmidt](CaseFidelity.md#case-godel-schmidt) · [The mo
 - [`Language.Projection.description_after`](../PhilLib/Language/Projection.lean#L151) · [Equivalent](Graph.html#PhilLib.Language.Projection.description_after)
 - [`Language.Projection.update_swap`](../PhilLib/Language/ProjectionSyntax.lean#L128) · [Equivalent](Graph.html#PhilLib.Language.Projection.update_swap)
 
-- [Test · A false first conjunct screens an actual empty description only in the forward order.](../PhilLibTest/CounterLogic.lean#L148)
+- [Test · A false first conjunct screens an actual empty description only in the forward order.](../PhilLibTest/CounterLogic.lean#L164)
 
 Compare with [Empty descriptions and negation](Countermodels.md#counter-king) · [Two worlds requiring opposite orders](Countermodels.md#counter-uniform-order)
 
@@ -445,7 +445,7 @@ Compare with [Empty descriptions and negation](Countermodels.md#counter-king) ·
 - [`Relevance.variable_sharing`](../PhilLib/Logic/Relevance.lean#L135) · [Implies](Graph.html#PhilLib.Relevance.variable_sharing)
 - [`Relevance.relevant_strict_classical`](../PhilLib/Logic/Relevance.lean#L170) · [Strict](Graph.html#PhilLib.Relevance.relevant_strict_classical)
 
-- [Test · A second letter supplies an irrelevant excluded middle for any vocabulary containing a pair.](../PhilLibTest/CounterLogic.lean#L162)
+- [Test · A second letter supplies an irrelevant excluded middle for any vocabulary containing a pair.](../PhilLibTest/CounterLogic.lean#L178)
 
 Compare with [Material detachment with a glut](Countermodels.md#counter-detach) · [Changing only the conclusion standard](Countermodels.md#counter-mixed-designation)
 
@@ -469,7 +469,7 @@ Compare with [Material detachment with a glut](Countermodels.md#counter-detach) 
 - [`ManyValued.detaches_iff`](../PhilLib/Logic/Paraconsistency.lean#L39) · [Equivalent](Graph.html#PhilLib.ManyValued.detaches_iff)
 - [`Relevance.first_degree`](../PhilLib/Logic/Paraconsistency.lean#L187) · [Equivalent](Graph.html#PhilLib.Relevance.first_degree)
 
-- [Test · A glut with a false-only consequent defeats LP and FDE detachment, and failure requires a glut.](../PhilLibTest/CounterLogic.lean#L174)
+- [Test · A glut with a false-only consequent defeats LP and FDE detachment, and failure requires a glut.](../PhilLibTest/CounterLogic.lean#L190)
 
 Compare with [Changing only the conclusion standard](Countermodels.md#counter-mixed-designation) · [The liar sentence](Countermodels.md#counter-liar)
 
@@ -494,7 +494,7 @@ Compare with [Changing only the conclusion standard](Countermodels.md#counter-mi
 - [`CK.mp_iff`](../PhilLib/Logic/ConditionalCalculus.lean#L145) · [Equivalent](Graph.html#PhilLib.CK.mp_iff)
 - [`CK.no_strengthening`](../PhilLib/Logic/ConditionalCalculus.lean#L188)
 
-- [Test · A successful everywhere-nonempty choice on possible antecedents can still miss the actual point.](../PhilLibTest/CounterLogic.lean#L187)
+- [Test · A successful everywhere-nonempty choice on possible antecedents can still miss the actual point.](../PhilLibTest/CounterLogic.lean#L203)
 
 Compare with [An empty selection and conditional excluded middle](Countermodels.md#counter-no-selection) · [Removing a defeater while one best alternative remains](Countermodels.md#counter-promotion)
 
@@ -519,7 +519,7 @@ Compare with [An empty selection and conditional excluded middle](Countermodels.
 - [`Defeasible.partial_not_rational`](../PhilLib/Logic/Defeasible.lean#L141)
 - [`Defeasible.rational_strict`](../PhilLib/Logic/Defeasible.lean#L165) · [Strict](Graph.html#PhilLib.Defeasible.rational_strict)
 
-- [Test · A surviving old choice plus one newly promoted point refutes the rule even without success.](../PhilLibTest/CounterLogic.lean#L201)
+- [Test · A surviving old choice plus one newly promoted point refutes the rule even without success.](../PhilLibTest/CounterLogic.lean#L217)
 
 Compare with [Makinson’s one-edge counterexample to rational monotonicity](Countermodels.md#counter-makinson-edge) · [CK with success or weak centering](Countermodels.md#counter-ck)
 
@@ -545,7 +545,7 @@ Compare with [Makinson’s one-edge counterexample to rational monotonicity](Cou
 - [`LTL.finite_limit`](../PhilLib/Logic/LinearTime.lean#L204) · [Equivalent](Graph.html#PhilLib.LTL.finite_limit)
 - [`LTL.infinite_limit`](../PhilLib/Logic/LinearTime.lean#L218) · [Strict](Graph.html#PhilLib.LTL.infinite_limit)
 
-- [Test · Appending one true successor swaps the strong-next verdict at the former last instant.](../PhilLibTest/CounterLogic.lean#L213)
+- [Test · Appending one true successor swaps the strong-next verdict at the former last instant.](../PhilLibTest/CounterLogic.lean#L229)
 
 Compare with [The liar, the truth teller and delayed reports](Countermodels.md#counter-revision) · [Both tenses on disconnected dates](Countermodels.md#counter-disconnected)
 
@@ -570,7 +570,7 @@ Compare with [The liar, the truth teller and delayed reports](Countermodels.md#c
 - [`Tense.isolated_exchange`](../PhilLib/Logic/TemporalApplications.lean#L60)
 - [`Tense.local_strict`](../PhilLib/Logic/TemporalApplications.lean#L82) · [Strict](Graph.html#PhilLib.Tense.local_strict)
 
-- [Test · The isolated singleton event detects a missing comparison without inventory assumptions.](../PhilLibTest/CounterLogic.lean#L220)
+- [Test · The isolated singleton event detects a missing comparison without inventory assumptions.](../PhilLibTest/CounterLogic.lean#L236)
 
 Compare with [A component outside a bounded map’s image](Countermodels.md#counter-omitted-world) · [Two dates and the growing block](Countermodels.md#counter-block)
 
@@ -595,7 +595,7 @@ Compare with [A component outside a bounded map’s image](Countermodels.md#coun
 - [`Language.InferentialRole.sound_strict`](../PhilLib/Language/InferentialRole.lean#L91) · [Strict](Graph.html#PhilLib.Language.InferentialRole.sound_strict)
 - [`Language.InferentialRole.local_independence`](../PhilLib/Language/InferentialRole.lean#L123) · [Independent](Graph.html#PhilLib.Language.InferentialRole.local_independence)
 
-- [Test · Soundness for only the two exchanged licenses already transports role agreement.](../PhilLibTest/CounterLogic.lean#L232)
+- [Test · Soundness for only the two exchanged licenses already transports role agreement.](../PhilLibTest/CounterLogic.lean#L248)
 
 Compare with [A joint commitment invisible in the unary profile](Countermodels.md#counter-joint-material-license) · [A component outside a bounded map’s image](Countermodels.md#counter-omitted-world)
 
@@ -620,7 +620,7 @@ Compare with [A joint commitment invisible in the unary profile](Countermodels.m
 - [`Language.FixedPointTruth.denial_unique`](../PhilLib/Language/TruthSupport.lean#L51)
 - [`Language.FixedPointTruth.grounding_strict`](../PhilLib/Language/TruthSupport.lean#L61) · [Strict](Graph.html#PhilLib.Language.FixedPointTruth.grounding_strict)
 
-- [Test · Dropping consistency adds a distinct transparent valuation for the self-denying name.](../PhilLibTest/CounterLogic.lean#L244)
+- [Test · Dropping consistency adds a distinct transparent valuation for the self-denying name.](../PhilLibTest/CounterLogic.lean#L260)
 
 Compare with [The liar sentence](Countermodels.md#counter-liar) · [The liar, the truth teller and delayed reports](Countermodels.md#counter-revision)
 
@@ -645,7 +645,7 @@ Compare with [The liar sentence](Countermodels.md#counter-liar) · [The liar, th
 - [`LTL.oscillation_iff`](../PhilLib/Logic/TemporalApplications.lean#L139) · [Equivalent](Graph.html#PhilLib.LTL.oscillation_iff)
 - [`Language.RevisionTruth.grounded_strict`](../PhilLib/Language/RevisionTruth.lean#L161) · [Strict](Graph.html#PhilLib.Language.RevisionTruth.grounded_strict)
 
-- [Test · On a bounded initial segment the largest report exactly fixes the common settling time.](../PhilLibTest/CounterLogic.lean#L251)
+- [Test · On a bounded initial segment the largest report exactly fixes the common settling time.](../PhilLibTest/CounterLogic.lean#L267)
 
 Compare with [The liar sentence](Countermodels.md#counter-liar) · [Delayed evidence and branch-dependent witnesses](Countermodels.md#counter-delayed-witness) · [Next, until and recurrence at a terminal instant](Countermodels.md#counter-final)
 
@@ -669,7 +669,7 @@ Compare with [The liar sentence](Countermodels.md#counter-liar) · [Delayed evid
 - [`Language.Implicature.competitors`](../PhilLib/Language/Implicature.lean#L134)
 - [`Language.Implicature.symmetry_trilemma`](../PhilLib/Language/Implicature.lean#L164) · [Trilemma](Graph.html#PhilLib.Language.Implicature.symmetry_trilemma)
 
-- [Test · Weak exclusion of each side of a partition blocks strong exclusion of either side.](../PhilLibTest/CounterLogic.lean#L262)
+- [Test · Weak exclusion of each side of a partition blocks strong exclusion of either side.](../PhilLibTest/CounterLogic.lean#L278)
 
 Compare with [Individually consistent but jointly impossible exclusions](Countermodels.md#counter-secondary-competitors)
 
@@ -694,7 +694,7 @@ Compare with [Individually consistent but jointly impossible exclusions](Counter
 - [`Witnesses.delay_strict`](../PhilLib/PhilosophyOfMathematics/Witnesses.lean#L89) · [Strict](Graph.html#PhilLib.Witnesses.delay_strict)
 - [`Witnesses.branch_strict`](../PhilLib/PhilosophyOfMathematics/Witnesses.lean#L103) · [Strict](Graph.html#PhilLib.Witnesses.branch_strict)
 
-- [Test · Directed extensions prevent a branch-dependent obstruction to naming an irrefutable witness.](../PhilLibTest/CounterLogic.lean#L274)
+- [Test · Directed extensions prevent a branch-dependent obstruction to naming an irrefutable witness.](../PhilLibTest/CounterLogic.lean#L290)
 
 Compare with [The chain, the diamond and the fork](Countermodels.md#counter-information-growth) · [A shared witness and the diagonal relation](Countermodels.md#counter-quantifier-order)
 
@@ -718,7 +718,7 @@ Compare with [The chain, the diamond and the fork](Countermodels.md#counter-info
 - [`Counterfactual.cem_iff_atMostOne`](../PhilLib/Logic/Counterfactual.lean#L29)
 - [`Counterfactual.cem_iff_unique`](../PhilLib/Logic/Counterfactual.lean#L47)
 
-- [Test · At a true antecedent weak centering closes the existence gap in excluded middle.](../PhilLibTest/CounterLogic.lean#L288)
+- [Test · At a true antecedent weak centering closes the existence gap in excluded middle.](../PhilLibTest/CounterLogic.lean#L304)
 
 Compare with [Tie-free changes approaching the center](Countermodels.md#counter-unattained-minimum) · [CK with success or weak centering](Countermodels.md#counter-ck)
 
@@ -743,7 +743,7 @@ Compare with [Tie-free changes approaching the center](Countermodels.md#counter-
 - [`Modal.strict_of_missed`](../PhilLib/Logic/SelectionMaps.lean#L161) · [Strict](Graph.html#PhilLib.Modal.strict_of_missed)
 - [`Modal.missing_strict`](../PhilLib/Logic/SelectionMaps.lean#L167) · [Strict](Graph.html#PhilLib.Modal.missing_strict)
 
-- [Test · A proper image can reflect global truth when the omitted point copies a represented point.](../PhilLibTest/CounterLogic.lean#L299)
+- [Test · A proper image can reflect global truth when the omitted point copies a represented point.](../PhilLibTest/CounterLogic.lean#L315)
 
 Compare with [Conservativity under vocabulary change](Countermodels.md#counter-merging) · [Both tenses on disconnected dates](Countermodels.md#counter-disconnected)
 
@@ -768,7 +768,7 @@ Compare with [Conservativity under vocabulary change](Countermodels.md#counter-m
 - [`Closeness.eventual`](../PhilLib/Logic/Limit.lean#L124) · [Equivalent](Graph.html#PhilLib.Closeness.eventual)
 - [`Closeness.alternating`](../PhilLib/Logic/Limit.lean#L144) · [Separates](Graph.html#PhilLib.Closeness.alternating)
 
-- [Test · With a possible antecedent, disagreement at the false consequent alone detects nonattainment.](../PhilLibTest/CounterLogic.lean#L317)
+- [Test · With a possible antecedent, disagreement at the false consequent alone detects nonattainment.](../PhilLibTest/CounterLogic.lean#L333)
 
 Compare with [An empty selection and conditional excluded middle](Countermodels.md#counter-no-selection) · [Next, until and recurrence at a terminal instant](Countermodels.md#counter-final)
 
@@ -793,7 +793,7 @@ Compare with [An empty selection and conditional excluded middle](Countermodels.
 - [`MixedStandards.union_strict`](../PhilLib/Logic/MixedStandards.lean#L108) · [Strict](Graph.html#PhilLib.MixedStandards.union_strict)
 - [`MixedStandards.detachable_strict`](../PhilLib/Logic/MixedStandards.lean#L164) · [Strict](Graph.html#PhilLib.MixedStandards.detachable_strict)
 
-- [Test · An identity sequent survives strict-to-tolerant checking but fails its reversal.](../PhilLibTest/CounterLogic.lean#L332)
+- [Test · An identity sequent survives strict-to-tolerant checking but fails its reversal.](../PhilLibTest/CounterLogic.lean#L348)
 
 Compare with [Material detachment with a glut](Countermodels.md#counter-detach) · [The liar sentence](Countermodels.md#counter-liar)
 
@@ -818,7 +818,7 @@ Compare with [Material detachment with a glut](Countermodels.md#counter-detach) 
 - [`Language.MaterialInference.singles`](../PhilLib/Language/MaterialInference.lean#L91) · [Equivalent](Graph.html#PhilLib.Language.MaterialInference.singles)
 - [`Language.MaterialInference.jointly_strict`](../PhilLib/Language/MaterialInference.lean#L101) · [Strict](Graph.html#PhilLib.Language.MaterialInference.jointly_strict)
 
-- [Test · A singleton basis requirement is both necessary and sufficient to recover the full practice.](../PhilLibTest/CounterLogic.lean#L345)
+- [Test · A singleton basis requirement is both necessary and sufficient to recover the full practice.](../PhilLibTest/CounterLogic.lean#L361)
 
 Compare with [Inferential role and truth across interpretations](Countermodels.md#counter-roles) · [Removing a defeater while one best alternative remains](Countermodels.md#counter-promotion)
 
@@ -843,7 +843,7 @@ Compare with [Inferential role and truth across interpretations](Countermodels.m
 - [`Language.Uptake.misunderstanding`](../PhilLib/Language/Uptake.lean#L69) · [Separates](Graph.html#PhilLib.Language.Uptake.misunderstanding)
 - [`Language.Uptake.uptake_strict`](../PhilLib/Language/Uptake.lean#L88) · [Strict](Graph.html#PhilLib.Language.Uptake.uptake_strict)
 
-- [Test · Keeping both command and request live repairs retention while leaving recognition false.](../PhilLibTest/CounterLogic.lean#L360)
+- [Test · Keeping both command and request live repairs retention while leaving recognition false.](../PhilLibTest/CounterLogic.lean#L376)
 
 Compare with [The morning and evening star](Countermodels.md#counter-venus)
 
@@ -868,7 +868,7 @@ Compare with [The morning and evening star](Countermodels.md#counter-venus)
 - [`Language.SecondaryImplicature.separately`](../PhilLib/Language/SecondaryImplicature.lean#L101) · [Equivalent](Graph.html#PhilLib.Language.SecondaryImplicature.separately)
 - [`Language.SecondaryImplicature.jointly_impossible`](../PhilLib/Language/SecondaryImplicature.lean#L112) · [Equivalent](Graph.html#PhilLib.Language.SecondaryImplicature.jointly_impossible)
 
-- [Test · One asserted point outside every competitor restores simultaneous strong exclusions.](../PhilLibTest/CounterLogic.lean#L380)
+- [Test · One asserted point outside every competitor restores simultaneous strong exclusions.](../PhilLibTest/CounterLogic.lean#L396)
 
 Compare with [Scalar alternatives and symmetry](Countermodels.md#counter-scalar) · [A shared witness and the diagonal relation](Countermodels.md#counter-quantifier-order)
 
@@ -892,7 +892,7 @@ Compare with [Scalar alternatives and symmetry](Countermodels.md#counter-scalar)
 - [`Defeasible.one_edge`](../PhilLib/Logic/Disjunctive.lean#L42)
 - [`Defeasible.disjunctive_strict`](../PhilLib/Logic/Disjunctive.lean#L53) · [Strict](Graph.html#PhilLib.Defeasible.disjunctive_strict)
 
-- [Test · The Makinson edge transports to any larger carrier retaining the three distinct roles.](../PhilLibTest/CounterLogic.lean#L393)
+- [Test · The Makinson edge transports to any larger carrier retaining the three distinct roles.](../PhilLibTest/CounterLogic.lean#L409)
 
 Compare with [Removing a defeater while one best alternative remains](Countermodels.md#counter-promotion)
 

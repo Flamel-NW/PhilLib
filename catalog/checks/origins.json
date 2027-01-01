@@ -5,14 +5,7 @@
     "source": null,
     "locator": "Evidence.FixesKnowledge, enrich and Twins.",
     "scope": "The evidence identity transports equality both ways. The twin hypothesis includes falsity at the second point, so knowledge factivity excludes that pair when its descriptions determine knowledge. The old pair and an enriched assignment witness the strict weakening of the determination requirement.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Evidence.base_iff",
-      "PhilLib.Evidence.enriched",
-      "PhilLib.Evidence.no_twins",
-      "PhilLib.Evidence.base_conflict",
-      "PhilLib.Evidence.enrichment_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Semantics.Translation.conservative_iff",
@@ -20,13 +13,7 @@
     "source": null,
     "locator": "Semantics.Translation.Isolates, twoLetters and embed.",
     "scope": "The proofs test a converse at one signature. A single sentence isolating a failed model forces its lift. With two letters and three valuations the all-true point falsifies no letter. Removing it still leaves a countermodel to each old letter. Interpreting the empty theory witnesses joint satisfaction.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Semantics.Translation.conservative_iff",
-      "PhilLib.Semantics.Translation.expansion_iff",
-      "PhilLib.Semantics.Translation.distinguish",
-      "PhilLib.Semantics.Translation.expansion_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Defeasible.rational_disjunctive",
@@ -34,13 +21,7 @@
     "source": "lehmann-magidor-1992",
     "locator": "Section 3.4, Lemmas 12 and 13, PDF p. 18.",
     "scope": "The minimal choice on the published one-edge model satisfies the disjunction rule. The forward proof uses success and nonempty choice on inhabited inputs. The regular-choice comparison combines this argument with the negative witness. Restricting both sides to cumulative choices adds an explicit background test and a joint witness.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Defeasible.rational_disjunctive",
-      "PhilLib.Defeasible.one_edge",
-      "PhilLib.Defeasible.disjunctive_strict",
-      "PhilLib.Defeasible.cumulative_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Language.FixedPointTruth.fixed_on_grounded",
@@ -48,15 +29,7 @@
     "source": "kripke-1975",
     "locator": "Outline of a Theory of Truth, discussion of the smallest fixed point and groundedness, PDF pp. 17–18.",
     "scope": "Agreement on grounded names follows by leastness and exclusion of double support. The self-denying name admits a gap or a glut under transparency alone. Consistency removes the glut, leaving a unique gap. A true atomic definition supplies the fully grounded witness.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Language.FixedPointTruth.fixed_on_grounded",
-      "PhilLib.Language.FixedPointTruth.grounded_unique",
-      "PhilLib.Language.FixedPointTruth.denial_iff",
-      "PhilLib.Language.FixedPointTruth.consistent_strict",
-      "PhilLib.Language.FixedPointTruth.denial_unique",
-      "PhilLib.Language.FixedPointTruth.grounding_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Interactions.ties_flat",
@@ -64,14 +37,7 @@
     "source": null,
     "locator": "Interactions.SameTies, FlatReading, DecidesAt and the revision and conditional characterizations.",
     "scope": "The transferred properties test only flatness or absence of ties. On a pointed domain a conflict needs two distinct worlds to exclude joint realization and an injective row to realize decisiveness. Crossing the two witness rankings gives the two missing combinations when the matching constraint is removed.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Interactions.ties_flat",
-      "PhilLib.Interactions.ties_decisive",
-      "PhilLib.Interactions.conflict_iff",
-      "PhilLib.Interactions.ties_conflict",
-      "PhilLib.Interactions.untied_independent"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Ontological.stable_along",
@@ -79,14 +45,7 @@
     "source": null,
     "locator": "Stable, StableAt, Frame.Reach and the possibility premises at a fixed world.",
     "scope": "Constant contents test the existence of successors. A forward closure from a successor witnesses failure of a required path. For possible negation, the union of those closures tests whether any successor can return.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Ontological.stable_along",
-      "PhilLib.Ontological.premises_conflict_iff",
-      "PhilLib.Ontological.possibility_necessity_iff",
-      "PhilLib.Ontological.stable_forward_iff",
-      "PhilLib.Ontological.stable_reverse_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Newcomb.recommendation_conflict_iff",
@@ -94,10 +53,7 @@
     "source": null,
     "locator": "Newcomb.recommendation_conflict, evidential_one and causal_two.",
     "scope": "Case analysis on the two actions leaves a single possible obstruction. With no strict one-box preference the causal ranking itself is a joint witness.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Newcomb.recommendation_conflict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Population.critical_total_reversal_iff",
@@ -105,11 +61,7 @@
     "source": null,
     "locator": "Population.zero_critical, larger_critical_total and aggregate pairs of sizes one and three.",
     "scope": "The zero coefficient removes both gaps by identity of the comparisons. The two-unit size difference makes a single unit of aggregate improvement fall below the charge even at the smallest positive level.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Population.critical_total_reversal_iff",
-      "PhilLib.Population.larger_critical_total_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Nicod.white_shoe_conflict_iff",
@@ -117,10 +69,7 @@
     "source": null,
     "locator": "Ravens.support_of_neither, matching_properties, compatibility_iff_raises and Nicod.Direct.",
     "scope": "The direct-only rule drops transfer. The empty rule drops positivity. Each accommodates the local negative judgment, while a raising table permits both requirements together.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Nicod.white_shoe_conflict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Quantified.equivalence_iff_return",
@@ -128,10 +77,7 @@
     "source": null,
     "locator": "Quantified.barcan_iff, converse_iff and Frame.Reach.",
     "scope": "Assign the full domain to worlds reachable from the target of an edge and the empty domain elsewhere. Domain growth holds, so agreement forces a return to the source. Any return path lets membership propagate the other way.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Quantified.equivalence_iff_return"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Epistemology.BeliefScope.reversed_conflict_iff",
@@ -139,10 +85,7 @@
     "source": null,
     "locator": "BeliefScope.collapse_iff, knowledge_belief_iff and believes_knowledge_iff.",
     "scope": "Universal and identity knowledge witness the individual principles. Joint satisfaction would identify the two relations. An S5 belief relation itself realizes both.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Epistemology.BeliefScope.reversed_conflict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Inventory.joint_range_iff",
@@ -150,10 +93,7 @@
     "source": null,
     "locator": "Inventory.Model.supported, Model.includes, ActualistAt, BroadAt and Novel.",
     "scope": "Under both policies a novel item is simultaneously in the range and barred from it. Without novelty, support localizes range members and inclusion admits all possible occupants.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Inventory.joint_range_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Intention.preserves_iff",
@@ -161,10 +101,7 @@
     "source": null,
     "locator": "Intended.goal and Intended.means.",
     "scope": "Induction needs the step only at adopted ends. Conversely, apply preservation to each introduction rule.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Intention.preserves_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Agency.eligible_conflict_iff",
@@ -172,10 +109,7 @@
     "source": null,
     "locator": "PAP, Unblocked, Alternative and pap_conflict.",
     "scope": "If there is no eligible counterexample, using alternatives as the attribution rule meets both tests. Otherwise PAP forbids what sufficiency requires.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Agency.eligible_conflict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Consequences.teaching_conflict_iff",
@@ -183,10 +117,7 @@
     "source": null,
     "locator": "Curriculum and cost_frontier.",
     "scope": "At the threshold the original code remains optimal. Above it the only survivor is uniform and both menus still have an optimum.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Consequences.teaching_conflict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Complaints.rescue_strict_iff",
@@ -194,10 +125,7 @@
     "source": null,
     "locator": "Rescue.occupied, equal_peak, count_iff and numbers_iff.",
     "scope": "Rescuing the smaller group witnesses failure of the converse. Equal sizes give identical permission sets.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Complaints.rescue_strict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.UniversalLaw.borrowing_conflict_iff",
@@ -205,10 +133,7 @@
     "source": null,
     "locator": "borrowing, Viable and Consequences.Best.",
     "scope": "A tie or a lower score for deception leaves the honest policy in both sets. Strict advantage selects only the self-defeating policy.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.UniversalLaw.borrowing_conflict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Statute.narrowing_iff",
@@ -216,10 +141,7 @@
     "source": null,
     "locator": "Method, Secure and scope_iff.",
     "scope": "The narrower set itself separates the tests. Conversely a lost answer exposes a reading outside that set.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Statute.narrowing_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Recognition.authority_strict_iff",
@@ -227,10 +149,7 @@
     "source": null,
     "locator": "System, Authority and Comparison.Strict.",
     "scope": "The converse witness identifies a defeated directive and realizability supplies a surviving one.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Recognition.authority_strict_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.MoralClaims.no_success_iff",
@@ -238,10 +157,7 @@
     "source": null,
     "locator": "Practice.verdict and Success.",
     "scope": "Case analysis on each actual Boolean verdict excludes truth under failure of success. A gap would block this inference.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.MoralClaims.no_success_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.Description.single_test_iff_rigid",
@@ -249,10 +165,7 @@
     "source": null,
     "locator": "Description.satisfies, Description.unique, dicto_iff and re_iff.",
     "scope": "The selected bearer satisfies the condition throughout if the implication holds. Uniqueness identifies every other bearer with it.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.Description.single_test_iff_rigid"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.LTL.finite_endpoint",
@@ -260,10 +173,7 @@
     "source": null,
     "locator": "through, Recurs and finite_limit.",
     "scope": "Testing recurrence at the last instant forces a witness there. The same instant serves every earlier suffix.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.LTL.finite_endpoint"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Science.Mediation.effects_of_subsingleton",
@@ -271,10 +181,7 @@
     "source": null,
     "locator": "Controlled, Natural, natural_controlled and stable_iff.",
     "scope": "Every controlled setting agrees with the baseline value and the mediator is stable across treatments. The two equalities use these facts separately.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Science.Mediation.effects_of_subsingleton"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.SocialChoice.strategy_iff_finite_changes",
@@ -282,12 +189,7 @@
     "source": null,
     "locator": "switch_list, Rises and Ballot.raise.",
     "scope": "The forward proof replaces one report at a time. In the reverse proof one intermediate ballot would have to preserve both the truthful choice and a strictly better outcome.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.SocialChoice.strategy_iff_finite_changes",
-      "PhilLib.SocialChoice.strategy_of_monotone",
-      "PhilLib.SocialChoice.strategy_iff_monotone"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.SocialChoice.infinite_separation",
@@ -295,10 +197,7 @@
     "source": null,
     "locator": "binary, StrategyProof and MonotoneChoice.",
     "scope": "One report cannot change unboundedness. Reversing every ranking can change it while raising the previous choice for everyone.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.SocialChoice.infinite_separation"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.RevisionTruth.agreed_without_uniform",
@@ -306,10 +205,7 @@
     "source": null,
     "locator": "RevisionTruth.run, Uniform and Agreed on a countable Scheme.",
     "scope": "A memory bit permits a signal only on its first arrival. Starting with just one true distant report produces the signal at an arbitrarily late stage, followed by silence.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.RevisionTruth.agreed_without_uniform"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.FalseLemmas.step_jtb",
@@ -317,11 +213,7 @@
     "source": null,
     "locator": "Gettier (1963), pp. 121–122, second preliminary and inference from (d) to (e).",
     "scope": "The generic inference is applied to the candidate description. The model of pocket counts witnesses failure of substitution under the evidence modalities.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.FalseLemmas.step_jtb",
-      "PhilLib.FalseLemmas.Job.description_only"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.FalseLemmas.Job.vary_count",
@@ -329,10 +221,7 @@
     "source": null,
     "locator": "Gettier (1963), p. 122, final paragraph of Case I.",
     "scope": "The original outcome fixes ten coins. The family of other counts checks which component of JTB changes.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.FalseLemmas.Job.vary_count"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.FalseLemmas.Cities.three_inferences",
@@ -340,10 +229,7 @@
     "source": "gettier-1963",
     "locator": "Gettier (1963), pp. 122–123, (f)–(i).",
     "scope": "Alternative city names are constants in one scene. The result concerns JTB under the stated support relations. This reconstructs the three accepted inferences and the lucky truth of (h). PhilLib supplies a residual location and a modal interpretation of support.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.FalseLemmas.Cities.three_inferences"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.FalseLemmas.Cities.knowledge_iff",
@@ -351,11 +237,7 @@
     "source": null,
     "locator": "Gettier (1963), p. 123, accidental truth of (h).",
     "scope": "The selection of additional relevant worlds and comparison with a smaller semantics belong to PhilLib.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.FalseLemmas.Cities.knowledge_iff",
-      "PhilLib.FalseLemmas.Cities.collapse_preserves"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.FalseLemmas.Barn.cue_reduction",
@@ -363,10 +245,7 @@
     "source": null,
     "locator": "Goldman (1976), pp. 772–773, 783 and 785–786, Henry and (3C).",
     "scope": "A single façade stands for a potentially defeating alternative. The older model’s positive response must be restored explicitly when moving to unrestricted observers.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.FalseLemmas.Barn.cue_reduction"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.Externalism.Water.extension_iff",
@@ -374,11 +253,7 @@
     "source": null,
     "locator": "Putnam (1973), pp. 701–703, the two local liquids.",
     "scope": "The comparison isolates the step from local samples to extension using an equivalence induced by a function.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.Externalism.Water.extension_iff",
-      "PhilLib.Language.Externalism.Water.twin_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.Externalism.Water.chemical_variation",
@@ -386,10 +261,7 @@
     "source": "putnam-1973",
     "locator": "Putnam (1973), pp. 700–702, the conjunction of (1) and (2).",
     "scope": "The classifier idealizes the examples. The inference is conditional on the cross-use semantic bridge. This reconstructs the pressure on internal meaning conditional on the extension principle. PhilLib supplies the finite classifier.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.Externalism.Water.chemical_variation"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Newcomb.forecast_payoff",
@@ -397,12 +269,7 @@
     "source": "nozick-1969",
     "locator": "Nozick (1969), pp. 114–116, filling rules I–II and Second Argument, p. 132 variants 1–2",
     "scope": "Binary forecasts, positive bonus and larger prize, with an arbitrary deterministic prediction function on fixed data for the delayed variant. The delayed version reconstructs the fixed-data argument. The converse criterion for the bonus and conversion to an intervention model are separate library deductions.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Newcomb.forecast_payoff",
-      "PhilLib.Newcomb.bonus_iff_fixed_forecast",
-      "PhilLib.Newcomb.delayed_gain"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Newcomb.recover_forecast",
@@ -410,11 +277,7 @@
     "source": "nozick-1969",
     "locator": "Nozick (1969), p. 143 n. 6, the two partitions for Newcomb’s example",
     "scope": "One forecast for each of two deterministic acts, with the stated prize and bonus ordering and no randomization forecast. The crossing follows the second partition in note 6. The operation recovering the forecast from correctness and the act is the library’s encoding.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Newcomb.recover_forecast",
-      "PhilLib.Newcomb.correctness_crossing"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Newcomb.correctness_value",
@@ -422,11 +285,7 @@
     "source": null,
     "locator": "Nozick (1969), pp. 143–144 nn. 6–8 on the partitions and probabilistic independence",
     "scope": "The numerator identity uses symmetric prediction. The chance characterization ranges over all balanced problems, including asymmetric forecasts.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Newcomb.correctness_value",
-      "PhilLib.Newcomb.both_partitions_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Agency.missed_alarm_iff",
@@ -434,10 +293,7 @@
     "source": null,
     "locator": "Frankfurt (1969), pp. 835–836, Jones₄ and n. 3.",
     "scope": "The model varies detection while fixing the effectiveness of intervention and the actual sequence.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Agency.missed_alarm_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Agency.standby_trilemma",
@@ -445,11 +301,7 @@
     "source": null,
     "locator": "Frankfurt (1969), pp. 835–836, comparison with Black absent.",
     "scope": "The paired cases isolate the transfer premise. The route variant explores a finer grain of action description. The case challenges PAP conditional on responsibility in the comparison case. It provides no general sufficiency rule for nonintervention.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Agency.standby_trilemma",
-      "PhilLib.Agency.routes_compatible"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.GodelSchmidt.common_history",
@@ -457,12 +309,7 @@
     "source": null,
     "locator": "Kripke (1980), Lecture II, p. 91 on chains of communication and pp. 96–97 on the qualifications",
     "scope": "Three uses of a name and two possible referents. The teacher is a local intermediate use in a finite chain with one initial naming.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.GodelSchmidt.common_history",
-      "PhilLib.Language.GodelSchmidt.learner_origin",
-      "PhilLib.Language.GodelSchmidt.relay_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.GodelSchmidt.description_iff",
@@ -470,14 +317,7 @@
     "source": "kripke-1980",
     "locator": "Kripke (1980), Lecture II, pp. 83–84 on thesis (3), pp. 85–86 n. 36 on the discovery claim",
     "scope": "One predicate on two people and a common initial segment of the history. The discovery example stipulates that Schmidt alone did the work. The discovery verdicts reconstruct the example. The exact criteria for agreement and conflict and their separate realizability witnesses are library results.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.GodelSchmidt.description_iff",
-      "PhilLib.Language.GodelSchmidt.agreement_iff",
-      "PhilLib.Language.GodelSchmidt.conflict_iff",
-      "PhilLib.Language.GodelSchmidt.discovery_conflict",
-      "PhilLib.Language.GodelSchmidt.opposite_verdicts"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.GodelSchmidt.public_credit",
@@ -485,11 +325,7 @@
     "source": "kripke-1980",
     "locator": "Kripke (1980), Lecture II, pp. 86–87 on no discoverer and pp. 88–89 on public attribution",
     "scope": "The two successful borrowings stay fixed. The variations change either the description and its extension or the existence of a discoverer. The empty discovery description reconstructs the no-discoverer variation. Reassigning public credit while preserving the relay is a further model test.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.GodelSchmidt.public_credit",
-      "PhilLib.Language.GodelSchmidt.no_discoverer"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Language.GodelSchmidt.fresh_naming_iff",
@@ -497,10 +333,7 @@
     "source": null,
     "locator": "Kripke (1980), Lecture II, p. 91 on private reference fixing and p. 96 n. 42 on descriptive baptism",
     "scope": "Any predicate on the two people may be proposed. An absent or nonunique satisfier leaves the learner without a source in the new history.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Language.GodelSchmidt.fresh_naming_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.SleepingBeauty.waking_coherent",
@@ -508,12 +341,7 @@
     "source": null,
     "locator": "Elga (2000), §2 on H₁, T₁ and T₂. Lewis (2001), pp. 171–173, §§1–2, equations (2)–(5)",
     "scope": "Three experimental centers, two toss outcomes, one shared waking distribution and positive mass on the Monday event.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.SleepingBeauty.waking_coherent",
-      "PhilLib.SleepingBeauty.monday_update",
-      "PhilLib.SleepingBeauty.heads_rates"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.SleepingBeauty.monday_increase_iff",
@@ -521,10 +349,7 @@
     "source": null,
     "locator": "Lewis (2001), p. 174, (E6) and (L7), with the conditional fraction from p. 173 (3)",
     "scope": "All three-center books with Monday of positive mass. The two positive-weight conditions extend the calculation beyond the two authors’ examples.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.SleepingBeauty.monday_increase_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.SleepingBeauty.fair_weights",
@@ -532,12 +357,7 @@
     "source": null,
     "locator": "Elga (2000), §2, methods 1–2. Lewis (2001), pp. 173–174, (1), (E1)–(E5) and (L1)–(L6)",
     "scope": "Equal prior probabilities on Sunday and exact conditional fractions on Monday. The two equivalences use indifference within the Tails trial. The forward calculations reconstruct Elga and Lewis respectively. The full biconditionals include reverse implications and are classified as local.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.SleepingBeauty.fair_weights",
-      "PhilLib.SleepingBeauty.elga_iff",
-      "PhilLib.SleepingBeauty.lewis_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.SleepingBeauty.both_halves_iff",
@@ -545,12 +365,7 @@
     "source": null,
     "locator": "Lewis (2001), p. 174, §5 opening paragraph on the incompatible premises, following §§2–4",
     "scope": "The trilemma ranges over nonnegative weights with Monday supported. The binary conflict restricts the same carrier to positive T₂ mass.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.SleepingBeauty.both_halves_iff",
-      "PhilLib.SleepingBeauty.waking_trilemma",
-      "PhilLib.SleepingBeauty.positive_tuesday_conflict"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Mary.missing_fact",
@@ -558,12 +373,7 @@
     "source": "jackson-1986",
     "locator": "Jackson (1986), §I, pp. 292–293, third clarification, and §II(i), p. 293, claims (1′)–(3′).",
     "scope": "The generic argument uses the same fact across stages. It requires neither a skill change nor an assumption that experience alone delivers factual knowledge. The missing prior fact reconstructs the information argument with a designated prior set. The general exclusion of any previously unknown fact from that set under physicalism and completeness is a library corollary.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Mary.missing_fact",
-      "PhilLib.Mary.missed_not_prior",
-      "PhilLib.Mary.only_new_events"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Mary.tomato_release",
@@ -571,13 +381,7 @@
     "source": null,
     "locator": "Jackson (1982), §I, p. 130, and Lewis (1988), 2004 reprint, pp. 98–102, on the three abilities and mixed gains.",
     "scope": "The three facts and the choice to record the new event separately are library constructions. Neither the onset of these capacities nor their causal basis follows from the Lean rules.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Mary.tomato_release",
-      "PhilLib.Mary.tomato_complete",
-      "PhilLib.Mary.tomato_prior",
-      "PhilLib.Mary.skills_only"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Mary.knowledge_trilemma",
@@ -585,11 +389,7 @@
     "source": null,
     "locator": "Jackson (1986), §II(i), pp. 293–294, formulation of the argument and challenge to premise (2′).",
     "scope": "The restricted comparisons add a first exposure with no forgetting and all three skill gains. The converse counterexample and the three consistency witnesses depend on the finite fact vocabulary.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Mary.knowledge_trilemma",
-      "PhilLib.Mary.prior_strict"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.ChineseRoom.rules_strict",
@@ -597,11 +397,7 @@
     "source": null,
     "locator": "Searle (1980), pp. 417–418, Schank’s restaurant examples and the distinction between matching outputs and instantiating formal principles.",
     "scope": "A reader supplies the two expected answers. The marks, register transitions and off-protocol test are library choices that isolate a distinction drawn in the text.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.ChineseRoom.rules_strict",
-      "PhilLib.ChineseRoom.room_runs"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.ChineseRoom.internalization",
@@ -609,10 +405,7 @@
     "source": null,
     "locator": "Searle (1980), p. 419, response to the systems reply, where the operator memorizes records and performs the calculations mentally.",
     "scope": "The implementation projects both storage locations to one abstract register. The trace equality uses the existing machine role theorem and supplies no inference between bearers of understanding.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.ChineseRoom.internalization"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.ChineseRoom.systems_trilemma",
@@ -620,13 +413,7 @@
     "source": "searle-1980",
     "locator": "Searle (1980), p. 418 on literal understanding and p. 419 on the systems reply, internalization and the proposed Chinese subsystem.",
     "scope": "The whole and the person remain distinct candidates even in memory. Transfer applies only to the internalized example. The countermodel permitting the person to understand after memorization is a library variation. The operator argument and the response to the systems reply are reconstructed conditionally. PhilLib adds an explicit transfer premise in the second and supplies the pairwise models separately.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.ChineseRoom.systems_trilemma",
-      "PhilLib.ChineseRoom.operator_failure",
-      "PhilLib.ChineseRoom.system_failure",
-      "PhilLib.ChineseRoom.systems_reply"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Theseus.one_at_a_time",
@@ -634,12 +421,7 @@
     "source": null,
     "locator": "Plutarch, Life of Theseus 23.1, Perrin translation, removal and replacement of timbers",
     "scope": "Finite ordered slots, a distinct fresh plank for each slot and a nonempty chain for every positive number of completed visits.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Theseus.one_at_a_time",
-      "PhilLib.Theseus.repair_path",
-      "PhilLib.Theseus.repair_successor"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Theseus.disjoint_hulls",
@@ -647,13 +429,7 @@
     "source": null,
     "locator": "Hobbes (1655), De Corpore II.11, PDF p. 1, saving and reassembling planks in the original order",
     "scope": "Each plank retains its token identity. Equality of inventories compares corresponding slots. The later-stage selection theorem requires a nonempty hull.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Theseus.disjoint_hulls",
-      "PhilLib.Theseus.hull_inventory",
-      "PhilLib.Theseus.timber_exact",
-      "PhilLib.Theseus.timber_successor"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Theseus.service_model",
@@ -661,12 +437,7 @@
     "source": null,
     "locator": "Plutarch, Life of Theseus 23.1, Perrin translation, opposing judgments about the vessel",
     "scope": "Natural numbers serve as ship labels. A positive number of planks separates the initial and final inventories under complete replacement.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Theseus.service_model",
-      "PhilLib.Theseus.timber_model",
-      "PhilLib.Theseus.repair_only"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Theseus.reassembly_trilemma",
@@ -674,10 +445,7 @@
     "source": null,
     "locator": "Hobbes (1655), De Corpore II.11, PDF p. 1, the inference from two claims of numerical identity",
     "scope": "Both final ships coexist after complete replacement of a positive finite number of planks. The three separate pairwise witnesses are local additions to the argument.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Theseus.reassembly_trilemma"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.FalseLemmas.least_basis",
@@ -685,12 +453,7 @@
     "source": "gettier-1963",
     "locator": "Gettier (1963), p. 121, second preliminary, and pp. 122–123, (f)–(i).",
     "scope": "The selective case reconstructs the JTB part of the Ford argument. PhilLib adds a least extension and separates acceptance of the three listed deductions from closure under all consequences of the same premise.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.FalseLemmas.least_basis",
-      "PhilLib.FalseLemmas.Cities.selective_case",
-      "PhilLib.FalseLemmas.Cities.selective_strict"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Comparison.separation_iff_hits",
@@ -698,13 +461,7 @@
     "source": null,
     "locator": "Comparison.Hits and pullback along a map of carriers.",
     "scope": "The negative part of each comparison descends by restriction. The separation statement unfolds the definition. The other criteria specify the exact existential obligations under the stated global assumptions.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Comparison.separation_iff_hits",
-      "PhilLib.Comparison.strict_iff_hits",
-      "PhilLib.Comparison.conflict_iff_hits",
-      "PhilLib.Comparison.trilemma_iff_hits"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Comparison.all_separations_iff",
@@ -712,11 +469,7 @@
     "source": null,
     "locator": "Comparison.all_separations_iff and transfer_at.",
     "scope": "The uniform criterion uses arbitrary semantic predicates. The pointwise translation is a sufficient rule for two specified models.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Comparison.all_separations_iff",
-      "PhilLib.Comparison.transfer_at"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Comparison.transfer_pair",
@@ -724,11 +477,7 @@
     "source": null,
     "locator": "Determines.refute and composition of observation and target maps.",
     "scope": "The pointwise result transports one failure. The global proof factors a hypothetical recovery back to the source.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Comparison.transfer_pair",
-      "PhilLib.Comparison.transfer_failure"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Agreement.Original.four_state",
@@ -736,11 +485,7 @@
     "source": "aumann-1976",
     "locator": "Aumann (1976), p. 1237, paragraph following the reachability characterization.",
     "scope": "The four-state partition and its two fractions reproduce the printed example. The second lemma applies the library agreement theorem to exclude common knowledge.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Agreement.Original.four_state",
-      "PhilLib.Agreement.Original.not_common"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Decision.Urn.bag_score",
@@ -748,11 +493,7 @@
     "source": null,
     "locator": "Ellsberg (1961), pp. 653–654, the three-color urn and actions I–IV.",
     "scope": "The original fractions are represented by ninety tickets. The score proof and the exact condition on an arbitrary nonempty family of compositions are library deductions.",
-    "action": "qualify",
-    "members": [
-      "PhilLib.Decision.Urn.bag_score",
-      "PhilLib.Decision.Urn.pattern_iff"
-    ]
+    "action": "qualify"
   },
   {
     "key": "PhilLib.Semantics.Alignment.forward_iff",
@@ -760,12 +501,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Alignment definitions and proofs, beginning with PhilLib.Semantics.Alignment.forward_iff.",
     "scope": "Project a matching point in each direction. A right point outside the image satisfies the universal bound vacuously and fails the existential one.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Semantics.Alignment.forward_iff",
-      "PhilLib.Semantics.Alignment.agreement_iff",
-      "PhilLib.Semantics.Alignment.conflict_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Semantics.Alignment.representable_iff",
@@ -773,11 +509,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Alignment definitions and proofs, beginning with PhilLib.Semantics.Alignment.representable_iff.",
     "scope": "Given representability, uniqueness of the extension on the whole right type also requires coverage. Changing the verdict at a missing point establishes necessity.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Semantics.Alignment.representable_iff",
-      "PhilLib.Semantics.Alignment.unique_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Semantics.Alignment.join_forward",
@@ -785,11 +517,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Alignment definitions and proofs, beginning with PhilLib.Semantics.Alignment.join_forward.",
     "scope": "Use equality at the shared description to chain implications. For the direct image theory the satisfaction law supplies pointwise agreement.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Semantics.Alignment.join_forward",
-      "PhilLib.Semantics.Alignment.translated_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Standards.extension_iff",
@@ -797,12 +525,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Standards definitions and proofs, beginning with PhilLib.Standards.extension_iff.",
     "scope": "The projections from listed samples to process tokens and description-content pairs permit multiple matches. Missing tokens impose no decision.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Standards.extension_iff",
-      "PhilLib.Standards.compatibility_iff",
-      "PhilLib.Standards.conflict_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Standards.all_cutoffs_iff",
@@ -810,11 +533,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Standards definitions and proofs, beginning with PhilLib.Standards.all_cutoffs_iff.",
     "scope": "Testing each of two scores as the cutoff recovers both inequalities. Three quarters accepts two different scores on the displayed samples.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Standards.all_cutoffs_iff",
-      "PhilLib.Standards.cutoff_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Language.Designation.graph_iff",
@@ -822,12 +541,7 @@
     "source": null,
     "locator": "PhilLib.Language.Designation definitions and proofs, beginning with PhilLib.Language.Designation.graph_iff.",
     "scope": "Graph and tautology tests detect extra bearers and missing ones. World-only predicates cannot distinguish all distinct candidates.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Language.Designation.graph_iff",
-      "PhilLib.Language.Designation.guarded_iff",
-      "PhilLib.Language.Designation.required_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Language.Designation.stable_iff",
@@ -835,13 +549,7 @@
     "source": null,
     "locator": "PhilLib.Language.Designation definitions and proofs, beginning with PhilLib.Language.Designation.stable_iff.",
     "scope": "The singleton inventory makes guarded coding automatic. Identity realizes the gappy case and the full relation realizes total coding. Neither establishes a conflict on arbitrary atlases.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Language.Designation.stable_iff",
-      "PhilLib.Language.Designation.joint_iff",
-      "PhilLib.Language.Designation.stable_conflict",
-      "PhilLib.Language.Designation.required_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Preferences.complete_iff",
@@ -849,11 +557,7 @@
     "source": null,
     "locator": "PhilLib.Social.Preferences definitions and proofs, beginning with PhilLib.Preferences.complete_iff.",
     "scope": "The split condition of a weak ballot additionally supplies transitivity of the induced ranking. Cyclic comparisons test the weaker round trip.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Preferences.complete_iff",
-      "PhilLib.Preferences.ballot_order"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Preferences.sure_above",
@@ -861,11 +565,7 @@
     "source": null,
     "locator": "PhilLib.Social.Preferences definitions and proofs, beginning with PhilLib.Preferences.sure_above.",
     "scope": "Sure lotteries have a single ticket. The result uses the supplied score for both interpretations and admits ties.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Preferences.sure_above",
-      "PhilLib.Preferences.best_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Preferences.risk_strict",
@@ -873,12 +573,7 @@
     "source": null,
     "locator": "PhilLib.Social.Preferences definitions and proofs, beginning with PhilLib.Preferences.risk_strict.",
     "scope": "A pair of regraded scales separates the readings. A worst-prize rule and the expectation rule witness individual realizability. The general boundary uses absence of three distinct prizes.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Preferences.risk_strict",
-      "PhilLib.Preferences.ordinal_iff_two",
-      "PhilLib.Preferences.ordinal_conflict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Language.BeliefContent.profile_iff",
@@ -886,11 +581,7 @@
     "source": null,
     "locator": "PhilLib.Language.BeliefContent definitions and proofs, beginning with PhilLib.Language.BeliefContent.profile_iff.",
     "scope": "Testing each set as a proposition recovers both inclusions. Speaker consistency supplies the existence condition.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Language.BeliefContent.profile_iff",
-      "PhilLib.Language.BeliefContent.speaker_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Language.BeliefContent.projected_iff",
@@ -898,12 +589,7 @@
     "source": null,
     "locator": "PhilLib.Language.BeliefContent definitions and proofs, beginning with PhilLib.Language.BeliefContent.projected_iff.",
     "scope": "Use the singleton predicate of the presented description to test necessity. Decisiveness uses all original predicates and a nonempty view.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Language.BeliefContent.projected_iff",
-      "PhilLib.Language.BeliefContent.tracking_iff",
-      "PhilLib.Language.BeliefContent.decisive_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.ManyValued.supports_iff",
@@ -911,11 +597,7 @@
     "source": null,
     "locator": "PhilLib.Logic.SupportSemantics definitions and proofs, beginning with PhilLib.ManyValued.supports_iff.",
     "scope": "Move the admissibility proof into the model and recover a sequent countermodel by failure of semantic consequence.",
-    "action": "retain",
-    "members": [
-      "PhilLib.ManyValued.supports_iff",
-      "PhilLib.ManyValued.countermodel_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.ManyValued.exclusion_iff",
@@ -923,11 +605,7 @@
     "source": null,
     "locator": "PhilLib.Logic.SupportSemantics definitions and proofs, beginning with PhilLib.ManyValued.exclusion_iff.",
     "scope": "Use atoms for necessity and the closure lemmas for compound formulas for sufficiency.",
-    "action": "retain",
-    "members": [
-      "PhilLib.ManyValued.exclusion_iff",
-      "PhilLib.ManyValued.exhaustiveness_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Standards.rate_roundtrip",
@@ -935,11 +613,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Standards definitions and proofs, beginning with PhilLib.Standards.rate_roundtrip.",
     "scope": "The conversions preserve the raw data. Mutual numerical cutoff satisfaction characterizes equality of fractions rather than structural equality.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Standards.rate_roundtrip",
-      "PhilLib.Standards.rate_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.ManyValued.all_glut",
@@ -947,12 +621,7 @@
     "source": null,
     "locator": "PhilLib.Logic.AtomScope definitions and proofs, beginning with PhilLib.ManyValued.all_glut.",
     "scope": "Use induction on syntax, then transfer a countervaluation to the smaller class without changing the premise test.",
-    "action": "retain",
-    "members": [
-      "PhilLib.ManyValued.all_glut",
-      "PhilLib.ManyValued.failure_consistent",
-      "PhilLib.ManyValued.no_second_atom"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.ManyValued.two_letter_explosion",
@@ -960,13 +629,7 @@
     "source": null,
     "locator": "PhilLib.Logic.AtomScope definitions and proofs, beginning with PhilLib.ManyValued.two_letter_explosion.",
     "scope": "Construct separating sequents from distinct letters. Use the subsingleton collapse for necessity and identity to witness positive satisfiability.",
-    "action": "retain",
-    "members": [
-      "PhilLib.ManyValued.two_letter_explosion",
-      "PhilLib.ManyValued.one_letter_middle",
-      "PhilLib.ManyValued.consistency_threshold",
-      "PhilLib.ManyValued.independence_threshold"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.SleepingBeauty.announcement_specializes",
@@ -974,12 +637,7 @@
     "source": null,
     "locator": "PhilLib.Decision.DaySignal definitions and proofs, beginning with PhilLib.SleepingBeauty.announcement_specializes.",
     "scope": "Substitute the waking equality and cancel a common summand. Check a noisy report restoring one half without either baseline equality.",
-    "action": "retain",
-    "members": [
-      "PhilLib.SleepingBeauty.announcement_specializes",
-      "PhilLib.SleepingBeauty.signal_boundary",
-      "PhilLib.SleepingBeauty.imperfect_half"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.SleepingBeauty.schedule_ratio",
@@ -987,11 +645,7 @@
     "source": null,
     "locator": "PhilLib.Decision.DaySignal definitions and proofs, beginning with PhilLib.SleepingBeauty.schedule_ratio.",
     "scope": "Scale by the first positive Heads count and cancel the positive common price. Compare one opportunity per trial with one at each awakening.",
-    "action": "retain",
-    "members": [
-      "PhilLib.SleepingBeauty.schedule_ratio",
-      "PhilLib.SleepingBeauty.offer_frequency"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.matrix_iff",
@@ -999,12 +653,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Regions definitions and proofs, beginning with PhilLib.Comparison.matrix_iff.",
     "scope": "Unfold the eight comparisons. Use the subtype of requested regions as the witnessing model class.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.matrix_iff",
-      "PhilLib.Comparison.realize_regions",
-      "PhilLib.Comparison.matrix_sharp"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.matrix_transfer",
@@ -1012,11 +661,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Regions definitions and proofs, beginning with PhilLib.Comparison.matrix_transfer.",
     "scope": "Reindex the two tests, locate one representative per occupied region and use the matrix characterization in both directions.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.matrix_transfer",
-      "PhilLib.Comparison.region_coverage"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.box_elim_iff_edge",
@@ -1024,13 +669,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Basic definitions and proofs, beginning with PhilLib.box_elim_iff_edge.",
     "scope": "Use a successor predicate or a singleton to recover an edge, then apply row inclusion to the universal or existential test.",
-    "action": "retain",
-    "members": [
-      "PhilLib.box_elim_iff_edge",
-      "PhilLib.diamond_intro_iff_edge",
-      "PhilLib.box_transfer_iff",
-      "PhilLib.diamond_transfer_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.diamond_mp",
@@ -1038,12 +677,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Basic definitions and proofs, beginning with PhilLib.diamond_mp.",
     "scope": "Keep the same witness for the conditional, then test nested modalities with a row predicate and a singleton at the starting point.",
-    "action": "retain",
-    "members": [
-      "PhilLib.diamond_mp",
-      "PhilLib.box_chain_iff",
-      "PhilLib.box_diamond_return_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Determines.pullback",
@@ -1051,14 +685,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Determination definitions and proofs, beginning with PhilLib.Determines.pullback.",
     "scope": "Restrict the input maps, split product or function equalities, and construct a predicate by existential quantification over the observation fiber.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Determines.pullback",
-      "PhilLib.Determines.pair_iff",
-      "PhilLib.Determines.pointwise_iff",
-      "PhilLib.Determines.context_iff",
-      "PhilLib.Determines.predicate_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Determines.not_iff",
@@ -1066,11 +693,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Determination definitions and proofs, beginning with PhilLib.Determines.not_iff.",
     "scope": "Negate the universal invariance condition to extract a pair. A supplied discrepancy refutes it directly by transport of truth.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Determines.not_iff",
-      "PhilLib.Determines.refute_verdict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.SocialChoice.Preference.asym_of_irrefl_trans",
@@ -1078,12 +701,7 @@
     "source": null,
     "locator": "PhilLib.Ethics.SocialChoice definitions and proofs, beginning with PhilLib.SocialChoice.Preference.asym_of_irrefl_trans.",
     "scope": "Apply transitivity to opposed comparisons and then transport the three ranking laws, using injectivity only to distinguish images.",
-    "action": "retain",
-    "members": [
-      "PhilLib.SocialChoice.Preference.asym_of_irrefl_trans",
-      "PhilLib.SocialChoice.StrictRanking.reverse_iff",
-      "PhilLib.SocialChoice.StrictRanking.pullback"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.SocialChoice.Preference.undefeated_on_iff",
@@ -1091,11 +709,7 @@
     "source": null,
     "locator": "PhilLib.Ethics.SocialChoice definitions and proofs, beginning with PhilLib.SocialChoice.Preference.undefeated_on_iff.",
     "scope": "Convert each possible challenge into a strict inequality and use the natural number order to characterize its negation.",
-    "action": "retain",
-    "members": [
-      "PhilLib.SocialChoice.Preference.undefeated_on_iff",
-      "PhilLib.SocialChoice.Preference.undefeated_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.Compatible.congr",
@@ -1103,15 +717,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Comparison definitions and proofs, beginning with PhilLib.Comparison.Compatible.congr.",
     "scope": "Move witnesses and counterexamples through the pointwise implications and split the clause by conjunction elimination.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.Compatible.congr",
-      "PhilLib.Comparison.Equivalent.strict_conj_iff",
-      "PhilLib.Comparison.equivalent_and_iff",
-      "PhilLib.Comparison.Strict.congr",
-      "PhilLib.Comparison.Strict.weaker",
-      "PhilLib.Comparison.Separates.weaken"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.conflict_iff_of_instances",
@@ -1119,14 +725,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Comparison definitions and proofs, beginning with PhilLib.Comparison.conflict_iff_of_instances.",
     "scope": "Reuse the separate instances, pull any joint witness back to a contradiction and use extensionality for a prescribed verdict.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.conflict_iff_of_instances",
-      "PhilLib.Comparison.Conflict.symm",
-      "PhilLib.Comparison.Conflict.transfer",
-      "PhilLib.Comparison.Conflict.strict_of_common",
-      "PhilLib.Comparison.conflict_criterion_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.universal_iff_subset",
@@ -1134,11 +733,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Comparison definitions and proofs, beginning with PhilLib.Comparison.universal_iff_subset.",
     "scope": "Test the implication with the domain itself. Use the constant true test as the joint instance for strictness.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.universal_iff_subset",
-      "PhilLib.Comparison.strict_universal_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.minimalSufficient_pair_iff",
@@ -1146,11 +741,7 @@
     "source": null,
     "locator": "PhilLib.Logic.MinimalConflict definitions and proofs, beginning with PhilLib.Comparison.minimalSufficient_pair_iff.",
     "scope": "Unpack the Boolean index one deletion at a time and apply the two directions of the restricted equivalence at the retained witnesses.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.minimalSufficient_pair_iff",
-      "PhilLib.Comparison.minimalSufficient_pair_iff_of_exact"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.MinimalConflict.pullback_iff",
@@ -1158,11 +749,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.WitnessTransfer definitions and proofs, beginning with PhilLib.Comparison.MinimalConflict.pullback_iff.",
     "scope": "Reindex impossibility or sufficiency, and read the remaining obligations as hits. In a minimal conflict the background and impossibility rule out an empty index.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.MinimalConflict.pullback_iff",
-      "PhilLib.Comparison.MinimalSufficient.pullback_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.CoversRegions.of_surjective",
@@ -1170,12 +757,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Regions definitions and proofs, beginning with PhilLib.Comparison.CoversRegions.of_surjective.",
     "scope": "Use the cell constraints for each label. Recover reverse separation from incomparability if forward separation holds, and otherwise from failure of equivalence.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.CoversRegions.of_surjective",
-      "PhilLib.Comparison.CoversRegions.compare",
-      "PhilLib.Comparison.matrix_agreement_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Semantics.Alignment.compare",
@@ -1183,11 +765,7 @@
     "source": null,
     "locator": "PhilLib.Foundations.Alignment definitions and proofs, beginning with PhilLib.Semantics.Alignment.compare.",
     "scope": "Reindex the two predicates along each projection and identify the resulting tests pointwise. For translations the target projection is the identity.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Semantics.Alignment.compare",
-      "PhilLib.Semantics.Alignment.translated_claim"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Predication.predicate_eq_iff",
@@ -1195,13 +773,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Determination definitions and proofs, beginning with PhilLib.Predication.predicate_eq_iff.",
     "scope": "Use predicate extensionality for the function-valued observation. Unpack the indices and test equality with the actual reading at each coordinate.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Predication.predicate_eq_iff",
-      "PhilLib.Predication.profile_determines_iff",
-      "PhilLib.Predication.indexed_iff",
-      "PhilLib.Predication.readings_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Predication.relation_iff",
@@ -1209,11 +781,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Determination definitions and proofs, beginning with PhilLib.Predication.relation_iff.",
     "scope": "Apply predicate recovery to a product of observations. Collapse a related pair onto a failed diagonal to refute recovery.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Predication.relation_iff",
-      "PhilLib.Predication.blocks_relation"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Identity.Spheres.no_invariant_representation",
@@ -1221,11 +789,7 @@
     "source": null,
     "locator": "PhilLib.Metaphysics.Identity definitions and proofs, beginning with PhilLib.Identity.Spheres.no_invariant_representation.",
     "scope": "Use profile determination to substitute equal individuals. In the sphere model exchange identifies the profiles but the diagonal fails.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Identity.Spheres.no_invariant_representation",
-      "PhilLib.Identity.relation_of_pii"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Time.during_followedBy",
@@ -1233,13 +797,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Time definitions and proofs, beginning with PhilLib.Time.during_followedBy.",
     "scope": "Reassociate the witnesses to composition, then probe the rows with individual dates and use the local comparability condition.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Time.during_followedBy",
-      "PhilLib.Time.during_total_iff",
-      "PhilLib.Time.during_next_iff",
-      "PhilLib.Time.during_comparable"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Time.during_map_iff",
@@ -1247,12 +805,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Time definitions and proofs, beginning with PhilLib.Time.during_map_iff.",
     "scope": "Test the image with singleton predicates, expand the occurrence pair and inspect the admissibility of each visible label.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Time.during_map_iff",
-      "PhilLib.Time.during_occurrences",
-      "PhilLib.Time.during_exchange_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Epistemology.boxAt_eq_iff",
@@ -1260,10 +813,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Knowledge definitions and proofs, beginning with PhilLib.Epistemology.boxAt_eq_iff.",
     "scope": "Apply the transfer criterion for all predicates in each direction and use function extensionality.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Epistemology.boxAt_eq_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Gettier.knows_iff_box",
@@ -1271,14 +821,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Gettier definitions and proofs, beginning with PhilLib.Gettier.knows_iff_box.",
     "scope": "Unpack each union of alternatives, apply row inclusion for transfer, and preserve belief and support under entailment with the target truth supplied separately.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Gettier.knows_iff_box",
-      "PhilLib.Gettier.relevance_alone_iff",
-      "PhilLib.Gettier.knows_transfer_iff",
-      "PhilLib.Gettier.jtb_iff_box",
-      "PhilLib.Gettier.jtb_of_supported_entailment"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Evidence.evidentialist_box_iff",
@@ -1286,13 +829,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Basing definitions and proofs, beginning with PhilLib.Evidence.evidentialist_box_iff.",
     "scope": "Read evidence equality as equality of all modal verdicts, recover the rows and use the separate proper-basing clause at a known proposition.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Evidence.evidentialist_box_iff",
-      "PhilLib.Evidence.ofGettier_evidence_eq_iff",
-      "PhilLib.Evidence.support_evidentialist_iff",
-      "PhilLib.Evidence.based_of_known_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Intention.Intended.map_iff",
@@ -1300,13 +837,7 @@
     "source": null,
     "locator": "PhilLib.Action.Intention definitions and proofs, beginning with PhilLib.Intention.Intended.map_iff.",
     "scope": "Induct on the derivation of an intention in each direction. Use leastness to characterize a separate test for the same closure.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Intention.Intended.map_iff",
-      "PhilLib.Intention.Intended.map",
-      "PhilLib.Intention.Intended.reflect",
-      "PhilLib.Intention.realizes_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Agency.attribution_iff",
@@ -1314,12 +845,7 @@
     "source": null,
     "locator": "PhilLib.Ethics.Alternatives definitions and proofs, beginning with PhilLib.Agency.attribution_iff.",
     "scope": "Construct the verdict from the image of sufficient cases. Use constant verdicts for separate feasibility and test the weaker two-case constraint directly.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Agency.attribution_iff",
-      "PhilLib.Agency.attribution_conflict_iff",
-      "PhilLib.Agency.pair_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Mereology.overlap_recovery_iff",
@@ -1327,10 +853,7 @@
     "source": null,
     "locator": "PhilLib.Metaphysics.Mereology, Overlap and StrongSupplementation, with Frame.Transitive from PhilLib.Logic.Frames.",
     "scope": "Profile inclusion composes, yielding transitivity. If every part of x overlaps y, any overlap with x extends to y by descending through a shared part. Classically this yields a disjoint supplement for each failed inclusion. Conversely, a supplement z has a part even if z is not assumed part of itself, by applying supplementation to z and z in that case.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Mereology.overlap_recovery_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Frame.Reach.propagate",
@@ -1338,13 +861,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Frames definitions and proofs, beginning with PhilLib.Frame.Reach.propagate.",
     "scope": "Use induction on the given path. Apply propagation to an implication for the backwards rule and to a fixed reachability set for composition and the converse. No symmetry, seriality or finiteness of the frame is assumed.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Frame.Reach.propagate",
-      "PhilLib.Frame.Reach.reflect",
-      "PhilLib.Frame.Reach.trans",
-      "PhilLib.Frame.Reach.iff_invariants"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Quantified.equivalence_iff_return_if_inhabited",
@@ -1352,10 +869,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Quantified definitions and proofs, beginning with PhilLib.Quantified.equivalence_iff_return_if_inhabited.",
     "scope": "Test the domain of points reachable from the later world using one outer individual. Conversely each object quantified over already witnesses inhabitation, so its existence predicate can travel along the return path in the appropriate direction.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Quantified.equivalence_iff_return_if_inhabited"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Counterfactual.cemFor_iff",
@@ -1363,14 +877,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Counterfactual definitions and proofs, beginning with PhilLib.Counterfactual.cemFor_iff.",
     "scope": "At a fixed input, agreement on each test suffices for the restricted disjunction by classical reasoning. For uniform recovery over all selectors, use a selector returning any proposed indistinguishable pair. With success imposed at every input, use its intersection with each input instead. Necessity then concerns just pairs satisfying the fixed antecedent.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Counterfactual.cemFor_iff",
-      "PhilLib.Counterfactual.cemFor_of_cem",
-      "PhilLib.Counterfactual.cemFor_pair_iff",
-      "PhilLib.Counterfactual.cemFor_recovery_iff",
-      "PhilLib.Counterfactual.cemFor_success_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Counterfactual.cemFor_equivalent",
@@ -1378,11 +885,7 @@
     "source": null,
     "locator": "PhilLib.Logic.SelectionMaps and PhilLib.Logic.Counterfactual, proofs of the test-profile criteria.",
     "scope": "Use the profile recovery theorem for equivalence. Failure of determination supplies a distinct pair for the converse countermodel. A singleton selector provides the positive witness even when no antecedent world exists.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Counterfactual.cemFor_equivalent",
-      "PhilLib.Counterfactual.cemFor_strict"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Comparison.uniform_implies_pointwise",
@@ -1390,12 +893,7 @@
     "source": null,
     "locator": "PhilLib.Logic.Comparison, uniform_implies_pointwise through uniform_strict_iff.",
     "scope": "The graph of a nonconstant assignment and the full relation realize the two profiles. Conversely a uniform model supplies a candidate, and the failure of each candidate in the separating model forces two distinct cases and candidates. The forward rule requires no choice of representatives.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Comparison.uniform_implies_pointwise",
-      "PhilLib.Comparison.uniform_strict_of_split",
-      "PhilLib.Comparison.uniform_strict_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Credence.Mixture.stableCells",
@@ -1403,11 +901,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Jeffrey, Rigid.mixture and Mixture.stableCells.",
     "scope": "Split each posterior event before substituting the two equalities. Conversely test each cell and its intersection with the event. Cancel only the other prior price. Neither direction uses normalization or a conditional on an impossible event.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Credence.Mixture.stableCells",
-      "PhilLib.Credence.Rigid.mixture"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Counterfactual.single_iff_cemFor",
@@ -1415,12 +909,7 @@
     "source": null,
     "locator": "PhilLib.Logic.SelectionMaps, single_iff_cemFor, closest_refinement_iff, closest_single_iff.",
     "scope": "Reduce a verdict to agreement of the selected worlds. Two minima have equal rank. In reverse, take a two-point antecedent on which both tied points are minima. For singleton recovery use all predicates as the second vocabulary and test identity.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Counterfactual.single_iff_cemFor",
-      "PhilLib.Counterfactual.closest_refinement_iff",
-      "PhilLib.Counterfactual.closest_single_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Credence.Update.agree_iff",
@@ -1428,12 +917,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Conditionalization, Update.agree_iff, Update.certain_iff, Update.change_iff.",
     "scope": "An update makes a second event certain precisely when intersecting with it preserves the evidence price. Conditioning a coherent book on its own certain event leaves it unchanged. Apply order independence to those two stationary second steps. For the replacement test build the second conditional book only after deriving positivity.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Credence.Update.agree_iff",
-      "PhilLib.Credence.Update.certain_iff",
-      "PhilLib.Credence.Update.change_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Credence.cell_agree_iff",
@@ -1441,10 +925,7 @@
     "source": null,
     "locator": "PhilLib.Epistemology.Conditionalization, cell_agree_iff.",
     "scope": "Agreement gives each cell probability one in the other book. A state in only one cell gives positive mass to the intersection of that cell with the complement of the other, a contradiction. Equal cells give agreement by uniqueness.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Credence.cell_agree_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Language.PartialDesignation.required_iff_guarded",
@@ -1452,12 +933,7 @@
     "source": null,
     "locator": "PhilLib.Language.PartialDesignation, required_iff_guarded, guarded_transfer_iff, required_transfer_iff.",
     "scope": "First unpack the option witness. Rewrite guarded truth as a universal test on the realized values and use universal_iff_subset. The constant true predicate detects totality. Apply the guarded criterion under the source totality hypothesis.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Language.PartialDesignation.required_iff_guarded",
-      "PhilLib.Language.PartialDesignation.guarded_transfer_iff",
-      "PhilLib.Language.PartialDesignation.required_transfer_iff"
-    ]
+    "action": "retain"
   },
   {
     "key": "PhilLib.Mereology.Fusion.part_iff",
@@ -1465,11 +941,6 @@
     "source": null,
     "locator": "PhilLib.Metaphysics.Mereology, Fusion.part_iff, fusion_iff_covered, exists_fusion_iff_covered.",
     "scope": "Use recovery of parthood from profile inclusion on both sides of the fusion clause. A common part of a probe and the upper bound witnesses the need for coverage. If any fusion exists, leastness puts the proposed bound below it, so all its parts are covered.",
-    "action": "retain",
-    "members": [
-      "PhilLib.Mereology.Fusion.part_iff",
-      "PhilLib.Mereology.fusion_iff_covered",
-      "PhilLib.Mereology.exists_fusion_iff_covered"
-    ]
+    "action": "retain"
   }
 ]

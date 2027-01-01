@@ -233,6 +233,9 @@ theorem independent :
 
 end TwoDates
 
+private theorem pairs_eq {R T : Relation S} (h : Equivalent (Pairs R) (Pairs T)) : R = T :=
+  funext fun a => funext fun b => propext (h (a, b))
+
 namespace Crossed
 
 /-- Stages 0 and 4 are simultaneous. The intervening stages have distinct dates. -/
@@ -254,10 +257,7 @@ theorem no_rivals : Local time (Continuous links) := by
   have ht : Frame.Transitive links := by
     unfold Frame.Transitive links
     decide
-  have eq : Continuous links = links := by
-    funext a b
-    exact propext ((direct_iff_transitive links).mpr ht (a, b)).symm
-  rw [eq]
+  rw [← pairs_eq ((direct_iff_transitive links).mpr ht)]
   unfold Local Fission Merger links time
   constructor <;> decide
 
@@ -485,10 +485,7 @@ theorem no_rivals : Local time links ∧ Local time (Continuous links) := by
   have ht : Frame.Transitive links := by
     unfold Frame.Transitive links
     decide
-  have eq : Continuous links = links := by
-    funext a b
-    exact propext ((direct_iff_transitive links).mpr ht (a, b)).symm
-  rw [eq, and_self]
+  rw [← pairs_eq ((direct_iff_transitive links).mpr ht), and_self]
   unfold Local Fission Merger links time
   constructor <;> decide
 

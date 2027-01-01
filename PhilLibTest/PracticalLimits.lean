@@ -1,4 +1,28 @@
-import PhilLib
+import PhilLib.Action.Histories
+import PhilLib.Action.Initiation
+import PhilLib.Action.Reasons
+import PhilLib.Decision.Ambiguity
+import PhilLib.Decision.Newcomb
+import PhilLib.Decision.Subjective
+import PhilLib.Ethics.CodeCost
+import PhilLib.Ethics.Complaints
+import PhilLib.Ethics.Involvement
+import PhilLib.Ethics.RightsScope
+import PhilLib.Ethics.Transfers
+import PhilLib.Ethics.UniversalLaw
+import PhilLib.Metaethics.Embedding
+import PhilLib.Mind.CoCauses
+import PhilLib.Mind.JointReference
+import PhilLib.Mind.RealizationLaws
+import PhilLib.Politics.Distribution
+import PhilLib.Religion.Cosmological
+import PhilLib.Religion.Indifference
+import PhilLib.Religion.Ontological
+import PhilLib.Religion.Prevention
+import PhilLib.Science.Adequacy
+import PhilLib.Science.Mediation
+import PhilLib.Science.NicodDirect
+import PhilLib.Science.RavenScope
 
 /-! Local changes to the backgrounds of comparisons. -/
 namespace PhilLibTest.PracticalLimits

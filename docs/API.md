@@ -2,9 +2,9 @@
 
 [Home](../README.md) · [Finder](Finder.html) · [Theories](Theories.md) · [Concepts](Concepts.md) · [API](API.md) · [Imports](Imports.md) · [Theorems](Theorems.md) · [Comparisons](Comparisons.md) · [Audit](Audit.md) · [Bibliography](Bibliography.md)
 
-0.4.0 · 216 topic modules · 2091 theorems · 1103 comparisons
+0.5.0 · 219 topic modules · 2115 theorems · 1108 comparisons
 
-Import `PhilLib` for the complete collection, `PhilLib.Foundations` for shared tools, or any subject below. This reference covers 1782 named definitions, abbreviations, structures and inductive types. Follow the source link for fields and constructors. The [theorem index](Theorems.md) completes the set of 3873 author-declared signatures.
+Import `PhilLib` for the complete collection, `PhilLib.Foundations` for shared tools, or any subject below. This reference covers 1791 named definitions, abbreviations, structures and inductive types. Follow the source link for fields and constructors. The [theorem index](Theorems.md) completes the set of 3906 author-declared signatures.
 
 ## Import paths
 
@@ -14,11 +14,11 @@ Import `PhilLib` for the complete collection, `PhilLib.Foundations` for shared t
 - [`import PhilLib.Epistemology`](../PhilLib/Epistemology.lean) — [Standards](#phillibepistemologystandards), [Agreement](#phillibepistemologyagreement), [Armchair](#phillibepistemologyarmchair), [Basing](#phillibepistemologybasing), [BeliefRevision](#phillibepistemologybeliefrevision), [BeliefScope](#phillibepistemologybeliefscope), [CausalKnowledge](#phillibepistemologycausalknowledge), [Closure](#phillibepistemologyclosure), [Coherence](#phillibepistemologycoherence), [Conditionalization](#phillibepistemologyconditionalization), [Credence](#phillibepistemologycredence), [DutchBook](#phillibepistemologydutchbook), [Evidence](#phillibepistemologyevidence), [EvidenceBase](#phillibepistemologyevidencebase), [FalseLemmas](#phillibepistemologyfalselemmas), [FitchScope](#phillibepistemologyfitchscope), [FrameScope](#phillibepistemologyframescope), [Gettier](#phillibepistemologygettier), [InferentialReliability](#phillibepistemologyinferentialreliability), [Jeffrey](#phillibepistemologyjeffrey), [Knowledge](#phillibepistemologyknowledge), [KnowledgeBelief](#phillibepistemologyknowledgebelief), [Learning](#phillibepistemologylearning), [MethodTracking](#phillibepistemologymethodtracking), [PublicAnnouncement](#phillibepistemologypublicannouncement), [Regress](#phillibepistemologyregress), [Reliability](#phillibepistemologyreliability), [Skepticism](#phillibepistemologyskepticism), [Testimony](#phillibepistemologytestimony), [Tracking](#phillibepistemologytracking), [Transmission](#phillibepistemologytransmission), [Virtue](#phillibepistemologyvirtue)
 - [`import PhilLib.Ethics`](../PhilLib/Ethics.lean) — [Alternatives](#phillibethicsalternatives), [Character](#phillibethicscharacter), [CodeCost](#phillibethicscodecost), [Complaints](#phillibethicscomplaints), [Consequences](#phillibethicsconsequences), [Control](#phillibethicscontrol), [Dilemmas](#phillibethicsdilemmas), [Distribution](#phillibethicsdistribution), [DoubleEffect](#phillibethicsdoubleeffect), [Involvement](#phillibethicsinvolvement), [LiberalParadox](#phillibethicsliberalparadox), [Obligation](#phillibethicsobligation), [Population](#phillibethicspopulation), [Reparation](#phillibethicsreparation), [Rescue](#phillibethicsrescue), [RightsScope](#phillibethicsrightsscope), [SocialChoice](#phillibethicssocialchoice), [Transfers](#phillibethicstransfers), [UniversalLaw](#phillibethicsuniversallaw)
 - [`import PhilLib.Foundations`](../PhilLib/Foundations.lean) — [Alignment](#phillibfoundationsalignment), [Semantics](#phillibfoundationssemantics), [Reflection](#phillibfoundationsreflection), [Regions](#phillibfoundationsregions), [Translation](#phillibfoundationstranslation), [WitnessTransfer](#phillibfoundationswitnesstransfer), [Basic](#philliblogicbasic), [Comparison](#philliblogiccomparison), [Background](#philliblogicbackground), [MinimalConflict](#philliblogicminimalconflict), [Determination](#philliblogicdetermination), [Frames](#philliblogicframes)
-- [`import PhilLib.Language`](../PhilLib/Language.lean) — [BeliefContent](#philliblanguagebeliefcontent), [Designation](#philliblanguagedesignation), [Boundaries](#philliblanguageboundaries), [Character](#philliblanguagecharacter), [DescriptionSyntax](#philliblanguagedescriptionsyntax), [Descriptions](#philliblanguagedescriptions), [Externalism](#philliblanguageexternalism), [FirstOrderBridge](#philliblanguagefirstorderbridge), [FixedPointTruth](#philliblanguagefixedpointtruth), [GodelSchmidt](#philliblanguagegodelschmidt), [Implicature](#philliblanguageimplicature), [InferentialRole](#philliblanguageinferentialrole), [MaterialInference](#philliblanguagematerialinference), [PartialDesignation](#philliblanguagepartialdesignation), [Projection](#philliblanguageprojection), [ProjectionOrders](#philliblanguageprojectionorders), [ProjectionSyntax](#philliblanguageprojectionsyntax), [Reference](#philliblanguagereference), [RevisionTruth](#philliblanguagerevisiontruth), [SecondaryImplicature](#philliblanguagesecondaryimplicature), [SpeechActs](#philliblanguagespeechacts), [Support](#philliblanguagesupport), [Tarski](#philliblanguagetarski), [Transmission](#philliblanguagetransmission), [Truth](#philliblanguagetruth), [TruthConditions](#philliblanguagetruthconditions), [TruthSupport](#philliblanguagetruthsupport), [Uptake](#philliblanguageuptake), [Vagueness](#philliblanguagevagueness)
+- [`import PhilLib.Language`](../PhilLib/Language.lean) — [BeliefContent](#philliblanguagebeliefcontent), [Designation](#philliblanguagedesignation), [Boundaries](#philliblanguageboundaries), [Character](#philliblanguagecharacter), [CounterfactualTies](#philliblanguagecounterfactualties), [DescriptionSyntax](#philliblanguagedescriptionsyntax), [Descriptions](#philliblanguagedescriptions), [Externalism](#philliblanguageexternalism), [FirstOrderBridge](#philliblanguagefirstorderbridge), [FixedPointTruth](#philliblanguagefixedpointtruth), [GodelSchmidt](#philliblanguagegodelschmidt), [Implicature](#philliblanguageimplicature), [InferentialRole](#philliblanguageinferentialrole), [MaterialInference](#philliblanguagematerialinference), [PartialDesignation](#philliblanguagepartialdesignation), [Projection](#philliblanguageprojection), [ProjectionOrders](#philliblanguageprojectionorders), [ProjectionSyntax](#philliblanguageprojectionsyntax), [Reference](#philliblanguagereference), [RevisionTruth](#philliblanguagerevisiontruth), [SecondaryImplicature](#philliblanguagesecondaryimplicature), [SpeechActs](#philliblanguagespeechacts), [Support](#philliblanguagesupport), [Tarski](#philliblanguagetarski), [Transmission](#philliblanguagetransmission), [Truth](#philliblanguagetruth), [TruthConditions](#philliblanguagetruthconditions), [TruthSupport](#philliblanguagetruthsupport), [Uptake](#philliblanguageuptake), [Vagueness](#philliblanguagevagueness)
 - [`import PhilLib.Law`](../PhilLib/Law.lean) — [Interpretation](#philliblawinterpretation), [Validity](#philliblawvalidity)
-- [`import PhilLib.Logic`](../PhilLib/Logic.lean) — [Background](#philliblogicbackground), [Basic](#philliblogicbasic), [Comparison](#philliblogiccomparison), [ConditionalCalculus](#philliblogicconditionalcalculus), [Conditionals](#philliblogicconditionals), [Counterfactual](#philliblogiccounterfactual), [Defeasible](#philliblogicdefeasible), [Determination](#philliblogicdetermination), [Disjunctive](#philliblogicdisjunctive), [FirstOrder](#philliblogicfirstorder), [Frames](#philliblogicframes), [Free](#philliblogicfree), [Goedel](#philliblogicgoedel), [Interactions](#philliblogicinteractions), [Intuitionistic](#philliblogicintuitionistic), [Limit](#philliblogiclimit), [LinearTime](#philliblogiclineartime), [AtomScope](#philliblogicatomscope), [ManyValued](#philliblogicmanyvalued), [SupportSemantics](#philliblogicsupportsemantics), [MinimalConflict](#philliblogicminimalconflict), [MixedStandards](#philliblogicmixedstandards), [ModalSystems](#philliblogicmodalsystems), [ModalTranslation](#philliblogicmodaltranslation), [Paraconsistency](#philliblogicparaconsistency), [ProofSystem](#philliblogicproofsystem), [Quantified](#philliblogicquantified), [Relevance](#philliblogicrelevance), [RankingAgreement](#philliblogicrankingagreement), [RestrictedFitch](#philliblogicrestrictedfitch), [SelectionMaps](#philliblogicselectionmaps), [SuccessorTests](#philliblogicsuccessortests), [TemporalApplications](#philliblogictemporalapplications), [Tense](#philliblogictense), [Time](#philliblogictime)
+- [`import PhilLib.Logic`](../PhilLib/Logic.lean) — [Background](#philliblogicbackground), [Basic](#philliblogicbasic), [Comparison](#philliblogiccomparison), [ConditionalCalculus](#philliblogicconditionalcalculus), [ConditionalExpressibility](#philliblogicconditionalexpressibility), [Conditionals](#philliblogicconditionals), [Counterfactual](#philliblogiccounterfactual), [Defeasible](#philliblogicdefeasible), [Determination](#philliblogicdetermination), [Disjunctive](#philliblogicdisjunctive), [FirstOrder](#philliblogicfirstorder), [Frames](#philliblogicframes), [Free](#philliblogicfree), [Goedel](#philliblogicgoedel), [Interactions](#philliblogicinteractions), [Intuitionistic](#philliblogicintuitionistic), [Limit](#philliblogiclimit), [LinearTime](#philliblogiclineartime), [AtomScope](#philliblogicatomscope), [ManyValued](#philliblogicmanyvalued), [SupportSemantics](#philliblogicsupportsemantics), [MinimalConflict](#philliblogicminimalconflict), [MixedStandards](#philliblogicmixedstandards), [ModalSystems](#philliblogicmodalsystems), [ModalTranslation](#philliblogicmodaltranslation), [Paraconsistency](#philliblogicparaconsistency), [ProofSystem](#philliblogicproofsystem), [Quantified](#philliblogicquantified), [Relevance](#philliblogicrelevance), [RankingAgreement](#philliblogicrankingagreement), [RestrictedFitch](#philliblogicrestrictedfitch), [SelectionMaps](#philliblogicselectionmaps), [SuccessorTests](#philliblogicsuccessortests), [TemporalApplications](#philliblogictemporalapplications), [Tense](#philliblogictense), [Time](#philliblogictime)
 - [`import PhilLib.Metaethics`](../PhilLib/Metaethics.lean) — [Embedding](#phillibmetaethicsembedding), [Partial](#phillibmetaethicspartial), [Realism](#phillibmetaethicsrealism)
-- [`import PhilLib.Metaphysics`](../PhilLib/Metaphysics.lean) — [Actualism](#phillibmetaphysicsactualism), [Atomism](#phillibmetaphysicsatomism), [BinaryParts](#phillibmetaphysicsbinaryparts), [Causation](#phillibmetaphysicscausation), [CauseMembership](#phillibmetaphysicscausemembership), [Constitution](#phillibmetaphysicsconstitution), [Counterpart](#phillibmetaphysicscounterpart), [Dependence](#phillibmetaphysicsdependence), [Essence](#phillibmetaphysicsessence), [FissionScope](#phillibmetaphysicsfissionscope), [FoundationsAndParts](#phillibmetaphysicsfoundationsandparts), [Grounding](#phillibmetaphysicsgrounding), [Identity](#phillibmetaphysicsidentity), [Laws](#phillibmetaphysicslaws), [Mereology](#phillibmetaphysicsmereology), [Nominalism](#phillibmetaphysicsnominalism), [Persistence](#phillibmetaphysicspersistence), [PersonalIdentity](#phillibmetaphysicspersonalidentity), [Qualities](#phillibmetaphysicsqualities), [RootedDescent](#phillibmetaphysicsrooteddescent), [Substance](#phillibmetaphysicssubstance), [TemporalOntology](#phillibmetaphysicstemporalontology), [StageGrowth](#phillibmetaphysicsstagegrowth), [Theseus](#phillibmetaphysicstheseus), [Worlds](#phillibmetaphysicsworlds)
+- [`import PhilLib.Metaphysics`](../PhilLib/Metaphysics.lean) — [Actualism](#phillibmetaphysicsactualism), [Atomism](#phillibmetaphysicsatomism), [BinaryParts](#phillibmetaphysicsbinaryparts), [Causation](#phillibmetaphysicscausation), [CauseMembership](#phillibmetaphysicscausemembership), [Constitution](#phillibmetaphysicsconstitution), [Counterpart](#phillibmetaphysicscounterpart), [Dependence](#phillibmetaphysicsdependence), [Essence](#phillibmetaphysicsessence), [FissionScope](#phillibmetaphysicsfissionscope), [FoundationsAndParts](#phillibmetaphysicsfoundationsandparts), [Grounding](#phillibmetaphysicsgrounding), [Identity](#phillibmetaphysicsidentity), [Laws](#phillibmetaphysicslaws), [MemoryEvidence](#phillibmetaphysicsmemoryevidence), [Mereology](#phillibmetaphysicsmereology), [Nominalism](#phillibmetaphysicsnominalism), [Persistence](#phillibmetaphysicspersistence), [PersonalIdentity](#phillibmetaphysicspersonalidentity), [Qualities](#phillibmetaphysicsqualities), [RootedDescent](#phillibmetaphysicsrooteddescent), [Substance](#phillibmetaphysicssubstance), [TemporalOntology](#phillibmetaphysicstemporalontology), [StageGrowth](#phillibmetaphysicsstagegrowth), [Theseus](#phillibmetaphysicstheseus), [Worlds](#phillibmetaphysicsworlds)
 - [`import PhilLib.Mind`](../PhilLib/Mind.lean) — [ChineseRoom](#phillibmindchineseroom), [CoCauses](#phillibmindcocauses), [Elimination](#phillibmindelimination), [Exclusion](#phillibmindexclusion), [Global](#phillibmindglobal), [Identity](#phillibmindidentity), [JointReference](#phillibmindjointreference), [Mary](#phillibmindmary), [RealizationLaws](#phillibmindrealizationlaws), [Roles](#phillibmindroles), [Supervenience](#phillibmindsupervenience), [WorldLabels](#phillibmindworldlabels)
 - [`import PhilLib.PhilosophyOfMathematics`](../PhilLib/PhilosophyOfMathematics.lean) — [Abstraction](#phillibphilosophyofmathematicsabstraction), [Access](#phillibphilosophyofmathematicsaccess), [Calculus](#phillibphilosophyofmathematicscalculus), [Positions](#phillibphilosophyofmathematicspositions), [Practice](#phillibphilosophyofmathematicspractice), [Predecessor](#phillibphilosophyofmathematicspredecessor), [Principles](#phillibphilosophyofmathematicsprinciples), [Witnesses](#phillibphilosophyofmathematicswitnesses)
 - [`import PhilLib.Politics`](../PhilLib/Politics.lean) — [Distribution](#phillibpoliticsdistribution), [Entitlement](#phillibpoliticsentitlement), [Liberties](#phillibpoliticsliberties), [Rectification](#phillibpoliticsrectification)
@@ -7802,6 +7802,33 @@ PhilLib.Language.Character.actually {C W : Type} (actual : C → W)
   (s : PhilLib.Language.Character.Sentence C W) : PhilLib.Language.Character.Sentence C W
 ```
 
+## PhilLib.Language.CounterfactualTies
+
+[Source](../PhilLib/Language/CounterfactualTies.lean) · [Guide](CounterfactualTies.md) · [PhilLib.Language.CounterfactualTies](Audit.md#philliblanguagecounterfactualties) · 1 entries
+
+At one world and antecedent, compare universal truth on a selected set with support over a family of single choices.
+
+[12 theorems in this module](Theorems.md#philliblanguagecounterfactualties)
+
+### [`PhilLib.Counterfactual.Resolves`](../PhilLib/Language/CounterfactualTies.lean#L22)
+
+`def` · The resolutions pick only selected worlds and reach every selected world.
+Different indices may pick the same world.
+
+```lean
+PhilLib.Counterfactual.Resolves.{u, v} {W : Type u} {R : Type v}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (f : R → W) : Prop
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.Resolves.{u, v} {W : Type u} {R : Type v} (s : PhilLib.Counterfactual.Selection W)
+  (w : W) (p : PhilLib.Intension W) (f : R → W) : Prop
+```
+
+</details>
+
 ## PhilLib.Language.DescriptionSyntax
 
 [Source](../PhilLib/Language/DescriptionSyntax.lean) · [Guide](Semantics.md) · [PhilLib.Language.DescriptionSyntax](Audit.md#philliblanguagedescriptionsyntax) · 8 entries
@@ -10904,6 +10931,82 @@ PhilLib.CK.Success {W : Type} (s : PhilLib.Counterfactual.Selection W) : Prop
 
 ```lean
 PhilLib.CK.Centered {W : Type} (s : PhilLib.Counterfactual.Selection W) : Prop
+```
+
+## PhilLib.Logic.ConditionalExpressibility
+
+[Source](../PhilLib/Logic/ConditionalExpressibility.lean) · [Guide](LogicCompletion.md) · [PhilLib.Logic.ConditionalExpressibility](Audit.md#philliblogicconditionalexpressibility) · 7 entries
+
+Compare atomic, propositional and unrestricted CK consequents at fixed interpretations. A four-world ranking tests whether nesting reveals disagreement between tied alternatives.
+
+[9 theorems in this module](Theorems.md#philliblogicconditionalexpressibility)
+
+### [`PhilLib.CK.Formula.ConditionalFree`](../PhilLib/Logic/ConditionalExpressibility.lean#L18)
+
+`def` · The fragment generated by atoms, falsity and material implication.
+
+```lean
+PhilLib.CK.Formula.ConditionalFree {A : Type} : PhilLib.CK.Formula A → Prop
+```
+
+### [`PhilLib.CK.propTests`](../PhilLib/Logic/ConditionalExpressibility.lean#L34)
+
+`def` · Test all conditional-free CK formulas with a single valuation.
+
+```lean
+PhilLib.CK.propTests {A W : Type} (s : PhilLib.Counterfactual.Selection W)
+  (v : A → PhilLib.Intension W) (f : { f // f.ConditionalFree }) : PhilLib.Intension W
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.propTests {A W : Type} (s : PhilLib.Counterfactual.Selection W) (v : A → PhilLib.Intension W)
+  (f : @Subtype (PhilLib.CK.Formula A) fun f => @PhilLib.CK.Formula.ConditionalFree A f) : PhilLib.Intension W
+```
+
+</details>
+
+### [`PhilLib.CK.FourWorlds.Site`](../PhilLib/Logic/ConditionalExpressibility.lean#L77)
+
+`inductive` · The point t has two tied alternatives x and y. The fourth point u
+competes with t when the antecedent is reversed.
+
+```lean
+PhilLib.CK.FourWorlds.Site : Type
+```
+
+### [`PhilLib.CK.FourWorlds.TestLetter`](../PhilLib/Logic/ConditionalExpressibility.lean#L81)
+
+`inductive` · The outer antecedent and the inner consequent use different letters.
+
+```lean
+PhilLib.CK.FourWorlds.TestLetter : Type
+```
+
+### [`PhilLib.CK.FourWorlds.rankAt`](../PhilLib/Logic/ConditionalExpressibility.lean#L87)
+
+`def` · Strict centers, with t preferred to u at x and u preferred to t at y.
+
+```lean
+PhilLib.CK.FourWorlds.rankAt : PhilLib.CK.FourWorlds.Site → PhilLib.CK.FourWorlds.Site → Nat
+```
+
+### [`PhilLib.CK.FourWorlds.valuation`](../PhilLib/Logic/ConditionalExpressibility.lean#L93)
+
+`def` · Both alternatives agree on every letter. Only t satisfies q.
+
+```lean
+PhilLib.CK.FourWorlds.valuation :
+  PhilLib.CK.FourWorlds.TestLetter → PhilLib.Intension PhilLib.CK.FourWorlds.Site
+```
+
+### [`PhilLib.CK.FourWorlds.inner`](../PhilLib/Logic/ConditionalExpressibility.lean#L98)
+
+`def` · The test "if p were false, q would hold".
+
+```lean
+PhilLib.CK.FourWorlds.inner : PhilLib.CK.Formula PhilLib.CK.FourWorlds.TestLetter
 ```
 
 ## PhilLib.Logic.Conditionals
@@ -15195,7 +15298,7 @@ PhilLib.PersonalIdentity.FissionScope.TwoDates.time
 
 </details>
 
-### [`PhilLib.PersonalIdentity.FissionScope.Crossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L239)
+### [`PhilLib.PersonalIdentity.FissionScope.Crossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L242)
 
 `def` · Stages 0 and 4 are simultaneous. The intervening stages have distinct dates.
 
@@ -15212,7 +15315,7 @@ PhilLib.PersonalIdentity.FissionScope.Crossed.time
 
 </details>
 
-### [`PhilLib.PersonalIdentity.FissionScope.Crossed.links`](../PhilLib/Metaphysics/FissionScope.lean#L243)
+### [`PhilLib.PersonalIdentity.FissionScope.Crossed.links`](../PhilLib/Metaphysics/FissionScope.lean#L246)
 
 `def` · The chain of forced equalities follows the diagram 0 → 1 ← 2 → 3 ← 4.
 
@@ -15615,6 +15718,31 @@ PhilLib.Laws.GoverningDifference {P D I X : Type} (f : X → PhilLib.Laws.Study 
 ```lean
 PhilLib.Laws.Agreement {P D I X : Type} (f : X → PhilLib.Laws.Study P D I) : Prop
 ```
+
+## PhilLib.Metaphysics.MemoryEvidence
+
+[Source](../PhilLib/Metaphysics/MemoryEvidence.lean) · [Guide](MetaphysicsCompletion.md) · [PhilLib.Metaphysics.MemoryEvidence](Audit.md#phillibmetaphysicsmemoryevidence) · 1 entries
+
+Hold candidate memory evidence fixed, vary causal eligibility before forming chains and compare sufficiency for identity with exact representation.
+
+[3 theorems in this module](Theorems.md#phillibmetaphysicsmemoryevidence)
+
+### [`PhilLib.PersonalIdentity.MemoryEvidence.qualified`](../PhilLib/Metaphysics/MemoryEvidence.lean#L18)
+
+`def` · Evidence and causal eligibility must concern the same pair of stages.
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.qualified {S : Type} (M C : PhilLib.Relation S) :
+  PhilLib.Relation S
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.qualified {S : Type} (M C : PhilLib.Relation S) : PhilLib.Relation S
+```
+
+</details>
 
 ## PhilLib.Metaphysics.Mereology
 

@@ -6,11 +6,14 @@ import {createHash} from 'node:crypto';
 export const tag='0.3.0';
 export const commit='d9d644d68667432e27271707f897a83d701dc04d';
 export const baselinePath='catalog/api-'+tag+'.json';
+export const release04={tag:'0.4.0',commit:'115eebf6c836bfc5cc70ddfda61039d7188f6ae9'};
+export const deltaPath='catalog/api-'+release04.tag+'-delta.json';
+const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const sorted=map=>Object.fromEntries([...map.keys()].sort().map(k=>[k,map.get(k)]));
 
 export function surface(rows,generated,graph,toolchain) {
   assert.equal('leanprover/lean4:v'+generated.compiler,toolchain,
     'The API extractor must use the pinned Lean compiler');
-  const sorted=map=>Object.fromEntries([...map.keys()].sort().map(k=>[k,map.get(k)]));
   function signature({name,mod,category,explicitSig}) {
     assert.ok(Object.hasOwn(graph,mod),'Unknown import path for '+name);
     const sig=explicitSig.replace(/\s+/g,' ').trim();
@@ -39,9 +42,28 @@ export function surface(rows,generated,graph,toolchain) {
 export function verifyFrozen(baseline) {
   assert.equal(baseline.tag,tag);
   assert.equal(baseline.commit,commit);
-  assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),
+  assert.equal(digest(baseline),
     'c7db2a43b86e479d4ed3d563604400a674676746f0e847a081fdad55f6f7dd20',
     'Changed 0.3.0 release inventory. Reproduce it from the tag before review.');
+}
+
+// Both releases have identical generated providers and import lists. The
+// complete tagged inventory must be recoverable by adding authored names only.
+export function extendBaseline(base,delta) {
+  verifyFrozen(base);
+  assert.equal(digest(delta),'0a27df52e023fda340e4f0ae9f7200cad9294f4dd5f38fa4fba51aba11cf05cd',
+    'Changed 0.4.0 release delta. Reproduce it from the tags before review.');
+  assert.equal(delta.base,base.tag);
+  assert.equal(delta.tag,release04.tag);
+  assert.equal(delta.commit,release04.commit);
+  const names=new Map(Object.entries(base.public));
+  for (const [name,entry] of Object.entries(delta.public)) {
+    assert.ok(!names.has(name),'Release delta redefines '+name);
+    names.set(name,entry);
+  }
+  const full={...base,...release04,public:sorted(names)};
+  assert.equal(digest(full),delta.sha256,'The reconstructed 0.4.0 inventory differs from the release');
+  return full;
 }
 
 export function checkSurface(current,baseline) {
@@ -49,7 +71,7 @@ export function checkSurface(current,baseline) {
   function checkNames(before,after,group) {
     for (const [name,signature] of Object.entries(before)) {
       assert.ok(after && Object.hasOwn(after,name),'Missing '+group+' declaration '+name);
-      assert.deepEqual(after[name],signature,'Public API changed since '+tag+' at '+name);
+      assert.deepEqual(after[name],signature,'Public API changed since '+baseline.tag+' at '+name);
     }
   }
   checkNames(baseline.public,current.public,'public');

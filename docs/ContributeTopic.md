@@ -4,7 +4,7 @@
 
 Start with a question small enough to settle in one file. Does the necessity of a contradiction mean that the actual world is contradictory? With an unrestricted relation it tells us exactly that no world is accessible from the evaluation point. The result uses the universal clause for the box. A serial relation rules out the empty row. It takes an additional philosophical argument to decide whether a given modality should be serial.
 
-To try this walkthrough in a fresh copy, run `node scripts/TryTopic.mjs` from the root with Node 22 or later. The command copies source files into an ignored directory under `.lake`, installs the example there and prints its path. Follow the verification steps below **in that copy**. The example is a teaching exercise outside the distributed Lean API. To build and verify the exercise automatically, run `node scripts/TryTopic.mjs --check` instead. Skip the copy when contributing your own topic.
+To try this walkthrough in a fresh copy, run `node scripts/TryTopic.mjs` from the root with Node 22 or later. The command copies source files into an ignored directory under `.lake`, installs the example there and prints its path. Follow the verification steps below **in that copy**. The example is a teaching exercise outside the distributed Lean API. For automatic verification, run `node scripts/TryTopic.mjs --check`. It removes its own copy on success and keeps it on failure. Skip the copy when contributing your own topic.
 
 ## 1. Separate a result from its client
 
@@ -101,7 +101,6 @@ lake build
 lake test
 lake env lean scripts/Index.lean
 node scripts/SyncCounts.mjs --write
-node scripts/BuildDocs.mjs --check
 node scripts/CheckCatalog.mjs
 node scripts/CheckTopics.mjs
 node scripts/CheckPaths.mjs --source

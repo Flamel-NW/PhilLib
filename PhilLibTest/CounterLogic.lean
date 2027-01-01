@@ -1,4 +1,20 @@
-import PhilLib
+import PhilLib.Epistemology.PublicAnnouncement
+import PhilLib.Language.FirstOrderBridge
+import PhilLib.Language.MaterialInference
+import PhilLib.Language.Projection
+import PhilLib.Language.SecondaryImplicature
+import PhilLib.Language.Transmission
+import PhilLib.Language.TruthSupport
+import PhilLib.Language.Uptake
+import PhilLib.Logic.ConditionalCalculus
+import PhilLib.Logic.Disjunctive
+import PhilLib.Logic.Free
+import PhilLib.Logic.Limit
+import PhilLib.Logic.MixedStandards
+import PhilLib.Logic.ModalSystems
+import PhilLib.Logic.ModalTranslation
+import PhilLib.Logic.TemporalApplications
+import PhilLib.PhilosophyOfMathematics.Witnesses
 
 /-! Restriction and transport checks for logical, semantic and pragmatic cases. -/
 

@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Finder](Finder.html) · [Theories](Theories.md) · [Concepts](Concepts.md) · [API](API.md) · [Imports](Imports.md) · [Theorems](Theorems.md) · [Comparisons](Comparisons.md) · [Audit](Audit.md) · [Bibliography](Bibliography.md)
 
-0.4.0 · 216 topic modules · 2091 theorems · 1103 comparisons
+0.5.0 · 219 topic modules · 2115 theorems · 1108 comparisons
 
 Each item links to its source, scope review and logical dependencies. Expand the explicit signature before generalizing over an implicit carrier. A module guide provides context for interpretation.
 
@@ -82,6 +82,7 @@ Each item links to its source, scope review and logical dependencies. Expand the
 - [PhilLib.Language.BeliefContent](#philliblanguagebeliefcontent)
 - [PhilLib.Language.Boundaries](#philliblanguageboundaries)
 - [PhilLib.Language.Character](#philliblanguagecharacter)
+- [PhilLib.Language.CounterfactualTies](#philliblanguagecounterfactualties)
 - [PhilLib.Language.DescriptionSyntax](#philliblanguagedescriptionsyntax)
 - [PhilLib.Language.Descriptions](#philliblanguagedescriptions)
 - [PhilLib.Language.Designation](#philliblanguagedesignation)
@@ -115,6 +116,7 @@ Each item links to its source, scope review and logical dependencies. Expand the
 - [PhilLib.Logic.Basic](#philliblogicbasic)
 - [PhilLib.Logic.Comparison](#philliblogiccomparison)
 - [PhilLib.Logic.ConditionalCalculus](#philliblogicconditionalcalculus)
+- [PhilLib.Logic.ConditionalExpressibility](#philliblogicconditionalexpressibility)
 - [PhilLib.Logic.Conditionals](#philliblogicconditionals)
 - [PhilLib.Logic.Counterfactual](#philliblogiccounterfactual)
 - [PhilLib.Logic.Defeasible](#philliblogicdefeasible)
@@ -162,6 +164,7 @@ Each item links to its source, scope review and logical dependencies. Expand the
 - [PhilLib.Metaphysics.Grounding](#phillibmetaphysicsgrounding)
 - [PhilLib.Metaphysics.Identity](#phillibmetaphysicsidentity)
 - [PhilLib.Metaphysics.Laws](#phillibmetaphysicslaws)
+- [PhilLib.Metaphysics.MemoryEvidence](#phillibmetaphysicsmemoryevidence)
 - [PhilLib.Metaphysics.Mereology](#phillibmetaphysicsmereology)
 - [PhilLib.Metaphysics.Nominalism](#phillibmetaphysicsnominalism)
 - [PhilLib.Metaphysics.Persistence](#phillibmetaphysicspersistence)
@@ -20474,6 +20477,346 @@ PhilLib.Language.Character.constant_equivalence {C W : Type} (actual : C → W)
 
 **Axiom dependencies**  none · [Interpretation and limits](Audit.md#philliblanguagecharactercoverage_iff) · [Attribution · local](Derivations.md#origin-philliblanguagecharactercoverage_iff)
 
+## PhilLib.Language.CounterfactualTies
+
+[Source](../PhilLib/Language/CounterfactualTies.lean) · [Guide](CounterfactualTies.md) · [PhilLib.Language.CounterfactualTies](Audit.md#philliblanguagecounterfactualties) · 12 entries
+
+At one world and antecedent, compare universal truth on a selected set with support over a family of single choices.
+
+### [`PhilLib.Counterfactual.resolves_subtype`](../PhilLib/Language/CounterfactualTies.lean#L26)
+
+The selected worlds themselves index all local choices, even for an empty row.
+
+```lean
+PhilLib.Counterfactual.resolves_subtype.{u} {W : Type u}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) :
+  PhilLib.Counterfactual.Resolves s w p fun x => x.val
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.resolves_subtype.{u} {W : Type u} (s : PhilLib.Counterfactual.Selection W) (w : W)
+  (p : PhilLib.Intension W) :
+  @PhilLib.Counterfactual.Resolves W (@Subtype W fun x => s w p x) s w p fun x =>
+    @Subtype.val W (fun x => s w p x) x
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcounterfactualresolves_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolves_iff)
+
+### [`PhilLib.Counterfactual.would_to_all_iff`](../PhilLib/Language/CounterfactualTies.lean#L32)
+
+Forward transfer for every consequent detects exactly the legality of each pick.
+
+```lean
+PhilLib.Counterfactual.would_to_all_iff.{u, v} {W : Type u} {R : Type v}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (f : R → W) :
+  (∀ (q : PhilLib.Intension W), PhilLib.Counterfactual.Would s p q w → ∀ (r : R), q (f r)) ↔
+    ∀ (r : R), s w p (f r)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.would_to_all_iff.{u, v} {W : Type u} {R : Type v}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (f : R → W) :
+  Iff (∀ (q : PhilLib.Intension W), @PhilLib.Counterfactual.Would W s p q w → ∀ (r : R), q (f r))
+    (∀ (r : R), s w p (f r))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcounterfactualresolves_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolves_iff)
+
+### [`PhilLib.Counterfactual.all_to_would_iff`](../PhilLib/Language/CounterfactualTies.lean#L37)
+
+Reverse transfer for every consequent detects coverage, even with extra picks.
+
+```lean
+PhilLib.Counterfactual.all_to_would_iff.{u, v} {W : Type u} {R : Type v}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (f : R → W) :
+  (∀ (q : PhilLib.Intension W), (∀ (r : R), q (f r)) → PhilLib.Counterfactual.Would s p q w) ↔
+    ∀ (x : W), s w p x → ∃ r, f r = x
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.all_to_would_iff.{u, v} {W : Type u} {R : Type v}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (f : R → W) :
+  Iff (∀ (q : PhilLib.Intension W), (∀ (r : R), q (f r)) → @PhilLib.Counterfactual.Would W s p q w)
+    (∀ (x : W), s w p x → @Exists R fun r => @Eq W (f r) x)
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcounterfactualresolves_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolves_iff)
+
+### [`PhilLib.Counterfactual.Resolves.would_iff`](../PhilLib/Language/CounterfactualTies.lean#L48)
+
+A single conditional is true on the row exactly when all resolutions affirm it.
+
+```lean
+PhilLib.Counterfactual.Resolves.would_iff.{u, v} {W : Type u} {R : Type v}
+  {s : PhilLib.Counterfactual.Selection W} {w : W} {p : PhilLib.Intension W} {f : R → W}
+  (h : PhilLib.Counterfactual.Resolves s w p f) (q : PhilLib.Intension W) :
+  PhilLib.Counterfactual.Would s p q w ↔ ∀ (r : R), q (f r)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.Resolves.would_iff.{u, v} {W : Type u} {R : Type v}
+  {s : PhilLib.Counterfactual.Selection W} {w : W} {p : PhilLib.Intension W} {f : R → W}
+  (h : @PhilLib.Counterfactual.Resolves W R s w p f) (q : PhilLib.Intension W) :
+  Iff (@PhilLib.Counterfactual.Would W s p q w) (∀ (r : R), q (f r))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcounterfactualresolves_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolves_iff)
+
+### [`PhilLib.Counterfactual.resolves_iff`](../PhilLib/Language/CounterfactualTies.lean#L54)
+
+Equality of verdicts for every predicate recovers the exact image.
+
+```lean
+PhilLib.Counterfactual.resolves_iff.{u, v} {W : Type u} {R : Type v}
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) (f : R → W) :
+  PhilLib.Counterfactual.Resolves s w p f ↔
+    ∀ (q : PhilLib.Intension W), PhilLib.Counterfactual.Would s p q w ↔ ∀ (r : R), q (f r)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.resolves_iff.{u, v} {W : Type u} {R : Type v} (s : PhilLib.Counterfactual.Selection W)
+  (w : W) (p : PhilLib.Intension W) (f : R → W) :
+  Iff (@PhilLib.Counterfactual.Resolves W R s w p f)
+    (∀ (q : PhilLib.Intension W), Iff (@PhilLib.Counterfactual.Would W s p q w) (∀ (r : R), q (f r)))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcounterfactualresolves_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolves_iff)
+
+### [`PhilLib.Counterfactual.resolves_for_iff`](../PhilLib/Language/CounterfactualTies.lean#L64)
+
+Testing an arbitrary family of picks against a row always detects a
+missing or extra world exactly when the tests recover arbitrary rows.
+The reverse direction uses a subtype as the index of the competing row.
+
+```lean
+PhilLib.Counterfactual.resolves_for_iff.{u, z} {W : Type u} {I : Type z}
+  (test : I → PhilLib.Intension W) (w : W) (p : PhilLib.Intension W) :
+  (∀ (s : PhilLib.Counterfactual.Selection W) (J : Type u) (pick : J → W),
+      (∀ (i : I), PhilLib.Counterfactual.Would s p (test i) w ↔ ∀ (r : J), test i (pick r)) →
+        PhilLib.Counterfactual.Resolves s w p pick) ↔
+    PhilLib.SuccessorTests.RecoversRows test
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.resolves_for_iff.{u, z} {W : Type u} {I : Type z} (test : I → PhilLib.Intension W)
+  (w : W) (p : PhilLib.Intension W) :
+  Iff
+    (∀ (s : PhilLib.Counterfactual.Selection W) (J : Type u) (pick : J → W),
+      (∀ (i : I), Iff (@PhilLib.Counterfactual.Would W s p (test i) w) (∀ (r : J), test i (pick r))) →
+        @PhilLib.Counterfactual.Resolves W J s w p pick)
+    (@PhilLib.SuccessorTests.RecoversRows W I test)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualresolves_for_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolves_for_iff)
+
+### [`PhilLib.Counterfactual.neg_would_iff`](../PhilLib/Language/CounterfactualTies.lean#L85)
+
+For one consequent, negating the whole conditional and negating the
+consequent agree exactly when the row is inhabited and gives a uniform answer.
+
+```lean
+PhilLib.Counterfactual.neg_would_iff.{u} {W : Type u} (s : PhilLib.Counterfactual.Selection W)
+  (w : W) (p q : PhilLib.Intension W) :
+  (¬PhilLib.Counterfactual.Would s p q w ↔ PhilLib.Counterfactual.Would s p (fun x => ¬q x) w) ↔
+    (PhilLib.Counterfactual.Would s p q w ∨
+        PhilLib.Counterfactual.Would s p (fun x => ¬q x) w) ∧
+      ∃ x, s w p x
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.neg_would_iff.{u} {W : Type u} (s : PhilLib.Counterfactual.Selection W) (w : W)
+  (p q : PhilLib.Intension W) :
+  Iff
+    (Iff (Not (@PhilLib.Counterfactual.Would W s p q w))
+      (@PhilLib.Counterfactual.Would W s p (fun x => Not (q x)) w))
+    (And
+      (Or (@PhilLib.Counterfactual.Would W s p q w)
+        (@PhilLib.Counterfactual.Would W s p (fun x => Not (q x)) w))
+      (@Exists W fun x => s w p x))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_neg_would) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
+
+### [`PhilLib.Counterfactual.neg_would_for_iff`](../PhilLib/Language/CounterfactualTies.lean#L100)
+
+For restricted tests an empty vocabulary makes exchange vacuous.
+
+```lean
+PhilLib.Counterfactual.neg_would_for_iff.{u, z} {W : Type u} {I : Type z}
+  (test : I → PhilLib.Intension W) (s : PhilLib.Counterfactual.Selection W) (w : W)
+  (p : PhilLib.Intension W) :
+  (∀ (i : I),
+      ¬PhilLib.Counterfactual.Would s p (test i) w ↔
+        PhilLib.Counterfactual.Would s p (fun x => ¬test i x) w) ↔
+    PhilLib.Counterfactual.CEMFor test s w p ∧ (Nonempty I → ∃ x, s w p x)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.neg_would_for_iff.{u, z} {W : Type u} {I : Type z} (test : I → PhilLib.Intension W)
+  (s : PhilLib.Counterfactual.Selection W) (w : W) (p : PhilLib.Intension W) :
+  Iff
+    (∀ (i : I),
+      Iff (Not (@PhilLib.Counterfactual.Would W s p (test i) w))
+        (@PhilLib.Counterfactual.Would W s p (fun x => Not (test i x)) w))
+    (And (@PhilLib.Counterfactual.CEMFor W I test s w p) (Nonempty I → @Exists W fun x => s w p x))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_neg_would) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
+
+### [`PhilLib.Counterfactual.single_iff_neg_would`](../PhilLib/Language/CounterfactualTies.lean#L109)
+
+With all predicates, exchange of negation is equivalent to actual single selection.
+
+**Compared over** `PhilLib.Counterfactual.Selection W` · [Diagram](Graph.html#PhilLib.Counterfactual.single_iff_neg_would)
+
+```lean
+PhilLib.Counterfactual.single_iff_neg_would.{u} {W : Type u} (w : W) (p : PhilLib.Intension W) :
+  PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.Single w p) fun s =>
+    ∀ (q : PhilLib.Intension W),
+      ¬PhilLib.Counterfactual.Would s p q w ↔ PhilLib.Counterfactual.Would s p (fun x => ¬q x) w
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.single_iff_neg_would.{u} {W : Type u} (w : W) (p : PhilLib.Intension W) :
+  @PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.Selection W) (@PhilLib.Counterfactual.Single W w p)
+    fun s =>
+    ∀ (q : PhilLib.Intension W),
+      Iff (Not (@PhilLib.Counterfactual.Would W s p q w))
+        (@PhilLib.Counterfactual.Would W s p (fun x => Not (q x)) w)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualsingle_iff_neg_would) · [Attribution · local](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
+
+### [`PhilLib.Counterfactual.Resolves.support_iff`](../PhilLib/Language/CounterfactualTies.lean#L122)
+
+Positive and negative support of one conditional are given by two
+universal verdicts. Both are vacuous on the empty family.
+
+```lean
+PhilLib.Counterfactual.Resolves.support_iff.{u} {W : Type u}
+  {s : PhilLib.Counterfactual.Selection W} {w : W} {p : PhilLib.Intension W} {J : Type}
+  {pick : J → W} (h : PhilLib.Counterfactual.Resolves s w p pick) (q : PhilLib.Intension W) :
+  ((PhilLib.Vagueness.support (q ∘ pick)).pos ↔ PhilLib.Counterfactual.Would s p q w) ∧
+    ((PhilLib.Vagueness.support (q ∘ pick)).neg ↔
+      PhilLib.Counterfactual.Would s p (fun x => ¬q x) w)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.Resolves.support_iff.{u} {W : Type u} {s : PhilLib.Counterfactual.Selection W} {w : W}
+  {p : PhilLib.Intension W} {J : Type} {pick : J → W} (h : @PhilLib.Counterfactual.Resolves W J s w p pick)
+  (q : PhilLib.Intension W) :
+  And
+    (Iff (@PhilLib.Vagueness.support J (@Function.comp J W Prop q pick)).pos
+      (@PhilLib.Counterfactual.Would W s p q w))
+    (Iff (@PhilLib.Vagueness.support J (@Function.comp J W Prop q pick)).neg
+      (@PhilLib.Counterfactual.Would W s p (fun x => Not (q x)) w))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibcounterfactualresolvessupport_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolvessupport_iff)
+
+### [`PhilLib.Counterfactual.Resolves.disagreement_iff`](../PhilLib/Language/CounterfactualTies.lean#L129)
+
+A split on this consequent is exactly the gap between supertruth of
+the disjunction and truth of one disjunct throughout the selected row.
+
+```lean
+PhilLib.Counterfactual.Resolves.disagreement_iff.{u} {W : Type u}
+  {s : PhilLib.Counterfactual.Selection W} {w : W} {p : PhilLib.Intension W} {J : Type}
+  {pick : J → W} (h : PhilLib.Counterfactual.Resolves s w p pick) (q : PhilLib.Intension W) :
+  PhilLib.Vagueness.Borderline (q ∘ pick) ↔
+    PhilLib.Vagueness.SuperOr (q ∘ pick, fun r => ¬q (pick r)) ∧
+      ¬(PhilLib.Counterfactual.Would s p q w ∨
+          PhilLib.Counterfactual.Would s p (fun x => ¬q x) w)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.Resolves.disagreement_iff.{u} {W : Type u} {s : PhilLib.Counterfactual.Selection W}
+  {w : W} {p : PhilLib.Intension W} {J : Type} {pick : J → W}
+  (h : @PhilLib.Counterfactual.Resolves W J s w p pick) (q : PhilLib.Intension W) :
+  Iff (@PhilLib.Vagueness.Borderline J (@Function.comp J W Prop q pick))
+    (And
+      (@PhilLib.Vagueness.SuperOr J
+        (@Prod.mk (PhilLib.Intension J) (PhilLib.Intension J) (@Function.comp J W Prop q pick) fun r =>
+          Not (q (pick r))))
+      (Not
+        (Or (@PhilLib.Counterfactual.Would W s p q w)
+          (@PhilLib.Counterfactual.Would W s p (fun x => Not (q x)) w))))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualresolvessupport_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolvessupport_iff)
+
+### [`PhilLib.Counterfactual.Resolves.cemFor_iff`](../PhilLib/Language/CounterfactualTies.lean#L138)
+
+The available consequents pass restricted CEM exactly when none splits
+the resolutions. Semantic complements need not be tests themselves.
+
+```lean
+PhilLib.Counterfactual.Resolves.cemFor_iff.{u, z} {W : Type u}
+  {s : PhilLib.Counterfactual.Selection W} {w : W} {p : PhilLib.Intension W} {J : Type}
+  {pick : J → W} (h : PhilLib.Counterfactual.Resolves s w p pick) {I : Type z}
+  (test : I → PhilLib.Intension W) :
+  PhilLib.Counterfactual.CEMFor test s w p ↔
+    ∀ (i : I), ¬PhilLib.Vagueness.Borderline (test i ∘ pick)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.Counterfactual.Resolves.cemFor_iff.{u, z} {W : Type u} {s : PhilLib.Counterfactual.Selection W} {w : W}
+  {p : PhilLib.Intension W} {J : Type} {pick : J → W} (h : @PhilLib.Counterfactual.Resolves W J s w p pick)
+  {I : Type z} (test : I → PhilLib.Intension W) :
+  Iff (@PhilLib.Counterfactual.CEMFor W I test s w p)
+    (∀ (i : I), Not (@PhilLib.Vagueness.Borderline J (@Function.comp J W Prop (test i) pick)))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibcounterfactualresolvessupport_iff) · [Attribution · local](Derivations.md#origin-phillibcounterfactualresolvessupport_iff)
+
 ## PhilLib.Language.DescriptionSyntax
 
 [Source](../PhilLib/Language/DescriptionSyntax.lean) · [Guide](Semantics.md) · [PhilLib.Language.DescriptionSyntax](Audit.md#philliblanguagedescriptionsyntax) · 7 entries
@@ -29691,6 +30034,319 @@ PhilLib.CK.no_strengthening :
 </details>
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckselection_independence) · [CK with success or weak centering](Countermodels.md#counter-ck) · [Attribution · local](Derivations.md#origin-phillibckselection_independence)
+
+## PhilLib.Logic.ConditionalExpressibility
+
+[Source](../PhilLib/Logic/ConditionalExpressibility.lean) · [Guide](LogicCompletion.md) · [PhilLib.Logic.ConditionalExpressibility](Audit.md#philliblogicconditionalexpressibility) · 9 entries
+
+Compare atomic, propositional and unrestricted CK consequents at fixed interpretations. A four-world ranking tests whether nesting reveals disagreement between tied alternatives.
+
+### [`PhilLib.CK.Formula.ConditionalFree.agree`](../PhilLib/Logic/ConditionalExpressibility.lean#L24)
+
+Agreement on letters extends to every formula in the fragment.
+
+```lean
+PhilLib.CK.Formula.ConditionalFree.agree {A W : Type} {f : PhilLib.CK.Formula A}
+  (hf : f.ConditionalFree) (s : PhilLib.Counterfactual.Selection W)
+  {v : A → PhilLib.Intension W} {x y : W} (same : ∀ (a : A), v a x ↔ v a y) :
+  PhilLib.CK.eval s v f x ↔ PhilLib.CK.eval s v f y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.Formula.ConditionalFree.agree {A W : Type} {f : PhilLib.CK.Formula A}
+  (hf : @PhilLib.CK.Formula.ConditionalFree A f) (s : PhilLib.Counterfactual.Selection W)
+  {v : A → PhilLib.Intension W} {x y : W} (same : ∀ (a : A), Iff (v a x) (v a y)) :
+  Iff (@PhilLib.CK.eval A W s v f x) (@PhilLib.CK.eval A W s v f y)
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibckcemfor_propositional_iff) · [Attribution · local](Derivations.md#origin-phillibckcemfor_propositional_iff)
+
+### [`PhilLib.CK.cemFor_propositional_iff`](../PhilLib/Logic/ConditionalExpressibility.lean#L40)
+
+Restricted conditional excluded middle for the fragment reduces to
+the atomic tests, including when the selection or the alphabet is empty.
+
+**Compared over** `PhilLib.Intension W` · [Diagram](Graph.html#PhilLib.CK.cemFor_propositional_iff)
+
+```lean
+PhilLib.CK.cemFor_propositional_iff {A W : Type} (s : PhilLib.Counterfactual.Selection W)
+  (v : A → PhilLib.Intension W) (w : W) :
+  PhilLib.Comparison.Equivalent (PhilLib.Counterfactual.CEMFor (PhilLib.CK.propTests s v) s w)
+    (PhilLib.Counterfactual.CEMFor v s w)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.cemFor_propositional_iff {A W : Type} (s : PhilLib.Counterfactual.Selection W)
+  (v : A → PhilLib.Intension W) (w : W) :
+  @PhilLib.Comparison.Equivalent (PhilLib.Intension W)
+    (@PhilLib.Counterfactual.CEMFor W
+      (@Subtype (PhilLib.CK.Formula A) fun f => @PhilLib.CK.Formula.ConditionalFree A f)
+      (@PhilLib.CK.propTests A W s v) s w)
+    (@PhilLib.Counterfactual.CEMFor W A v s w)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckcemfor_propositional_iff) · [Attribution · local](Derivations.md#origin-phillibckcemfor_propositional_iff)
+
+### [`PhilLib.CK.agree_of_center`](../PhilLib/Logic/ConditionalExpressibility.lean#L50)
+
+Under strict centering, atomically indistinguishable points agree on
+all CK formulas if they rank each outside world alike. An antecedent true
+at both points selects the respective center. Otherwise it excludes both.
+
+```lean
+PhilLib.CK.agree_of_center {A W : Type} {r : W → W → Nat}
+  (center : PhilLib.Counterfactual.Center r) {v : A → PhilLib.Intension W} {x y : W}
+  (atoms : ∀ (i : A), v i x ↔ v i y) (outside : ∀ (z : W), z ≠ x → z ≠ y → r x z = r y z)
+  (f : PhilLib.CK.Formula A) :
+  PhilLib.CK.eval (PhilLib.Counterfactual.closest r) v f x ↔
+    PhilLib.CK.eval (PhilLib.Counterfactual.closest r) v f y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.agree_of_center {A W : Type} {r : W → W → Nat} (center : @PhilLib.Counterfactual.Center W r)
+  {v : A → PhilLib.Intension W} {x y : W} (atoms : ∀ (i : A), Iff (v i x) (v i y))
+  (outside : ∀ (z : W), @Ne W z x → @Ne W z y → @Eq Nat (r x z) (r y z)) (f : PhilLib.CK.Formula A) :
+  Iff (@PhilLib.CK.eval A W (@PhilLib.Counterfactual.closest W r) v f x)
+    (@PhilLib.CK.eval A W (@PhilLib.Counterfactual.closest W r) v f y)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckagree_of_center) · [Attribution · local](Derivations.md#origin-phillibckagree_of_center)
+
+### [`PhilLib.CK.FourWorlds.centered`](../PhilLib/Logic/ConditionalExpressibility.lean#L101)
+
+Each point is uniquely closest to itself.
+
+```lean
+PhilLib.CK.FourWorlds.centered : PhilLib.Counterfactual.Center PhilLib.CK.FourWorlds.rankAt
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.centered :
+  @PhilLib.Counterfactual.Center PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice · [Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+### [`PhilLib.CK.FourWorlds.outer_row`](../PhilLib/Logic/ConditionalExpressibility.lean#L106)
+
+Exactly the two p-worlds are selected from t.
+
+```lean
+PhilLib.CK.FourWorlds.outer_row (z : PhilLib.CK.FourWorlds.Site) :
+  PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt PhilLib.CK.FourWorlds.Site.t
+      (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p) z ↔
+    z = PhilLib.CK.FourWorlds.Site.x ∨ z = PhilLib.CK.FourWorlds.Site.y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.outer_row (z : PhilLib.CK.FourWorlds.Site) :
+  Iff
+    (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt
+      PhilLib.CK.FourWorlds.Site.t (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p) z)
+    (Or (@Eq PhilLib.CK.FourWorlds.Site z PhilLib.CK.FourWorlds.Site.x)
+      (@Eq PhilLib.CK.FourWorlds.Site z PhilLib.CK.FourWorlds.Site.y))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice · [Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+### [`PhilLib.CK.FourWorlds.inner_rows`](../PhilLib/Logic/ConditionalExpressibility.lean#L112)
+
+Reversing p gives a different singleton at each of the two alternatives.
+
+```lean
+PhilLib.CK.FourWorlds.inner_rows (z : PhilLib.CK.FourWorlds.Site) :
+  (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt PhilLib.CK.FourWorlds.Site.x
+        (fun a => ¬PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p a) z ↔
+      z = PhilLib.CK.FourWorlds.Site.t) ∧
+    (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt PhilLib.CK.FourWorlds.Site.y
+        (fun a => ¬PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p a) z ↔
+      z = PhilLib.CK.FourWorlds.Site.u)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.inner_rows (z : PhilLib.CK.FourWorlds.Site) :
+  And
+    (Iff
+      (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt
+        PhilLib.CK.FourWorlds.Site.x
+        (fun a => Not (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p a)) z)
+      (@Eq PhilLib.CK.FourWorlds.Site z PhilLib.CK.FourWorlds.Site.t))
+    (Iff
+      (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt
+        PhilLib.CK.FourWorlds.Site.y
+        (fun a => Not (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p a)) z)
+      (@Eq PhilLib.CK.FourWorlds.Site z PhilLib.CK.FourWorlds.Site.u))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+### [`PhilLib.CK.FourWorlds.nested_split`](../PhilLib/Logic/ConditionalExpressibility.lean#L121)
+
+One conditional distinguishes the selected worlds. Both inner
+antecedent selections have witnesses.
+
+```lean
+PhilLib.CK.FourWorlds.nested_split :
+  PhilLib.CK.eval (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+      PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.inner PhilLib.CK.FourWorlds.Site.x ∧
+    ¬PhilLib.CK.eval (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.inner PhilLib.CK.FourWorlds.Site.y
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.nested_split :
+  And
+    (@PhilLib.CK.eval PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+      (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+      PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.inner PhilLib.CK.FourWorlds.Site.x)
+    (Not
+      (@PhilLib.CK.eval PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+        (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.inner PhilLib.CK.FourWorlds.Site.y))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+### [`PhilLib.CK.FourWorlds.nested_failure`](../PhilLib/Logic/ConditionalExpressibility.lean#L130)
+
+At t all propositional consequents pass. For the nested test both
+disjuncts of this instance of conditional excluded middle fail.
+
+```lean
+PhilLib.CK.FourWorlds.nested_failure :
+  PhilLib.Counterfactual.CEMFor
+      (PhilLib.CK.propTests (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation)
+      (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt) PhilLib.CK.FourWorlds.Site.t
+      (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p) ∧
+    ¬PhilLib.CK.eval (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation
+          ((PhilLib.CK.Formula.atom PhilLib.CK.FourWorlds.TestLetter.p).would
+            PhilLib.CK.FourWorlds.inner)
+          PhilLib.CK.FourWorlds.Site.t ∧
+      ¬PhilLib.CK.eval (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation
+          ((PhilLib.CK.Formula.atom PhilLib.CK.FourWorlds.TestLetter.p).would
+            (PhilLib.CK.FourWorlds.inner.imp PhilLib.CK.Formula.bot))
+          PhilLib.CK.FourWorlds.Site.t
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.nested_failure :
+  And
+    (@PhilLib.Counterfactual.CEMFor PhilLib.CK.FourWorlds.Site
+      (@Subtype (PhilLib.CK.Formula PhilLib.CK.FourWorlds.TestLetter) fun f =>
+        @PhilLib.CK.Formula.ConditionalFree PhilLib.CK.FourWorlds.TestLetter f)
+      (@PhilLib.CK.propTests PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+        (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation)
+      (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+      PhilLib.CK.FourWorlds.Site.t (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p))
+    (And
+      (Not
+        (@PhilLib.CK.eval PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+          (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation
+          (@PhilLib.CK.Formula.would PhilLib.CK.FourWorlds.TestLetter
+            (@PhilLib.CK.Formula.atom PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.TestLetter.p)
+            PhilLib.CK.FourWorlds.inner)
+          PhilLib.CK.FourWorlds.Site.t))
+      (Not
+        (@PhilLib.CK.eval PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+          (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation
+          (@PhilLib.CK.Formula.would PhilLib.CK.FourWorlds.TestLetter
+            (@PhilLib.CK.Formula.atom PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.TestLetter.p)
+            (@PhilLib.CK.Formula.imp PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.inner
+              (@PhilLib.CK.Formula.bot PhilLib.CK.FourWorlds.TestLetter)))
+          PhilLib.CK.FourWorlds.Site.t)))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+### [`PhilLib.CK.FourWorlds.nested_strict`](../PhilLib/Logic/ConditionalExpressibility.lean#L143)
+
+Vary only the evaluation point. At t the propositional tests pass
+and the conditional test fails. At x the outer selection is a singleton.
+
+**Compared over** `PhilLib.CK.FourWorlds.Site` · [Diagram](Graph.html#PhilLib.CK.FourWorlds.nested_strict)
+
+```lean
+PhilLib.CK.FourWorlds.nested_strict :
+  PhilLib.Comparison.Strict
+    (fun w =>
+      PhilLib.Counterfactual.CEMFor
+        (PhilLib.CK.eval (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation)
+        (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt) w
+        (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p))
+    fun w =>
+    PhilLib.Counterfactual.CEMFor
+      (PhilLib.CK.propTests (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation)
+      (PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.rankAt) w
+      (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.CK.FourWorlds.nested_strict :
+  @PhilLib.Comparison.Strict PhilLib.CK.FourWorlds.Site
+    (fun w =>
+      @PhilLib.Counterfactual.CEMFor PhilLib.CK.FourWorlds.Site
+        (PhilLib.CK.Formula PhilLib.CK.FourWorlds.TestLetter)
+        (@PhilLib.CK.eval PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+          (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+          PhilLib.CK.FourWorlds.valuation)
+        (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt) w
+        (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p))
+    fun w =>
+    @PhilLib.Counterfactual.CEMFor PhilLib.CK.FourWorlds.Site
+      (@Subtype (PhilLib.CK.Formula PhilLib.CK.FourWorlds.TestLetter) fun f =>
+        @PhilLib.CK.Formula.ConditionalFree PhilLib.CK.FourWorlds.TestLetter f)
+      (@PhilLib.CK.propTests PhilLib.CK.FourWorlds.TestLetter PhilLib.CK.FourWorlds.Site
+        (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt)
+        PhilLib.CK.FourWorlds.valuation)
+      (@PhilLib.Counterfactual.closest PhilLib.CK.FourWorlds.Site PhilLib.CK.FourWorlds.rankAt) w
+      (PhilLib.CK.FourWorlds.valuation PhilLib.CK.FourWorlds.TestLetter.p)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibckfourworldsnested_failure) · [Attribution · local](Derivations.md#origin-phillibckfourworldsnested_failure)
 
 ## PhilLib.Logic.Conditionals
 
@@ -41945,7 +42601,7 @@ PhilLib.PersonalIdentity.FissionScope.TwoDates.independent :
 
 **Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibpersonalidentityfissionscopefits_local) · [Attribution · local](Derivations.md#origin-phillibpersonalidentityfissionscopefits_local)
 
-### [`PhilLib.PersonalIdentity.FissionScope.Crossed.forward`](../PhilLib/Metaphysics/FissionScope.lean#L247)
+### [`PhilLib.PersonalIdentity.FissionScope.Crossed.forward`](../PhilLib/Metaphysics/FissionScope.lean#L250)
 
 The diagram respects the date ordering.
 
@@ -41967,7 +42623,7 @@ PhilLib.PersonalIdentity.FissionScope.Crossed.forward :
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibpersonalidentityfissionscopecrossedforward) · [Attribution · local](Derivations.md#origin-phillibpersonalidentityfissionscopecrossedforward)
 
-### [`PhilLib.PersonalIdentity.FissionScope.Crossed.no_rivals`](../PhilLib/Metaphysics/FissionScope.lean#L253)
+### [`PhilLib.PersonalIdentity.FissionScope.Crossed.no_rivals`](../PhilLib/Metaphysics/FissionScope.lean#L256)
 
 There are no two successive arrows. The same local tests therefore
 hold for the full continuity relation.
@@ -42397,7 +43053,7 @@ PhilLib.PersonalIdentity.FissionScope.SmallCrossed.no_rivals :
 
 **Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibpersonalidentityfissionscopefour_needed) · [Attribution · local](Derivations.md#origin-phillibpersonalidentityfissionscopefour_needed)
 
-### [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L497)
+### [`PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict`](../PhilLib/Metaphysics/FissionScope.lean#L494)
 
 Preserving the three links identifies both middle stages, meeting the
 lower bound for a forward graph that passes both local bans.
@@ -43461,6 +44117,118 @@ PhilLib.Laws.governance_conflict :
 </details>
 
 **Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#philliblawssupervenes) · [Tied best systems and governing relations](Countermodels.md#counter-laws) · [Attribution · local](Derivations.md#origin-philliblawssupervenes)
+
+## PhilLib.Metaphysics.MemoryEvidence
+
+[Source](../PhilLib/Metaphysics/MemoryEvidence.lean) · [Guide](MetaphysicsCompletion.md) · [PhilLib.Metaphysics.MemoryEvidence](Audit.md#phillibmetaphysicsmemoryevidence) · 3 entries
+
+Hold candidate memory evidence fixed, vary causal eligibility before forming chains and compare sufficiency for identity with exact representation.
+
+### [`PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement`](../PhilLib/Metaphysics/MemoryEvidence.lean#L22)
+
+A stricter causal requirement preserves any solution to the sufficiency
+problem, even when it removes the only chain between two stages.
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement {S : Type} {date : S → Nat}
+  {M C D : PhilLib.Relation S} (stricter : ∀ (x y : S), M x y → D x y → C x y)
+  (h :
+    PhilLib.PersonalIdentity.FissionScope.Fits date
+      (PhilLib.PersonalIdentity.Continuous
+        (PhilLib.PersonalIdentity.MemoryEvidence.qualified M C))) :
+  PhilLib.PersonalIdentity.FissionScope.Fits date
+    (PhilLib.PersonalIdentity.Continuous
+      (PhilLib.PersonalIdentity.MemoryEvidence.qualified M D))
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.fits_of_refinement {S : Type} {date : S → Nat}
+  {M C D : PhilLib.Relation S} (stricter : ∀ (x y : S), M x y → D x y → C x y)
+  (h :
+    @PhilLib.PersonalIdentity.FissionScope.Fits S date
+      (@PhilLib.PersonalIdentity.Continuous S (@PhilLib.PersonalIdentity.MemoryEvidence.qualified S M C))) :
+  @PhilLib.PersonalIdentity.FissionScope.Fits S date
+    (@PhilLib.PersonalIdentity.Continuous S (@PhilLib.PersonalIdentity.MemoryEvidence.qualified S M D))
+```
+
+</details>
+
+**Axiom dependencies**  none · [Interpretation and limits](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement) · [Attribution · local](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement)
+
+### [`PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L31)
+
+Testing every eligibility policy for sufficiency amounts to testing the
+whole evidence graph. The unrestricted policy is among those tested.
+
+**Compared over** `PhilLib.Relation S` · [Diagram](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff)
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff {S : Type} (date : S → Nat) :
+  PhilLib.Comparison.Equivalent
+    (fun M =>
+      ∀ (C : PhilLib.Relation S),
+        PhilLib.PersonalIdentity.FissionScope.Fits date
+          (PhilLib.PersonalIdentity.Continuous
+            (PhilLib.PersonalIdentity.MemoryEvidence.qualified M C)))
+    (PhilLib.PersonalIdentity.FissionScope.Fits date)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff {S : Type} (date : S → Nat) :
+  @PhilLib.Comparison.Equivalent (PhilLib.Relation S)
+    (fun M =>
+      ∀ (C : PhilLib.Relation S),
+        @PhilLib.PersonalIdentity.FissionScope.Fits S date
+          (@PhilLib.PersonalIdentity.Continuous S (@PhilLib.PersonalIdentity.MemoryEvidence.qualified S M C)))
+    (@PhilLib.PersonalIdentity.FissionScope.Fits S date)
+```
+
+</details>
+
+**Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement) · [Attribution · local](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement)
+
+### [`PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff`](../PhilLib/Metaphysics/MemoryEvidence.lean#L58)
+
+On forward evidence, every causal policy permits an exact representation
+of continuity precisely for a partial injection. Different policies may use
+different labels. The necessity proof isolates common sources and targets,
+including rival links spanning different numbers of dates.
+
+**Compared over** `{ x // PhilLib.PersonalIdentity.Forward date x }` · [Diagram](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff)
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff {S : Type} (date : S → Nat) :
+  PhilLib.Comparison.Equivalent
+    (PhilLib.Comparison.restrict (PhilLib.PersonalIdentity.Forward date) fun M =>
+      ∀ (C : PhilLib.Relation S),
+        PhilLib.PersonalIdentity.FissionScope.Exact date
+          (PhilLib.PersonalIdentity.Continuous
+            (PhilLib.PersonalIdentity.MemoryEvidence.qualified M C)))
+    (PhilLib.Comparison.restrict (PhilLib.PersonalIdentity.Forward date) fun M =>
+      (∀ (a b c : S), M a b → M a c → b = c) ∧ ∀ (a b c : S), M a c → M b c → a = b)
+```
+
+<details><summary>Show implicit arguments</summary>
+
+```lean
+PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff {S : Type} (date : S → Nat) :
+  @PhilLib.Comparison.Equivalent
+    (@Subtype (PhilLib.Relation S) fun x => @PhilLib.PersonalIdentity.Forward S date x)
+    (@PhilLib.Comparison.restrict (PhilLib.Relation S) (@PhilLib.PersonalIdentity.Forward S date) fun M =>
+      ∀ (C : PhilLib.Relation S),
+        @PhilLib.PersonalIdentity.FissionScope.Exact S date
+          (@PhilLib.PersonalIdentity.Continuous S (@PhilLib.PersonalIdentity.MemoryEvidence.qualified S M C)))
+    (@PhilLib.Comparison.restrict (PhilLib.Relation S) (@PhilLib.PersonalIdentity.Forward S date) fun M =>
+      And (∀ (a b c : S), M a b → M a c → @Eq S b c) (∀ (a b c : S), M a c → M b c → @Eq S a b))
+```
+
+</details>
+
+**Axiom dependencies**  propext, Quot.sound · [Interpretation and limits](Audit.md#phillibpersonalidentitymemoryevidenceexact_all_iff) · [Attribution · local](Derivations.md#origin-phillibpersonalidentitymemoryevidenceexact_all_iff)
 
 ## PhilLib.Metaphysics.Mereology
 
@@ -47131,7 +47899,7 @@ PhilLib.Supervenience.global_of_isomorphic {W I P M : Type} {p : W → I → P} 
 
 **Axiom dependencies**  Quot.sound · [Interpretation and limits](Audit.md#phillibsupervenienceintermediate_of_isomorphic) · [Attribution · local](Derivations.md#origin-phillibsupervenienceintermediate_of_isomorphic)
 
-### [`PhilLib.Supervenience.weak_of_isomorphic`](../PhilLib/Mind/Global.lean#L67)
+### [`PhilLib.Supervenience.weak_of_isomorphic`](../PhilLib/Mind/Global.lean#L70)
 
 Swapping physical duplicates inside one world forces their mental profiles to agree.
 
@@ -47224,7 +47992,7 @@ PhilLib.Supervenience.Profile.shifted :
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibsupervenienceprofileweak_global_independent) · [Attribution · adapted](Derivations.md#origin-phillibsupervenienceprofileweak_global_independent)
 
-### [`PhilLib.Supervenience.Profile.individual_strict_invariant`](../PhilLib/Mind/Global.lean#L172)
+### [`PhilLib.Supervenience.Profile.individual_strict_invariant`](../PhilLib/Mind/Global.lean#L168)
 
 Strong individual supervenience strictly implies preservation under all physical isomorphisms.
 
@@ -47248,7 +48016,7 @@ PhilLib.Supervenience.Profile.individual_strict_invariant :
 
 **Axiom dependencies**  propext · [Interpretation and limits](Audit.md#phillibsupervenienceprofileindividual_strict_invariant) · [Attribution · local](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
 
-### [`PhilLib.Supervenience.Profile.invariant_strict_joint`](../PhilLib/Mind/Global.lean#L177)
+### [`PhilLib.Supervenience.Profile.invariant_strict_joint`](../PhilLib/Mind/Global.lean#L173)
 
 Isomorphism preservation strictly implies weak and fixed-label global supervenience together.
 
@@ -47272,7 +48040,7 @@ PhilLib.Supervenience.Profile.invariant_strict_joint :
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibsupervenienceprofileindividual_strict_invariant) · [Attribution · local](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
 
-### [`PhilLib.Supervenience.Profile.individual_strict_joint`](../PhilLib/Mind/Global.lean#L182)
+### [`PhilLib.Supervenience.Profile.individual_strict_joint`](../PhilLib/Mind/Global.lean#L178)
 
 Even the conjunction of weak and fixed-label global supervenience falls short of strong.
 
@@ -47296,7 +48064,7 @@ PhilLib.Supervenience.Profile.individual_strict_joint :
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibsupervenienceprofileindividual_strict_invariant) · [Attribution · local](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
 
-### [`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L186)
+### [`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L182)
 
 Identity witnesses a joint matching, while exchanging physical duplicates can change mental labels.
 
@@ -47320,7 +48088,7 @@ PhilLib.Supervenience.Profile.invariant_strict_shared :
 
 **Axiom dependencies**  propext, Classical.choice, Quot.sound · [Interpretation and limits](Audit.md#phillibsupervenienceprofileinvariant_strict_shared) · [Attribution · adapted](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared)
 
-### [`PhilLib.Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L195)
+### [`PhilLib.Supervenience.Profile.shared_strict_separate`](../PhilLib/Mind/Global.lean#L191)
 
 A physical swap and a mental identity match separately but cannot work as a single matching.
 

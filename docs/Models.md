@@ -64,6 +64,8 @@ The table assumes all predicates on worlds are available as consequents. Under [
 
 The [journal article](Bibliography.md#lewis-comparative-1973) distinguishes another possible reading of a tie (pp. 421–423). In Analysis 2 the two closest worlds can split on whether Bizet and Verdi would both have been French. In Analysis 1½ each resolution selects one world. A disjunction can then be true on all resolutions even though each disjunct fails on some resolution. The three-world example here uses Analysis 2. See also the [SEP discussion of conditional excluded middle](https://plato.stanford.edu/entries/counterfactuals/debates.html).
 
+The [alarm example](CounterfactualTies.md) compares these readings on the same alternatives. It distinguishes failure of supertruth from superfalsity and shows how to check whether a family of choices misses a world. In a [four-world model](LogicCompletion.md#can-a-nested-conditional-expose-a-tie-without-a-new-letter), a conditional consequent can expose a tie that all pure propositional tests miss.
+
 ## 3. Analytic epistemology
 
 ### Fitch's paradox
@@ -104,6 +106,8 @@ See Dretske (1970), *Epistemic Operators*, Nozick (1981), *Philosophical Explana
 `The F G` analyzes definite descriptions through existence, uniqueness, and predication. The theorem `scope_negation` distinguishes “It is not the case that the unique F is G” from “The unique F is not G.” The two readings differ in truth value when there is no unique F. See [Frege](https://plato.stanford.edu/entries/frege/), [Descriptions](https://plato.stanford.edu/entries/descriptions/), and [Rigid Designators](https://plato.stanford.edu/entries/rigid-designators/).
 
 ## 5. Metaphysics and philosophy of mind
+
+- [Which apparent memories qualify?](MetaphysicsCompletion.md#which-apparent-memories-qualify) Fix the dates and memory evidence. Changing the causal filter can preserve compatibility with identity while destroying exact representation of continuity.
 
 - [Mereology](../PhilLib/Metaphysics/Mereology.lean) defines overlap by a common part. In a strongly supplemented partial order, at most one object fuses a given collection. Existence for all nonempty collections requires a separate assumption or proof. See [Mereology](https://plato.stanford.edu/entries/mereology/).
 - [Grounding](../PhilLib/Metaphysics/Grounding.lean) treats binary partial grounding. Transitivity is an explicit assumption. The reverse order on natural numbers gives a strict relation that fails to be well-founded. With transitivity and well-foundedness, induction traces grounding back to fundamental facts. See [Metaphysical Grounding](https://plato.stanford.edu/entries/grounding/).

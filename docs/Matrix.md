@@ -6,7 +6,7 @@ These 20 panels check 112 unordered pairs on fixed interpretations. Each cell li
 
 ⇒! means strict implication with a positive instance and a counterexample to the converse. ⇔ means agreement on this class. × marks individual satisfiability with no common model. ⊥₄ marks all four combinations witnessed. An equivalence alone promises no positive instance.
 
-The interactive index also covers 1054 binary predicate comparisons among 1103 named comparisons. A question mark means that this proof form alone does not settle a region. Rankings with a reversal and results about families or triples keep their own signatures. The display never infers an entailment from shared topic tags.
+The interactive index also covers 1059 binary predicate comparisons among 1108 named comparisons. A question mark means that this proof form alone does not settle a region. Rankings with a reversal and results about families or triples keep their own signatures. The display never infers an entailment from shared topic tags.
 
 The [region theorem](../PhilLib/Foundations/Regions.lean) verifies the four entries for each binary relation. The extractor exports the constraints from Lean. Every combination of unspecified entries can be realized when predicates and carriers are unrestricted. For fixed theories, [additional information](../PhilLibTest/Regions.lean) may constrain them.
 

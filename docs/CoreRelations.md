@@ -16,6 +16,8 @@ These proofs reuse the original models and make the varying argument of each com
 
 ## How the assumptions enter
 
+[Negation exchange](CounterfactualTies.md#where-does-the-negation-go) supplies a second test of single selection. An empty row passes conditional excluded middle but fails the exchange of external negation with negation of the consequent. Requiring exchange for every predicate rules out both empty rows and ties.
+
 [Presentation tests and cuts](../PhilLib/Language/Boundaries.lean) use a total reference map. A test that respects co-reference can be extended to a predicate on the entire object domain, even when some objects lack a name. For the sorites, a distinct issue arises across precisifications. Each precisification can have a boundary without there being any one boundary common to all. This variation alone supplies no epistemic explanation of ignorance.
 
 [Selection and modal maps](../PhilLib/Logic/SelectionMaps.lean) distinguish changes of vocabulary from changes of model. The [selection tests](../PhilLibTest/CoreRelations.lean) keep the ranked tie fixed. A constant test misses it. Asking whether the selected world is one particular alternative exposes it. For a single input, separating worlds within the selection suffices to recover uniqueness from agreement and a witness. To infer that tests must distinguish **every** pair from a uniform recovery claim, the selector class must permit us to test each pair. With success required, [the criterion](Worlds.md) concerns pairs satisfying the antecedent.

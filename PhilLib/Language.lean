@@ -2,6 +2,7 @@ import PhilLib.Language.BeliefContent
 import PhilLib.Language.Designation
 import PhilLib.Language.Boundaries
 import PhilLib.Language.Character
+import PhilLib.Language.CounterfactualTies
 import PhilLib.Language.DescriptionSyntax
 import PhilLib.Language.Descriptions
 import PhilLib.Language.Externalism

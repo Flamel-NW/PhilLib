@@ -9,10 +9,10 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 | Discipline | Scoped | Planned | Evidence groups |
 | --- | ---: | ---: | ---: |
 | [Shared concepts and methods](#area-tools) | 5 | 0 | 55 |
-| [Logic and philosophical logic](#area-logic) | 27 | 0 | 120 |
+| [Logic and philosophical logic](#area-logic) | 27 | 0 | 127 |
 | [Epistemology](#area-epistemology) | 28 | 0 | 144 |
-| [Philosophy of language](#area-language) | 20 | 0 | 94 |
-| [Metaphysics](#area-metaphysics) | 25 | 0 | 97 |
+| [Philosophy of language](#area-language) | 20 | 0 | 95 |
+| [Metaphysics](#area-metaphysics) | 25 | 0 | 99 |
 | [Philosophy of mind](#area-mind) | 9 | 0 | 33 |
 | [Philosophy of science](#area-science) | 10 | 0 | 53 |
 | [Normative and applied ethics](#area-ethics) | 13 | 0 | 43 |
@@ -25,7 +25,7 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 | [Philosophy of action](#area-action) | 6 | 0 | 24 |
 | [Aesthetics](#area-aesthetics) | 3 | 0 | 7 |
 | [Philosophy of law](#area-law) | 3 | 0 | 7 |
-| All, deduplicated | 179 | 0 | 714 |
+| All, deduplicated | 179 | 0 | 723 |
 
 <a id="area-tools"></a>
 
@@ -165,17 +165,19 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Strict and variably strict conditionals
 
-[Source and competing reading](SourceReview.md#review-conditional) · **Scoped** · 56 linked theorems · 32 comparisons
+[Source and competing reading](SourceReview.md#review-conditional) · **Scoped** · 65 linked theorems · 34 comparisons
 
-[Testing centering and flatness](Audit.md#phillibcounterfactualuniversal_implies_ranked) · [Three levels of implication](Audit.md#phillibcounterfactualthreeworldscentered) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow) · [Strict hierarchy of strengthening rules](Audit.md#phillibdefeasiblepartial_smooth) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [Rational monotonicity and disjunctive rationality](Audit.md#phillibdefeasiblerational_disjunctive) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor)
+[Testing centering and flatness](Audit.md#phillibcounterfactualuniversal_implies_ranked) · [Three levels of implication](Audit.md#phillibcounterfactualthreeworldscentered) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow) · [Strict hierarchy of strengthening rules](Audit.md#phillibdefeasiblepartial_smooth) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [Rational monotonicity and disjunctive rationality](Audit.md#phillibdefeasiblerational_disjunctive) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [Testing a tie with conditional-free formulas](Audit.md#phillibckcemfor_propositional_iff) · [A sufficient condition for agreement under nesting](Audit.md#phillibckagree_of_center) · [A nested conditional that separates tied worlds](Audit.md#phillibckfourworldsnested_failure)
 
 **Passage references**  [klm-1990](Bibliography.md#klm-1990) · [lehmann-magidor-1992](Bibliography.md#lehmann-magidor-1992) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973) · [olivetti-2004](Bibliography.md#olivetti-2004) · [stalnaker-1968](Bibliography.md#stalnaker-1968)
 
-**Diagrams**  [Independent / CK.extensions_independent](Graph.html#PhilLib.CK.extensions_independent) · [Equivalent / CK.id_iff](Graph.html#PhilLib.CK.id_iff) · [Equivalent / CK.mp_iff](Graph.html#PhilLib.CK.mp_iff)
+**Diagrams**  [Strict / FourWorlds.nested_strict](Graph.html#PhilLib.CK.FourWorlds.nested_strict) · [Equivalent / CK.cemFor_propositional_iff](Graph.html#PhilLib.CK.cemFor_propositional_iff) · [Independent / CK.extensions_independent](Graph.html#PhilLib.CK.extensions_independent)
 
 <details>
-<summary>Show the other 29 comparisons</summary>
+<summary>Show the other 31 comparisons</summary>
 
+- [Equivalent / CK.id_iff](Graph.html#PhilLib.CK.id_iff) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
+- [Equivalent / CK.mp_iff](Graph.html#PhilLib.CK.mp_iff) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
 - [Equivalent / CK.ranked_mp](Graph.html#PhilLib.CK.ranked_mp) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
 - [Independent / CK.selection_independence](Graph.html#PhilLib.CK.selection_independence) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence)
 - [Equivalent / Closeness.defeats](Graph.html#PhilLib.Closeness.defeats) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats)
@@ -214,47 +216,50 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Single-selection counterfactuals
 
-[Source and competing reading](SourceReview.md#review-stalnaker) · **Scoped** · 25 linked theorems · 7 comparisons
+[Source and competing reading](SourceReview.md#review-stalnaker) · **Scoped** · 37 linked theorems · 8 comparisons
 
-[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Existence at a selected input](Audit.md#phillibcounterfactualsingle_iff) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
+[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Existence at a selected input](Audit.md#phillibcounterfactualsingle_iff) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [When choices reproduce a selection](Audit.md#phillibcounterfactualresolves_iff) · [Checking coverage in a restricted language](Audit.md#phillibcounterfactualresolves_for_iff) · [Moving negation into the consequent](Audit.md#phillibcounterfactualsingle_iff_neg_would) · [One disjunction across resolutions](Audit.md#phillibcounterfactualresolvessupport_iff) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
 
 **Passage references**  [lewis-1973](Bibliography.md#lewis-1973) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
 **Diagrams**  [Separates / Closeness.alternating](Graph.html#PhilLib.Closeness.alternating) · [Equivalent / Counterfactual.cemFor_equivalent](Graph.html#PhilLib.Counterfactual.cemFor_equivalent) · [Strict / Counterfactual.cemFor_strict](Graph.html#PhilLib.Counterfactual.cemFor_strict)
 
 <details>
-<summary>Show the other 4 comparisons</summary>
+<summary>Show the other 5 comparisons</summary>
 
 - [Equivalent / Counterfactual.single_iff](Graph.html#PhilLib.Counterfactual.single_iff) · [Existence at a selected input](Audit.md#phillibcounterfactualsingle_iff)
+- [Equivalent / Counterfactual.single_iff_neg_would](Graph.html#PhilLib.Counterfactual.single_iff_neg_would) · [Moving negation into the consequent](Audit.md#phillibcounterfactualsingle_iff_neg_would)
 - [Strict / Counterfactual.single_strict](Graph.html#PhilLib.Counterfactual.single_strict) · [Existence at a selected input](Audit.md#phillibcounterfactualsingle_iff)
 - [Equivalent / SuccessorTests.finite_equivalent](Graph.html#PhilLib.SuccessorTests.finite_equivalent) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
 - [Strict / SuccessorTests.rows_strict](Graph.html#PhilLib.SuccessorTests.rows_strict) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows)
 
 </details>
 
-**Open work**  Compare single selection with supervaluation over equally eligible tie breakers.
+**Open work**  Which local resolutions extend to a single coherent choice policy across different antecedents and nested conditionals?
 
 <a id="topic-lewis"></a>
 
 ### Closest-set counterfactuals
 
-[Source and competing reading](SourceReview.md#review-lewis) · **Scoped** · 34 linked theorems · 16 comparisons
+[Source and competing reading](SourceReview.md#review-lewis) · **Scoped** · 52 linked theorems · 18 comparisons
 
-[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor)
+[Excluded middle and selection size](Audit.md#phillibcounterfactualcem_iff_atmostone) · [Limits and ties](Audit.md#phillibcounterfactualclosest_nonempty) · [Changing the closest alternatives](Audit.md#phillibcounterfactualthreeworldsselected) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum) · [No ties without conditional excluded middle](Audit.md#phillibclosenessno_ties) · [Shared ties and independent rankings](Audit.md#phillibinteractionsties_flat) · [Restricted consequents and observational agreement](Audit.md#phillibcounterfactualcemfor_iff) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent) · [Testing tied closest worlds within a region](Audit.md#phillibcounterfactualsingle_iff_cemfor) · [When choices reproduce a selection](Audit.md#phillibcounterfactualresolves_iff) · [Moving negation into the consequent](Audit.md#phillibcounterfactualsingle_iff_neg_would) · [One disjunction across resolutions](Audit.md#phillibcounterfactualresolvessupport_iff) · [A sufficient condition for agreement under nesting](Audit.md#phillibckagree_of_center) · [A nested conditional that separates tied worlds](Audit.md#phillibckfourworldsnested_failure)
 
 **Passage references**  [lewis-1973](Bibliography.md#lewis-1973) · [lewis-comparative-1973](Bibliography.md#lewis-comparative-1973)
 
-**Diagrams**  [Separates / Closeness.alternating](Graph.html#PhilLib.Closeness.alternating) · [Equivalent / Closeness.defeats](Graph.html#PhilLib.Closeness.defeats) · [Equivalent / Closeness.eventual](Graph.html#PhilLib.Closeness.eventual)
+**Diagrams**  [Strict / FourWorlds.nested_strict](Graph.html#PhilLib.CK.FourWorlds.nested_strict) · [Separates / Closeness.alternating](Graph.html#PhilLib.Closeness.alternating) · [Equivalent / Closeness.defeats](Graph.html#PhilLib.Closeness.defeats)
 
 <details>
-<summary>Show the other 13 comparisons</summary>
+<summary>Show the other 15 comparisons</summary>
 
+- [Equivalent / Closeness.eventual](Graph.html#PhilLib.Closeness.eventual) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum)
 - [Equivalent / Closeness.limit_iff](Graph.html#PhilLib.Closeness.limit_iff) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff)
 - [Equivalent / Closeness.ranked](Graph.html#PhilLib.Closeness.ranked) · [Attainment and rank semantics](Audit.md#phillibclosenesslimit_iff)
 - [Strict / Closeness.stricter](Graph.html#PhilLib.Closeness.stricter) · [A convergent sequence of changes](Audit.md#phillibclosenessno_minimum)
 - [Implies / Closeness.to_minima](Graph.html#PhilLib.Closeness.to_minima) · [Thresholds and defeating counterexamples](Audit.md#phillibclosenessdefeats)
 - [Equivalent / Counterfactual.cemFor_equivalent](Graph.html#PhilLib.Counterfactual.cemFor_equivalent) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent)
 - [Strict / Counterfactual.cemFor_strict](Graph.html#PhilLib.Counterfactual.cemFor_strict) · [When reducing the tests strictly weakens CEM](Audit.md#phillibcounterfactualcemfor_equivalent)
+- [Equivalent / Counterfactual.single_iff_neg_would](Graph.html#PhilLib.Counterfactual.single_iff_neg_would) · [Moving negation into the consequent](Audit.md#phillibcounterfactualsingle_iff_neg_would)
 - [Equivalent / Interactions.revision_cem](Graph.html#PhilLib.Interactions.revision_cem) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional)
 - [Equivalent / Interactions.revision_conditional](Graph.html#PhilLib.Interactions.revision_conditional) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional)
 - [Conflict / Interactions.strict_decisive_conflict](Graph.html#PhilLib.Interactions.strict_decisive_conflict) · [Rankings shared across disciplines](Audit.md#phillibinteractionsrevision_conditional)
@@ -271,9 +276,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Modal correspondence for D, T, B, 4 and 5
 
-[Source and competing reading](SourceReview.md#review-frames) · **Scoped** · 43 linked theorems · 19 comparisons
+[Source and competing reading](SourceReview.md#review-frames) · **Scoped** · 44 linked theorems · 19 comparisons
 
-[Single modal schemata](Audit.md#phillibframet_iff) · [Bundled frame conditions](Audit.md#phillibframes4_iff) · [Separating frame demands](Audit.md#phillibframecollapse_iff) · [Testing a schema with one letter](Audit.md#phillibmodalpossible_iff) · [When a frame validates a calculus](Audit.md#phillibmodalvalidates_iff) · [Transporting derivations and excluding inclusions](Audit.md#phillibmodalreplay) · [Strict extensions and independent theorem sets](Audit.md#phillibmodalk_kd) · [Twins and multiple representation](Audit.md#phillibcounterpartconjunction_iff) · [Finite paths and invariant propositions](Audit.md#phillibframereachpropagate) · [Return paths with an optional outer witness](Audit.md#phillibquantifiedequivalence_iff_return_if_inhabited) · [Recovering the full row](Audit.md#phillibsuccessortestsreport_box) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
+[Single modal schemata](Audit.md#phillibframet_iff) · [Bundled frame conditions](Audit.md#phillibframes4_iff) · [Separating frame demands](Audit.md#phillibframecollapse_iff) · [Testing a schema with one letter](Audit.md#phillibmodalpossible_iff) · [When a frame validates a calculus](Audit.md#phillibmodalvalidates_iff) · [Transporting derivations and excluding inclusions](Audit.md#phillibmodalreplay) · [Strict extensions and independent theorem sets](Audit.md#phillibmodalk_kd) · [Twins and multiple representation](Audit.md#phillibcounterpartconjunction_iff) · [Finite paths and invariant propositions](Audit.md#phillibframereachpropagate) · [Return paths with an optional outer witness](Audit.md#phillibquantifiedequivalence_iff_return_if_inhabited) · [Checking coverage in a restricted language](Audit.md#phillibcounterfactualresolves_for_iff) · [Recovering the full row](Audit.md#phillibsuccessortestsreport_box) · [Recovering a selection verdict](Audit.md#phillibsuccessortestsrecoverscem_of_rows) · [Finite coverage and Boolean operations](Audit.md#phillibsuccessortestsbooleantestsexcepton)
 
 **Passage references**  [benzmuller-2015](Bibliography.md#benzmuller-2015) · [kripke-1963](Bibliography.md#kripke-1963) · [lewis-1968](Bibliography.md#lewis-1968)
 
@@ -847,17 +852,19 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Conditional proof systems
 
-[Source and competing reading](SourceReview.md#review-conditional-calculi) · **Scoped** · 30 linked theorems · 14 comparisons
+[Source and competing reading](SourceReview.md#review-conditional-calculi) · **Scoped** · 38 linked theorems · 16 comparisons
 
-[Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow) · [Rational monotonicity and ranked revision](Audit.md#phillibdefeasiblecompatible_iff) · [Minimal alternatives and smoothness](Audit.md#phillibdefeasiblesmooth_regular) · [Strict hierarchy of strengthening rules](Audit.md#phillibdefeasiblepartial_smooth) · [Rational monotonicity and disjunctive rationality](Audit.md#phillibdefeasiblerational_disjunctive)
+[Rules for both argument positions](Audit.md#phillibckprop_eval) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow) · [Rational monotonicity and ranked revision](Audit.md#phillibdefeasiblecompatible_iff) · [Minimal alternatives and smoothness](Audit.md#phillibdefeasiblesmooth_regular) · [Strict hierarchy of strengthening rules](Audit.md#phillibdefeasiblepartial_smooth) · [Rational monotonicity and disjunctive rationality](Audit.md#phillibdefeasiblerational_disjunctive) · [Testing a tie with conditional-free formulas](Audit.md#phillibckcemfor_propositional_iff) · [A nested conditional that separates tied worlds](Audit.md#phillibckfourworldsnested_failure)
 
 **Passage references**  [klm-1990](Bibliography.md#klm-1990) · [lehmann-magidor-1992](Bibliography.md#lehmann-magidor-1992) · [olivetti-2004](Bibliography.md#olivetti-2004)
 
-**Diagrams**  [Independent / CK.extensions_independent](Graph.html#PhilLib.CK.extensions_independent) · [Equivalent / CK.id_iff](Graph.html#PhilLib.CK.id_iff) · [Equivalent / CK.mp_iff](Graph.html#PhilLib.CK.mp_iff)
+**Diagrams**  [Strict / FourWorlds.nested_strict](Graph.html#PhilLib.CK.FourWorlds.nested_strict) · [Equivalent / CK.cemFor_propositional_iff](Graph.html#PhilLib.CK.cemFor_propositional_iff) · [Independent / CK.extensions_independent](Graph.html#PhilLib.CK.extensions_independent)
 
 <details>
-<summary>Show the other 11 comparisons</summary>
+<summary>Show the other 13 comparisons</summary>
 
+- [Equivalent / CK.id_iff](Graph.html#PhilLib.CK.id_iff) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
+- [Equivalent / CK.mp_iff](Graph.html#PhilLib.CK.mp_iff) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
 - [Equivalent / CK.ranked_mp](Graph.html#PhilLib.CK.ranked_mp) · [Frame conditions for ID and MP](Audit.md#phillibckid_iff)
 - [Independent / CK.selection_independence](Graph.html#PhilLib.CK.selection_independence) · [Independence of the two conditional extensions](Audit.md#phillibckselection_independence)
 - [Equivalent / Defeasible.cumulative_iff](Graph.html#PhilLib.Defeasible.cumulative_iff) · [Conditional choice and cumulativity](Audit.md#phillibdefeasiblerow)
@@ -1864,9 +1871,9 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Supervaluationism
 
-[Source and competing reading](SourceReview.md#review-supervaluation) · **Scoped** · 16 linked theorems · 10 comparisons
+[Source and competing reading](SourceReview.md#review-supervaluation) · **Scoped** · 19 linked theorems · 10 comparisons
 
-[Shared patterns of support](Audit.md#phillibsemanticsupportgap_iff) · [Information lost by the support pair](Audit.md#phillibsemanticsupportnegated_support) · [Disagreement and gaps](Audit.md#phillibvaguenessconsistent) · [Disjunction under two evaluations](Audit.md#phillibvaguenesskleene_implies_super) · [Moving sorites boundaries](Audit.md#phillibvaguenessboundary)
+[Shared patterns of support](Audit.md#phillibsemanticsupportgap_iff) · [Information lost by the support pair](Audit.md#phillibsemanticsupportnegated_support) · [Disagreement and gaps](Audit.md#phillibvaguenessconsistent) · [Disjunction under two evaluations](Audit.md#phillibvaguenesskleene_implies_super) · [Moving sorites boundaries](Audit.md#phillibvaguenessboundary) · [One disjunction across resolutions](Audit.md#phillibcounterfactualresolvessupport_iff)
 
 **Passage references**  [fine-1975](Bibliography.md#fine-1975) · [fraassen-1966](Bibliography.md#fraassen-1966) · [wright-1975](Bibliography.md#wright-1975)
 
@@ -2401,17 +2408,19 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 ### Psychological continuity
 
-[Source and competing reading](SourceReview.md#review-continuity) · **Scoped** · 26 linked theorems · 9 comparisons
+[Source and competing reading](SourceReview.md#review-continuity) · **Scoped** · 29 linked theorems · 11 comparisons
 
-[Direct connections and chains](Audit.md#phillibpersonalidentitycontinuous_transitive) · [Temporal direction](Audit.md#phillibpersonalidentitydelayedsplitforward) · [Memory and label preservation](Audit.md#phillibpersonalidentitymemory_strict) · [Identifications forced by a walk](Audit.md#phillibpersonalidentityfissionscopewalkequal) · [Consistency versus exact representation](Audit.md#phillibpersonalidentityfissionscopefits_iff) · [One plank per repair](Audit.md#phillibtheseusone_at_a_time) · [The builder’s inventory](Audit.md#phillibtheseusdisjoint_hulls) · [Opposing judgments about survival](Audit.md#phillibtheseusservice_model) · [Two ships at the final date](Audit.md#phillibtheseusreassembly_trilemma)
+[Direct connections and chains](Audit.md#phillibpersonalidentitycontinuous_transitive) · [Temporal direction](Audit.md#phillibpersonalidentitydelayedsplitforward) · [Memory and label preservation](Audit.md#phillibpersonalidentitymemory_strict) · [Identifications forced by a walk](Audit.md#phillibpersonalidentityfissionscopewalkequal) · [Consistency versus exact representation](Audit.md#phillibpersonalidentityfissionscopefits_iff) · [One plank per repair](Audit.md#phillibtheseusone_at_a_time) · [The builder’s inventory](Audit.md#phillibtheseusdisjoint_hulls) · [Opposing judgments about survival](Audit.md#phillibtheseusservice_model) · [Two ships at the final date](Audit.md#phillibtheseusreassembly_trilemma) · [When a causal restriction preserves sufficiency](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement) · [Exact representation under every causal policy](Audit.md#phillibpersonalidentitymemoryevidenceexact_all_iff)
 
 **Passage references**  [parfit-1984](Bibliography.md#parfit-1984) · [reid-1785](Bibliography.md#reid-1785)
 
 **Diagrams**  [Equivalent / FissionScope.exact_iff](Graph.html#PhilLib.PersonalIdentity.FissionScope.exact_iff) · [Equivalent / FissionScope.fits_continuous](Graph.html#PhilLib.PersonalIdentity.FissionScope.fits_continuous) · [Equivalent / FissionScope.fits_iff](Graph.html#PhilLib.PersonalIdentity.FissionScope.fits_iff)
 
 <details>
-<summary>Show the other 6 comparisons</summary>
+<summary>Show the other 8 comparisons</summary>
 
+- [Equivalent / MemoryEvidence.exact_all_iff](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff) · [Exact representation under every causal policy](Audit.md#phillibpersonalidentitymemoryevidenceexact_all_iff)
+- [Equivalent / MemoryEvidence.fits_all_iff](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff) · [When a causal restriction preserves sufficiency](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement)
 - [Implies / PersonalIdentity.continuous_forward](Graph.html#PhilLib.PersonalIdentity.continuous_forward) · [Temporal direction](Audit.md#phillibpersonalidentitydelayedsplitforward)
 - [Equivalent / PersonalIdentity.direct_iff_transitive](Graph.html#PhilLib.PersonalIdentity.direct_iff_transitive) · [Direct connections and chains](Audit.md#phillibpersonalidentitycontinuous_transitive)
 - [Implies / PersonalIdentity.direct_implies_continuous](Graph.html#PhilLib.PersonalIdentity.direct_implies_continuous) · [Direct connections and chains](Audit.md#phillibpersonalidentitycontinuous_transitive)
@@ -2421,22 +2430,22 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 
 </details>
 
-**Open work**  Separate memory evidence, causal inheritance and the identity criterion.
+**Open work**  Compare eligibility of individual links with causal requirements on whole histories or on bundles of psychological connections.
 
 <a id="topic-nonbranching"></a>
 
 ### Nonbranching criteria for persistence
 
-[Source and competing reading](SourceReview.md#review-nonbranching) · **Scoped** · 30 linked theorems · 18 comparisons
+[Source and competing reading](SourceReview.md#review-nonbranching) · **Scoped** · 33 linked theorems · 20 comparisons
 
-[Two independent local bans](Audit.md#phillibpersonalidentityfissionscopefits_local) · [Consecutive dates](Audit.md#phillibpersonalidentityfissionscopeadjacent_forward) · [A crossed chain of equalities](Audit.md#phillibpersonalidentityfissionscopecrossedforward) · [An irredundant set of links](Audit.md#phillibpersonalidentityfissionscopecrossedjoint_iff) · [Delayed branching](Audit.md#phillibpersonalidentityfissionscopedelayedfits_unique) · [An incomplete forward fork](Audit.md#phillibpersonalidentityfissionscopeskippedincomplete) · [A sharp lower bound on stages](Audit.md#phillibpersonalidentityfissionscopefour_needed) · [Blocking branches at the endpoint](Audit.md#phillibpersonalidentityexcludes_fission) · [Fission as a three-way conflict](Audit.md#phillibpersonalidentitysplitbranches) · [Fusion despite forward uniqueness](Audit.md#phillibpersonalidentityfusionno_split_insufficient) · [Delayed competition](Audit.md#phillibpersonalidentitydelayedsplitlocal_failure)
+[Two independent local bans](Audit.md#phillibpersonalidentityfissionscopefits_local) · [Consecutive dates](Audit.md#phillibpersonalidentityfissionscopeadjacent_forward) · [A crossed chain of equalities](Audit.md#phillibpersonalidentityfissionscopecrossedforward) · [An irredundant set of links](Audit.md#phillibpersonalidentityfissionscopecrossedjoint_iff) · [Delayed branching](Audit.md#phillibpersonalidentityfissionscopedelayedfits_unique) · [An incomplete forward fork](Audit.md#phillibpersonalidentityfissionscopeskippedincomplete) · [A sharp lower bound on stages](Audit.md#phillibpersonalidentityfissionscopefour_needed) · [Blocking branches at the endpoint](Audit.md#phillibpersonalidentityexcludes_fission) · [Fission as a three-way conflict](Audit.md#phillibpersonalidentitysplitbranches) · [Fusion despite forward uniqueness](Audit.md#phillibpersonalidentityfusionno_split_insufficient) · [Delayed competition](Audit.md#phillibpersonalidentitydelayedsplitlocal_failure) · [When a causal restriction preserves sufficiency](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement) · [Exact representation under every causal policy](Audit.md#phillibpersonalidentitymemoryevidenceexact_all_iff)
 
 **Passage references**  [parfit-1984](Bibliography.md#parfit-1984)
 
 **Diagrams**  [Strict / DelayedSplit.unique_strict](Graph.html#PhilLib.PersonalIdentity.DelayedSplit.unique_strict) · [Conflict / Crossed.conflict](Graph.html#PhilLib.PersonalIdentity.FissionScope.Crossed.conflict) · [Equivalent / Crossed.joint_iff](Graph.html#PhilLib.PersonalIdentity.FissionScope.Crossed.joint_iff)
 
 <details>
-<summary>Show the other 15 comparisons</summary>
+<summary>Show the other 17 comparisons</summary>
 
 - [MinimalConflict / Crossed.minimal](Graph.html#PhilLib.PersonalIdentity.FissionScope.Crossed.minimal) · [An irredundant set of links](Audit.md#phillibpersonalidentityfissionscopecrossedjoint_iff)
 - [Strict / Crossed.strict](Graph.html#PhilLib.PersonalIdentity.FissionScope.Crossed.strict) · [A crossed chain of equalities](Audit.md#phillibpersonalidentityfissionscopecrossedforward)
@@ -2451,6 +2460,8 @@ Each evidence link opens the exact claims, their limits and the basis for the in
 - [Equivalent / FissionScope.adjacent_local](Graph.html#PhilLib.PersonalIdentity.FissionScope.adjacent_local) · [Consecutive dates](Audit.md#phillibpersonalidentityfissionscopeadjacent_forward)
 - [Implies / FissionScope.fits_local](Graph.html#PhilLib.PersonalIdentity.FissionScope.fits_local) · [Two independent local bans](Audit.md#phillibpersonalidentityfissionscopefits_local)
 - [Separates / Fusion.no_split_insufficient](Graph.html#PhilLib.PersonalIdentity.Fusion.no_split_insufficient) · [Fusion despite forward uniqueness](Audit.md#phillibpersonalidentityfusionno_split_insufficient)
+- [Equivalent / MemoryEvidence.exact_all_iff](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.exact_all_iff) · [Exact representation under every causal policy](Audit.md#phillibpersonalidentitymemoryevidenceexact_all_iff)
+- [Equivalent / MemoryEvidence.fits_all_iff](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff) · [When a causal restriction preserves sufficiency](Audit.md#phillibpersonalidentitymemoryevidencefits_of_refinement)
 - [Trilemma / Split.fission_trilemma](Graph.html#PhilLib.PersonalIdentity.Split.fission_trilemma) · [Fission as a three-way conflict](Audit.md#phillibpersonalidentitysplitbranches)
 - [Equivalent / PersonalIdentity.uniqueness_iff_no_fission](Graph.html#PhilLib.PersonalIdentity.uniqueness_iff_no_fission) · [Blocking branches at the endpoint](Audit.md#phillibpersonalidentityexcludes_fission)
 

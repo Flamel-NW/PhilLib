@@ -12,6 +12,7 @@ import PhilLib.Metaphysics.FoundationsAndParts
 import PhilLib.Metaphysics.Grounding
 import PhilLib.Metaphysics.Identity
 import PhilLib.Metaphysics.Laws
+import PhilLib.Metaphysics.MemoryEvidence
 import PhilLib.Metaphysics.Mereology
 import PhilLib.Metaphysics.Nominalism
 import PhilLib.Metaphysics.Persistence

@@ -4,6 +4,10 @@
 
 The first five modules share the [formula grammar](../PhilLib/Logic/ManyValued.lean) of atoms, negation, conjunction and disjunction. They ask how truth conditions are fixed, which inferential roles they determine and what happens when an atom says that a named sentence is true. Two further modules ask what an utterance does and what a speaker's choice among alternatives can convey.
 
+## Is a conditional false when it lacks positive support?
+
+The [tie between two changes](CounterfactualTies.md) makes the alarm conditional true on one resolution and false on the other. Its positive and negative support both fail. The negation of its supertruth is true in the metalanguage, while the negated sentence has no positive support either. The disjunction with its negation is supertrue when both occurrences share a resolution.
+
 ## What constrains a truth-conditional interpretation?
 
 [TruthConditions](../PhilLib/Language/TruthConditions.lean) gives each atomic letter a set of circumstances. At a particular circumstance, membership in these sets determines the truth of the letters. The three recursive clauses then determine truth for the entire propositional language. `recursive_iff` proves the converse characterization of every sentence assignment obeying those clauses. `classical_eval` connects the result to the earlier support semantics. Supplying a proposition together with its classical negation gives the same pair of supports as evaluating its formula and then taking the two complementary verdicts.

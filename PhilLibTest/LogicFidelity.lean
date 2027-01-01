@@ -86,14 +86,12 @@ example : Provable (fun f => f = Formula.atom ()) (.box (.atom ())) ∧
     ¬ eval Quantified.step (fun _ w => w = false) (.box (.atom ())) false :=
   ⟨.nec (.ax rfl), rfl, fun h => Bool.false_ne_true (h true ⟨rfl, rfl⟩).symm⟩
 
--- Both Barcan directions can hold with different populated domains on
--- disconnected components of a reflexive relation.
+-- A single one-way edge already forces the two ranges to agree under both schemata.
 open Quantified in
-example : ∃ E : Domain Bool Bool, Barcan Eq E ∧ ConverseBarcan Eq E ∧
-    (∀ w, ∃ x, E w x) ∧ E false ≠ E true := by
-  let E : Domain Bool Bool := fun w x => w = x
-  have e := (both_iff Eq E).mpr (fun _ _ h => congrArg E h)
-  exact ⟨E, e.1, e.2, fun w => ⟨w, rfl⟩,
-    fun h => Bool.false_ne_true (Eq.symm ((congrFun h false).mp rfl))⟩
+example (E : Domain Bool Bool) :
+    Barcan step E ∧ ConverseBarcan step E ↔ E false = E true := by
+  refine (both_iff step E).trans ⟨fun h => h false true ⟨rfl, rfl⟩, ?_⟩
+  rintro h _ _ ⟨rfl, rfl⟩
+  exact h
 
 end PhilLibTest.LogicFidelity

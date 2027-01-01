@@ -63,6 +63,9 @@ theorem global_of_isomorphic {p : W → I → P} {m : W → I → M}
     (h : Isomorphic p m) : Global p m :=
   fun w v e => funext (h w v id ⟨fun _ _ he => he, fun i => ⟨i, rfl⟩⟩ (congrFun e))
 
+private theorem permutation_of_involution (f : I → I) (h : ∀ i, f (f i) = i) : Permutation f :=
+  ⟨fun i j e => (h i).symm.trans ((congrArg f e).trans (h j)), fun i => ⟨f i, h i⟩⟩
+
 /-- Swapping physical duplicates inside one world forces their mental profiles to agree. -/
 theorem weak_of_isomorphic {p : W → I → P} {m : W → I → M}
     (h : Isomorphic p m) : Weak p m := by
@@ -78,9 +81,6 @@ theorem weak_of_isomorphic {p : W → I → P} {m : W → I → M}
     by_cases hj : x = j
     · simp [swap, hj, Ne.symm hij]
     · simp [swap, hi, hj]
-  have perm : Permutation swap :=
-    ⟨fun x y e => (invol x).symm.trans ((congrArg swap e).trans (invol y)),
-     fun x => ⟨swap x, invol x⟩⟩
   have preserve : ∀ x, p w x = p w (swap x) := by
     intro x
     unfold swap
@@ -89,7 +89,7 @@ theorem weak_of_isomorphic {p : W → I → P} {m : W → I → M}
     · split
       · next hx => exact (congrArg (p w) hx).trans he.symm
       · exact rfl
-  simpa [swap] using h w w swap perm preserve i
+  simpa [swap] using h w w swap (permutation_of_involution swap invol) preserve i
 
 /-- Binary profiles make the strictness and independence witnesses share one carrier. -/
 abbrev Profile := (Bool → Bool → Bool) × (Bool → Bool → Bool)
@@ -160,11 +160,7 @@ theorem shifted : Separates joint invariant := by
     change i = j
     cases w <;> cases i <;> cases j <;> simp_all
   · intro h
-    have perm : Permutation Bool.not := by
-      constructor
-      · intro x y
-        cases x <;> cases y <;> decide
-      · exact fun x => ⟨!x, by cases x <;> rfl⟩
+    have perm := permutation_of_involution Bool.not Bool.not_not
     have bad : false = true := h false true Bool.not perm (fun i => by cases i <;> rfl) false
     cases bad
 
@@ -198,11 +194,7 @@ theorem shared_strict_separate : Strict shared separate := by
     ⟨(fun w i => w ^^ i, fun _ i => i), ?_, ?_⟩, ⟨s, intermediate_of_isomorphic hs⟩⟩
   · exact fun _ _ _ => ⟨id, ⟨fun _ _ e => e, fun i => ⟨i, rfl⟩⟩, fun _ => rfl⟩
   · intro h
-    have perm : Permutation Bool.not := by
-      constructor
-      · intro x y
-        cases x <;> cases y <;> decide
-      · exact fun x => ⟨!x, by cases x <;> rfl⟩
+    have perm := permutation_of_involution Bool.not Bool.not_not
     obtain ⟨f, _, hf⟩ := h false true ⟨Bool.not, perm, fun i => by cases i <;> rfl⟩
     have e : (false, false) = (true ^^ f false, f false) := hf false
     cases he : f false <;> simp [he] at e

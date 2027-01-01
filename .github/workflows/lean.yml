@@ -29,7 +29,7 @@ jobs:
           test: true
       - name: Verify the public API, model catalog and offline documents
         run: |
-          lake env lean scripts/Index.lean
+          PHILLIB_INDEX_ONLY=1 lake env lean scripts/Index.lean
           node scripts/BuildDocs.mjs --check
           node scripts/CheckCatalog.mjs
           node scripts/CheckTopics.mjs

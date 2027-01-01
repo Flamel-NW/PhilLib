@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "countermodels": [
     {
       "id": "announcement",
@@ -54,7 +54,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L11",
+          "url": "../PhilLibTest/CounterLogic.lean#L27",
           "description": "One accessible counterinstance already makes a Moore report executable and unsuccessful."
         }
       ]
@@ -116,7 +116,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L22",
+          "url": "../PhilLibTest/CounterLogic.lean#L38",
           "description": "Two kings suffice to reproduce both the scope split and the presupposition gap."
         }
       ]
@@ -176,7 +176,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L33",
+          "url": "../PhilLibTest/CounterLogic.lean#L49",
           "description": "No object predicate can reproduce a guise-sensitive response, even with just one referent."
         }
       ]
@@ -245,7 +245,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L41",
+          "url": "../PhilLibTest/CounterLogic.lean#L57",
           "description": "A solution admissible under both three-valued policies would have to be both gap and glut."
         }
       ]
@@ -302,7 +302,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L47",
+          "url": "../PhilLibTest/CounterLogic.lean#L63",
           "description": "One step forces a shared boundary even for an arbitrary family of precisifications."
         }
       ]
@@ -354,7 +354,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L53",
+          "url": "../PhilLibTest/CounterLogic.lean#L69",
           "description": "Replacing the dead end with a constant successor preserves failure of T despite seriality."
         }
       ]
@@ -423,7 +423,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L62",
+          "url": "../PhilLibTest/CounterLogic.lean#L78",
           "description": "A growing edge separates Barcan from its converse until the reverse edge is added."
         }
       ]
@@ -475,7 +475,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L77",
+          "url": "../PhilLibTest/CounterLogic.lean#L93",
           "description": "Recovering only the membership verdict at the shared code already yields the diagonal."
         }
       ]
@@ -526,7 +526,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L88",
+          "url": "../PhilLibTest/CounterLogic.lean#L104",
           "description": "No reduct identifying two letters can realize a world distinguishing the pair."
         }
       ]
@@ -579,7 +579,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L96",
+          "url": "../PhilLibTest/CounterLogic.lean#L112",
           "description": "Any two distinct elements transport the diagonal witness to an arbitrary domain."
         }
       ]
@@ -642,7 +642,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L107",
+          "url": "../PhilLibTest/CounterLogic.lean#L123",
           "description": "Enlarging the inner range to include the term repairs both rules at a fixed assignment."
         }
       ]
@@ -706,7 +706,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L116",
+          "url": "../PhilLibTest/CounterLogic.lean#L132",
           "description": "A common top and two incomparable successors suffice for the diamond separation."
         }
       ]
@@ -765,7 +765,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L124",
+          "url": "../PhilLibTest/CounterLogic.lean#L140",
           "description": "The same serial nonreflexive frame separates KD45 validation from S4 validation."
         }
       ]
@@ -824,7 +824,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L134",
+          "url": "../PhilLibTest/CounterLogic.lean#L150",
           "description": "A single path to the disputed use suffices for incompatibility, without global rootedness."
         }
       ]
@@ -882,7 +882,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L148",
+          "url": "../PhilLibTest/CounterLogic.lean#L164",
           "description": "A false first conjunct screens an actual empty description only in the forward order."
         }
       ]
@@ -941,7 +941,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L162",
+          "url": "../PhilLibTest/CounterLogic.lean#L178",
           "description": "A second letter supplies an irrelevant excluded middle for any vocabulary containing a pair."
         }
       ]
@@ -999,7 +999,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L174",
+          "url": "../PhilLibTest/CounterLogic.lean#L190",
           "description": "A glut with a false-only consequent defeats LP and FDE detachment, and failure requires a glut."
         }
       ]
@@ -1062,7 +1062,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L187",
+          "url": "../PhilLibTest/CounterLogic.lean#L203",
           "description": "A successful everywhere-nonempty choice on possible antecedents can still miss the actual point."
         }
       ]
@@ -1123,7 +1123,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L201",
+          "url": "../PhilLibTest/CounterLogic.lean#L217",
           "description": "A surviving old choice plus one newly promoted point refutes the rule even without success."
         }
       ]
@@ -1191,7 +1191,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L213",
+          "url": "../PhilLibTest/CounterLogic.lean#L229",
           "description": "Appending one true successor swaps the strong-next verdict at the former last instant."
         }
       ]
@@ -1254,7 +1254,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L220",
+          "url": "../PhilLibTest/CounterLogic.lean#L236",
           "description": "The isolated singleton event detects a missing comparison without inventory assumptions."
         }
       ]
@@ -1318,7 +1318,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L232",
+          "url": "../PhilLibTest/CounterLogic.lean#L248",
           "description": "Soundness for only the two exchanged licenses already transports role agreement."
         }
       ]
@@ -1381,7 +1381,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L244",
+          "url": "../PhilLibTest/CounterLogic.lean#L260",
           "description": "Dropping consistency adds a distinct transparent valuation for the self-denying name."
         }
       ]
@@ -1448,7 +1448,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L251",
+          "url": "../PhilLibTest/CounterLogic.lean#L267",
           "description": "On a bounded initial segment the largest report exactly fixes the common settling time."
         }
       ]
@@ -1500,7 +1500,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L262",
+          "url": "../PhilLibTest/CounterLogic.lean#L278",
           "description": "Weak exclusion of each side of a partition blocks strong exclusion of either side."
         }
       ]
@@ -1564,7 +1564,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L274",
+          "url": "../PhilLibTest/CounterLogic.lean#L290",
           "description": "Directed extensions prevent a branch-dependent obstruction to naming an irrefutable witness."
         }
       ]
@@ -1621,7 +1621,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L288",
+          "url": "../PhilLibTest/CounterLogic.lean#L304",
           "description": "At a true antecedent weak centering closes the existence gap in excluded middle."
         }
       ]
@@ -1684,7 +1684,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L299",
+          "url": "../PhilLibTest/CounterLogic.lean#L315",
           "description": "A proper image can reflect global truth when the omitted point copies a represented point."
         }
       ]
@@ -1747,7 +1747,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L317",
+          "url": "../PhilLibTest/CounterLogic.lean#L333",
           "description": "With a possible antecedent, disagreement at the false consequent alone detects nonattainment."
         }
       ]
@@ -1811,7 +1811,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L332",
+          "url": "../PhilLibTest/CounterLogic.lean#L348",
           "description": "An identity sequent survives strict-to-tolerant checking but fails its reversal."
         }
       ]
@@ -1875,7 +1875,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L345",
+          "url": "../PhilLibTest/CounterLogic.lean#L361",
           "description": "A singleton basis requirement is both necessary and sufficient to recover the full practice."
         }
       ]
@@ -1934,7 +1934,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L360",
+          "url": "../PhilLibTest/CounterLogic.lean#L376",
           "description": "Keeping both command and request live repairs retention while leaving recognition false."
         }
       ]
@@ -1998,7 +1998,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L380",
+          "url": "../PhilLibTest/CounterLogic.lean#L396",
           "description": "One asserted point outside every competitor restores simultaneous strong exclusions."
         }
       ]
@@ -2050,7 +2050,7 @@
       "suite": "CounterLogic",
       "tests": [
         {
-          "url": "../PhilLibTest/CounterLogic.lean#L393",
+          "url": "../PhilLibTest/CounterLogic.lean#L409",
           "description": "The Makinson edge transports to any larger carrier retaining the three distinct roles."
         }
       ]

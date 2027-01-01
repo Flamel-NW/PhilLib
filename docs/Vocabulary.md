@@ -2,7 +2,7 @@
 
 [Alignment guide](Alignment.md) · [Theory matrices](Matrix.md) · [All concepts](Concepts.md) · [Signatures and uses](Vocabulary.json)
 
-Two lists serve different purposes. The first follows curated concepts across modules, even when the names differ. The second scans 1782 public non-theorem declarations and finds 212 short names shared across modules by 581 declarations. A matching name supplies no translation. The structured data list direct occurrences in public theorem types. Definitions may introduce further dependencies.
+Two lists serve different purposes. The first follows curated concepts across modules, even when the names differ. The second scans 1791 public non-theorem declarations and finds 212 short names shared across modules by 581 declarations. A matching name supplies no translation. The structured data list direct occurrences in public theorem types. Definitions may introduce further dependencies.
 
 ## How to use the readings
 
@@ -2765,7 +2765,7 @@ An equivalence of carriers supplies neither causal responses nor a distribution 
 
 ### `time`
 
-- [`PersonalIdentity.FissionScope.Crossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L239) · Stages 0 and 4 are simultaneous. The intervening stages have distinct dates.
+- [`PersonalIdentity.FissionScope.Crossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L242) · Stages 0 and 4 are simultaneous. The intervening stages have distinct dates.
 - [`PersonalIdentity.FissionScope.Skipped.time`](../PhilLib/Metaphysics/FissionScope.lean#L397) · Three stages occupy three distinct dates.
 - [`PersonalIdentity.FissionScope.SmallCrossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L472) · Stages one and two occur between the initial and final dates.
 - [`PersonalIdentity.FissionScope.TwoDates.time`](../PhilLib/Metaphysics/FissionScope.lean#L219) · Two stages per date on a two-date carrier.

@@ -6,6 +6,51 @@ const suites=['ClassicCases','DecisionCases','IdentityCases','RoomCases'];
 const text=x=>typeof x==='string'&&x.trim().length>0;
 const unique=xs=>xs.length>0&&new Set(xs).size===xs.length;
 
+export const pilotModules=['Epistemology.BeliefScope','Science.RavenScope',
+  'Metaphysics.FissionScope','Ethics.RightsScope'].map(m=>'PhilLib.'+m);
+export const roleLetters={attested:'A',adapted:'R',local:'L',unresolved:'U'};
+
+// Bind each handwritten scope note to its ordered group, even when rows move.
+export function renderCaseRegister(source,db){
+  const byName=new Map(db.theorems.map(t=>[t.name,t]));
+  const short=name=>name.split('Scope.').at(-1);
+  const link=name=>{
+    const t=byName.get(name);
+    return '[`'+short(name)+'`]('+t.url+') '+roleLetters[db.originByName.get(name).role]+
+      (t.comparison.kind?'†':'');
+  };
+  const summaries=new Map(),rows=new Map();
+  for(const mod of pilotModules){
+    const guide=db.modules[mod].guide;
+    const groups=db.groups.filter(g=>g.module===mod);
+    const names=groups.flatMap(g=>g.theorems);
+    const comparisons=names.filter(n=>byName.get(n).comparison.kind).length;
+    summaries.set(guide,groups.length+' groups · '+names.length+' theorems · '+comparisons+' comparisons');
+    for(const g of groups)rows.set(guide+' '+g.theorems.map(short).join(' '),g.theorems.map(link).join(' · '));
+  }
+  let guide;
+  const result=source.split('\n').map(line=>{
+    const header=line.match(/^(\[[^\]]+\]\((\w+Scope\.md)\) · )\d+ groups · \d+ theorems · \d+ comparisons\b/);
+    if(header){
+      guide=header[2];
+      const counts=summaries.get(guide);
+      assert.ok(summaries.delete(guide),'Unknown or repeated case guide '+guide);
+      return header[1]+counts+line.slice(header[0].length);
+    }
+    if(!line.startsWith('| [`'))return line;
+    // Only the first cell is generated. Preserve the handwritten suffix verbatim.
+    const cells=line.slice(1).replace(/\|\s*$/,'').split(/(?<!\\)\|/);
+    assert.ok(cells.length===2 && text(cells[1]),'Invalid case scope in '+guide);
+    const names=[...cells[0].matchAll(/\[`([^`]+)`\]/g)].map(m=>m[1]);
+    const key=guide+' '+names.join(' ');
+    const links=rows.get(key);
+    assert.ok(rows.delete(key),'Review the case scope for '+key);
+    return '| '+links+' '+line.slice(1+cells[0].length);
+  });
+  assert.equal(rows.size+summaries.size,0,'Missing guide or scope note in CaseRegister.md');
+  return result.join('\n');
+}
+
 export function caseTests(read,files=suites,marker='case'){
   const tag=new RegExp('^-- '+marker+': ([a-z][a-z0-9-]*)$');
   const tests=[];

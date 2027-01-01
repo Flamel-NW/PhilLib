@@ -18,6 +18,7 @@ const clients = {
   Ethics: 'PhilLib.Ethics',
   Root: 'PhilLib',
   Ties: 'PhilLib.Logic.SelectionMaps',
+  Resolutions: 'PhilLib.Language.CounterfactualTies',
   Evidence: 'PhilLib.Epistemology.Conditionalization',
   Fusion: 'PhilLib.Metaphysics.Mereology',
   Reports: 'PhilLib.Language.PartialDesignation'
@@ -88,6 +89,8 @@ const boundaries = [
   [clients.Foundations,'PhilLib.Agency.frankfurt'],
   [clients.Quantified,'PhilLib.Mereology.order_alone_insufficient'],
   [clients.Ties,'PhilLib.Credence.cell_agree_iff'],
+  [clients.Ties,'PhilLib.Counterfactual.Resolves'],
+  [clients.Resolutions,'PhilLib.CK.propTests'],
   [clients.Evidence,'PhilLib.Mereology.exists_fusion_iff_covered'],
   [clients.Fusion,'PhilLib.Language.PartialDesignation.required_transfer_iff'],
   [clients.Reports,'PhilLib.Counterfactual.closest_single_iff']

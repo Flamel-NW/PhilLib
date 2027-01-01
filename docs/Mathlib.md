@@ -2,13 +2,13 @@
 
 [Core toolchain](../lean-toolchain) · [Lake configuration](../lakefile.toml) · [Dependency manifest](../lake-manifest.json) · [Verification](../CONTRIBUTING.md)
 
-## Optional integration for 0.4.0
+## Optional integration for 0.5.0
 
 The root package and [ordinary downstream projects](Downstream.md) use Lean and Std alone. The [separate Lake project](../examples/Mathlib/lakefile.toml) depends on the local PhilLib path and [Mathlib v4.37.1](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). Its [manifest](../examples/Mathlib/lake-manifest.json) locks commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` and all transitive Git revisions. Both packages use Lean 4.37.1. No external sources or cache files are bundled.
 
 ### Choose an interface
 
-Use the following dependency from a project alongside a local copy of PhilLib 0.4.0 named `PhilLib`. Keep the directory structure intact so the bridge can resolve its relative dependency on the core.
+Use the following dependency from a project alongside this checkout named `PhilLib`. Keep the directory structure intact so the bridge can resolve its relative dependency on the core.
 
 ```toml
 [[require]]

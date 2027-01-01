@@ -2,7 +2,7 @@
 
 [Relation graph](Graph.html) · [Explicit restrictions](Assumptions.md) · [Module audit](SemanticAudit.md) · [Export](Relationships.json)
 
-This review covers 857 of 1103 comparisons. Their outer statements have neither a proof argument nor a direct subtype carrier. A named carrier may still hide a subtype. A structure may supply a witness, forbid a counterexample or require a law. A predicate may already include the disputed condition.
+This review covers 861 of 1108 comparisons. Their outer statements have neither a proof argument nor a direct subtype carrier. A named carrier may still hide a subtype. A structure may supply a witness, forbid a counterexample or require a law. A predicate may already include the disputed condition.
 
 ## How to read an entry
 
@@ -10,7 +10,7 @@ Each entry highlights one commitment. A definition can select a stronger reading
 
 The dependency path follows constants in Lean types and proof bodies. For inline conditions, inspect the original statement at the first link. An occurrence can come from a witness or an auxiliary proof. It does not establish logical necessity.
 
-The 400 distinct Lean tests include weaker sufficient conditions, equivalences, boundary cases and countermodels. Several entries can share one test of a common condition. Read the test statement for its quantifiers and direction. A countermodel rules out the specified relaxation. Necessity requires a converse within the same class. When a model disappears, check whether a position has lost all individual witnesses.
+The 411 distinct Lean tests include weaker sufficient conditions, equivalences, boundary cases and countermodels. Several entries can share one test of a common condition. Read the test statement for its quantifiers and direction. A countermodel rules out the specified relaxation. Necessity requires a converse within the same class. When a model disappears, check whether a position has lost all individual witnesses.
 
 The analyses are AI-assisted interpretations pending independent review. Attribution links refer to the original comparisons. The tests and refinements are library deductions and make no historical priority claim.
 
@@ -24,26 +24,31 @@ The analyses are AI-assisted interpretations pending independent review. Attribu
 | [Epistemology](#area-epistemology) | 104 | 58 | 19 | 27 | 58 |
 | [Ethics](#area-ethics) | 79 | 46 | 6 | 27 | 40 |
 | [Foundations](#area-foundations) | 2 | 0 | 1 | 1 | 2 |
-| [Language](#area-language) | 129 | 70 | 12 | 47 | 54 |
+| [Language](#area-language) | 130 | 71 | 12 | 47 | 57 |
 | [Law](#area-law) | 15 | 8 | 3 | 4 | 6 |
-| [Logic](#area-logic) | 130 | 98 | 11 | 21 | 51 |
+| [Logic](#area-logic) | 132 | 99 | 11 | 22 | 57 |
 | [Metaethics](#area-metaethics) | 23 | 14 | 3 | 6 | 10 |
-| [Metaphysics](#area-metaphysics) | 79 | 55 | 12 | 12 | 41 |
+| [Metaphysics](#area-metaphysics) | 80 | 55 | 12 | 13 | 43 |
 | [Mind](#area-mind) | 52 | 25 | 4 | 23 | 25 |
 | [PhilosophyOfMathematics](#area-philosophyofmathematics) | 24 | 13 | 3 | 8 | 13 |
 | [Politics](#area-politics) | 21 | 9 | 4 | 8 | 11 |
 | [Religion](#area-religion) | 28 | 15 | 1 | 12 | 16 |
 | [Science](#area-science) | 84 | 56 | 8 | 20 | 32 |
 | [Social](#area-social) | 24 | 12 | 7 | 5 | 15 |
-| Total | 857 | 507 | 107 | 243 | 400 |
+| Total | 861 | 509 | 107 | 245 | 411 |
 
 ## Reusable results
 
 - [`Agency.eligible_conflict_iff`](../PhilLib/Ethics/Alternatives.lean#L119) · [Interpretation](Derivations.md#origin-phillibagencyeligible_conflict_iff)
+- [`CK.Formula.ConditionalFree.agree`](../PhilLib/Logic/ConditionalExpressibility.lean#L24) · [Interpretation](Derivations.md#origin-phillibckcemfor_propositional_iff)
+- [`CK.FourWorlds.nested_failure`](../PhilLib/Logic/ConditionalExpressibility.lean#L130) · [Interpretation](Derivations.md#origin-phillibckfourworldsnested_failure)
+- [`CK.agree_of_center`](../PhilLib/Logic/ConditionalExpressibility.lean#L50) · [Interpretation](Derivations.md#origin-phillibckagree_of_center)
 - [`Comparison.uniform_strict_iff`](../PhilLib/Logic/Comparison.lean#L265) · [Interpretation](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
 - [`Comparison.uniform_strict_of_split`](../PhilLib/Logic/Comparison.lean#L252) · [Interpretation](Derivations.md#origin-phillibcomparisonuniform_implies_pointwise)
 - [`Complaints.rescue_strict_iff`](../PhilLib/Ethics/Rescue.lean#L64) · [Interpretation](Derivations.md#origin-phillibcomplaintsrescue_strict_iff)
 - [`Consequences.teaching_conflict_iff`](../PhilLib/Ethics/CodeCost.lean#L97) · [Interpretation](Derivations.md#origin-phillibconsequencesteaching_conflict_iff)
+- [`Counterfactual.neg_would_for_iff`](../PhilLib/Language/CounterfactualTies.lean#L100) · [Interpretation](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
+- [`Counterfactual.neg_would_iff`](../PhilLib/Language/CounterfactualTies.lean#L85) · [Interpretation](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
 - [`Counterfactual.single_iff_cemFor`](../PhilLib/Logic/SelectionMaps.lean#L42) · [Interpretation](Derivations.md#origin-phillibcounterfactualsingle_iff_cemfor)
 - [`Credence.cell_agree_iff`](../PhilLib/Epistemology/Conditionalization.lean#L232) · [Interpretation](Derivations.md#origin-phillibcredencecell_agree_iff)
 - [`Intention.preserves_iff`](../PhilLib/Action/Intention.lean#L127) · [Interpretation](Derivations.md#origin-phillibintentionpreserves_iff)
@@ -55,6 +60,7 @@ The analyses are AI-assisted interpretations pending independent review. Attribu
 - [`Language.PartialDesignation.required_transfer_iff`](../PhilLib/Language/PartialDesignation.lean#L176) · [Interpretation](Derivations.md#origin-philliblanguagepartialdesignationrequired_iff_guarded)
 - [`Language.RevisionTruth.agreed_without_uniform`](../PhilLib/Language/RevisionTruth.lean#L225) · [Interpretation](Derivations.md#origin-philliblanguagerevisiontruthagreed_without_uniform)
 - [`MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139) · [Interpretation](Derivations.md#origin-phillibmoralclaimsno_success_iff)
+- [`PersonalIdentity.MemoryEvidence.fits_of_refinement`](../PhilLib/Metaphysics/MemoryEvidence.lean#L22) · [Interpretation](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement)
 - [`Preferences.ballot_order`](../PhilLib/Social/Preferences.lean#L51) · [Interpretation](Derivations.md#origin-phillibpreferencescomplete_iff)
 - [`Preferences.ordinal_iff_two`](../PhilLib/Social/Preferences.lean#L158) · [Interpretation](Derivations.md#origin-phillibpreferencesrisk_strict)
 - [`Preferences.sure_above`](../PhilLib/Social/Preferences.lean#L70) · [Interpretation](Derivations.md#origin-phillibpreferencessure_above)
@@ -85,7 +91,7 @@ The analyses are AI-assisted interpretations pending independent review. Attribu
 
 The two decision branches agree on past and law by construction. Distinct past labels can remove an alternative with the very same controller.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L67) · A change in past labels can block a different decision without changing the policy.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L87) · A change in past labels can block a different decision without changing the policy.
 
 <a id="implicit-phillibhistoriesdeterministic_strict"></a>
 
@@ -97,7 +103,7 @@ The two decision branches agree on past and law by construction. Distinct past l
 
 A constant action readout can hide changes of future. Requiring settlement for every endomorphism of futures eliminates this gap.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L59) · Quantifying over readouts recovers determination by testing the identity readout.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L79) · Quantifying over readouts recovers determination by testing the identity readout.
 
 **Dependency path**  `Histories.deterministic_strict` → `Histories.branches` → `Histories.Binary`
 
@@ -111,7 +117,7 @@ A constant action readout can hide changes of future. Requiring settlement for e
 
 A single function from futures to acts rules out outcome differences at identical futures. Its injectivity is unused.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L59) · Quantifying over readouts recovers determination by testing the identity readout.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L79) · Quantifying over readouts recovers determination by testing the identity readout.
 
 <a id="implicit-phillibhistoriesresponsibility"></a>
 
@@ -123,7 +129,7 @@ A single function from futures to acts rules out outcome differences at identica
 
 The contradiction needs settled actions only at positively attributed histories. Determination of entire futures is excessive.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L73) · Determinism is stronger than required for the impossibility step.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L93) · Determinism is stronger than required for the impossibility step.
 
 <a id="implicit-phillibhistoriessettled_iff"></a>
 
@@ -135,7 +141,7 @@ The contradiction needs settled actions only at positively attributed histories.
 
 Alternatives range over the whole equality class of past and laws. Restricting this class changes what a settled choice reveals.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L67) · A change in past labels can block a different decision without changing the policy.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L87) · A change in past labels can block a different decision without changing the policy.
 
 <a id="implicit-phillibinitiationdirect_strict"></a>
 
@@ -147,7 +153,7 @@ Alternatives range over the whole equality class of past and laws. Restricting t
 
 The relay counts because a source may initiate an earlier event. Merely placing the target on a zero-length path would not supply initiating production.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L88) · Allowing zero edges would put the target in its own past even without production.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L108) · Allowing zero edges would put the target in its own past even without production.
 
 <a id="implicit-phillibinitiationevent_iff"></a>
 
@@ -159,7 +165,7 @@ The relay counts because a source may initiate an earlier event. Merely placing 
 
 Every causal path has a final event edge. Reflexive reachability permits an empty path even without a producer.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L88) · Allowing zero edges would put the target in its own past even without production.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L108) · Allowing zero edges would put the target in its own past even without production.
 
 <a id="implicit-phillibinitiationexclusion"></a>
 
@@ -171,7 +177,7 @@ Every causal path has a final event edge. Reflexive reachability permits an empt
 
 Uniqueness blocks agent and event production through disjoint tags. A ban on mixed pairs at the target suffices without same-kind uniqueness.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L82) · Minimal exclusion only bars a mixed pair at the target.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L102) · Minimal exclusion only bars a mixed pair at the target.
 
 <a id="implicit-phillibinitiationindependent"></a>
 
@@ -183,7 +189,7 @@ Uniqueness blocks agent and event production through disjoint tags. A ban on mix
 
 Independent switches for the two producer tags permit the joint cell. Barring mixed production alone removes it.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L82) · Minimal exclusion only bars a mixed pair at the target.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L102) · Minimal exclusion only bars a mixed pair at the target.
 
 <a id="implicit-phillibintentionaction_iff"></a>
 
@@ -195,7 +201,7 @@ Independent switches for the two producer tags permit the joint cell. Barring mi
 
 Induction starts at a goal. A cycle of candidate means cannot generate an intention without an end.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L25) · A goal-free means cycle is closed on the whole domain yet adopts nothing.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L45) · A goal-free means cycle is closed on the whole domain yet adopts nothing.
 
 <a id="implicit-phillibintentionaim_strict"></a>
 
@@ -207,7 +213,7 @@ Induction starts at a goal. A cycle of candidate means cannot generate an intent
 
 The flip is adopted as a means but not an end. Even zero foresight leaves that strictness witness intact.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L14) · Removing all foresight preserves adoption of both ends and means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L34) · Removing all foresight preserves adoption of both ends and means.
 
 <a id="implicit-phillibintentionalert_strict"></a>
 
@@ -219,7 +225,7 @@ The flip is adopted as a means but not an end. Even zero foresight leaves that s
 
 Changing only the predicted alert adds a foreseen outcome because both other descriptions always pass this particular filter.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L14) · Removing all foresight preserves adoption of both ends and means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L34) · Removing all foresight preserves adoption of both ends and means.
 
 **Dependency path**  `Intention.alert_strict` → `Intention.unnoticed` → `Intention.switchCase`
 
@@ -233,7 +239,7 @@ Changing only the predicted alert adds a foreseen outcome because both other des
 
 Minimal closure quantifies over every closed superset including the inductively generated one. Testing just the full set misses ungrounded cycles.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L25) · A goal-free means cycle is closed on the whole domain yet adopts nothing.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L45) · A goal-free means cycle is closed on the whole domain yet adopts nothing.
 
 <a id="implicit-phillibintentioncommitment_iff"></a>
 
@@ -245,7 +251,7 @@ Minimal closure quantifies over every closed superset including the inductively 
 
 Preservation of prior adoption supplies one direction before the omission test begins. An omission condition alone cannot prevent lost prior intentions.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L31) · Completion need only retain goals as intentions and close on adopted means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L51) · Completion need only retain goals as intentions and close on adopted means.
 
 [Library · `Intention.preserves_iff`](../PhilLib/Action/Intention.lean#L127)
 
@@ -259,7 +265,7 @@ Preservation of prior adoption supplies one direction before the omission test b
 
 The coincidence for an unanticipated alert relies on foresight already covering the switch and illumination. Arbitrary foresight can also omit a means.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L14) · Removing all foresight preserves adoption of both ends and means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L34) · Removing all foresight preserves adoption of both ends and means.
 
 <a id="implicit-phillibintentionforesight_strict"></a>
 
@@ -271,7 +277,7 @@ The coincidence for an unanticipated alert relies on foresight already covering 
 
 Universal foresight makes the forward implication automatic in this episode. The same means can be intended without being predicted on another plan.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L14) · Removing all foresight preserves adoption of both ends and means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L34) · Removing all foresight preserves adoption of both ends and means.
 
 <a id="implicit-phillibintentionkeeps"></a>
 
@@ -283,7 +289,7 @@ Universal foresight makes the forward implication automatic in this episode. The
 
 Each completion must retain prior goals as intentions and carry over means to adopted ends. Literal preservation of all goals and links is stronger.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L31) · Completion need only retain goals as intentions and close on adopted means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L51) · Completion need only retain goals as intentions and close on adopted means.
 
 [Library · `Intention.preserves_iff`](../PhilLib/Action/Intention.lean#L127)
 
@@ -297,7 +303,7 @@ Each completion must retain prior goals as intentions and carry over means to ad
 
 The complement of alert exhausts this three-description plan. Additional irrelevant descriptions would invalidate that characterization.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L14) · Removing all foresight preserves adoption of both ends and means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L34) · Removing all foresight preserves adoption of both ends and means.
 
 <a id="implicit-phillibintentionsame_plan"></a>
 
@@ -309,7 +315,7 @@ The complement of alert exhausts this three-description plan. Additional irrelev
 
 Adoption depends on ends and means alone. Replacing all predictions preserves the plan extension.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L14) · Removing all foresight preserves adoption of both ends and means.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L34) · Removing all foresight preserves adoption of both ends and means.
 
 <a id="implicit-phillibintentionsettled_iff"></a>
 
@@ -321,7 +327,7 @@ Adoption depends on ends and means alone. Replacing all predictions preserves th
 
 Agreement gives a possible instance of every required step through the live field. Empty completions break this direction.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L38) · Pairwise agreement over an empty family fails to identify universal and possible adoption.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L58) · Pairwise agreement over an empty family fails to identify universal and possible adoption.
 
 <a id="implicit-phillibintentionticket_strict"></a>
 
@@ -333,7 +339,7 @@ Agreement gives a possible instance of every required step through the live fiel
 
 The ticket is introduced in every completion but omitted from the prior plan. Keeping just one departure preserves this extra commitment.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L45) · With only one train completion its chosen service becomes required.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L65) · With only one train completion its chosen service becomes required.
 
 <a id="implicit-phillibintentiontrain_iff"></a>
 
@@ -345,7 +351,7 @@ The ticket is introduced in every completion but omitted from the prior plan. Ke
 
 The completion index is encoded in the sole train edge. Selecting one completion fixes that service independently of the other one.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L45) · With only one train completion its chosen service becomes required.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L65) · With only one train completion its chosen service becomes required.
 
 <a id="implicit-phillibintentiontrain_strict"></a>
 
@@ -357,7 +363,7 @@ The completion index is encoded in the sole train edge. Selecting one completion
 
 Distinct admissible departures witness the difference between universally required and merely possible steps. A singleton family collapses it.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L45) · With only one train completion its chosen service becomes required.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L65) · With only one train completion its chosen service becomes required.
 
 <a id="implicit-phillibreasonscausal_strict"></a>
 
@@ -369,7 +375,7 @@ Distinct admissible departures witness the difference between universally requir
 
 Guidance entails causation by a record field. The strict witness further needs a taken cause that fails to guide.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L99) · Unbundle guidedCause. Only guidance on taken reasons has to be causal.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L119) · Unbundle guidedCause. Only guidance on taken reasons has to be causal.
 
 **Dependency path**  `Reasons.causal_strict` → `Reasons.Motive` → `Reasons.Episode`
 
@@ -383,7 +389,7 @@ Guidance entails causation by a record field. The strict witness further needs a
 
 Existential transfer reuses the guiding reason as cause. An implication on taken reasons suffices even without global causal guidance.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L99) · Unbundle guidedCause. Only guidance on taken reasons has to be causal.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L119) · Unbundle guidedCause. Only guidance on taken reasons has to be causal.
 
 **Dependency path**  `Reasons.explanation_strict` → `Reasons.Rationalized` → `Reasons.Episode`
 
@@ -397,7 +403,7 @@ Existential transfer reuses the guiding reason as cause. An implication on taken
 
 Obtaining is the only additional conjunct in factive motivation. Favoring the action remains independent of this comparison.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L106) · Even factive motivation does not supply favorable normative force.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L126) · Even factive motivation does not supply favorable normative force.
 
 <a id="implicit-phillibreasonsindependent"></a>
 
@@ -409,7 +415,7 @@ Obtaining is the only additional conjunct in factive motivation. Favoring the ac
 
 Independent truth and guidance coordinates yield all four cells with favoring fixed. Removing favoring even allows an obtaining motive with no normative support.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L106) · Even factive motivation does not supply favorable normative force.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L126) · Even factive motivation does not supply favorable normative force.
 
 <a id="implicit-phillibreasonsnondeviance"></a>
 
@@ -421,7 +427,7 @@ Independent truth and guidance coordinates yield all four cells with favoring fi
 
 The forward link from motive to causal reason is supplied by guidedCause, so the stated test only checks the converse on taken reasons.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L99) · Unbundle guidedCause. Only guidance on taken reasons has to be causal.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L119) · Unbundle guidedCause. Only guidance on taken reasons has to be causal.
 
 <a id="implicit-phillibreasonsoverlap_strict"></a>
 
@@ -433,7 +439,7 @@ The forward link from motive to causal reason is supplied by guidedCause, so the
 
 Strictness exploits distinct candidates for the favorable reason and the motivating reason. A singleton reason domain forces overlap.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L112) · The two existential witnesses coincide on a subsingleton.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L132) · The two existential witnesses coincide on a subsingleton.
 
 <a id="implicit-phillibreasonsplan_iff"></a>
 
@@ -445,7 +451,7 @@ Strictness exploits distinct candidates for the favorable reason and the motivat
 
 Goal coverage and means closure force one inclusion. The upper bound rules out guided descriptions beyond the plan.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L120) · Covering every goal and adopted means may still explain an unintended side effect.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L140) · Covering every goal and adopted means may still explain an unintended side effect.
 
 <a id="area-aesthetics"></a>
 
@@ -461,7 +467,7 @@ Goal coverage and means closure force one inclusion. The upper bound rules out g
 
 Institutional status requires an artifact and conferral by an official. Strictly earlier predecessors make the recursive agreement test decisive.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L131) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L151) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
 
 <a id="implicit-phillibartfirst_iff"></a>
 
@@ -473,7 +479,7 @@ Institutional status requires an artifact and conferral by an official. Strictly
 
 Derivations must start from an admitted seed. Even a self-supporting practice cannot create that starting work.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L131) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L151) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
 
 <a id="implicit-phillibartforget"></a>
 
@@ -485,7 +491,7 @@ Derivations must start from an admitted seed. Even a self-supporting practice ca
 
 Forgetting title uses the records field to turn an authorized plan into a recorded intention. No completeness of authorized plans is needed.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L141) · Authorize every recorded intention. Filtering then preserves institutional and historical status.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L161) · Authorize every recorded intention. Filtering then preserves institutional and historical status.
 
 <a id="implicit-phillibartindependent"></a>
 
@@ -497,7 +503,7 @@ Forgetting title uses the records field to turn an authorized plan into a record
 
 The archive permits conferral without a historical link and historical following without conferral. Requiring historical credentials for conferral removes the former.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L152) · Requiring conferral only on historical works removes a cell of independence.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L172) · Requiring conferral only on historical works removes a cell of independence.
 
 <a id="implicit-phillibartleast_iff"></a>
 
@@ -509,7 +515,7 @@ The archive permits conferral without a historical link and historical following
 
 Least closure excludes self-support even when a larger closed class exists. This aspect of induction survives cyclic links.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L131) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L151) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
 
 <a id="implicit-phillibartpreservation_iff"></a>
 
@@ -521,7 +527,7 @@ Least closure excludes self-support even when a larger closed class exists. This
 
 Closure is tested under the original links because authorized links are already sound. Authorizing every recorded intention makes filtering inert.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L141) · Authorize every recorded intention. Filtering then preserves institutional and historical status.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L161) · Authorize every recorded intention. Filtering then preserves institutional and historical status.
 
 <a id="implicit-phillibartrecursion_iff"></a>
 
@@ -533,7 +539,7 @@ Closure is tested under the original links because authorized links are already 
 
 Uniqueness among recursive solutions uses well-founded dates. Allow a self-link without seeds and both empty and full extensions solve the relaxed equation.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L131) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L151) · Replace strict temporal priority by a self-link. Two recursive answers survive without a seed.
 
 <a id="implicit-phillibartstanding_strict"></a>
 
@@ -545,7 +551,7 @@ Uniqueness among recursive solutions uses well-founded dates. Allow a self-link 
 
 The borrowed object loses its only plan when the visitor lacks title. Giving every intention a title holder precludes this strictness.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L141) · Authorize every recorded intention. Filtering then preserves institutional and historical status.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L161) · Authorize every recorded intention. Filtering then preserves institutional and historical status.
 
 <a id="implicit-phillibtastecategory_iff"></a>
 
@@ -557,7 +563,7 @@ The borrowed object loses its only plan when the visitor lacks title. Giving eve
 
 Recovering the category partition uses the category itself as a possible verdict. A one-value response language cannot distinguish categories.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L164) · With one possible value no verdict can detect an extra category distinction.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L184) · With one possible value no verdict can detect an extra category distinction.
 
 <a id="implicit-phillibtastecontextual_strict"></a>
 
@@ -569,7 +575,7 @@ Recovering the category partition uses the category itself as a possible verdict
 
 The example gives the category full identifying power and the response two values. Restricting responses to a singleton erases strictness.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L164) · With one possible value no verdict can detect an extra category distinction.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L184) · With one possible value no verdict can detect an extra category distinction.
 
 <a id="implicit-phillibtastedisagreement_independent"></a>
 
@@ -581,7 +587,7 @@ The example gives the category full identifying power and the response two value
 
 The two conjunctive tests share a response-verdict identity condition. A common verdict does not force the judges to report it.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L172) · A shared verdict may be constant while both reports and descriptions differ.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L192) · A shared verdict may be constant while both reports and descriptions differ.
 
 <a id="implicit-phillibtasteformal_context"></a>
 
@@ -593,7 +599,7 @@ The two conjunctive tests share a response-verdict identity condition. A common 
 
 Agreement on the enriched input always includes agreement on form. The size of the value domain affects only the reverse transfer.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L164) · With one possible value no verdict can detect an extra category distinction.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L184) · With one possible value no verdict can detect an extra category distinction.
 
 <a id="implicit-phillibtastequalified_strict"></a>
 
@@ -605,7 +611,7 @@ Agreement on the enriched input always includes agreement on form. The size of t
 
 A dissenting third response is left untested. With proposition-valued reports every omitted judge in a nonsingleton population permits such a separation.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L179) · A single omitted judge suffices to break the converse on a panel of at least two.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L199) · A single omitted judge suffices to break the converse on a panel of at least two.
 
 <a id="implicit-phillibtastestandard_iff"></a>
 
@@ -617,7 +623,7 @@ A dissenting third response is left untested. With proposition-valued reports ev
 
 A standard is recovered only on descriptions realized by the panel. Neither its values elsewhere nor agreement with personal response follows.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L172) · A shared verdict may be constant while both reports and descriptions differ.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L192) · A shared verdict may be constant while both reports and descriptions differ.
 
 <a id="area-decision"></a>
 
@@ -2145,7 +2151,7 @@ A second apt performance must represent the first performance's success across w
 
 The override policy may depend on the contemplated decision. A standby policy makes absence of actual interference compatible with a lack of alternatives.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L190) · The precise obstruction is a case the sufficiency rule includes but alternatives exclude.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L210) · The precise obstruction is a case the sufficiency rule includes but alternatives exclude.
 
 [Library · `Agency.eligible_conflict_iff`](../PhilLib/Ethics/Alternatives.lean#L119)
 
@@ -2159,7 +2165,7 @@ The override policy may depend on the contemplated decision. A standby policy ma
 
 The conflict relies on positive attribution at an unblocked case lacking alternatives. Restricting eligibility avoids the conflict exactly when all such cases are excluded.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L190) · The precise obstruction is a case the sufficiency rule includes but alternatives exclude.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L210) · The precise obstruction is a case the sufficiency rule includes but alternatives exclude.
 
 [Library · `Agency.eligible_conflict_iff`](../PhilLib/Ethics/Alternatives.lean#L119)
 
@@ -2185,7 +2191,7 @@ The comparison transfers the verdict between two selected histories. The clash n
 
 Necessity of full coverage exploits arbitrary profiles that can fail at an omitted circumstance. When there is only one circumstance a single good episode already settles disposition.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L198) · A single type of circumstance removes the good-episode versus general conduct separation.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L218) · A single type of circumstance removes the good-episode versus general conduct separation.
 
 <a id="implicit-phillibcharacterepisode_independent"></a>
 
@@ -2197,7 +2203,7 @@ Necessity of full coverage exploits arbitrary profiles that can fail at an omitt
 
 A good episode can coexist with misconduct elsewhere only if circumstances can differ. On one circumstance it already entails general conformity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L198) · A single type of circumstance removes the good-episode versus general conduct separation.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L218) · A single type of circumstance removes the good-episode versus general conduct separation.
 
 <a id="implicit-phillibcharactermotive_strict"></a>
 
@@ -2209,7 +2215,7 @@ A good episode can coexist with misconduct elsewhere only if circumstances can d
 
 Conformity can leave understanding or motive unsatisfied, but a counterexample needs at least one circumstance. Strictness disappears on the empty domain.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L205) · With no circumstances the strictness witness is impossible.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L225) · With no circumstances the strictness witness is impossible.
 
 **Dependency path**  `Character.motive_strict` → `Character.Disposed` → `Character.ActsWell`
 
@@ -2223,7 +2229,7 @@ Conformity can leave understanding or motive unsatisfied, but a counterexample n
 
 Occupancy gives a maximal loss on the unsaved side whichever side is rescued. An empty side can make saving the other uniquely acceptable before counting.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L450) · If only one side has a member, abandoning that side is rejected by the peak test itself.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L470) · If only one side has a member, abandoning that side is rejected by the peak test itself.
 
 <a id="implicit-phillibcomplaintsdistributed_iff"></a>
 
@@ -2235,7 +2241,7 @@ Occupancy gives a maximal loss on the unsaved side whichever side is rescued. An
 
 Distribution wins because each burden of three is below the concentrated peak. A peak of four also suffices.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L233) · Lowering the concentrated complaint to four keeps the disagreement at the same ceiling.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L253) · Lowering the concentrated complaint to four keeps the disagreement at the same ceiling.
 
 <a id="implicit-phillibcomplaintsmatched"></a>
 
@@ -2247,7 +2253,7 @@ Distribution wins because each burden of three is below the concentrated peak. A
 
 The challenger selects one objection that exceeds all rival complaints. With no claimants acceptance is universal even without a peak.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L228) · Empty claimant populations accept everything under this rejection test.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L248) · Empty claimant populations accept everything under this rejection test.
 
 **Dependency path**  `Complaints.matched` → `Complaints.Accept` → `Complaints.Reject`
 
@@ -2261,7 +2267,7 @@ The challenger selects one objection that exceeds all rival complaints. With no 
 
 Because both rescues tie on peak loss, equality of populations exactly prevents additional exclusions by counting.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L458) · The strict gap depends exactly on unequal group size in the occupied equal-loss model.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L478) · The strict gap depends exactly on unequal group size in the occupied equal-loss model.
 
 [Library · `Complaints.rescue_strict_iff`](../PhilLib/Ethics/Rescue.lean#L64)
 
@@ -2275,7 +2281,7 @@ Because both rescues tie on peak loss, equality of populations exactly prevents 
 
 Two versus one is merely the smallest positive size split. Every unequal occupied pair gives a strict refinement.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L458) · The strict gap depends exactly on unequal group size in the occupied equal-loss model.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L478) · The strict gap depends exactly on unequal group size in the occupied equal-loss model.
 
 [Library · `Complaints.rescue_strict_iff`](../PhilLib/Ethics/Rescue.lean#L64)
 
@@ -2289,7 +2295,7 @@ Two versus one is merely the smallest positive size split. Every unequal occupie
 
 Variation within the pair lets one high complaint dominate while total burden falls. Equal burdens rule this out.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L220) · Equal complaints within each proposal remove every reversal and tie discrepancy.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L240) · Equal complaints within each proposal remove every reversal and tie discrepancy.
 
 <a id="implicit-phillibcomplaintstie"></a>
 
@@ -2301,7 +2307,7 @@ Variation within the pair lets one high complaint dominate while total burden fa
 
 One unchanged peak can hide a strict improvement elsewhere. The two entries must be able to move separately.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L220) · Equal complaints within each proposal remove every reversal and tie discrepancy.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L240) · Equal complaints within each proposal remove every reversal and tie discrepancy.
 
 <a id="implicit-phillibcomplaintsunanimity"></a>
 
@@ -2313,7 +2319,7 @@ One unchanged peak can hide a strict improvement elsewhere. The two entries must
 
 Lowering both coordinates lowers the maximum. The converse gap requires unequal individual changes and vanishes on diagonal pairs.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L220) · Equal complaints within each proposal remove every reversal and tie discrepancy.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L240) · Equal complaints within each proposal remove every reversal and tie discrepancy.
 
 <a id="implicit-phillibcomplaintsutility_conflict"></a>
 
@@ -2325,7 +2331,7 @@ Lowering both coordinates lowers the maximum. The converse gap requires unequal 
 
 The bounded subtraction rule rewards a lower total even when the peak rises. Lowering five to four retains the conflict without any truncation.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L233) · Lowering the concentrated complaint to four keeps the disagreement at the same ceiling.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L253) · Lowering the concentrated complaint to four keeps the disagreement at the same ceiling.
 
 <a id="implicit-phillibconsequencescost_frontier"></a>
 
@@ -2337,7 +2343,7 @@ The bounded subtraction rule rewards a lower total even when the peak rises. Low
 
 The fee frontier reflects fixed benefits of two and three and charging only mixed codes. The smaller gain sets the indifference point.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L213) · The tie retains the zero-fee winner. Only a larger charge creates conflict.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L233) · The tie retains the zero-fee winner. Only a larger charge creates conflict.
 
 [Library · `Consequences.teaching_conflict_iff`](../PhilLib/Ethics/CodeCost.lean#L97)
 
@@ -2351,7 +2357,7 @@ The fee frontier reflects fixed benefits of two and three and charging only mixe
 
 The stated fee of three is sufficient. Conflict with the zero-fee curriculum holds for exactly the charges above two.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L213) · The tie retains the zero-fee winner. Only a larger charge creates conflict.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L233) · The tie retains the zero-fee winner. Only a larger charge creates conflict.
 
 [Library · `Consequences.teaching_conflict_iff`](../PhilLib/Ethics/CodeCost.lean#L97)
 
@@ -2367,7 +2373,7 @@ The stated fee of three is sufficient. Conflict with the zero-fee curriculum hol
 
 Weak optimality admits both codes at equality. Strict preference at the boundary would discard the shared winner.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L213) · The tie retains the zero-fee winner. Only a larger charge creates conflict.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L233) · The tie retains the zero-fee winner. Only a larger charge creates conflict.
 
 [Library · `Consequences.teaching_conflict_iff`](../PhilLib/Ethics/CodeCost.lean#L97)
 
@@ -2383,7 +2389,7 @@ Weak optimality admits both codes at equality. Strict preference at the boundary
 
 A strict welfare improvement is defined by the same natural score that Act maximizes. Complementation works even without fixed sizes.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L261) · A constant population size restores joint choice whenever a total optimum exists.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L281) · A constant population size restores joint choice whenever a total optimum exists.
 
 <a id="implicit-phillibconsequencesuniform_conflict"></a>
 
@@ -2395,7 +2401,7 @@ A strict welfare improvement is defined by the same natural score that Act maxim
 
 Equal components bind two decisions together. With independent choices the same gains permit a common optimum.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L250) · Freeing the two coordinates restores a common optimum for the same component scores.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L270) · Freeing the two coordinates restores a common optimum for the same component scores.
 
 <a id="implicit-phillibconsequenceswelfare_conflict"></a>
 
@@ -2407,7 +2413,7 @@ Equal components bind two decisions together. With independent choices the same 
 
 The menu increases total welfare by less than the proportional increase in size. Equal sizes would preserve the same maximizing acts.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L261) · A constant population size restores joint choice whenever a total optimum exists.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L281) · A constant population size restores joint choice whenever a total optimum exists.
 
 <a id="implicit-phillibdeonticability_iff"></a>
 
@@ -2419,7 +2425,7 @@ The menu increases total welfare by less than the proportional increase in size.
 
 Quantifying over all contents lets an ideal row separate disjoint alternatives. Valid contents alone miss this obstruction.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L289) · With only tautologies the ability transfer can miss disjoint ideal and feasible rows.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L309) · With only tautologies the ability transfer can miss disjoint ideal and feasible rows.
 
 <a id="implicit-phillibdeonticability_strict"></a>
 
@@ -2431,7 +2437,7 @@ Quantifying over all contents lets an ideal row separate disjoint alternatives. 
 
 With identity feasibility every obligation needs the actual point to be ideal. A serial ideal row can miss it entirely.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L289) · With only tautologies the ability transfer can miss disjoint ideal and feasible rows.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L309) · With only tautologies the ability transfer can miss disjoint ideal and feasible rows.
 
 **Dependency path**  `Deontic.ability_strict` → `Deontic.actual_only` → `Deontic.SharedSuccessor`
 
@@ -2445,7 +2451,7 @@ With identity feasibility every obligation needs the actual point to be ideal. A
 
 Equality feasibility reduces the shared witness to the current world, turning the general intersection condition into reflexivity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L299) · Necessity of a common point at a single world requires just the ideal-row predicate.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L319) · Necessity of a common point at a single world requires just the ideal-row predicate.
 
 <a id="implicit-phillibdeonticbox_dilemma_iff"></a>
 
@@ -2457,7 +2463,7 @@ Equality feasibility reduces the shared witness to the current world, turning th
 
 An empty ideal row boxes all predicates but a dilemma still needs two individually possible incompatible contents. A singleton carrier blocks these witnesses.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L312) · A single option cannot support incompatible individually possible requirements even at a dead end.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L332) · A single option cannot support incompatible individually possible requirements even at a dead end.
 
 <a id="implicit-phillibdeonticcontrol_iff"></a>
 
@@ -2469,8 +2475,8 @@ An empty ideal row boxes all predicates but a dilemma still needs two individual
 
 Testing every content includes the ideal row itself. At each world one nonempty action cell contained in that row guarantees all obligatory contents.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L271) · An empty choice would vacuously guarantee even falsity without the existence clause.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L278) · One dead point makes the two universal control tests coincide even with a live nonsingleton cell.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L291) · An empty choice would vacuously guarantee even falsity without the existence clause.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L298) · One dead point makes the two universal control tests coincide even with a live nonsingleton cell.
 
 <a id="implicit-phillibdeonticcontrol_possible"></a>
 
@@ -2482,7 +2488,7 @@ Testing every content includes the ideal row itself. At each world one nonempty 
 
 The existence clause supplies an actual feasible witness. A universal guarantee on an empty cell would prove even impossible contents.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L271) · An empty choice would vacuously guarantee even falsity without the existence clause.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L291) · An empty choice would vacuously guarantee even falsity without the existence clause.
 
 <a id="implicit-phillibdeonticcontrol_recovery"></a>
 
@@ -2494,7 +2500,7 @@ The existence clause supplies an actual feasible witness. A universal guarantee 
 
 The proposed singleton control test is conditional on global liveness because a dead row defeats both universal principles regardless of other rows.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L278) · One dead point makes the two universal control tests coincide even with a live nonsingleton cell.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L298) · One dead point makes the two universal control tests coincide even with a live nonsingleton cell.
 
 <a id="implicit-phillibdeonticcontrol_strict"></a>
 
@@ -2506,7 +2512,7 @@ The proposed singleton control test is conditional on global liveness because a 
 
 The example permits uncontrolled branching at every point and no alternative action cell. A dead row elsewhere would hide the separation.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L278) · One dead point makes the two universal control tests coincide even with a live nonsingleton cell.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L298) · One dead point makes the two universal control tests coincide even with a live nonsingleton cell.
 
 **Dependency path**  `Deontic.control_strict` → `Deontic.OughtControl` → `Deontic.Options`
 
@@ -2520,7 +2526,7 @@ The example permits uncontrolled branching at every point and no alternative act
 
 The universal consequent test includes the antecedent itself. Applying it to the actual singleton detects any different optimal point.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L325) · Singletons suffice for the unrestricted test. One live optimum need not be the actual point.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L345) · Singletons suffice for the unrestricted test. One live optimum need not be the actual point.
 
 <a id="implicit-phillibdeonticdilemma_trilemma"></a>
 
@@ -2532,7 +2538,7 @@ The universal consequent test includes the antecedent itself. Applying it to the
 
 Only agglomeration for the incompatible pair and ability for their conjunction generate the contradiction. Global closure is stronger than this step.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L305) · The contradiction uses feasibility only at the conjunction of this particular pair.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L325) · The contradiction uses feasibility only at the conjunction of this particular pair.
 
 <a id="implicit-phillibdeonticreparation_conflict"></a>
 
@@ -2544,7 +2550,7 @@ Only agglomeration for the incompatible pair and ability for their conjunction g
 
 Actual failure to go and a nonempty optimal set requiring going already defeat detachment for that failure. Neither telling clause enters this obstruction.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L318) · Actual violation and a duty to go alone exclude detachment for the violation.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L338) · Actual violation and a duty to go alone exclude detachment for the violation.
 
 <a id="implicit-phillibdeonticscope_separation"></a>
 
@@ -2556,7 +2562,7 @@ Actual failure to go and a nonempty optimal set requiring going already defeat d
 
 The dyadic reading selects different optima under violation while the monadic version uses one live optimum set. Detaching the violation would conflict even before comparing the two telling duties.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L318) · Actual violation and a duty to go alone exclude detachment for the violation.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L338) · Actual violation and a duty to go alone exclude detachment for the violation.
 
 <a id="implicit-phillibdeonticsingle_relation"></a>
 
@@ -2568,7 +2574,7 @@ The dyadic reading selects different optima under violation while the monadic ve
 
 Using the identical relation as both standards reduces nonempty intersection to seriality. Distinct relations require an actual overlap.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L299) · Necessity of a common point at a single world requires just the ideal-row predicate.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L319) · Necessity of a common point at a single world requires just the ideal-row predicate.
 
 <a id="implicit-phillibdeonticunrestricted_iff"></a>
 
@@ -2580,7 +2586,7 @@ Using the identical relation as both standards reduces nonempty intersection to 
 
 The whole vocabulary of true antecedents can be reduced to the actual singleton for this ranking semantics.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L325) · Singletons suffice for the unrestricted test. One live optimum need not be the actual point.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L345) · Singletons suffice for the unrestricted test. One live optimum need not be the actual point.
 
 <a id="implicit-phillibdistributioncrossing_strict"></a>
 
@@ -2592,7 +2598,7 @@ The whole vocabulary of true antecedents can be reduced to the actual singleton 
 
 An aligned transfer need only respect one labeling of the proposal. Swap invariance closes the gap to arbitrary progressive transfers.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L374) · Proposal anonymity closes the comparison gap caused by crossings.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L394) · Proposal anonymity closes the comparison gap caused by crossings.
 
 <a id="implicit-phillibdistributiondiminishing_iff_transfers"></a>
 
@@ -2604,7 +2610,7 @@ An aligned transfer need only respect one labeling of the proposal. Swap invaria
 
 The increasing scale prevents subtraction from clipping losses. Without it, two different losses can truncate to zero and a unit transfer can raise the additive score while the strict difference test fails.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L334) · Without an increasing scale, natural subtraction erases a larger loss to the better off.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L354) · Without an increasing scale, natural subtraction erases a larger loss to the better off.
 
 <a id="implicit-phillibdistributionleximin_total_reversal"></a>
 
@@ -2616,7 +2622,7 @@ The increasing scale prevents subtraction from clipping losses. Without it, two 
 
 The reversal trades a gain at the minimum against a fall in the total. Internally equal allocations cannot reverse.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L346) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L366) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
 
 <a id="implicit-phillibdistributionmaximin_leximin"></a>
 
@@ -2628,7 +2634,7 @@ The reversal trades a gain at the minimum against a fall in the total. Internall
 
 The extra tie-break by the better-off recipient supplies strictness. Equal personal shares remove that degree of freedom.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L346) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L366) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
 
 <a id="implicit-phillibdistributionpareto_leximin"></a>
 
@@ -2640,7 +2646,7 @@ The extra tie-break by the better-off recipient supplies strictness. Equal perso
 
 The leximin comparison forgets personal labels. Equal-share alternatives reduce it to improvement for both recipients.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L346) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L366) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
 
 <a id="implicit-phillibdistributionpareto_maximin_independent"></a>
 
@@ -2652,7 +2658,7 @@ The leximin comparison forgets personal labels. Equal-share alternatives reduce 
 
 Independence needs freedom to improve just the higher share or to compensate one loss with a higher floor. Equal-share alternatives block both patterns.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L346) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L366) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
 
 <a id="implicit-phillibdistributionpareto_total"></a>
 
@@ -2664,7 +2670,7 @@ Independence needs freedom to improve just the higher share or to compensate one
 
 Strict Pareto raises a sum because neither coordinate can fall. Reversing that inference fails outside the equal-share subdomain.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L346) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L366) · At equal individual levels both distributive ranks and strict Pareto reduce to one comparison.
 
 <a id="implicit-phillibdistributionpriority_leximin_reversal"></a>
 
@@ -2676,7 +2682,7 @@ Strict Pareto raises a sum because neither coordinate can fall. Reversing that i
 
 The reversal relies on unequal distributions and the chosen finite increasing transform. On equal allocations all admissible transforms rank by level.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L355) · Every increasing scale agrees with both rankings on equal allocations within its bound.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L375) · Every increasing scale agrees with both rankings on equal allocations within its bound.
 
 <a id="implicit-phillibdistributionpriority_total_reversal"></a>
 
@@ -2688,7 +2694,7 @@ The reversal relies on unequal distributions and the chosen finite increasing tr
 
 The selected diminishing increments can outweigh a total gain. Equal shares within the scale bound force agreement instead.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L355) · Every increasing scale agrees with both rankings on equal allocations within its bound.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L375) · Every increasing scale agrees with both rankings on equal allocations within its bound.
 
 <a id="implicit-phillibdistributiontransfer_conflict"></a>
 
@@ -2700,7 +2706,7 @@ The selected diminishing increments can outweigh a total gain. Equal shares with
 
 A single equal-sum improvement already forces what sum indifference bars. Richness beyond the pair (1,1) and (0,2) is unnecessary for incompatibility.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L368) · One aligned equal-sum improvement suffices for incompatibility, without a global transfer principle.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L388) · One aligned equal-sum improvement suffices for incompatibility, without a global transfer principle.
 
 <a id="implicit-phillibdistributiontransfer_conflict_without_crossing"></a>
 
@@ -2712,7 +2718,7 @@ A single equal-sum improvement already forces what sum indifference bars. Richne
 
 Even aligned transfers can force the improvement from (0,2) to (1,1). Role crossings are dispensable for conflict with sum indifference.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L368) · One aligned equal-sum improvement suffices for incompatibility, without a global transfer principle.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L388) · One aligned equal-sum improvement suffices for incompatibility, without a global transfer principle.
 
 <a id="implicit-phillibdoubleeffectcommon"></a>
 
@@ -2724,7 +2730,7 @@ Even aligned transfers can force the improvement from (0,2) to (1,1). Role cross
 
 The same episode may supply both existential witnesses. Requiring different episodes would already fail on a singleton with both roles.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L402) · Allowing just one episode makes common victim sufficient without any assumptions on victims.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L422) · Allowing just one episode makes common victim sufficient without any assumptions on victims.
 
 <a id="implicit-phillibdoubleeffectcommon_strict"></a>
 
@@ -2736,7 +2742,7 @@ The same episode may supply both existential witnesses. Requiring different epis
 
 A single victim can appear in two different episodes with disjoint roles. Collapsing episodes restores equivalence.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L402) · Allowing just one episode makes common victim sufficient without any assumptions on victims.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L422) · Allowing just one episode makes common victim sufficient without any assumptions on victims.
 
 <a id="implicit-phillibdoubleeffectindependent"></a>
 
@@ -2748,8 +2754,8 @@ A single victim can appear in two different episodes with disjoint roles. Collap
 
 Causal mediation and intentional adoption can be set separately. A bridge from every mediator to a chosen means removes the unintended mediated case.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L387) · Equating all mediators with adopted means loses a cell even before proportionality is considered.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L393) · All four permission conditions can vary independently on the same two descriptions.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L407) · Equating all mediators with adopted means loses a cell even before proportionality is considered.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L413) · All four permission conditions can vary independently on the same two descriptions.
 
 <a id="implicit-phillibdoubleeffectmeans_block"></a>
 
@@ -2761,7 +2767,7 @@ Causal mediation and intentional adoption can be set separately. A bridge from e
 
 The good is an end by the aims field. Closure of intention then makes side-effect status alone sufficient to block harm as a means.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L382) · A side effect suffices to block intentional means even if the permission test fails.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L402) · A side effect suffices to block intentional means even if the permission test fails.
 
 <a id="implicit-phillibdoubleeffectpermitted_direct"></a>
 
@@ -2773,7 +2779,7 @@ The good is an end by the aims field. Closure of intention then makes side-effec
 
 Strategic involvement is not tied to the harm mediating the good. Adding that implication rules out the permitted joint witness.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L410) · If strategic injury always mediates the good, the original compatibility is lost.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L430) · If strategic injury always mediates the good, the original compatibility is lost.
 
 <a id="implicit-phillibdoubleeffectproportion_strict"></a>
 
@@ -2785,8 +2791,8 @@ Strategic involvement is not tied to the harm mediating the good. Adding that im
 
 Proportionality is a separate conjunct with no dependence on eligibility, intention or causal role. The means prohibition survives its deletion.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L382) · A side effect suffices to block intentional means even if the permission test fails.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L393) · All four permission conditions can vary independently on the same two descriptions.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L402) · A side effect suffices to block intentional means even if the permission test fails.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L413) · All four permission conditions can vary independently on the same two descriptions.
 
 <a id="implicit-phillibpopulationcritical_average_reversal"></a>
 
@@ -2798,7 +2804,7 @@ Proportionality is a separate conjunct with no dependence on eligibility, intent
 
 A suitably high initial mean leaves room for a gain above the charge but below the mean. The construction varies the initial population with the charge.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L419) · A single added life reverses the two rankings exactly in the interval above the charge and below the mean.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L439) · A single added life reverses the two rankings exactly in the interval above the charge and below the mean.
 
 <a id="implicit-phillibpopulationcritical_leximin_reversal"></a>
 
@@ -2810,7 +2816,7 @@ A suitably high initial mean leaves room for a gain above the charge but below t
 
 Fixed size cancels the charge while the aggregate representation erases distribution. The inherited reversal concerns leximin versus total welfare.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L443) · Redistributing within a fixed aggregate can change leximin while leaving both population tests tied.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L463) · Redistributing within a fixed aggregate can change leximin while leaving both population tests tied.
 
 <a id="implicit-phillibpopulationfixed_average"></a>
 
@@ -2822,7 +2828,7 @@ Fixed size cancels the charge while the aggregate representation erases distribu
 
 Positive size licenses strict cancellation after matching the sizes. A zero multiplier would erase every inequality.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L425) · Equal positive sizes exclude conflict with either total or average, for every charge.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L445) · Equal positive sizes exclude conflict with either total or average, for every charge.
 
 <a id="implicit-phillibpopulationfixed_critical"></a>
 
@@ -2834,7 +2840,7 @@ Positive size licenses strict cancellation after matching the sizes. A zero mult
 
 A common size makes the two critical charges equal. This cancellation needs no restriction on the coefficient.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L425) · Equal positive sizes exclude conflict with either total or average, for every charge.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L445) · Equal positive sizes exclude conflict with either total or average, for every charge.
 
 <a id="implicit-phillibpopulationmere_addition_reversal"></a>
 
@@ -2846,7 +2852,7 @@ A common size makes the two critical charges equal. This cancellation needs no r
 
 The model adds one person and a welfare increment to the aggregate. Total welfare rises while average welfare falls exactly when that increment is positive and below the prior mean.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L419) · A single added life reverses the two rankings exactly in the interval above the charge and below the mean.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L439) · A single added life reverses the two rankings exactly in the interval above the charge and below the mean.
 
 <a id="implicit-phillibpopulationtwo_average"></a>
 
@@ -2858,7 +2864,7 @@ The model adds one person and a welfare increment to the aggregate. Total welfar
 
 Both outcomes represent two-person totals. Equal sums tie on average even when the distribution changes.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L443) · Redistributing within a fixed aggregate can change leximin while leaving both population tests tied.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L463) · Redistributing within a fixed aggregate can change leximin while leaving both population tests tied.
 
 <a id="implicit-phillibpopulationzero_critical"></a>
 
@@ -2870,7 +2876,7 @@ Both outcomes represent two-person totals. Equal sums tie on average even when t
 
 Zero charge gives total welfare on every pair. Varying size is essential to detect any positive charge uniformly.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L430) · The charge cancels within each size. Uniform agreement across sizes forces a zero charge.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L450) · The charge cancels within each size. Uniform agreement across sizes forces a zero charge.
 
 <a id="implicit-phillibsocialchoicesenrightsscopecoherence_necessary"></a>
 
@@ -2882,7 +2888,7 @@ Zero charge gives total welfare on every pair. Varying size is essential to dete
 
 A pairwise comparison cannot change across profiles with unchanged votes. Opposite protected chains force such a change using transitivity and asymmetry alone.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L488) · The incompatible chains require the protected comparisons but no Pareto edges.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L508) · The incompatible chains require the protected comparisons but no Pareto edges.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeindependent_conditions"></a>
 
@@ -2894,7 +2900,7 @@ A pairwise comparison cannot change across profiles with unchanged votes. Opposi
 
 Coherence compares different ballots across the domain. On one safe profile coherence cannot separately fail.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L480) · Every single safe profile admits a strict independent rule on its singleton domain.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L500) · Every single safe profile admits a strict independent rule on its singleton domain.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeleast_relation"></a>
 
@@ -2906,7 +2912,7 @@ Coherence compares different ballots across the domain. On one safe profile cohe
 
 The three-candidate table collects all mandatory edges but imposes no other comparison. Its viability therefore detects feasibility without choosing a completion.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L475) · Safety is exactly viability of the least required relation, with no completion choice.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L495) · Safety is exactly viability of the least required relation, with no completion choice.
 
 <a id="implicit-phillibsocialchoicesenrightsscoperanking_viable"></a>
 
@@ -2918,7 +2924,7 @@ The three-candidate table collects all mandatory edges but imposes no other comp
 
 Existence of unbeaten options on each live menu leaves room for incomparability. The least acceptable rule can be viable without always ranking.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L498) · Weakening the output standard preserves all other requirements on this entire domain.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L518) · Weakening the output standard preserves all other requirements on this entire domain.
 
 <a id="implicit-phillibsocialchoicesenrightsscoperequired_viable"></a>
 
@@ -2930,7 +2936,7 @@ Existence of unbeaten options on each live menu leaves room for incomparability.
 
 Barring the two cycles suffices for viability of the required edges. Conversely viability of that specific relation already forces safety.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L475) · Safety is exactly viability of the least required relation, with no completion choice.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L495) · Safety is exactly viability of the least required relation, with no completion choice.
 
 <a id="implicit-phillibsocialchoicesenrightsscopesafe_minimal"></a>
 
@@ -2942,7 +2948,7 @@ Barring the two cycles suffices for viability of the required edges. Conversely 
 
 The deletion certificate fixes unanimity as background. Even without unanimity the two forced chains contradict ranking with rights and independence.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L488) · The incompatible chains require the protected comparisons but no Pareto edges.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L508) · The incompatible chains require the protected comparisons but no Pareto edges.
 
 <a id="implicit-phillibsocialchoicesenrightsscopestrict_domains"></a>
 
@@ -2954,7 +2960,7 @@ The deletion certificate fixes unanimity as background. Even without unanimity t
 
 Local safety must be supplemented by consistency across equal pairwise ballots. On singleton domains no additional obstruction remains.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L480) · Every single safe profile admits a strict independent rule on its singleton domain.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L500) · Every single safe profile admits a strict independent rule on its singleton domain.
 
 <a id="implicit-phillibsocialchoicesenrightsscopestrict_feasibility"></a>
 
@@ -2966,7 +2972,7 @@ Local safety must be supplemented by consistency across equal pairwise ballots. 
 
 Strict ranking feasibility is tested one profile at a time. Viability of the least relation detects exactly the same safe profiles.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L475) · Safety is exactly viability of the least required relation, with no completion choice.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L495) · Safety is exactly viability of the least required relation, with no completion choice.
 
 <a id="implicit-phillibsocialchoicesenrightsscopestrict_iia_conflict"></a>
 
@@ -2978,7 +2984,7 @@ Strict ranking feasibility is tested one profile at a time. Viability of the lea
 
 The safe domain still contains incompatible chains across profiles. The contradiction survives dropping the unanimity requirement on the social output.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L488) · The incompatible chains require the protected comparisons but no Pareto edges.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L508) · The incompatible chains require the protected comparisons but no Pareto edges.
 
 <a id="implicit-phillibsocialchoicesenrightsscopestrict_viable_domains"></a>
 
@@ -2990,7 +2996,7 @@ The safe domain still contains incompatible chains across profiles. The contradi
 
 Requiring one independent strict rule across profiles creates the gap. The incomplete required relation preserves independence on the whole safe domain.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L498) · Weakening the output standard preserves all other requirements on this entire domain.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L518) · Weakening the output standard preserves all other requirements on this entire domain.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeunrestricted_rules"></a>
 
@@ -3002,7 +3008,7 @@ Requiring one independent strict rule across profiles creates the gap. The incom
 
 The unrestricted ranking may vary its completion across profiles. The viable independent rule can leave extra comparisons undecided.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L498) · Weakening the output standard preserves all other requirements on this entire domain.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L518) · Weakening the output standard preserves all other requirements on this entire domain.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeviable_asymmetric"></a>
 
@@ -3014,7 +3020,7 @@ The unrestricted ranking may vary its completion across profiles. The viable ind
 
 A longer cycle is consistent with no two-way edge. In the book profile it destroys viability on the full menu.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L467) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L487) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeviable_asymmetric_domains"></a>
 
@@ -3026,7 +3032,7 @@ A longer cycle is consistent with no two-way edge. In the book profile it destro
 
 The book profile prevents viability even separately. The mandatory edges can still be kept asymmetrically, without a strict completion.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L467) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L487) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeviable_domains"></a>
 
@@ -3038,7 +3044,7 @@ The book profile prevents viability even separately. The mandatory edges can sti
 
 The required relation itself respects independence. Viability of its output at each admitted profile removes any need to coordinate completions.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L475) · Safety is exactly viability of the least required relation, with no completion choice.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L495) · Safety is exactly viability of the least required relation, with no completion choice.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeviable_feasibility"></a>
 
@@ -3050,7 +3056,7 @@ The required relation itself respects independence. Viability of its output at e
 
 Local completion is enough on a single safe profile. Requiring a common independent rule on a larger domain can distinguish these output standards.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L480) · Every single safe profile admits a strict independent rule on its singleton domain.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L500) · Every single safe profile admits a strict independent rule on its singleton domain.
 
 <a id="implicit-phillibsocialchoicesenrightsscopeviable_safe"></a>
 
@@ -3062,7 +3068,7 @@ Local completion is enough on a single safe profile. Requiring a common independ
 
 Every required cycle persists under added comparisons and leaves the full menu without an unbeaten candidate. Asymmetry alone misses that obstruction.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L467) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L487) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
 
 <a id="implicit-phillibsocialchoicesenliberal_paradox"></a>
 
@@ -3074,7 +3080,7 @@ Every required cycle persists under added comparisons and leaves the full menu w
 
 The carrier demands a strict ranking. An asymmetric relation can realize all three constraints by leaving the social cycle intact.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L467) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L487) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
 
 <a id="implicit-phillibsocialchoicesenrights_conflict"></a>
 
@@ -3086,7 +3092,7 @@ The carrier demands a strict ranking. An asymmetric relation can realize all thr
 
 Bundling both rights leaves the same cycle. Conflict needs an output condition that forbids it, even if weaker than full ranking.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L467) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L487) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
 
 <a id="implicit-phillibsocialchoicesensame_constraints"></a>
 
@@ -3098,7 +3104,7 @@ Bundling both rights leaves the same cycle. Conflict needs an output condition t
 
 For these ballots the rights and unanimity force precisely the cycle edges. The comparison imposes no transitivity on their extensions.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L467) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L487) · Retaining only asymmetry permits the book votes, protected pairs and unanimity at once.
 
 <a id="implicit-phillibuniversallawwelfare_conflict"></a>
 
@@ -3110,7 +3116,7 @@ For these ballots the rights and unanimity force precisely the cycle edges. The 
 
 The welfare table strictly rewards deception and universal borrowing destroys the trust condition. A welfare tie admits the viable truthful alternative.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L507) · In the same borrowing menu a tie suffices for a shared policy.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L527) · In the same borrowing menu a tie suffices for a shared policy.
 
 [Library · `UniversalLaw.borrowing_conflict_iff`](../PhilLib/Ethics/UniversalLaw.lean#L74)
 
@@ -3128,8 +3134,8 @@ The welfare table strictly rewards deception and universal borrowing destroys th
 
 The truth law turns preservation of premises into interpretation. Reflection only needs some target refuter for each failed sentence, using classical countermodels.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L14) · Even a language that distinguishes all three points cannot refute anything at none.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L21) · Add one translated premise to a fresh extension. Interpretation survives, reflection fails.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L34) · Even a language that distinguishes all three points cannot refute anything at none.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L41) · Add one translated premise to a fresh extension. Interpretation survives, reflection fails.
 
 <a id="implicit-phillibsemanticstranslationexpansion_strict"></a>
 
@@ -3141,11 +3147,27 @@ The truth law turns preservation of premises into interpretation. Reflection onl
 
 The extra sentence can exclude the all-true model without removing any refutation of an old letter. Distinguishing models by truth is weaker than isolating each by failure.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L14) · Even a language that distinguishes all three points cannot refute anything at none.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L34) · Even a language that distinguishes all three points cannot refute anything at none.
 
 <a id="area-language"></a>
 
 ## Language
+
+<a id="implicit-phillibcounterfactualsingle_iff_neg_would"></a>
+
+### Equivalent · `Counterfactual.single_iff_neg_would`
+
+[Original proof](../PhilLib/Language/CounterfactualTies.lean#L109) · [Diagram](Graph.html#PhilLib.Counterfactual.single_iff_neg_would) · [Attribution](Derivations.md#origin-phillibcounterfactualsingle_iff_neg_would)
+
+**Definition**  [`Counterfactual.Would`](../PhilLib/Logic/Counterfactual.lean#L21) · **Carrier**  `PhilLib.Counterfactual.Selection W`
+
+Universal quantification makes even contradictory consequents pass on an empty row. Exchanging negation therefore requires existence. Quantification over all consequents also exposes any pair of distinct worlds, even if some admitted questions cannot tell them apart.
+
+- [Lean test](../PhilLibTest/Language/CounterfactualTies.lean#L63) · No test means no exchange instance. Adding even a constant test detects the difference between two vacuous conditionals and a genuine choice.
+- [Lean test](../PhilLibTest/Language/CounterfactualTies.lean#L75) · A constant vocabulary hides the split, but allowing all consequents exposes it.
+- [Lean test](../PhilLibTest/Language/CounterfactualTies.lean#L48) · Two indices for the same selected world never split on a world predicate.
+
+[Library · `Counterfactual.neg_would_iff`](../PhilLib/Language/CounterfactualTies.lean#L85) · [Library · `Counterfactual.neg_would_for_iff`](../PhilLib/Language/CounterfactualTies.lean#L100)
 
 <a id="implicit-philliblanguagecharactercontingent_atuse"></a>
 
@@ -4737,7 +4759,7 @@ Two potential steps allow different precisifications to break tolerance at diffe
 
 Both predicates require a recognized source. Coincidence places no constraint on the moral tests away from that extension.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L546) · Agreement on enactments leaves the two tests free to disagree elsewhere.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L566) · Agreement on enactments leaves the two tests free to disagree elsewhere.
 
 <a id="implicit-phillibrecognitionauthority_strict"></a>
 
@@ -4749,7 +4771,7 @@ Both predicates require a recognized source. Coincidence places no constraint on
 
 One sourced rule survives and another is defeated. With only defective rules the nonempty stronger side required by strictness disappears.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L555) · Source authority strictly narrows the source test precisely with both a defeated and a surviving rule.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L575) · Source authority strictly narrows the source test precisely with both a defeated and a surviving rule.
 
 [Library · `Recognition.authority_strict_iff`](../PhilLib/Law/Validity.lean#L152)
 
@@ -4763,7 +4785,7 @@ One sourced rule survives and another is defeated. With only defective rules the
 
 The defective directive has no authority and a decisive bar can override independent demands. Removing bars collapses strictness here.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L561) · Eliminating collateral demands restores one direction and eliminating prohibitions restores the other.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L581) · Eliminating collateral demands restores one direction and eliminating prohibitions restores the other.
 
 <a id="implicit-phillibrecognitionexclusion_iff"></a>
 
@@ -4775,7 +4797,7 @@ The defective directive has no authority and a decisive bar can override indepen
 
 The source conjunct is retained on both sides. Rejection outside the recognized set does not identify a failed moral test.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L546) · Agreement on enactments leaves the two tests free to disagree elsewhere.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L566) · Agreement on enactments leaves the two tests free to disagree elsewhere.
 
 <a id="implicit-phillibrecognitionincorporation_iff"></a>
 
@@ -4787,7 +4809,7 @@ The source conjunct is retained on both sides. Rejection outside the recognized 
 
 The strengthening adds qualification conjunctively. Only sourced directives need qualify for extensional equality.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L546) · Agreement on enactments leaves the two tests free to disagree elsewhere.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L566) · Agreement on enactments leaves the two tests free to disagree elsewhere.
 
 <a id="implicit-phillibrecognitionoverlap"></a>
 
@@ -4799,7 +4821,7 @@ The strengthening adds qualification conjunctively. Only sourced directives need
 
 Combining the mixed source population with moral qualification tracking absence of grave defects permits agreement and a defeated rule together.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L555) · Source authority strictly narrows the source test precisely with both a defeated and a surviving rule.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L575) · Source authority strictly narrows the source test precisely with both a defeated and a surviving rule.
 
 [Library · `Recognition.authority_strict_iff`](../PhilLib/Law/Validity.lean#L152)
 
@@ -4813,7 +4835,7 @@ Combining the mixed source population with moral qualification tracking absence 
 
 The two clauses protect opposite inclusions because an unbarred collateral route can add a requirement and a prohibition can remove one.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L561) · Eliminating collateral demands restores one direction and eliminating prohibitions restores the other.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L581) · Eliminating collateral demands restores one direction and eliminating prohibitions restores the other.
 
 <a id="implicit-phillibrecognitionpractical_independent"></a>
 
@@ -4825,7 +4847,7 @@ The two clauses protect opposite inclusions because an unbarred collateral route
 
 Bars and collateral demands can vary independently of authority. Fixing either route to be absent restores an inclusion.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L561) · Eliminating collateral demands restores one direction and eliminating prohibitions restores the other.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L581) · Eliminating collateral demands restores one direction and eliminating prohibitions restores the other.
 
 <a id="implicit-phillibrecognitionunjust_iff"></a>
 
@@ -4837,7 +4859,7 @@ Bars and collateral demands can vary independently of authority. Fixing either r
 
 Grave defect is encoded as a veto. Recovering positive defect from rejection on recognized directives uses classical double negation.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L555) · Source authority strictly narrows the source test precisely with both a defeated and a surviving rule.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L575) · Source authority strictly narrows the source test precisely with both a defeated and a surviving rule.
 
 [Library · `Recognition.authority_strict_iff`](../PhilLib/Law/Validity.lean#L152)
 
@@ -4851,7 +4873,7 @@ Grave defect is encoded as a veto. Recovering positive defect from rejection on 
 
 Extensional recovery uses all questions, including membership in each method. Restricting the issue language can mask distinct reading sets.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L516) · If the available questions are insensitive to the reading, distinct methods agree on them.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L536) · If the available questions are insensitive to the reading, distinct methods agree on them.
 
 <a id="implicit-phillibstatuteopposed_conflict"></a>
 
@@ -4863,7 +4885,7 @@ Extensional recovery uses all questions, including membership in each method. Re
 
 Nonemptiness forces the two answers to concern at least one admissible reading. An inconsistent filter would secure both by vacuity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L530) · An empty set of readings supports both verdicts under the same universal test.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L550) · An empty set of readings supports both verdicts under the same universal test.
 
 <a id="implicit-phillibstatuteoverlap_iff"></a>
 
@@ -4875,7 +4897,7 @@ Nonemptiness forces the two answers to concern at least one admissible reading. 
 
 The disjointness argument can ask about membership in the first method itself. Invariant questions need not separate disjoint methods.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L516) · If the available questions are insensitive to the reading, distinct methods agree on them.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L536) · If the available questions are insensitive to the reading, distinct methods agree on them.
 
 <a id="implicit-phillibstatutepurpose_intent"></a>
 
@@ -4887,7 +4909,7 @@ The disjointness argument can ask about membership in the first method itself. I
 
 Distinct singletons and the full issue space supply opposite verdicts plus shared truths and shared failures. Only insensitive questions erase those differences.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L516) · If the available questions are insensitive to the reading, distinct methods agree on them.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L536) · If the available questions are insensitive to the reading, distinct methods agree on them.
 
 <a id="implicit-phillibstatutescope_iff"></a>
 
@@ -4899,7 +4921,7 @@ Distinct singletons and the full issue space supply opposite verdicts plus share
 
 Inclusion reverses under the universal test. Recovering inclusion of readings needs at least an issue that exposes any extra reading.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L516) · If the available questions are insensitive to the reading, distinct methods agree on them.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L536) · If the available questions are insensitive to the reading, distinct methods agree on them.
 
 <a id="implicit-phillibstatutetext_strict"></a>
 
@@ -4911,13 +4933,46 @@ Inclusion reverses under the universal test. Recovering inclusion of readings ne
 
 The broad text filter leaves a reading out of the purpose filter. Proper narrowing, rather than the labels of the methods, accounts for strictness.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L536) · For nested methods, strictness requires and is guaranteed by at least one excluded reading.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L556) · For nested methods, strictness requires and is guaranteed by at least one excluded reading.
 
 [Library · `Statute.narrowing_iff`](../PhilLib/Law/Interpretation.lean#L86)
 
 <a id="area-logic"></a>
 
 ## Logic
+
+<a id="implicit-phillibckfourworldsnested_strict"></a>
+
+### Strict · `CK.FourWorlds.nested_strict`
+
+[Original proof](../PhilLib/Logic/ConditionalExpressibility.lean#L143) · [Diagram](Graph.html#PhilLib.CK.FourWorlds.nested_strict) · [Attribution](Derivations.md#origin-phillibckfourworldsnested_failure)
+
+**Model choice**  [`CK.FourWorlds.rankAt`](../PhilLib/Logic/ConditionalExpressibility.lean#L87) · **Carrier**  `PhilLib.CK.FourWorlds.Site`
+
+The two p-worlds order the remaining worlds differently. Changing just one of those orders preserves the outer tie and can make all CK tests agree. Changing a letter instead can make the propositional tests disagree already.
+
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L40) · No conditional-free formula can reproduce the inner test even on the two selected worlds. The alphabet and its interpretation stay fixed.
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L52) · Swap the ranks of t and u at y. Strict centering and the outer tie survive, but now every CK formula agrees at x and y.
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L80) · Keep the same outside ranks, but let x tie with t at its own center. Weak centering allows the tautological antecedent to expose this tie.
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L26) · Change only the interpretation of q at x. The propositional fragment can now expose the very same tie without any nesting.
+
+[Library · `CK.FourWorlds.nested_failure`](../PhilLib/Logic/ConditionalExpressibility.lean#L130) · [Library · `CK.agree_of_center`](../PhilLib/Logic/ConditionalExpressibility.lean#L50)
+
+<a id="implicit-phillibckcemfor_propositional_iff"></a>
+
+### Equivalent · `CK.cemFor_propositional_iff`
+
+[Original proof](../PhilLib/Logic/ConditionalExpressibility.lean#L40) · [Diagram](Graph.html#PhilLib.CK.cemFor_propositional_iff) · [Attribution](Derivations.md#origin-phillibckcemfor_propositional_iff)
+
+**Definition**  [`CK.propTests`](../PhilLib/Logic/ConditionalExpressibility.lean#L34) · **Carrier**  `PhilLib.Intension W`
+
+All tests use one valuation. The fragment includes every atom and closes under truth-functional operations. Even with no atoms there are formulas, but they have constant truth values.
+
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L10) · With no letters, falsity and implication still produce tests. All pass.
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L16) · Even the full language passes on an impossible antecedent by vacuity.
+- [Lean test](../PhilLibTest/Logic/ConditionalExpressibility.lean#L26) · Change only the interpretation of q at x. The propositional fragment can now expose the very same tie without any nesting.
+
+[Library · `CK.Formula.ConditionalFree.agree`](../PhilLib/Logic/ConditionalExpressibility.lean#L24)
 
 <a id="implicit-phillibckextensions_independent"></a>
 
@@ -4929,7 +4984,7 @@ The broad text filter leaves a reading out of the purpose filter. Proper narrowi
 
 The syntactic separation uses soundness on permissive selections. Pinning selection to the antecedent validates both schemes at once.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L49) · Requiring all and only antecedent worlds validates both extensions, including on tied rows.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L69) · Requiring all and only antecedent worlds validates both extensions, including on tied rows.
 
 <a id="implicit-phillibckid_iff"></a>
 
@@ -4941,7 +4996,7 @@ The syntactic separation uses soundness on permissive selections. Pinning select
 
 An atom can name any antecedent, so ID detects selecting a nonmember. The soundness direction needs no atom witness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L49) · Requiring all and only antecedent worlds validates both extensions, including on tied rows.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L69) · Requiring all and only antecedent worlds validates both extensions, including on tied rows.
 
 <a id="implicit-phillibckmp_iff"></a>
 
@@ -4953,7 +5008,7 @@ An atom can name any antecedent, so ID detects selecting a nonmember. The soundn
 
 Two independently valued letters can name the antecedent and its selection, forcing self-selection without uniqueness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L56) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L76) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
 
 <a id="implicit-phillibckranked_mp"></a>
 
@@ -4965,7 +5020,7 @@ Two independently valued letters can name the antecedent and its selection, forc
 
 Closest retains all minima, so selecting the actual point for every true antecedent requires only a weak minimum.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L56) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L76) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
 
 <a id="implicit-phillibckselection_independence"></a>
 
@@ -4977,7 +5032,7 @@ Closest retains all minima, so selecting the actual point for every true anteced
 
 Success controls selected outsiders while centering controls omitted actual points. Requiring the exact antecedent extension settles both.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L49) · Requiring all and only antecedent worlds validates both extensions, including on tied rows.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L69) · Requiring all and only antecedent worlds validates both extensions, including on tied rows.
 
 <a id="implicit-phillibclosenessalternating"></a>
 
@@ -4989,7 +5044,7 @@ Success controls selected outsiders while centering controls omitted actual poin
 
 Missing minima explain both vacuous verdicts. Failure of both sphere alternatives also needs a consequent that never stabilizes on the changed worlds.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L141) · A single initial exception leaves a positive sphere even though both minima tests pass.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L161) · A single initial exception leaves a positive sphere even though both minima tests pass.
 
 <a id="implicit-phillibclosenessdefeats"></a>
 
@@ -5001,7 +5056,7 @@ Missing minima explain both vacuous verdicts. Failure of both sphere alternative
 
 Reflexivity makes the cutoff good. Totality turns exclusion of a bad rival from the cutoff into strict defeat.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L117) · Equality is reflexive and transitive. A good cutoff need not beat an incomparable bad point.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L137) · Equality is reflexive and transitive. A good cutoff need not beat an incomparable bad point.
 
 <a id="implicit-phillibclosenesseventual"></a>
 
@@ -5013,7 +5068,7 @@ Reflexivity makes the cutoff good. Totality turns exclusion of a bad rival from 
 
 Excluding none and reversing the natural order make the cutoff a whole tail of indices. An initial exception can be ignored.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L141) · A single initial exception leaves a positive sphere even though both minima tests pass.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L161) · A single initial exception leaves a positive sphere even though both minima tests pass.
 
 <a id="implicit-phillibclosenesslimit_iff"></a>
 
@@ -5025,7 +5080,7 @@ Excluding none and reversing the natural order make the cutoff a whole tail of i
 
 An attained minimum supplies a sphere via transitivity. With a live antecedent, testing falsity exposes vacuous minima by reflexivity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L134) · Restrict change to a finite initial segment. Its last index is attained in the same order.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Restrict change to a finite initial segment. Its last index is attained in the same order.
 
 <a id="implicit-phillibclosenessranked"></a>
 
@@ -5037,7 +5092,7 @@ An attained minimum supplies a sphere via transitivity. With a live antecedent, 
 
 Natural ranks guarantee attainment even with ties. The comparison only needs attainment for this antecedent, which can also hold in the approach order.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L134) · Restrict change to a finite initial segment. Its last index is attained in the same order.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Restrict change to a finite initial segment. Its last index is attained in the same order.
 
 <a id="implicit-phillibclosenessstricter"></a>
 
@@ -5049,7 +5104,7 @@ Natural ranks guarantee attainment even with ties. The comparison only needs att
 
 The live changed worlds approach the center without attaining it, making every minima test pass. Bounding their indices restores a minimum.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L134) · Restrict change to a finite initial segment. Its last index is attained in the same order.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Restrict change to a finite initial segment. Its last index is attained in the same order.
 
 <a id="implicit-phillibclosenessto_minima"></a>
 
@@ -5061,7 +5116,7 @@ The live changed worlds approach the center without attaining it, making every m
 
 A nearest point is below every antecedent cutoff by definition, so the forward direction survives without totality or transitivity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L126) · Retain only the cutoff clause and the defining comparison for a least point.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L146) · Retain only the cutoff clause and the defining comparison for a least point.
 
 <a id="implicit-phillibcounterfactualthreeworldsranked_to_material"></a>
 
@@ -5073,7 +5128,7 @@ A nearest point is below every antecedent cutoff by definition, so the forward d
 
 The actual antecedent can fail while a closest changed world falsifies the consequent. Tied alternatives are dispensable for this gap.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L81) · One nonactual antecedent suffices for both gaps with the material conditional.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L101) · One nonactual antecedent suffices for both gaps with the material conditional.
 
 <a id="implicit-phillibcounterfactualthreeworldsstrict_to_material"></a>
 
@@ -5085,7 +5140,7 @@ The actual antecedent can fail while a closest changed world falsifies the conse
 
 Material truth inspects just the point, so a second antecedent world suffices to break universal implication independently of any ranking.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L81) · One nonactual antecedent suffices for both gaps with the material conditional.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L101) · One nonactual antecedent suffices for both gaps with the material conditional.
 
 <a id="implicit-phillibcounterfactualthreeworldsstrict_to_ranked"></a>
 
@@ -5097,7 +5152,7 @@ Material truth inspects just the point, so a second antecedent world suffices to
 
 A more distant antecedent world can refute the consequent outside the closest set. A flat row removes this source of strictness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L71) · A two-point nonconstant row hides a counterexample that reappears after flattening.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L91) · A two-point nonconstant row hides a counterexample that reappears after flattening.
 
 <a id="implicit-phillibcounterfactualmodus_ponens_iff"></a>
 
@@ -5109,7 +5164,7 @@ A more distant antecedent world can refute the consequent outside the closest se
 
 All rank-cut consequents are available to detect an actual world above the minimum. Ties preserve modus ponens.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L56) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L76) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
 
 <a id="implicit-phillibcounterfactualsingle_iff"></a>
 
@@ -5121,8 +5176,8 @@ All rank-cut consequents are available to detect an actual world above the minim
 
 Full conditional excluded middle rules out two distinct worlds within one selection. It supplies no selected world. A witness to the antecedent is weaker than a witness to selection for a successful selector. Separating the worlds in this particular selection suffices to use restricted tests in the presence of a witness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L89) · Success and existence still permit two distinguishable selections.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L98) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L109) · Success and existence still permit two distinguishable selections.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L118) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
 
 [Library · `Counterfactual.single_iff_cemFor`](../PhilLib/Logic/SelectionMaps.lean#L42)
 
@@ -5136,7 +5191,7 @@ Full conditional excluded middle rules out two distinct worlds within one select
 
 The empty selection satisfies both conditional alternatives vacuously and defeats the existence part of being single.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L98) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L118) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
 
 <a id="implicit-phillibcounterfactualtrue_antecedent_iff"></a>
 
@@ -5148,7 +5203,7 @@ The empty selection satisfies both conditional alternatives vacuously and defeat
 
 The converse from actual truth can fail at a tied rival because the language can single out the actual point.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L56) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L76) · A uniform tie keeps conditional detachment but defeats the converse from actual truth.
 
 <a id="implicit-phillibcounterfactualuniversal_iff_flat"></a>
 
@@ -5160,7 +5215,7 @@ The converse from actual truth can fail at a tied rival because the language can
 
 A nonconstant rank row hides a higher-ranked antecedent member. Admitting all consequents lets the comparison detect every such omission.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L71) · A two-point nonconstant row hides a counterexample that reappears after flattening.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L91) · A two-point nonconstant row hides a counterexample that reappears after flattening.
 
 <a id="implicit-phillibcounterfactualuniversal_implies_ranked"></a>
 
@@ -5172,7 +5227,7 @@ A nonconstant rank row hides a higher-ranked antecedent member. Admitting all co
 
 Universal truth transfers through membership alone. Neither a ranking nor nonempty selection is required.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L65) · Drop ranking altogether. Local success on the chosen row suffices.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L85) · Drop ranking altogether. Local success on the chosen row suffices.
 
 <a id="implicit-phillibdefeasiblecumulative_iff"></a>
 
@@ -5184,7 +5239,7 @@ Universal truth transfers through membership alone. Neither a ranking nor nonemp
 
 One inclusion comes from Cut and the other from Cautious by testing the selected sets themselves. Input success is dispensable.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L106) · Constant all-world output is cumulative and monotone while violating revision success.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L126) · Constant all-world output is cumulative and monotone while violating revision success.
 
 <a id="implicit-phillibdefeasiblemonotone_iff"></a>
 
@@ -5196,7 +5251,7 @@ One inclusion comes from Cut and the other from Cautious by testing the selected
 
 Recovering inclusion uses the earlier output as an admissible conclusion. Constant outputs meet both tests even when revision ignores the input.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L106) · Constant all-world output is cumulative and monotone while violating revision success.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L126) · Constant all-world output is cumulative and monotone while violating revision success.
 
 <a id="implicit-phillibdefeasiblerow"></a>
 
@@ -5208,7 +5263,7 @@ Recovering inclusion uses the earlier output as an admissible conclusion. Consta
 
 Acceptance and the conditional use the same universal test over one selection row, including the vacuous empty case.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L98) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L118) · Even for a true antecedent the empty row accepts falsity and satisfies excluded middle.
 
 <a id="implicit-phillibfofreeeg_iff"></a>
 
@@ -5220,7 +5275,7 @@ Acceptance and the conditional use the same universal test over one selection ro
 
 Equality to the weakened term forces any existential witness to be its very value. A nonempty inner domain alone cannot license generalization.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L174) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
 
 <a id="implicit-phillibfofreenegative_identity"></a>
 
@@ -5232,7 +5287,7 @@ Equality to the weakened term forces any existential witness to be its very valu
 
 Negative equality checks existence even for identical terms. Positive equality compares the outer values directly.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L174) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
 
 <a id="implicit-phillibfofreeneutral_identity"></a>
 
@@ -5244,7 +5299,7 @@ Negative equality checks existence even for identical terms. Positive equality c
 
 Neutral evaluation guards both signs with definedness, so absent self-identity is gappy where negative evaluation supplies a negative sign.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L174) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
 
 <a id="implicit-phillibfofreeui_eg"></a>
 
@@ -5256,7 +5311,7 @@ Neutral evaluation guards both signs with definedness, so absent self-identity i
 
 The shared existence criterion uses unrestricted equality and its negation as tests in evalOn. Both rules fail for the same outside value.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L174) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
 
 <a id="implicit-phillibfofreeui_iff"></a>
 
@@ -5268,7 +5323,7 @@ The shared existence criterion uses unrestricted equality and its negation as te
 
 Universal quantification ranges only over E. Disequality to an outside term holds throughout that range and fails at the term itself.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L154) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L174) · Keep an inhabited inner domain and place a variable outside it. All three policies diverge.
 
 <a id="implicit-phillibipcbranching_conflict"></a>
 
@@ -5280,7 +5335,7 @@ Universal quantification ranges only over E. Disequality to an outside term hold
 
 The conflict needs successors with no common future. A split that later rejoins can coexist with weak excluded middle.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibipcclassical_strict"></a>
 
@@ -5292,7 +5347,7 @@ The conflict needs successors with no common future. A split that later rejoins 
 
 A one-way future validates prelinearity without forcing truth back to the present. Two points already suffice.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibipcem_dne"></a>
 
@@ -5304,7 +5359,7 @@ A one-way future validates prelinearity without forcing truth back to the presen
 
 Reflexivity allows double-negation elimination to be applied here to double-negated excluded middle. Both principles can still fail on a growing chain.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibipcem_iff"></a>
 
@@ -5316,7 +5371,7 @@ Reflexivity allows double-negation elimination to be applied here to double-nega
 
 Symmetry brings future truth back only for persistent forcing. Conversely, principal upsets can expose any missing return edge.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L189) · Drop atomic persistence on a symmetric frame. An atom can be absent here yet true later.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L209) · Drop atomic persistence on a symmetric frame. An atom can be absent here yet true later.
 
 <a id="implicit-phillibipcem_linear"></a>
 
@@ -5328,7 +5383,7 @@ Symmetry brings future truth back only for persistent forcing. Conversely, princ
 
 Transitivity combines the return edge supplied by excluded middle with the other forward edge. Comparable futures alone need no such return.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibipcem_s5"></a>
 
@@ -5340,7 +5395,7 @@ Transitivity combines the return edge supplied by excluded middle with the other
 
 The carrier already supplies reflexivity and transitivity. Symmetry completes S5 and yields excluded middle only with the prescribed persistent valuations.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L189) · Drop atomic persistence on a symmetric frame. An atom can be absent here yet true later.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L209) · Drop atomic persistence on a symmetric frame. An atom can be absent here yet true later.
 
 <a id="implicit-phillibipclinear_ordered"></a>
 
@@ -5352,7 +5407,7 @@ The carrier already supplies reflexivity and transitivity. Symmetry completes S5
 
 Singleton possibilities test each pair of successors for comparability. A shared later state cannot order incomparable possibilities.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibipclinear_strict"></a>
 
@@ -5364,7 +5419,7 @@ Singleton possibilities test each pair of successors for comparability. A shared
 
 A common top witnesses directedness even when no order holds between the middle points, separating weak excluded middle from prelinearity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibipclinear_weak"></a>
 
@@ -5376,7 +5431,7 @@ A common top witnesses directedness even when no order holds between the middle 
 
 A comparison supplies a common future by reflexivity at its upper endpoint. A common future need not be either endpoint.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibipcmaterial_fails"></a>
 
@@ -5388,7 +5443,7 @@ A comparison supplies a common future by reflexivity at its upper endpoint. A co
 
 Material negation sees only the present failure of the boxed atom. Translated negation must also exclude its later onset.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibipcprelinearity_iff"></a>
 
@@ -5400,7 +5455,7 @@ Material negation sees only the present failure of the boxed atom. Translated ne
 
 Two principal upsets probe comparability of successors, while persistence extends a comparison to arbitrary formulas. Rejoining leaves the test sensitive to the original split.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibipcstable"></a>
 
@@ -5412,7 +5467,7 @@ Two principal upsets probe comparability of successors, while persistence extend
 
 Persistence of the translation gives the forward box. Dropping reflexivity can make its box true at a dead end even for translated falsity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L211) · A dead end boxes translated falsity. The D instance on falsity fails even without letters.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L231) · A dead end boxes translated falsity. The D instance on falsity fails even without letters.
 
 <a id="implicit-phillibipcweak_convergence"></a>
 
@@ -5424,7 +5479,7 @@ Persistence of the translation gives the forward box. Dropping reflexivity can m
 
 Testing convergence with the upset of one successor forces a joint extension. The argument needs no ordering of the competing successors.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibipcweak_iff"></a>
 
@@ -5436,7 +5491,7 @@ Testing convergence with the upset of one successor forces a joint extension. Th
 
 A joint extension makes a possible persistent truth dense. A principal valuation recovers such an extension from weak excluded middle.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L198) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L218) · Rejoining branches defeat ordered possibilities but allow weak excluded middle and convergence.
 
 <a id="implicit-phillibinteractionsability_factivity"></a>
 
@@ -5448,7 +5503,7 @@ A joint extension makes a possible persistent truth dense. A principal valuation
 
 With identity feasibility the only possible witness is the actual point. Broader ability can satisfy the requirement without factivity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L226) · Allow the nonactual target to be feasible. D and both introspections survive without T.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L246) · Allow the nonactual target to be feasible. D and both introspections survive without T.
 
 <a id="implicit-phillibinteractionsrevision_cem"></a>
 
@@ -5460,7 +5515,7 @@ With identity feasibility the only possible witness is the actual point. Broader
 
 Decisiveness and conditional excluded middle both quantify over every conclusion on a fixed selected row. Empty selections count as decisive too.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L254) · On one world flat ranks are also tie-free, removing the two-world conflict.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L274) · On one world flat ranks are also tie-free, removing the two-world conflict.
 
 <a id="implicit-phillibinteractionsrevision_conditional"></a>
 
@@ -5472,8 +5527,8 @@ Decisiveness and conditional excluded middle both quantify over every conclusion
 
 Both directions use all input predicates to expose strict rank differences. A flat row makes revision return the input and tests every antecedent world.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L254) · On one world flat ranks are also tie-free, removing the two-world conflict.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L71) · A two-point nonconstant row hides a counterexample that reappears after flattening.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L274) · On one world flat ranks are also tie-free, removing the two-world conflict.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L91) · A two-point nonconstant row hides a counterexample that reappears after flattening.
 
 <a id="implicit-phillibinteractionss5_kd45"></a>
 
@@ -5485,7 +5540,7 @@ Both directions use all input predicates to expose strict rank differences. A fl
 
 The reflexive, symmetric and transitive fields force seriality and both introspections. A common fixed target gives all three without a loop at every point.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L226) · Allow the nonactual target to be feasible. D and both introspections survive without T.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L246) · Allow the nonactual target to be feasible. D and both introspections survive without T.
 
 <a id="implicit-phillibinteractionss5_s4"></a>
 
@@ -5497,7 +5552,7 @@ The reflexive, symmetric and transitive fields force seriality and both introspe
 
 Removing symmetry admits a genuine one-way preorder, so reflexivity and transitivity alone cannot force S5.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibinteractionsstrict_decisive_conflict"></a>
 
@@ -5509,7 +5564,7 @@ Removing symmetry admits a genuine one-way preorder, so reflexivity and transiti
 
 Full agreement with universal implication forces flatness, whereas deciding every conditional forbids ties between distinct worlds. On one world both hold.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L254) · On one world flat ranks are also tie-free, removing the two-world conflict.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L274) · On one world flat ranks are also tie-free, removing the two-world conflict.
 
 <a id="implicit-phillibltlfinite_limit"></a>
 
@@ -5521,7 +5576,7 @@ Full agreement with universal implication forces flatness, whereas deciding ever
 
 Recurrence and stabilization both reduce to truth at the last live instant, regardless of all earlier changes.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L399) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L419) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
 
 [Library · `LTL.finite_endpoint`](../PhilLib/Logic/LinearTime.lean#L231)
 
@@ -5535,7 +5590,7 @@ Recurrence and stabilization both reduce to truth at the last live instant, rega
 
 An unbounded trace permits arbitrarily late positive and negative stages. Restricting the trace to a last point removes the separation.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L399) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L419) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
 
 [Library · `LTL.finite_endpoint`](../PhilLib/Logic/LinearTime.lean#L231)
 
@@ -5549,7 +5604,7 @@ An unbounded trace permits arbitrarily late positive and negative stages. Restri
 
 Classical negation exchanges every live starting point with some counterexample tail. This duality survives a finite cutoff.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L399) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L419) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
 
 [Library · `LTL.finite_endpoint`](../PhilLib/Logic/LinearTime.lean#L231)
 
@@ -5563,7 +5618,7 @@ Classical negation exchanges every live starting point with some counterexample 
 
 The weak clause is conditional on a live successor. At a dead end the negated strong counterexample vanishes even for falsity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L406) · One live instant separates the two next operators but has no live strong-next example.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L426) · One live instant separates the two next operators but has no live strong-next example.
 
 <a id="implicit-phillibltlnext_iff"></a>
 
@@ -5575,7 +5630,7 @@ The weak clause is conditional on a live successor. At a dead end the negated st
 
 The constant true test forces a live successor from agreement. Without one even a guaranteed consequent cannot make strong next true.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L406) · One live instant separates the two next operators but has no live strong-next example.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L426) · One live instant separates the two next operators but has no live strong-next example.
 
 <a id="implicit-phillibltlnext_strict"></a>
 
@@ -5587,7 +5642,7 @@ The constant true test forces a live successor from agreement. Without one even 
 
 The final instant provides strictness and an earlier instant provides joint satisfaction. A one-instant horizon loses the latter.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L406) · One live instant separates the two next operators but has no live strong-next example.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L426) · One live instant separates the two next operators but has no live strong-next example.
 
 <a id="implicit-phillibltlno_end_iff"></a>
 
@@ -5599,7 +5654,7 @@ The final instant provides strictness and an earlier instant provides joint sati
 
 Induction from the required live origin propagates liveness by next agreement. Downward closure is unnecessary for that propagation.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L412) · Drop downward closure from the propagation argument, retaining a live origin.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L432) · Drop downward closure from the propagation argument, retaining a live origin.
 
 <a id="implicit-phillibltloscillation_iff"></a>
 
@@ -5611,7 +5666,7 @@ Induction from the required live origin propagates liveness by next agreement. D
 
 Oscillation requires both signs arbitrarily late in a single run. No finite prefix, however long, can witness that recurrence pair on its own horizon.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L399) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L419) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
 
 [Library · `LTL.finite_endpoint`](../PhilLib/Logic/LinearTime.lean#L231)
 
@@ -5625,7 +5680,7 @@ Oscillation requires both signs arbitrarily late in a single run. No finite pref
 
 A stable run fixes one classical proposition, hence one eventual sign. Finite truncation would automatically stabilize one sign of every stream.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L399) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L419) · On any finite prefix both recurrence and failure of opposite recurrence read the endpoint.
 
 [Library · `LTL.finite_endpoint`](../PhilLib/Logic/LinearTime.lean#L231)
 
@@ -5639,7 +5694,7 @@ A stable run fixes one classical proposition, hence one eventual sign. Finite tr
 
 A later live witness guarantees a live immediate successor by downward closure. A gap after the present breaks this factorization.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L423) · Permit a hole at 1. The endpoint is live but strong next fails and a live-only guard cannot ensure all intervening indices satisfy the guard.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L443) · Permit a hole at 1. The endpoint is live but strong next fails and a live-only guard cannot ensure all intervening indices satisfy the guard.
 
 <a id="implicit-phillibltluntil_iff"></a>
 
@@ -5651,8 +5706,8 @@ A later live witness guarantees a live immediate successor by downward closure. 
 
 The always alternative needs an eventual endpoint and downward closure makes every intervening time live. Dropping the endpoint requirement admits endless postponement.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L423) · Permit a hole at 1. The endpoint is live but strong next fails and a live-only guard cannot ensure all intervening indices satisfy the guard.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L435) · With a perpetually true guard, weak until can postpone the endpoint forever.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L443) · Permit a hole at 1. The endpoint is live but strong next fails and a live-only guard cannot ensure all intervening indices satisfy the guard.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L455) · With a perpetually true guard, weak until can postpone the endpoint forever.
 
 <a id="implicit-phillibmanyvalueddetaches_iff"></a>
 
@@ -5664,7 +5719,7 @@ The always alternative needs an eventual endpoint and downward closure makes eve
 
 Material implication can be supported by the negative sign of an antecedent that is also true. Such a glut turns unrestricted detachment into explosion.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvalueddetachment_conflict"></a>
 
@@ -5676,7 +5731,7 @@ Material implication can be supported by the negative sign of an antecedent that
 
 The conflict concerns detachment for negation-disjunction. A conditional that tests positive support directly can detach even in LP.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L349) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L369) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
 
 <a id="implicit-phillibmanyvaluedexcludedmiddle_iff"></a>
 
@@ -5688,7 +5743,7 @@ The conflict concerns detachment for negation-disjunction. A conditional that te
 
 Excluded middle tests for at least one sign, because disjunction uses positive alternatives and negation swaps signs. A single gappy atom suffices to refute it.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmanyvaluedexplosion_iff"></a>
 
@@ -5700,8 +5755,8 @@ Excluded middle tests for at least one sign, because disjunction uses positive a
 
 Glut exclusion suffices by propagation through formulas. Detecting a glut by explosion also needs an independently falsifiable conclusion.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L313) · Restrict the conclusion to the very atom contradicted. Even FDE validates this instance.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L333) · Restrict the conclusion to the very atom contradicted. Even FDE validates this instance.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedfde_strict_intersection"></a>
 
@@ -5713,7 +5768,7 @@ Glut exclusion suffices by propagation through formulas. Detecting a glut by exp
 
 A single FDE valuation can combine a glutted premise atom with a gappy conclusion atom, escaping the restrictions imposed separately by both rivals.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L328) · A single starred pair realizes a glut and a gap simultaneously on distinct letters.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L348) · A single starred pair realizes a glut and a gap simultaneously on distinct letters.
 
 <a id="implicit-phillibmanyvaluedfde_strict_k3"></a>
 
@@ -5725,7 +5780,7 @@ A single FDE valuation can combine a glutted premise atom with a gappy conclusio
 
 Forbidding gluts shrinks the valuation space and removes the designated contradictory premise that refutes explosion in FDE.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedfde_strict_lp"></a>
 
@@ -5737,7 +5792,7 @@ Forbidding gluts shrinks the valuation space and removes the designated contradi
 
 LP excludes the gappy atomic valuation available in FDE, so even a premise-free excluded middle separates them.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmanyvaluedk3_lp_independent"></a>
 
@@ -5749,8 +5804,8 @@ LP excludes the gappy atomic valuation available in FDE, so even a premise-free 
 
 K3 can fail excluded middle while LP can fail explosion. Their opposite restrictions on atomic signs yield different separating sequents.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedk3_strict_classical"></a>
 
@@ -5762,7 +5817,7 @@ K3 can fail excluded middle while LP can fail explosion. Their opposite restrict
 
 Classical values remove the gap that defeats excluded middle in K3. Both already exclude gluts.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmanyvaluedlp_strict_classical"></a>
 
@@ -5774,7 +5829,7 @@ Classical values remove the gap that defeats excluded middle in K3. Both already
 
 Classical values exclude the inconsistent premise available in LP. No change to the positive designation rule is needed.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedparaconsistent_iff"></a>
 
@@ -5786,7 +5841,7 @@ Classical values exclude the inconsistent premise available in LP. No change to 
 
 The classification exhausts this four-member datatype. Both glut-permitting options also allow a separately undesignated conclusion.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedprinciples_independent"></a>
 
@@ -5798,9 +5853,9 @@ The classification exhausts this four-member datatype. Both glut-permitting opti
 
 Independence ranges over four choices that include both unrestricted and doubly restricted valuations. Gap and glut exclusion can vary separately.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L328) · A single starred pair realizes a glut and a gap simultaneously on distinct letters.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L348) · A single starred pair realizes a glut and a gap simultaneously on distinct letters.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedsyllogism_iff"></a>
 
@@ -5812,7 +5867,7 @@ Independence ranges over four choices that include both unrestricted and doubly 
 
 The negated disjunct excludes its positive sign only under consistency. A glut can supply both premises without the remaining disjunct.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L305) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L325) · A glut can supply two material premises and both disjunctive-syllogism premises without q.
 
 <a id="implicit-phillibmanyvaluedunion_strict_classical"></a>
 
@@ -5824,7 +5879,7 @@ The negated disjunct excludes its positive sign only under consistency. A glut c
 
 The union chooses a whole consequence relation per sequent. One composite inference can require both absence of gluts in the premise and absence of gaps in the conclusion.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L336) · Combining two failures in one sequent does not demand that either valuation exhibit both.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L356) · Combining two failures in one sequent does not demand that either valuation exhibit both.
 
 <a id="implicit-phillibmixedstandardsdeduction"></a>
 
@@ -5836,7 +5891,7 @@ The union chooses a whole consequence relation per sequent. One composite infere
 
 The arrow tests just positive support, returning a designated default otherwise. This internalizes single-premise consequence even on inconsistent inputs.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L349) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L369) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
 
 <a id="implicit-phillibmixedstandardsdetachable_strict"></a>
 
@@ -5848,7 +5903,7 @@ The arrow tests just positive support, returning a designated default otherwise.
 
 The alternative conditional returns the consequent on a supported antecedent, whereas the material connective can use the antecedent’s negative sign instead.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L349) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L369) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
 
 <a id="implicit-phillibmixedstandardsnonexplosive"></a>
 
@@ -5860,7 +5915,7 @@ The alternative conditional returns the consequent on a supported antecedent, wh
 
 LP supplies a counterexample to explosion while the new arrow still detaches on its glutted value.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L349) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L369) · With a glutted input the material conditional can be supported while the new arrow fails. The positive-support test needs no admissibility hypotheses on either value.
 
 <a id="implicit-phillibmixedstandardsst_iff"></a>
 
@@ -5872,7 +5927,7 @@ LP supplies a counterexample to explosion while the new arrow still detaches on 
 
 Strict premises and tolerant conclusions let a countervaluation be completed classically because signs never clash. Gaps alone do not obstruct that completion.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmixedstandardsstrict_iff"></a>
 
@@ -5884,7 +5939,7 @@ Strict premises and tolerant conclusions let a countervaluation be completed cla
 
 Both standards require positive support and the admissibility clause already excludes gluts, exactly the K3 test. Tolerating a gap changes it.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmixedstandardstolerant_iff"></a>
 
@@ -5896,7 +5951,7 @@ Both standards require positive support and the admissibility clause already exc
 
 Complementing and exchanging signs turns a tolerated gap into a designated glut, transferring both premise and conclusion tests to LP using classical duality.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmixedstandardsts_empty"></a>
 
@@ -5908,7 +5963,7 @@ Complementing and exchanging signs turns a tolerated gap into a designated glut,
 
 The all-gap assignment survives every connective in this language, making every premise tolerant while no conclusion is strictly supported.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L318) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L338) · A gappy excluded middle is tolerant but lacks strict support. Its dual is a glut.
 
 <a id="implicit-phillibmixedstandardsunion_strict"></a>
 
@@ -5920,7 +5975,7 @@ The all-gap assignment survives every connective in this language, making every 
 
 Strict-to-tolerant consequence allows both advantages together. Choosing just one uniform standard per sequent loses inferences requiring both.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L336) · Combining two failures in one sequent does not demand that either valuation exhibit both.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L356) · Combining two failures in one sequent does not demand that either valuation exhibit both.
 
 <a id="implicit-phillibmodalatom_correspondence"></a>
 
@@ -5932,7 +5987,7 @@ Strict-to-tolerant consequence allows both advantages together. Choosing just on
 
 Recovering the frame condition uses every valuation of a named atom. A single true valuation can mask failure of T.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L220) · A fixed true atom passes T even on a nonreflexive frame.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L240) · A fixed true atom passes T even on a nonreflexive frame.
 
 <a id="implicit-phillibmodalfresh_iff"></a>
 
@@ -5944,7 +5999,7 @@ Recovering the frame condition uses every valuation of a named atom. A single tr
 
 Freshness permits arbitrary extensions of valuations. Restricting the target to image premises matters because an added old-language axiom can force a new consequence.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L21) · Add one translated premise to a fresh extension. Interpretation survives, reflection fails.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L41) · Add one translated premise to a fresh extension. Interpretation survives, reflection fails.
 
 <a id="implicit-phillibmodalk_kd"></a>
 
@@ -5956,7 +6011,7 @@ Freshness permits arbitrary extensions of valuations. Restricting the target to 
 
 K permits dead ends. D rules them out, and an instance on falsity already separates the calculi without any atom.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L211) · A dead end boxes translated falsity. The D instance on falsity fails even without letters.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L231) · A dead end boxes translated falsity. The D instance on falsity fails even without letters.
 
 <a id="implicit-phillibmodalkd45_frames"></a>
 
@@ -5968,7 +6023,7 @@ K permits dead ends. D rules them out, and an instance on falsity already separa
 
 KD45 checks seriality and the two introspections through D, 4 and 5. The selected alternative can differ from the actual point.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L226) · Allow the nonactual target to be feasible. D and both introspections survive without T.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L246) · Allow the nonactual target to be feasible. D and both introspections survive without T.
 
 <a id="implicit-phillibmodalkd45_s5"></a>
 
@@ -5980,7 +6035,7 @@ KD45 checks seriality and the two introspections through D, 4 and 5. The selecte
 
 S5 can derive D from T and replay 4 and 5. The extra T excludes even a serial single-target KD45 frame.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L226) · Allow the nonactual target to be feasible. D and both introspections survive without T.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L246) · Allow the nonactual target to be feasible. D and both introspections survive without T.
 
 <a id="implicit-phillibmodalkd_kt"></a>
 
@@ -5992,7 +6047,7 @@ S5 can derive D from T and replay 4 and 5. The extra T excludes even a serial si
 
 The forward proof needs a derivation of D from T because D is absent from the KT list. Seriality alone permits nonactual successors.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L226) · Allow the nonactual target to be feasible. D and both introspections survive without T.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L246) · Allow the nonactual target to be feasible. D and both introspections survive without T.
 
 <a id="implicit-phillibmodalkt_s4"></a>
 
@@ -6004,7 +6059,7 @@ The forward proof needs a derivation of D from T because D is absent from the KT
 
 The added 4 detects a missing shortcut along a two-step path. Reflexivity alone leaves that path open.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L234) · Reflexive adjacency can lose a boxed atom after just one step.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L254) · Reflexive adjacency can lose a boxed atom after just one step.
 
 <a id="implicit-phillibmodallocal_strict"></a>
 
@@ -6016,7 +6071,7 @@ The added 4 detects a missing shortcut along a two-step path. Reflexivity alone 
 
 A local premise need not hold at a successor. The strict gap via necessitation requires more than a single world.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L32) · With identical dead ends, missing a second copy changes no global formula. On a singleton any locally true premise is already global.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L52) · With identical dead ends, missing a second copy changes no global formula. On a singleton any locally true premise is already global.
 
 <a id="implicit-phillibmodalmissing_strict"></a>
 
@@ -6028,7 +6083,7 @@ A local premise need not hold at a successor. The strict gap via necessitation r
 
 The missed point falsifies the atom despite having no successors. Omitting a point with identical truth values need not give strictness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L32) · With identical dead ends, missing a second copy changes no global formula. On a singleton any locally true premise is already global.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L52) · With identical dead ends, missing a second copy changes no global formula. On a singleton any locally true premise is already global.
 
 **Dependency path**  `Modal.missing_strict` → `Modal.global` → `Modal.Model`
 
@@ -6042,7 +6097,7 @@ The missed point falsifies the atom despite having no successors. Omitting a poi
 
 Named atomic tests recover reflexivity and transitivity separately. A reflexive frame may still violate the boxed iteration axiom.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L234) · Reflexive adjacency can lose a boxed atom after just one step.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L254) · Reflexive adjacency can lose a boxed atom after just one step.
 
 <a id="implicit-phillibmodals4_s5"></a>
 
@@ -6054,7 +6109,7 @@ Named atomic tests recover reflexivity and transitivity separately. A reflexive 
 
 The extra 5 rules out a one-way edge on a reflexive preorder. Such an edge is available for an S4 countervaluation.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibmodals5_frames"></a>
 
@@ -6066,7 +6121,7 @@ The extra 5 rules out a one-way edge on a reflexive preorder. Such an edge is av
 
 Although the S5 axiom list contains 4, its frame condition follows from T and 5 alone. Each included schema is still sound.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L243) · Recover S5 validity without separately imposing transitivity.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L263) · Recover S5 validity without separately imposing transitivity.
 
 <a id="implicit-phillibmodalsystems_independent"></a>
 
@@ -6078,8 +6133,8 @@ Although the S5 axiom list contains 4, its frame condition follows from T and 5 
 
 Soundness permits opposite separating frames, one lacking T and one lacking 5. A shared reflexive equivalence frame prevents derivability of falsity in either.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L226) · Allow the nonactual target to be feasible. D and both introspections survive without T.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L175) · A two-point chain separates classicality from comparability and local from future negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L246) · Allow the nonactual target to be feasible. D and both introspections survive without T.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L195) · A two-point chain separates classicality from comparability and local from future negation.
 
 <a id="implicit-phillibmodalvalidates_iff"></a>
 
@@ -6091,7 +6146,7 @@ Soundness permits opposite separating frames, one lacking T and one lacking 5. A
 
 Soundness propagates the included schemas to all derivations. Recovering a frame condition requires the freedom to vary an atomic valuation.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L220) · A fixed true atom passes T even on a nonreflexive frame.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L240) · A fixed true atom passes T even on a nonreflexive frame.
 
 <a id="implicit-phillibquantifiedbarcan_iff"></a>
 
@@ -6103,7 +6158,7 @@ Soundness propagates the included schemas to all derivations. Recovering a frame
 
 An arbitrary predicate can name the starting domain and expose any newcomer. Transporting universal instances only needs backward inclusion along each edge.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L268) · With two objects and one permanent resident, adding just one object distinguishes the rules.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L288) · With two objects and one permanent resident, adding just one object distinguishes the rules.
 
 <a id="implicit-phillibquantifiedbarcan_independent"></a>
 
@@ -6115,7 +6170,7 @@ An arbitrary predicate can name the starting domain and expose any newcomer. Tra
 
 A one-way edge allows independent gains and losses despite a permanent inhabitant. A return edge makes the two inclusion tests coincide.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L268) · With two objects and one permanent resident, adding just one object distinguishes the rules.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L288) · With two objects and one permanent resident, adding just one object distinguishes the rules.
 
 <a id="implicit-phillibquantifiedboth_iff"></a>
 
@@ -6127,7 +6182,7 @@ A one-way edge allows independent gains and losses despite a permanent inhabitan
 
 Both directions determine extensional equality on each edge. No constraint connects distinct components.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L279) · Both principles can hold on a reflexive frame whose two nonempty domains are disjoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L299) · Both principles can hold on a reflexive frame whose two nonempty domains are disjoint.
 
 <a id="implicit-phillibquantifiedconverse_iff"></a>
 
@@ -6139,7 +6194,7 @@ Both directions determine extensional equality on each edge. No constraint conne
 
 Testing with the domain predicate itself recovers forward inclusion. New objects pose no obstacle to carrying old instances forward.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L268) · With two objects and one permanent resident, adding just one object distinguishes the rules.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L288) · With two objects and one permanent resident, adding just one object distinguishes the rules.
 
 <a id="implicit-phillibrelevancecontraposition"></a>
 
@@ -6151,7 +6206,7 @@ Testing with the domain predicate itself recovers forward inclusion. New objects
 
 Normal diagonality gives pointwise implication, so forward contraposition can test any starred point. Reflection requires enough such points, supplied by involution.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L364) · Without surjectivity a constant star misses a failure of implication and breaks double negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L384) · Without surjectivity a constant star misses a failure of implication and breaks double negation.
 
 <a id="implicit-phillibrelevancedouble_neg"></a>
 
@@ -6163,7 +6218,7 @@ Normal diagonality gives pointwise implication, so forward contraposition can te
 
 Two negations evaluate back at the original world by involution and classical double-negation elimination. A constant star need not return there.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L364) · Without surjectivity a constant star misses a failure of implication and breaks double negation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L384) · Without surjectivity a constant star misses a failure of implication and breaks double negation.
 
 <a id="implicit-phillibrelevancefirst_degree"></a>
 
@@ -6175,7 +6230,7 @@ Two negations evaluate back at the original world by involution and classical do
 
 The two starred worlds realize independent signs for each atom. The identification with FDE is limited to the embedded fragment without internal implications.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L328) · A single starred pair realizes a glut and a gap simultaneously on distinct letters.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L348) · A single starred pair realizes a glut and a gap simultaneously on distinct letters.
 
 <a id="implicit-phillibrelevancerelevant_strict_classical"></a>
 
@@ -6187,7 +6242,7 @@ The two starred worlds realize independent signs for each atom. The identificati
 
 The one-point reading admits an unrelated consequent that is true by identity. Normal links at other points need not preserve this classical inference.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L374) · Restriction to the classical singleton licenses a disjoint premise and identity consequent.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L394) · Restriction to the classical singleton licenses a disjoint premise and identity consequent.
 
 <a id="implicit-phillibrelevancesharing_strict"></a>
 
@@ -6199,7 +6254,7 @@ The one-point reading admits an unrelated consequent that is true by identity. N
 
 A shared occurrence imposes no semantic agreement on polarity or on additional conjuncts. One extra false conjunct defeats the converse.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L384) · Even a positive shared occurrence need not entail the additional conjunct.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L404) · Even a positive shared occurrence need not entail the additional conjunct.
 
 <a id="implicit-phillibrelevancevariable_sharing"></a>
 
@@ -6211,7 +6266,7 @@ A shared occurrence imposes no semantic agreement on polarity or on additional c
 
 The quantifier over frames includes nonnormal links that separate disjoint vocabularies. Restricting to the singleton admits implications with no shared atom.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L374) · Restriction to the classical singleton licenses a disjoint premise and identity consequent.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L394) · Restriction to the classical singleton licenses a disjoint premise and identity consequent.
 
 <a id="implicit-phillibrestrictedfitchcomplement"></a>
 
@@ -6223,7 +6278,7 @@ The quantifier over frames includes nonnormal links that separate disjoint vocab
 
 Negation preserves independence from the second coordinate, with classical double negation for the reverse. This closure does not ensure admission of Moore sentences.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L293) · The complement-closed factual fragment can be learned while unrestricted knowability fails.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L313) · The complement-closed factual fragment can be learned while unrestricted knowability fails.
 
 <a id="implicit-phillibrestrictedfitchunrestricted"></a>
 
@@ -6235,7 +6290,7 @@ Negation preserves independence from the second coordinate, with classical doubl
 
 The always-true admission condition tests every proposition. Limiting admission to first-coordinate facts can preserve learnability while unrestricted knowability fails.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L293) · The complement-closed factual fragment can be learned while unrestricted knowability fails.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L313) · The complement-closed factual fragment can be learned while unrestricted knowability fails.
 
 <a id="implicit-phillibsuccessortestsrows_equivalent"></a>
 
@@ -6279,7 +6334,7 @@ Every set is a possible row and duplicate test slots are allowed. Two distinct n
 
 Arbitrary singleton events detect a missing two-step shortcut. Transitive strict time can still have immediate successors.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L445) · A single strict step is transitive but not dense. Identity is dense by factoring each edge through its source.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L465) · A single strict step is transitive but not dense. Identity is dense by factoring each edge through its source.
 
 <a id="implicit-phillibtenseconverse_iff"></a>
 
@@ -6291,7 +6346,7 @@ Arbitrary singleton events detect a missing two-step shortcut. Transitive strict
 
 Each return schema yields only one inclusion by testing singletons. Both are needed to identify the past relation with the exact converse.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L455) · One return law allows a past relation containing spurious edges.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L475) · One return law allows a past relation containing spurious edges.
 
 <a id="implicit-phillibtenseever_iff"></a>
 
@@ -6303,7 +6358,7 @@ Each return schema yields only one inclusion by testing singletons. Both are nee
 
 Past, present and future exhaust existence only when every date is comparable with the evaluation date. A singleton event exposes a disconnected date.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L463) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L483) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
 
 <a id="implicit-phillibtenseexchange_iff"></a>
 
@@ -6315,7 +6370,7 @@ Past, present and future exhaust existence only when every date is comparable wi
 
 Exchange checks accessible dates in both directions. An isolated occupant can be excluded at an incomparable date despite satisfying both exchanges.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L463) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L483) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
 
 <a id="implicit-phillibtenseexpansion_iff"></a>
 
@@ -6327,7 +6382,7 @@ Exchange checks accessible dates in both directions. An isolated occupant can be
 
 The intermediate witness need only factor an edge. Reflexive loops can supply it, while a strict successor edge may have no intermediate point.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L445) · A single strict step is transitive but not dense. Identity is dense by factoring each edge through its source.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L465) · A single strict step is transitive but not dense. Identity is dense by factoring each edge through its source.
 
 <a id="implicit-phillibtenselin_iff"></a>
 
@@ -6339,7 +6394,7 @@ The intermediate witness need only factor an edge. Reflexive loops can supply it
 
 The schema compares two points reached from a common predecessor. It never compares points in distinct components.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L463) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L483) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
 
 <a id="implicit-phillibtenselocal_strict"></a>
 
@@ -6351,7 +6406,7 @@ The schema compares two points reached from a common predecessor. It never compa
 
 Linearities in both directions still miss disconnected pairs. Reflexive loops give every point a predecessor and a successor without connecting those pairs.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L463) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L483) · Two isolated but reflexive dates pass both local linearities and both scope exchanges.
 
 <a id="implicit-phillibtensesometime_iff"></a>
 
@@ -6363,7 +6418,7 @@ Linearities in both directions still miss disconnected pairs. Reflexive loops gi
 
 Negated universal failure becomes a diamond by classical duality. A past or future endpoint still has no witness in the missing direction.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L445) · A single strict step is transitive but not dense. Identity is dense by factoring each edge through its source.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L465) · A single strict step is transitive but not dense. Identity is dense by factoring each edge through its source.
 
 <a id="implicit-phillibtimeexamplesdelayed_open"></a>
 
@@ -6375,7 +6430,7 @@ Negated universal failure becomes a diamond by classical duality. A past or futu
 
 The common initial point guarantees intersecting histories while the later leaves disagree on a singleton event. The two notions of openness diverge there.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="implicit-phillibtimeexamplesdeterminacy_strict_excludedmiddle"></a>
 
@@ -6387,7 +6442,7 @@ The common initial point guarantees intersecting histories while the later leave
 
 Classical bivalence applies separately to each history. It gives no common verdict across histories even when they share a beginning.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="implicit-phillibtimeexamplesfork_settled_equivalent_uniform"></a>
 
@@ -6399,7 +6454,7 @@ Classical bivalence applies separately to each history. It gives no common verdi
 
 Uniform truth at the leaves characterizes settlement because each fork history is a singleton. A line can settle a nonuniform event.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L497) · The same leaf test changes status when histories extend across both points.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L517) · The same leaf test changes status when histories extend across both points.
 
 <a id="implicit-phillibtimeexamplesinevitable_strict_possible"></a>
 
@@ -6411,7 +6466,7 @@ Uniform truth at the leaves characterizes settlement because each fork history i
 
 A leaf event occurs along only one fork history. Keeping the same two history labels while making both paths complete eliminates that gap.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L497) · The same leaf test changes status when histories extend across both points.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L517) · The same leaf test changes status when histories extend across both points.
 
 <a id="implicit-phillibtimeexamplesshared_strict_inevitable"></a>
 
@@ -6423,7 +6478,7 @@ A leaf event occurs along only one fork history. Keeping the same two history la
 
 Inevitability allows a different occurrence per history. Even intersecting histories may have no shared occurrence of the chosen event.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="implicit-phillibtimedeterminacy_equivalent_agreement"></a>
 
@@ -6435,7 +6490,7 @@ Inevitability allows a different occurrence per history. Even intersecting histo
 
 Agreement is tested for each history and each event. A single branch-specific occurrence defeats agreement even if the histories intersect.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="implicit-phillibtimedeterminacy_equivalent_collapse"></a>
 
@@ -6447,7 +6502,7 @@ Agreement is tested for each history and each event. A single branch-specific oc
 
 Once some history witnesses the event the uniform negative alternative is unavailable. Classical case analysis supplies settlement from the collapse.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="implicit-phillibtimefuture_em_equivalent_intersection"></a>
 
@@ -6459,7 +6514,7 @@ Once some history witnesses the event the uniform negative alternative is unavai
 
 The complement is taken at points before quantifying over histories. A shared point can therefore secure the disjunction without securing agreement.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="implicit-phillibtimeinevitable_implies_possible"></a>
 
@@ -6471,7 +6526,7 @@ The complement is taken at points before quantifying over histories. A shared po
 
 The proof selects one history from the inhabitance field. Without any histories the universal claim can hold while the existential claim fails.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L504) · Empty histories invalidate the universal-to-existential inference even on empty time.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L524) · Empty histories invalidate the universal-to-existential inference even on empty time.
 
 <a id="implicit-phillibtimelinear_equivalent_determinate"></a>
 
@@ -6483,7 +6538,7 @@ The proof selects one history from the inhabitance field. Without any histories 
 
 Maximality fills each path on a linear order. In reverse, coverage and the chain condition turn singleton agreement into comparability.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L509) · Cover a line by singleton subchains. Without maximality the leaf remains path-dependent.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L529) · Cover a line by singleton subchains. Without maximality the leaf remains path-dependent.
 
 <a id="implicit-phillibtimelinear_equivalent_shared"></a>
 
@@ -6495,7 +6550,7 @@ Maximality fills each path on a linear order. In reverse, coverage and the chain
 
 On a line maximality makes each possible witness common to all paths. Truncated chains can cover the line while defeating that step.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L509) · Cover a line by singleton subchains. Without maximality the leaf remains path-dependent.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L529) · Cover a line by singleton subchains. Without maximality the leaf remains path-dependent.
 
 <a id="implicit-phillibtimeshared_implies_inevitable"></a>
 
@@ -6507,7 +6562,7 @@ On a line maximality makes each possible witness common to all paths. Truncated 
 
 A shared occasion can be reused on every path independently of order. When the occasion varies by path the implication need not reverse.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L480) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L500) · Overlapping histories disagree on a leaf, and reaching some leaf need not mean sharing one.
 
 <a id="area-metaethics"></a>
 
@@ -6523,7 +6578,7 @@ A shared occasion can be reused on every path independently of order. When the o
 
 Local totality closes the gap between lack of success and universal actual falsity. No verdict at another state is needed.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L627) · At the actual state alone, failure and uniform falsity agree under totality.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L647) · At the actual state alone, failure and uniform falsity agree under totality.
 
 [Library · `MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139)
 
@@ -6537,7 +6592,7 @@ Local totality closes the gap between lack of success and universal actual falsi
 
 A returned verdict guarantees aptitude by the sound field. The belief and totality data alone impose no such constraint on a freely assigned aptitude predicate.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L597) · Without soundness, total belief reports need not have any apt subject matter.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L617) · Without soundness, total belief reports need not have any apt subject matter.
 
 <a id="implicit-phillibmoralclaimscomponents"></a>
 
@@ -6549,7 +6604,7 @@ A returned verdict guarantees aptitude by the sound field. The belief and totali
 
 Belief and attitude are independent coordinates. Even stable successful cognitive reports can carry the practical attitude.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L638) · Believing and expressing an attitude are jointly realizable even with invariant verdicts.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L658) · Believing and expressing an attitude are jointly realizable even with invariant verdicts.
 
 <a id="implicit-phillibmoralclaimserror_conflict"></a>
 
@@ -6561,8 +6616,8 @@ Belief and attitude are independent coordinates. Even stable successful cognitiv
 
 A true actual verdict contradicts uniform actual falsity directly. A claim is needed for the successful side to be inhabited.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L627) · At the actual state alone, failure and uniform falsity agree under totality.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L619) · Remove the last claim and purity, cognitive status and error coexist.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L647) · At the actual state alone, failure and uniform falsity agree under totality.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L639) · Remove the last claim and purity, cognitive status and error coexist.
 
 [Library · `MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139)
 
@@ -6576,7 +6631,7 @@ A true actual verdict contradicts uniform actual falsity directly. A claim is ne
 
 Universal bivalence already supplies the needed actual totality. Neither belief nor remote verdicts enter the step from no success to uniform falsity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L627) · At the actual state alone, failure and uniform falsity agree under totality.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L647) · At the actual state alone, failure and uniform falsity agree under totality.
 
 [Library · `MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139)
 
@@ -6590,7 +6645,7 @@ Universal bivalence already supplies the needed actual totality. Neither belief 
 
 Actual falsity rules out every gap. The witness for strictness also needs no success, since a gap can coexist with a different true claim.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L613) · A gap alone does not rule out a successful claim about a different act.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L633) · A gap alone does not rule out a successful claim about a different act.
 
 <a id="implicit-phillibmoralclaimsglobal_strict"></a>
 
@@ -6602,7 +6657,7 @@ Actual falsity rules out every gap. The witness for strictness also needs no suc
 
 Varying a nonactual verdict creates the separation while all actual verdicts are false. One available state removes this freedom.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L604) · On a singleton state space actual errors already give global bivalence.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L624) · On a singleton state space actual errors already give global bivalence.
 
 <a id="implicit-phillibmoralclaimsinvariant_iff"></a>
 
@@ -6614,7 +6669,7 @@ Varying a nonactual verdict creates the separation while all actual verdicts are
 
 The actual state supplies a representative verdict function. Equality compares all reported verdicts, leaving belief and attitude untouched.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L633) · Invariance adds nothing on a singleton state space.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L653) · Invariance adds nothing on a singleton state space.
 
 <a id="implicit-phillibmoralclaimsminimal_strict"></a>
 
@@ -6626,8 +6681,8 @@ The actual state supplies a representative verdict function. Equality compares a
 
 A total but uniformly false report omits success. With no claims even the stronger position lacks a witness.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L619) · Remove the last claim and purity, cognitive status and error coexist.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L627) · At the actual state alone, failure and uniform falsity agree under totality.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L639) · Remove the last claim and purity, cognitive status and error coexist.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L647) · At the actual state alone, failure and uniform falsity agree under totality.
 
 [Library · `MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139)
 
@@ -6643,7 +6698,7 @@ A total but uniformly false report omits success. With no claims even the strong
 
 The split uses aptitude from propositional status and a failure of success across the vocabulary. A gap by itself would not establish that failure.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L613) · A gap alone does not rule out a successful claim about a different act.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L633) · A gap alone does not rule out a successful claim about a different act.
 
 <a id="implicit-phillibmoralclaimsno_verdict"></a>
 
@@ -6655,7 +6710,7 @@ The split uses aptitude from propositional status and a failure of success acros
 
 Purity withholds every verdict. Distinguishing this from cognitive error through missing verdicts requires an available claim.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L619) · Remove the last claim and purity, cognitive status and error coexist.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L639) · Remove the last claim and purity, cognitive status and error coexist.
 
 **Dependency path**  `MoralClaims.no_verdict` → `MoralClaims.pure_conflict` → `MoralClaims.stance`
 
@@ -6669,7 +6724,7 @@ Purity withholds every verdict. Distinguishing this from cognitive error through
 
 This dichotomy is relative to cognition. Actual totality accounts for the negative branch and excludes an unclassified actual gap.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L627) · At the actual state alone, failure and uniform falsity agree under totality.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L647) · At the actual state alone, failure and uniform falsity agree under totality.
 
 [Library · `MoralClaims.no_success_iff`](../PhilLib/Metaethics/Realism.lean#L139)
 
@@ -6683,8 +6738,8 @@ This dichotomy is relative to cognition. Actual totality accounts for the negati
 
 Pure expression excludes both beliefs and verdicts, each independently sufficient for incompatibility with cognition on an inhabited vocabulary.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L619) · Remove the last claim and purity, cognitive status and error coexist.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L638) · Believing and expressing an attitude are jointly realizable even with invariant verdicts.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L639) · Remove the last claim and purity, cognitive status and error coexist.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L658) · Believing and expressing an attitude are jointly realizable even with invariant verdicts.
 
 <a id="implicit-phillibmoralclaimsrobust_strict"></a>
 
@@ -6696,7 +6751,7 @@ Pure expression excludes both beliefs and verdicts, each independently sufficien
 
 Holding every verdict fixed under state changes strengthens a successful cognitive report only where variation across states is possible.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L633) · Invariance adds nothing on a singleton state space.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L653) · Invariance adds nothing on a singleton state space.
 
 <a id="implicit-phillibnormembeddingconsequence_iff"></a>
 
@@ -6708,7 +6763,7 @@ Holding every verdict fixed under state changes strengthens a successful cogniti
 
 Classical valuations split into independent factual and normative components and singleton states are available. Admitting empty states adds no countersequent.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L572) · Empty states accept every sentence, so adding them preserves consequence.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L592) · Empty states accept every sentence, so adding them preserves consequence.
 
 <a id="implicit-phillibnormembeddingcorrelation"></a>
 
@@ -6720,7 +6775,7 @@ Classical valuations split into independent factual and normative components and
 
 Filtering can discard all standards at some factual world. Correlation alone need not have this effect when a matching standard remains at each world.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L578) · One matching standard per world suffices despite correlation between worlds and standards.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L598) · One matching standard per world suffices despite correlation between worlds and standards.
 
 <a id="implicit-phillibnormembeddingdetach"></a>
 
@@ -6732,7 +6787,7 @@ Filtering can discard all standards at some factual world. Correlation alone nee
 
 The antecedent keeps its interpretation under embedding. One-way preservation of acceptance at a point already permits detachment.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L587) · Detachment survives a strictly more permissive embedded reading.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L607) · Detachment survives a strictly more permissive embedded reading.
 
 <a id="implicit-phillibnormembeddingfactual_iff"></a>
 
@@ -6744,7 +6799,7 @@ The antecedent keeps its interpretation under embedding. One-way preservation of
 
 The projection forgets standards. One retained witness for each initial factual possibility suffices even without free recombination.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L578) · One matching standard per world suffices despite correlation between worlds and standards.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L598) · One matching standard per world suffices despite correlation between worlds and standards.
 
 <a id="implicit-phillibnormembeddingforce_conflict"></a>
 
@@ -6756,8 +6811,8 @@ The projection forgets standards. One retained witness for each initial factual 
 
 The conflict compares pure absence of verdicts with actual totality on an inhabited vocabulary. Merely expressing attitudes can accompany total reporting.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L619) · Remove the last claim and purity, cognitive status and error coexist.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L638) · Believing and expressing an attitude are jointly realizable even with invariant verdicts.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L639) · Remove the last claim and purity, cognitive status and error coexist.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L658) · Believing and expressing an attitude are jointly realizable even with invariant verdicts.
 
 <a id="implicit-phillibnormembeddingforce_failure"></a>
 
@@ -6769,7 +6824,7 @@ The conflict compares pure absence of verdicts with actual totality on an inhabi
 
 A false embedded antecedent makes the conditional harmless while the standalone claim can hold. This failure depends on the direction of the shift.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L587) · Detachment survives a strictly more permissive embedded reading.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L607) · Detachment survives a strictly more permissive embedded reading.
 
 <a id="implicit-phillibnormembeddingshift_iff"></a>
 
@@ -6781,7 +6836,7 @@ A false embedded antecedent makes the conditional harmless while the standalone 
 
 Quantification over all conclusions permits testing the embedded reading itself. Preservation in the forward direction suffices even when equivalence fails.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L587) · Detachment survives a strictly more permissive embedded reading.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L607) · Detachment survives a strictly more permissive embedded reading.
 
 <a id="implicit-phillibnormembeddingstates_iff"></a>
 
@@ -6793,7 +6848,7 @@ Quantification over all conclusions permits testing the embedded reading itself.
 
 Universal acceptance lets singleton states detect every point failure. Excluding empty states changes the range but has no effect on this consequence test.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L572) · Empty states accept every sentence, so adding them preserves consequence.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L592) · Empty states accept every sentence, so adding them preserves consequence.
 
 <a id="implicit-phillibnormembeddingunasserted"></a>
 
@@ -6805,7 +6860,7 @@ Universal acceptance lets singleton states detect every point failure. Excluding
 
 The conditional is true at a norm-rejecting point. Nonemptiness rules out vacuous endorsement, which in any event would also endorse the antecedent.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L572) · Empty states accept every sentence, so adding them preserves consequence.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L592) · Empty states accept every sentence, so adding them preserves consequence.
 
 <a id="area-metaphysics"></a>
 
@@ -6821,7 +6876,7 @@ The conditional is true at a norm-rejecting point. Nonemptiness rules out vacuou
 
 The actual backup masks dependence, yet turning it off reveals the contrast. Requiring the actual background for both tests removes this gap.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L604) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L624) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
 
 <a id="implicit-phillibcausationexamplesbutfor_sufficient_independent"></a>
 
@@ -6833,7 +6888,7 @@ The actual backup masks dependence, yet turning it off reveals the contrast. Req
 
 Varying the background separates necessity here from sufficiency throughout. Conjunction needs a partner, while disjunction allows backup.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L604) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L624) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
 
 <a id="implicit-phillibcausationexamplescontingent_sufficient_independent"></a>
 
@@ -6845,7 +6900,7 @@ Varying the background separates necessity here from sufficiency throughout. Con
 
 Sufficiency can hold for a constant outcome that never changes under intervention. Requiring avoidability blocks this direction of separation.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L614) · The sufficient but contrast-free case forces every entry in the table to be true.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L634) · The sufficient but contrast-free case forces every entry in the table to be true.
 
 <a id="implicit-phillibcausationbutfor_equivalent_intervention"></a>
 
@@ -6857,7 +6912,7 @@ Sufficiency can hold for a constant outcome that never changes under interventio
 
 The intervention fixes the original background and changes only x. Simultaneous removal of a backup could yield a different verdict.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L604) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L624) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
 
 <a id="implicit-phillibcausationbutfor_implies_contingent"></a>
 
@@ -6869,7 +6924,7 @@ The intervention fixes the original background and changes only x. Simultaneous 
 
 Actuality sets x to true, so the observed background itself witnesses the required contrast. No monotonicity is used.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L604) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L624) · Keeping the backup fixed and removing both inputs give opposite verdicts on the same table.
 
 <a id="implicit-phillibcausationprevention"></a>
 
@@ -6881,7 +6936,7 @@ Actuality sets x to true, so the observed background itself witnesses the requir
 
 Unequal intervention functions can differ solely through prevention. Monotonicity excludes that orientation and restores a positive contrast.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L623) · Once a nonmonotone table is allowed, intervention can be purely preventive.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L643) · Once a nonmonotone table is allowed, intervention can be purely preventive.
 
 <a id="implicit-phillibcausemembershipalone_strict"></a>
 
@@ -6893,7 +6948,7 @@ Unequal intervention functions can differ solely through prevention. Monotonicit
 
 The backup must work here yet fail in some other context. With a singleton background the joint alternative disappears.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L637) · A single background rules out a joint witness with an effective backup.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L657) · A single background rules out a joint witness with an effective backup.
 
 <a id="implicit-phillibcausemembershipbinary_iff"></a>
 
@@ -6905,7 +6960,7 @@ The backup must work here yet fail in some other context. With a singleton backg
 
 If an off-switch contrast lies away from actuality, two backgrounds exhaust the possibilities. This exhaustion, rather than Boolean labels, supplies uniform sufficiency.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L644) · Only the actual and contrasting contexts need cover the range of positive responses.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L664) · Only the actual and contrasting contexts need cover the range of positive responses.
 
 <a id="implicit-phillibcausemembershippart_iff"></a>
 
@@ -6917,7 +6972,7 @@ If an off-switch contrast lies away from actuality, two backgrounds exhaust the 
 
 The contrast alone leaves open whether a backup works at actuality and whether turning x on always suffices. The extra disjunction settles exactly those cases.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L644) · Only the actual and contrasting contexts need cover the range of positive responses.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L664) · Only the actual and contrasting contexts need cover the range of positive responses.
 
 <a id="implicit-phillibcausemembershipthree_strict"></a>
 
@@ -6929,7 +6984,7 @@ The contrast alone leaves open whether a backup works at actuality and whether t
 
 A third context can defeat uniform sufficiency while the first masks dependence and the second witnesses it. Exhaustion by two contexts forbids this configuration.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L644) · Only the actual and contrasting contexts need cover the range of positive responses.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L664) · Only the actual and contrasting contexts need cover the range of positive responses.
 
 <a id="implicit-phillibconstitutionhistorical_iff"></a>
 
@@ -6941,7 +6996,7 @@ A third context can defeat uniform sufficiency while the first masks dependence 
 
 The admissible tests recover every actual stage value, including absence. Modal differences outside that history cannot rescue historical discernibility.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L659) · Even under actual constitution, modal agreement may fail to identify, and actual agreement can coexist with failure of both historical discernment and modal agreement.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L679) · Even under actual constitution, modal agreement may fail to identify, and actual agreement can coexist with failure of both historical discernment and modal agreement.
 
 <a id="implicit-phillibconstitutionidentical_modal"></a>
 
@@ -6953,7 +7008,7 @@ The admissible tests recover every actual stage value, including absence. Modal 
 
 Substitution of identical objects into a single stage function works across worlds. Modal stage agreement alone permits distinct objects with duplicate profiles.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L659) · Even under actual constitution, modal agreement may fail to identify, and actual agreement can coexist with failure of both historical discernment and modal agreement.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L679) · Even under actual constitution, modal agreement may fail to identify, and actual agreement can coexist with failure of both historical discernment and modal agreement.
 
 <a id="implicit-phillibconstitutionmodal_actual"></a>
 
@@ -6965,7 +7020,7 @@ Substitution of identical objects into a single stage function works across worl
 
 Specializing to the distinguished world loses information. Counterfactual survival may vary despite complete actual agreement.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L659) · Even under actual constitution, modal agreement may fail to identify, and actual agreement can coexist with failure of both historical discernment and modal agreement.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L679) · Even under actual constitution, modal agreement may fail to identify, and actual agreement can coexist with failure of both historical discernment and modal agreement.
 
 <a id="implicit-phillibcounterpartconjunction_iff"></a>
 
@@ -6977,7 +7032,7 @@ Specializing to the distinguished world loses information. Counterfactual surviv
 
 Conjoining two existential reports at a world requires the same witness. Singleton predicates expose any two distinct matches there.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L675) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L695) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
 
 <a id="implicit-phillibcounterpartidentity_iff"></a>
 
@@ -6989,7 +7044,7 @@ Conjoining two existential reports at a world requires the same witness. Singlet
 
 Equality requires the same individual at the witnessing world. Allowing other matches can create possibilities that the individual never realizes.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L675) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L695) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
 
 <a id="implicit-phillibcounterpartmultiple"></a>
 
@@ -7001,7 +7056,7 @@ Equality requires the same individual at the witnessing world. Allowing other ma
 
 The home restriction applies to cohabitants of the source. It does not limit the number of matches in a foreign world.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L675) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L695) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
 
 <a id="implicit-phillibcounterpartmust_box"></a>
 
@@ -7013,7 +7068,7 @@ The home restriction applies to cohabitants of the source. It does not limit the
 
 The box ranges over every related object, so coverage supplies a world for each. The property must be independent of that world.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L693) · Without coverage a related outsider is invisible to world-indexed quantification.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L713) · Without coverage a related outsider is invisible to world-indexed quantification.
 
 <a id="implicit-phillibcounterpartnontransitive"></a>
 
@@ -7025,7 +7080,7 @@ The box ranges over every related object, so coverage supplies a world for each.
 
 Symmetric cross-world matches can compose through a common counterpart into distinct cohabitants. The home rule then obstructs transitivity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L675) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L695) · Two foreign matches permit separate singleton reports but neither their conjunction nor their verification by identity. The path through the source is not a direct match.
 
 <a id="implicit-phillibdependencerole_loss"></a>
 
@@ -7037,7 +7092,7 @@ Symmetric cross-world matches can compose through a common counterpart into dist
 
 Persistence of an individual does not ensure availability of a specified role. Existence and role satisfaction are independent predicates.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L739) · Hold existence constant. Switching singleton roles lose uniformity, empty roles lose genericity.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L759) · Hold existence constant. Switching singleton roles lose uniformity, empty roles lose genericity.
 
 <a id="implicit-phillibdependencesingleton_iff"></a>
 
@@ -7049,7 +7104,7 @@ Persistence of an individual does not ensure availability of a specified role. E
 
 A fixed singleton role forces the same witness whenever the dependent exists. A world-indexed singleton can instead change its bearer.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L739) · Hold existence constant. Switching singleton roles lose uniformity, empty roles lose genericity.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L759) · Hold existence constant. Switching singleton roles lose uniformity, empty roles lose genericity.
 
 <a id="implicit-phillibdependenceuniform_implies_generic"></a>
 
@@ -7061,7 +7116,7 @@ A fixed singleton role forces the same witness whenever the dependent exists. A 
 
 Reusing one bearer is sufficient even without possible existence of the dependent. Changing roles defeats the reverse despite constant domains.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L739) · Hold existence constant. Switching singleton roles lose uniformity, empty roles lose genericity.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L759) · Hold existence constant. Switching singleton roles lose uniformity, empty roles lose genericity.
 
 <a id="implicit-phillibessenceanalysis_invariant"></a>
 
@@ -7073,7 +7128,7 @@ Reusing one bearer is sufficient even without possible existence of the dependen
 
 Identifying essence with conditional necessity enforces invariance under agreement wherever the bearer exists. Invariance alone can leave all essences empty.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L756) · A contingent bearer with an empty essence separates both converses, despite soundness.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L776) · A contingent bearer with an empty essence separates both converses, despite soundness.
 
 <a id="implicit-phillibessencecategorical_implies"></a>
 
@@ -7085,7 +7140,7 @@ Identifying essence with conditional necessity enforces invariance under agreeme
 
 Categorical truth supplies every guarded instance. A single absence can defeat the converse even when the property holds throughout existence.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L756) · A contingent bearer with an empty essence separates both converses, despite soundness.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L776) · A contingent bearer with an empty essence separates both converses, despite soundness.
 
 <a id="implicit-phillibgroundingno_base"></a>
 
@@ -7097,7 +7152,7 @@ Categorical truth supplies every guarded instance. A single absence can defeat t
 
 Asymmetry forbids a two-way dependency yet need not supply a fundamental term. Even a strict transitive regress can lack one.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L771) · The strict regress lacks any fundamental fact. If transitivity is dropped even a well-founded successor chain can lack a direct fundamental ground at distance two.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L791) · The strict regress lacks any fundamental fact. If transitivity is dropped even a well-founded successor chain can lack a direct fundamental ground at distance two.
 
 <a id="implicit-phillibgroundingorder_strict"></a>
 
@@ -7109,7 +7164,7 @@ Asymmetry forbids a two-way dependency yet need not supply a fundamental term. E
 
 Irreflexivity and transitivity control finite returns. The unbounded descending chain can defeat well-foundedness despite these two laws.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L771) · The strict regress lacks any fundamental fact. If transitivity is dropped even a well-founded successor chain can lack a direct fundamental ground at distance two.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L791) · The strict regress lacks any fundamental fact. If transitivity is dropped even a well-founded successor chain can lack a direct fundamental ground at distance two.
 
 <a id="implicit-phillibidentityspheresinvariant_conflict"></a>
 
@@ -7121,7 +7176,7 @@ Irreflexivity and transitivity control finite returns. The unbounded descending 
 
 The exchange automorphism makes every admissible invariant test agree on the two spheres. Adding one asymmetric test removes the obstruction.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L828) · One extra test suffices for the spheres, although the other thisness is still missing.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L848) · One extra test suffices for the spheres, although the other thisness is still missing.
 
 <a id="implicit-phillibidentityspherespii_strict_leibniz"></a>
 
@@ -7133,7 +7188,7 @@ The exchange automorphism makes every admissible invariant test agree on the two
 
 Substitution holds for any family. Invariant tests on the two spheres can lose the converse even though a single asymmetric test can recover it.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L828) · One extra test suffices for the spheres, although the other thisness is still missing.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L848) · One extra test suffices for the spheres, although the other thisness is still missing.
 
 <a id="implicit-phillibidentityinvariant_pii_equivalent_rigidity"></a>
 
@@ -7145,7 +7200,7 @@ Substitution holds for any family. Invariant tests on the two spheres can lose t
 
 Automorphisms preserve every allowed predicate. If all points are fixed then even singleton tests are invariant, supplying the converse.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L828) · One extra test suffices for the spheres, although the other thisness is still missing.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L848) · One extra test suffices for the spheres, although the other thisness is still missing.
 
 <a id="implicit-phillibidentitypii_equivalent_determination"></a>
 
@@ -7157,7 +7212,7 @@ Automorphisms preserve every allowed predicate. If all points are fixed then eve
 
 Extensional equality of profiles uses exactly the admitted tests. A separating family can be much smaller than the family of all predicates.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L828) · One extra test suffices for the spheres, although the other thisness is still missing.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L848) · One extra test suffices for the spheres, although the other thisness is still missing.
 
 <a id="implicit-phillibidentitypii_of_thisnesses"></a>
 
@@ -7169,7 +7224,7 @@ Extensional equality of profiles uses exactly the admitted tests. A separating f
 
 Being identical to the second object is enough to distinguish a given pair. On a two-object domain one such test suffices without every thisness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L828) · One extra test suffices for the spheres, although the other thisness is still missing.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L848) · One extra test suffices for the spheres, although the other thisness is still missing.
 
 <a id="implicit-phillibinventoryall_iff"></a>
 
@@ -7181,7 +7236,7 @@ Being identical to the second object is enough to distinguish a given pair. On a
 
 The inclusion field supplies one direction of universal agreement. Testing occurrence itself recovers the other inclusion from agreement.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L523) · Without inclusion, a supported empty count can be constant yet miss a local occupant.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L543) · Without inclusion, a supported empty count can be constant yet miss a local occupant.
 
 <a id="implicit-phillibinventoryglobal_barcan"></a>
 
@@ -7193,8 +7248,8 @@ The inclusion field supplies one direction of universal agreement. Testing occur
 
 Universal accessibility tests every pair of inventories. Identity accessibility permits local Barcan validity alongside changing domains.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L279) · Both principles can hold on a reflexive frame whose two nonempty domains are disjoint.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L542) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L299) · Both principles can hold on a reflexive frame whose two nonempty domains are disjoint.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L562) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
 
 <a id="implicit-phillibinventoryglobal_iff"></a>
 
@@ -7206,8 +7261,8 @@ Universal accessibility tests every pair of inventories. Identity accessibility 
 
 Support moves counted objects to possible occurrence before globality moves them back. Local inclusion is needed to recover globality from constant counts.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L523) · Without inclusion, a supported empty count can be constant yet miss a local occupant.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L532) · Without support, every possible occupant can be counted yet an extra object varies.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L543) · Without inclusion, a supported empty count can be constant yet miss a local occupant.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L552) · Without support, every possible occupant can be counted yet an extra object varies.
 
 <a id="implicit-phillibinventorywitness_iff"></a>
 
@@ -7219,7 +7274,7 @@ Support moves counted objects to possible occurrence before globality moves them
 
 Possibilism here needs one counted outsider. Classical negation extracts such an object from failed actualism without requiring unrestricted counting.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L542) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L562) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
 
 <a id="implicit-philliblawsinference_needed"></a>
 
@@ -7231,7 +7286,7 @@ Possibilism here needs one counted outsider. Classical negation extracts such an
 
 Necessitation is a separate field with no built-in constraint from the observations. A governing pair may consequently fail the actual regularity test.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L865) · A perfectly correct empty theory leaves the independent necessitation field unconstrained.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L885) · A perfectly correct empty theory leaves the independent necessitation field unconstrained.
 
 <a id="implicit-philliblawslaw_regular"></a>
 
@@ -7243,8 +7298,8 @@ Necessitation is a separate field with no built-in constraint from the observati
 
 A best system must exist and its axioms must hold in actuality. Otherwise universal best-system consequence need not guarantee a regularity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L847) · Rank a sequence of correct empty theories without a winner. A false generalization then satisfies the universal best-system clause but has no best-system witness.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L860) · A consequence need only have one correct supporting theory, independently of any ranking.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L867) · Rank a sequence of correct empty theories without a winner. A false generalization then satisfies the universal best-system clause but has no best-system witness.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L880) · A consequence need only have one correct supporting theory, independently of any ranking.
 
 <a id="implicit-philliblawslaw_some"></a>
 
@@ -7256,7 +7311,7 @@ A best system must exist and its axioms must hold in actuality. Otherwise univer
 
 An attained best index converts universal agreement to an existential report. A ranking with no winner would make the universal report vacuous.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L847) · Rank a sequence of correct empty theories without a winner. A false generalization then satisfies the universal best-system clause but has no best-system witness.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L867) · Rank a sequence of correct empty theories without a winner. A false generalization then satisfies the universal best-system clause but has no best-system witness.
 
 <a id="implicit-philliblawsregular_strict"></a>
 
@@ -7268,7 +7323,7 @@ An attained best index converts universal agreement to an existential report. A 
 
 Regularity checks only actuality. An exclusively preferred sparse theory can leave an actual regularity unsupported in other models.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L876) · Distinct tied axiom sets can agree semantically. Adding only an identity regularity leaves all consequences unchanged, while a true contingent regularity still need not follow.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L896) · Distinct tied axiom sets can agree semantically. Adding only an identity regularity leaves all consequences unchanged, while a true contingent regularity still need not follow.
 
 <a id="implicit-philliblawssome_regular"></a>
 
@@ -7280,7 +7335,7 @@ Regularity checks only actuality. An exclusively preferred sparse theory can lea
 
 Only correctness at the witnessing index is needed to apply its consequence to actuality. The quality ranking plays no role in that step.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L860) · A consequence need only have one correct supporting theory, independently of any ranking.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L880) · A consequence need only have one correct supporting theory, independently of any ranking.
 
 <a id="implicit-philliblawstie_strict"></a>
 
@@ -7292,7 +7347,7 @@ Only correctness at the witnessing index is needed to apply its consequence to a
 
 The tied systems disagree on the indicated consequence despite sharing an actual model. A tie with equivalent theories would remove this gap.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L876) · Distinct tied axiom sets can agree semantically. Adding only an identity regularity leaves all consequences unchanged, while a true contingent regularity still need not follow.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L896) · Distinct tied axiom sets can agree semantically. Adding only an identity regularity leaves all consequences unchanged, while a true contingent regularity still need not follow.
 
 <a id="implicit-philliblawsties_iff"></a>
 
@@ -7304,7 +7359,7 @@ The tied systems disagree on the indicated consequence despite sharing an actual
 
 All-versus-some agreement tests the axioms themselves, recovering equality of model classes. Distinct axiom lists with identical models can tie harmlessly.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L876) · Distinct tied axiom sets can agree semantically. Adding only an identity regularity leaves all consequences unchanged, while a true contingent regularity still need not follow.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L896) · Distinct tied axiom sets can agree semantically. Adding only an identity regularity leaves all consequences unchanged, while a true contingent regularity still need not follow.
 
 <a id="implicit-phillibmereologybinarypartssupplemented_conflict"></a>
 
@@ -7316,7 +7371,7 @@ All-versus-some agreement tests the axioms themselves, recovering equality of mo
 
 The contradiction uses one object and a proper part of its atomic part. Supplementation constrains the separate examples but does no work in the incompatibility.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L798) · Remove supplementation and all order laws from the inconsistency, keeping one object.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L818) · Remove supplementation and all order laws from the inconsistency, keeping one object.
 
 <a id="implicit-phillibmereologyatom_iff_fundamental"></a>
 
@@ -7328,7 +7383,7 @@ The contradiction uses one object and a proper part of its atomic part. Suppleme
 
 Proper means a distinct part. The absence of any such ground characterizes atoms even if an object is not its own part.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L806) · Without reflexivity, a partless item satisfies both the atom and gunk tests.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L826) · Without reflexivity, a partless item satisfies both the atom and gunk tests.
 
 <a id="implicit-phillibmereologyfusion_strict"></a>
 
@@ -7340,7 +7395,7 @@ Proper means a distinct part. The absence of any such ground characterizes atoms
 
 Equality parthood makes overlap distinguish each object. With less discriminating overlap, existence can coexist with two candidates for a fusion.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L813) · Keep a partial order but lose supplementation. A shared bottom makes both fusions possible.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L833) · Keep a partial order but lose supplementation. A shared bottom makes both fusions possible.
 
 <a id="implicit-phillibmereologygunk_iff_no_atom"></a>
 
@@ -7352,7 +7407,7 @@ Equality parthood makes overlap distinguish each object. With less discriminatin
 
 Classically each nonatom has a distinct part. Without reflexivity the gunk condition can hold vacuously even of an atom with no parts.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L806) · Without reflexivity, a partless item satisfies both the atom and gunk tests.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L826) · Without reflexivity, a partless item satisfies both the atom and gunk tests.
 
 <a id="implicit-phillibnominalismagreement_iff"></a>
 
@@ -7364,7 +7419,7 @@ Classically each nonatom has a distinct part. Without reflexivity the gunk condi
 
 Each predicate must give a closed clique. Conversely a common predicate on a cluster must itself form a clique before maximality makes its extension exact.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L899) · A proper subextension can be pairwise alike while failing just the closure requirement.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L919) · A proper subextension can be pairwise alike while failing just the closure requirement.
 
 <a id="implicit-phillibnominalismcommon_strict"></a>
 
@@ -7376,7 +7431,7 @@ Each predicate must give a closed clique. Conversely a common predicate on a clu
 
 The pairwise witnesses can vary with the pair. Supplying a single universal predicate closes the gap without changing universal resemblance.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L906) · Add one all-applying predicate to the triangle, retaining its entire resemblance relation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L926) · Add one all-applying predicate to the triangle, retaining its entire resemblance relation.
 
 <a id="implicit-phillibnominalismcompanions"></a>
 
@@ -7388,7 +7443,7 @@ The pairwise witnesses can vary with the pair. Supplying a single universal pred
 
 A universal predicate can cover every cluster while a narrower predicate still omits a resembling companion. Link and perfect coverage permit such nesting.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L899) · A proper subextension can be pairwise alike while failing just the closure requirement.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L919) · A proper subextension can be pairwise alike while failing just the closure requirement.
 
 <a id="implicit-phillibnominalismpredicate_iff"></a>
 
@@ -7400,7 +7455,7 @@ A universal predicate can cover every cluster while a narrower predicate still o
 
 Quantifying over exact predicate extensions makes pairwise resemblance and closure separately testable. Neither coverage of all clusters nor an extra maximality postulate is needed.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L899) · A proper subextension can be pairwise alike while failing just the closure requirement.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L919) · A proper subextension can be pairwise alike while failing just the closure requirement.
 
 <a id="implicit-phillibpersonalidentitydelayedsplitunique_strict"></a>
 
@@ -7412,7 +7467,7 @@ Quantifying over exact predicate extensions makes pairwise resemblance and closu
 
 Uniqueness compares all reachable rivals at the target date. Two individually unique stretches can concatenate into a path whose final target has a rival.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L987) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1007) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
 
 <a id="implicit-phillibpersonalidentityfissionscopecrossedconflict"></a>
 
@@ -7420,11 +7475,11 @@ Uniqueness compares all reachable rivals at the target date. Two individually un
 
 [Original proof](../PhilLib/Metaphysics/FissionScope.lean#L265) · [Diagram](Graph.html#PhilLib.PersonalIdentity.FissionScope.Crossed.conflict) · [Attribution](Derivations.md#origin-phillibpersonalidentityfissionscopecrossedforward)
 
-**Model choice**  [`PersonalIdentity.FissionScope.Crossed.links`](../PhilLib/Metaphysics/FissionScope.lean#L243) · **Carrier**  `Fin 5 → Fin 5 → Prop`
+**Model choice**  [`PersonalIdentity.FissionScope.Crossed.links`](../PhilLib/Metaphysics/FissionScope.lean#L246) · **Carrier**  `Fin 5 → Fin 5 → Prop`
 
 The undirected chain forces equal labels at 0 and 4 even though neither directed fission nor merger is present. Their shared date turns this into a clash.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L998) · Keep every crossed edge, assigning the two original endpoints different dates.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1018) · Keep every crossed edge, assigning the two original endpoints different dates.
 
 <a id="implicit-phillibpersonalidentityfissionscopecrossedjoint_iff"></a>
 
@@ -7436,7 +7491,7 @@ The undirected chain forces equal labels at 0 and 4 even though neither directed
 
 The four neighbor equations cover precisely the displayed links because equality can be reversed. Omitting a middle equation permits a label change on that link.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L1011) · Cut the second equation only. This preserves all other demands while breaking a reversed link.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1031) · Cut the second equation only. This preserves all other demands while breaking a reversed link.
 
 <a id="implicit-phillibpersonalidentityfissionscopecrossedminimal"></a>
 
@@ -7444,23 +7499,23 @@ The four neighbor equations cover precisely the displayed links because equality
 
 [Original proof](../PhilLib/Metaphysics/FissionScope.lean#L318) · [Diagram](Graph.html#PhilLib.PersonalIdentity.FissionScope.Crossed.minimal) · [Attribution](Derivations.md#origin-phillibpersonalidentityfissionscopecrossedjoint_iff)
 
-**Model choice**  [`PersonalIdentity.FissionScope.Crossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L239) · **Carrier**  `Fin 5 → Bool`
+**Model choice**  [`PersonalIdentity.FissionScope.Crossed.time`](../PhilLib/Metaphysics/FissionScope.lean#L242) · **Carrier**  `Fin 5 → Bool`
 
 All four equations identify simultaneous endpoints. Each single cut separates them with two labels while all other dates are distinct. Minimality is relative to this demand family.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L1011) · Cut the second equation only. This preserves all other demands while breaking a reversed link.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1031) · Cut the second equation only. This preserves all other demands while breaking a reversed link.
 
 <a id="implicit-phillibpersonalidentityfissionscopesmallcrossedconflict"></a>
 
 ### Conflict · `PersonalIdentity.FissionScope.SmallCrossed.conflict`
 
-[Original proof](../PhilLib/Metaphysics/FissionScope.lean#L497) · [Diagram](Graph.html#PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict) · [Attribution](Derivations.md#origin-phillibpersonalidentityfissionscopefour_needed)
+[Original proof](../PhilLib/Metaphysics/FissionScope.lean#L494) · [Diagram](Graph.html#PhilLib.PersonalIdentity.FissionScope.SmallCrossed.conflict) · [Attribution](Derivations.md#origin-phillibpersonalidentityfissionscopefour_needed)
 
 **Model choice**  [`PersonalIdentity.FissionScope.SmallCrossed.links`](../PhilLib/Metaphysics/FissionScope.lean#L475) · **Carrier**  `Fin 4 → Fin 4 → Prop`
 
 The skipped edge from 0 to 3 joins the two paths whose middle stages share a date. Removing that edge permits single-stage labels.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L1020) · Deleting the sole nonadjacent link keeps both remaining paths and repairs the collision.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1040) · Deleting the sole nonadjacent link keeps both remaining paths and repairs the collision.
 
 <a id="implicit-phillibpersonalidentityfissionscopeadjacent_forward"></a>
 
@@ -7472,7 +7527,7 @@ The skipped edge from 0 to 3 joins the two paths whose middle stages share a dat
 
 Immediate succession entails strict increase of natural dates. A skipped edge preserves increase while violating adjacency.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L1020) · Deleting the sole nonadjacent link keeps both remaining paths and repairs the collision.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1040) · Deleting the sole nonadjacent link keeps both remaining paths and repairs the collision.
 
 <a id="implicit-phillibpersonalidentityfissionscopeexact_iff"></a>
 
@@ -7484,7 +7539,7 @@ Immediate succession entails strict increase of natural dates. A skipped edge pr
 
 Component labels encode exact representation only when every forward pair linked by a walk already has the required link. Mere fit can miss such a pair.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L987) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1007) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
 
 <a id="implicit-phillibpersonalidentityfissionscopefits_continuous"></a>
 
@@ -7496,7 +7551,7 @@ Component labels encode exact representation only when every forward pair linked
 
 Adding finite paths preserves the same feasible labelings by transitivity of equality. Exact recovery of the original edges is a separate demand.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L987) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1007) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
 
 <a id="implicit-phillibpersonalidentityfissionscopefits_iff"></a>
 
@@ -7508,7 +7563,7 @@ Adding finite paths preserves the same feasible labelings by transitivity of equ
 
 Walk components supply sufficiently many predicate labels. Restricting the label type can prevent representation even for a coherent graph.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L977) · Component labels fit a graph with no edges, while a single available label is insufficient.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L997) · Component labels fit a graph with no edges, while a single available label is insufficient.
 
 <a id="implicit-phillibpersonalidentityfissionscopefits_local"></a>
 
@@ -7520,7 +7575,22 @@ Walk components supply sufficiently many predicate labels. Restricting the label
 
 Both a split and a merger identify simultaneous rivals under any preserving label. Their absence misses longer zigzags that can force the same collision.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L1020) · Deleting the sole nonadjacent link keeps both remaining paths and repairs the collision.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1040) · Deleting the sole nonadjacent link keeps both remaining paths and repairs the collision.
+
+<a id="implicit-phillibpersonalidentitymemoryevidencefits_all_iff"></a>
+
+### Equivalent · `PersonalIdentity.MemoryEvidence.fits_all_iff`
+
+[Original proof](../PhilLib/Metaphysics/MemoryEvidence.lean#L31) · [Diagram](Graph.html#PhilLib.PersonalIdentity.MemoryEvidence.fits_all_iff) · [Attribution](Derivations.md#origin-phillibpersonalidentitymemoryevidencefits_of_refinement)
+
+**Model choice**  [`PersonalIdentity.MemoryEvidence.qualified`](../PhilLib/Metaphysics/MemoryEvidence.lean#L18) · **Carrier**  `PhilLib.Relation S`
+
+A single policy accepting one branch can avoid the full graph's contradiction. Testing every policy includes accepting both. With distinct dates the collision test is vacuous even when incoming links defeat exactness.
+
+- [Lean test](../PhilLibTest/Metaphysics/MemoryEvidence.lean#L11) · A single eligible branch allows even exact representation. Admitting both competing memories defeats sufficiency on the very same fork.
+- [Lean test](../PhilLibTest/Metaphysics/MemoryEvidence.lean#L57) · Distinct dates rule out coeval collisions for every policy. Two memories ending at the last stage violate the incoming condition for exactness.
+
+[Library · `PersonalIdentity.MemoryEvidence.fits_of_refinement`](../PhilLib/Metaphysics/MemoryEvidence.lean#L22)
 
 <a id="implicit-phillibpersonalidentitysplitfission_trilemma"></a>
 
@@ -7532,7 +7602,7 @@ Both a split and a merger identify simultaneous rivals under any preserving labe
 
 The incompatibility turns on distinct successors occupying one date, together with preservation along both paths. Forward branching to different dates allows one label.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L965) · The original fork still branches after assigning different dates to the successors.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L985) · The original fork still branches after assigning different dates to the successors.
 
 <a id="implicit-phillibpersonalidentitycontinuous_forward"></a>
 
@@ -7544,7 +7614,7 @@ The incompatibility turns on distinct successors occupying one date, together wi
 
 Strict increase composes along every nonempty finite path. Adding reflexive zero-step paths would violate forwardness at every stage.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L955) · Direct memory can omit a long forward path, while a zero-step convention would break time.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L975) · Direct memory can omit a long forward path, while a zero-step convention would break time.
 
 <a id="implicit-phillibpersonalidentitydirect_iff_transitive"></a>
 
@@ -7556,7 +7626,7 @@ Strict increase composes along every nonempty finite path. Adding reflexive zero
 
 A two-edge path tests transitivity directly. If every such shortcut is present, induction collapses any nonempty finite path to a single link.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L955) · Direct memory can omit a long forward path, while a zero-step convention would break time.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L975) · Direct memory can omit a long forward path, while a zero-step convention would break time.
 
 <a id="implicit-phillibpersonalidentitydirect_implies_continuous"></a>
 
@@ -7568,7 +7638,7 @@ A two-edge path tests transitivity directly. If every such shortcut is present, 
 
 One link is already a nonempty path. A chain of successor links can reach beyond the direct relation even with strictly increasing dates.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L955) · Direct memory can omit a long forward path, while a zero-step convention would break time.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L975) · Direct memory can omit a long forward path, while a zero-step convention would break time.
 
 <a id="implicit-phillibpersonalidentitymemory_strict"></a>
 
@@ -7580,7 +7650,7 @@ One link is already a nonempty path. A chain of successor links can reach beyond
 
 Testing arbitrary ordered pairs exposes a skipped successor distance. There is no bound on the number of direct links allowed in a continuous path.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L955) · Direct memory can omit a long forward path, while a zero-step convention would break time.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L975) · Direct memory can omit a long forward path, while a zero-step convention would break time.
 
 <a id="implicit-phillibpersonalidentitypreserves_iff"></a>
 
@@ -7592,7 +7662,7 @@ Testing arbitrary ordered pairs exposes a skipped successor distance. There is n
 
 Equality propagates over each concatenation. This equivalence of preservation requirements does not force the underlying relations to agree.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L987) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L1007) · Closing the locally unique links adds a missing pair. Fit survives but the original relation lacks the saturation required by exact representation.
 
 <a id="implicit-phillibqualitiespii_implies"></a>
 
@@ -7604,7 +7674,7 @@ Equality propagates over each concatenation. This equivalence of preservation re
 
 Equal quality bundles give equal resemblance-class profiles. The converse can collapse distinct tokens of one kind, defeating discernment by kinds.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L919) · Distinct exactly resembling tokens yield neither token sharing nor qualitative discernment.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L939) · Distinct exactly resembling tokens yield neither token sharing nor qualitative discernment.
 
 **Dependency path**  `Qualities.pii_implies` → `Qualities.QualitativePII` → `Qualities.qualitative`
 
@@ -7618,7 +7688,7 @@ Equal quality bundles give equal resemblance-class profiles. The converse can co
 
 A shared token resembles itself by reflexivity. Distinct tokens can also resemble each other, so common kind need not mean shared quality.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L919) · Distinct exactly resembling tokens yield neither token sharing nor qualitative discernment.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L939) · Distinct exactly resembling tokens yield neither token sharing nor qualitative discernment.
 
 <a id="implicit-phillibsubstanceall_iff"></a>
 
@@ -7630,7 +7700,7 @@ A shared token resembles itself by reflexivity. Distinct tokens can also resembl
 
 Soundness transports a source kind to the target when a sortal identity holds. Stability must still be supplemented by completeness for the reverse.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L930) · Keep stable kinds and sound sortal identity but omit all positive sortal identifications.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L950) · Keep stable kinds and sound sortal identity but omit all positive sortal identifications.
 
 <a id="implicit-phillibsubstancebundle_iff"></a>
 
@@ -7642,7 +7712,7 @@ Soundness transports a source kind to the target when a sortal identity holds. S
 
 Equal profiles must recover both bearer and date, since only that pair uniquely identifies a stage. Recovering the bearer alone leaves repeated profiles possible.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L940) · One fixed profile per bearer can identify the bearer without identifying the stage.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L960) · One fixed profile per bearer can identify the bearer without identifying the stage.
 
 <a id="implicit-phillibsubstanceprofile_iff"></a>
 
@@ -7654,7 +7724,7 @@ Equal profiles must recover both bearer and date, since only that pair uniquely 
 
 The criterion combines constancy along each career with separation between bearers. Even both together need not separate stages of one bearer.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L940) · One fixed profile per bearer can identify the bearer without identifying the stage.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L960) · One fixed profile per bearer can identify the bearer without identifying the stage.
 
 <a id="implicit-phillibtemporalontologyfresh_conflict"></a>
 
@@ -7666,7 +7736,7 @@ The criterion combines constancy along each career with separation between beare
 
 A later novelty is supported by occurrence somewhere, so eternalism counts it earlier. With no earlier edge there is no exclusion to violate.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L563) · Eliminate interstage edges, keeping an inhabited eternal stock. Freshness is now vacuous only in its exclusion of earlier occupants.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L583) · Eliminate interstage edges, keeping an inhabited eternal stock. Freshness is now vacuous only in its exclusion of earlier occupants.
 
 <a id="implicit-phillibtemporalontologyfresh_strict"></a>
 
@@ -7678,7 +7748,7 @@ A later novelty is supported by occurrence somewhere, so eternalism counts it ea
 
 Accumulation permits a constant stock. Adding freshness requires a new object even when there are no losses.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L571) · A fixed singleton stock persists without novelty. A changing local inventory has novelty on both dates yet loses its initial occupant.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L591) · A fixed singleton stock persists without novelty. A changing local inventory has novelty on both dates yet loses its initial occupant.
 
 <a id="implicit-phillibtemporalontologygrowing_past"></a>
 
@@ -7690,7 +7760,7 @@ Accumulation permits a constant stock. Adding freshness requires a new object ev
 
 Counting every past occupant suffices for past exchange. An inventory may additionally count future occupants and still pass the exchange test.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L542) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L562) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
 
 <a id="implicit-phillibtemporalontologylimit_separates"></a>
 
@@ -7702,7 +7772,7 @@ Counting every past occupant suffices for past exchange. An inventory may additi
 
 Every finite stage misses some later object, yet their union exhausts the limit. A single missed witness uniform over predecessors is stronger.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L589) · Each finite stage introduces its own number, while every limit occupant occurred earlier.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L609) · Each finite stage introduces its own number, while every limit occupant occurred earlier.
 
 <a id="implicit-phillibtemporalontologyproper_of_fresh"></a>
 
@@ -7714,7 +7784,7 @@ Every finite stage misses some later object, yet their union exhausts the limit.
 
 Freshness gives a single witness against every earlier stage and guarantees initial habitation. Persistence alone allows a stagnant stock.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L571) · A fixed singleton stock persists without novelty. A changing local inventory has novelty on both dates yet loses its initial occupant.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L591) · A fixed singleton stock persists without novelty. A changing local inventory has novelty on both dates yet loses its initial occupant.
 
 <a id="implicit-phillibtemporalontologyscope_iff"></a>
 
@@ -7726,7 +7796,7 @@ Freshness gives a single witness against every earlier stage and guarantees init
 
 Moving the existential outside needs the same individual to count now. A predicate naming that individual exposes any missing target occupant.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L542) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L562) · A local range misses the future witness. A total range admits past exchange despite including future-only occupants at the first date.
 
 <a id="implicit-phillibworldsaccess_independent"></a>
 
@@ -7738,7 +7808,7 @@ Moving the existential outside needs the same individual to count now. A predica
 
 Accessibility is a separate component of the tested pairs. Identifying it with the tie on singleton worlds forces every concrete example to satisfy S5.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L716) · Force accessibility to be the very tie on singleton worlds. Concreteness now entails S5.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L736) · Force accessibility to be the very tie on singleton worlds. Concreteness now entails S5.
 
 <a id="implicit-phillibworldsconcrete_iff"></a>
 
@@ -7750,8 +7820,8 @@ Accessibility is a separate component of the tested pairs. Identifying it with t
 
 Coverage places the source of a tie in a world, where maximality supplies the target. An uncovered self-related individual defeats this inference despite connectedness and maximality. The reverse direction uses boundedness.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L704) · An uncovered self-related object can lack worldmates even with connected, maximal, extensional inhabited worlds.
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L722) · After dropping extensionality, two names can label identical inhabited maximal worlds.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L724) · An uncovered self-related object can lack worldmates even with connected, maximal, extensional inhabited worlds.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L742) · After dropping extensionality, two names can label identical inhabited maximal worlds.
 
 <a id="implicit-phillibworldsworldbound"></a>
 
@@ -7763,7 +7833,7 @@ Coverage places the source of a tie in a world, where maximality supplies the ta
 
 Connection and maximality equate member profiles of overlapping worlds. Extensionality is what turns that profile agreement into world identity.
 
-- [Lean test](../PhilLibTest/HiddenFrames.lean#L722) · After dropping extensionality, two names can label identical inhabited maximal worlds.
+- [Lean test](../PhilLibTest/HiddenFrames.lean#L742) · After dropping extensionality, two names can label identical inhabited maximal worlds.
 
 <a id="area-mind"></a>
 
@@ -8257,7 +8327,7 @@ An instantiated nonphysical mental property contradicts identity even without a 
 
 ### Strict · `Supervenience.Profile.individual_strict_invariant`
 
-[Original proof](../PhilLib/Mind/Global.lean#L172) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.individual_strict_invariant) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
+[Original proof](../PhilLib/Mind/Global.lean#L168) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.individual_strict_invariant) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
 
 **Model choice**  [`Supervenience.Profile.individual`](../PhilLib/Mind/Global.lean#L100) · **Carrier**  `PhilLib.Supervenience.Profile`
 
@@ -8269,7 +8339,7 @@ Individual comparisons cover any matched pair, but invariance alone misses cross
 
 ### Strict · `Supervenience.Profile.individual_strict_joint`
 
-[Original proof](../PhilLib/Mind/Global.lean#L182) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.individual_strict_joint) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
+[Original proof](../PhilLib/Mind/Global.lean#L178) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.individual_strict_joint) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
 
 **Model choice**  [`Supervenience.Profile.joint`](../PhilLib/Mind/Global.lean#L108) · **Carrier**  `PhilLib.Supervenience.Profile`
 
@@ -8282,7 +8352,7 @@ The combined tests can still leave shared physical values between distinct world
 
 ### Strict · `Supervenience.Profile.invariant_strict_joint`
 
-[Original proof](../PhilLib/Mind/Global.lean#L177) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.invariant_strict_joint) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
+[Original proof](../PhilLib/Mind/Global.lean#L173) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.invariant_strict_joint) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileindividual_strict_invariant)
 
 **Model choice**  [`Supervenience.Profile.invariant`](../PhilLib/Mind/Global.lean#L102) · **Carrier**  `PhilLib.Supervenience.Profile`
 
@@ -8294,7 +8364,7 @@ Identity and within-world swaps account for the two weaker tests. A cross-world 
 
 ### Strict · `Supervenience.Profile.invariant_strict_shared`
 
-[Original proof](../PhilLib/Mind/Global.lean#L186) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.invariant_strict_shared) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared)
+[Original proof](../PhilLib/Mind/Global.lean#L182) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.invariant_strict_shared) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared)
 
 **Model choice**  [`Supervenience.Profile.shared`](../PhilLib/Mind/Global.lean#L110) · **Carrier**  `PhilLib.Supervenience.Profile`
 
@@ -8306,7 +8376,7 @@ Existence of a joint matching allows other physical matchings to fail. Within-wo
 
 ### Strict · `Supervenience.Profile.shared_strict_separate`
 
-[Original proof](../PhilLib/Mind/Global.lean#L195) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.shared_strict_separate) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared)
+[Original proof](../PhilLib/Mind/Global.lean#L191) · [Diagram](Graph.html#PhilLib.Supervenience.Profile.shared_strict_separate) · [Attribution](Derivations.md#origin-phillibsupervenienceprofileinvariant_strict_shared)
 
 **Model choice**  [`Supervenience.Profile.separate`](../PhilLib/Mind/Global.lean#L112) · **Carrier**  `PhilLib.Supervenience.Profile`
 
@@ -8707,7 +8777,7 @@ Persistence keeps the same witness at each extension, where reflexivity prevents
 
 Selecting reasons separately uses classical choice over supporters. In a one-reason domain the assignment can be constant whenever individual support exists.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L720) · With only one available reason, individual witnesses guarantee a common one.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L740) · With only one available reason, individual witnesses guarantee a common one.
 
 <a id="implicit-phillibcivicboth_rights_conflict"></a>
 
@@ -8719,7 +8789,7 @@ Selecting reasons separately uses classical choice over supporters. In a one-rea
 
 The rights and unanimity already conflict on the stipulated rankings. The basic guarantee is compatible with each side separately and redundant in the contradiction.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L725) · The impossibility on rankings survives any constitutional component, including a failed guarantee.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L745) · The impossibility on rankings survives any constitutional component, including a failed guarantee.
 
 <a id="implicit-phillibciviccommon_strict"></a>
 
@@ -8731,7 +8801,7 @@ The rights and unanimity already conflict on the stipulated rankings. The basic 
 
 Strictness on all tables requires two citizens and two reasons. In a restricted class both a common-ground profile and a pointwise-only profile must remain. The singleton reason case tests recovery of the converse.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L720) · With only one available reason, individual witnesses guarantee a common one.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L740) · With only one available reason, individual witnesses guarantee a common one.
 
 [Library · `Comparison.uniform_strict_iff`](../PhilLib/Logic/Comparison.lean#L265)
 
@@ -8745,7 +8815,7 @@ Strictness on all tables requires two citizens and two reasons. In a restricted 
 
 Ranking and constitutional assignment are independent coordinates. Coupling the basic guarantee to a particular decisiveness rule would restrict the four combinations.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L725) · The impossibility on rankings survives any constitutional component, including a failed guarantee.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L745) · The impossibility on rankings survives any constitutional component, including a failed guarantee.
 
 <a id="implicit-phillibcivicequal_strict"></a>
 
@@ -8757,7 +8827,7 @@ Ranking and constitutional assignment are independent coordinates. Coupling the 
 
 Equal assignment permits universal denial. A witness citizen and required liberty are needed to turn that denial into a breach.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L706) · Empty citizenship makes all schemes satisfy even nonempty basic lists.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L726) · Empty citizenship makes all schemes satisfy even nonempty basic lists.
 
 <a id="implicit-phillibcivicpairwise_strict"></a>
 
@@ -8769,7 +8839,7 @@ Equal assignment permits universal denial. A witness citizen and required libert
 
 The separating family omits a different reason for each of three people. For two citizens their mutual intersection is already a common ground.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L712) · With two citizens one pair already tests common support.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L732) · With two citizens one pair already tests common support.
 
 <a id="implicit-phillibcivicscheme_iff"></a>
 
@@ -8781,7 +8851,7 @@ The separating family omits a different reason for each of three people. For two
 
 One citizen supplies a representative package for the proof. Even without citizens a common package can be chosen by taking the basic list itself.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L706) · Empty citizenship makes all schemes satisfy even nonempty basic lists.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L726) · Empty citizenship makes all schemes satisfy even nonempty basic lists.
 
 <a id="implicit-phillibfairnessblocked_strict"></a>
 
@@ -8793,7 +8863,7 @@ One citizen supplies a representative package for the proof. Even without citize
 
 The first clause already rewards liberty against its loss. The winning scheme need not pass the opportunity test in this branch.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L648) · Liberty alone suffices against its loss even if opportunity also fails on the winning side.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L668) · Liberty alone suffices against its loss even if opportunity also fails on the winning side.
 
 <a id="implicit-phillibfairnessconversion_strict"></a>
 
@@ -8805,7 +8875,7 @@ The first clause already rewards liberty against its loss. The winning scheme ne
 
 Identical conversion rules can collapse distinct incomes. Testing all allocations matters for inferring global schedule agreement, even before injectivity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L661) · Restricting feasible allocations to a small range leaves schedules unidentified outside it.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L681) · Restricting feasible allocations to a small range leaves schedules unidentified outside it.
 
 <a id="implicit-phillibfairnesscurrencies_independent"></a>
 
@@ -8817,7 +8887,7 @@ Identical conversion rules can collapse distinct incomes. Testing all allocation
 
 Different slopes shift the equality locus. All four patterns rely on the available allocations, including zero where the two equalities coincide.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L661) · Restricting feasible allocations to a small range leaves schedules unidentified outside it.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L681) · Restricting feasible allocations to a small range leaves schedules unidentified outside it.
 
 <a id="implicit-phillibfairnesscurrency_iff"></a>
 
@@ -8829,7 +8899,7 @@ Different slopes shift the equality locus. All four patterns rely on the availab
 
 Diagonal pairs test cross-person agreement and other pairs test injectivity. If feasible incomes are bounded, equality on feasible pairs identifies less.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L661) · Restricting feasible allocations to a small range leaves schedules unidentified outside it.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L681) · Restricting feasible allocations to a small range leaves schedules unidentified outside it.
 
 <a id="implicit-phillibfairnessequality_conflict"></a>
 
@@ -8841,7 +8911,7 @@ Diagonal pairs test cross-person agreement and other pairs test injectivity. If 
 
 The unequal alternative strictly lifts the floor in this menu. A higher total with an unchanged floor can leave an equal allocation unbeaten.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L653) · At a tied minimum the equal option remains selectable beside an unequal one.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L673) · At a tied minimum the equal option remains selectable beside an unequal one.
 
 <a id="implicit-phillibfairnesstotal_reversal"></a>
 
@@ -8853,8 +8923,8 @@ The unequal alternative strictly lifts the floor in this menu. A higher total wi
 
 The supplied reversal operates inside eligibility through the minimum. A priority violation gives another route to reversal, while a floor tie alone yields no strict comparison.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L648) · Liberty alone suffices against its loss even if opportunity also fails on the winning side.
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L653) · At a tied minimum the equal option remains selectable beside an unequal one.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L668) · Liberty alone suffices against its loss even if opportunity also fails on the winning side.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L673) · At a tied minimum the equal option remains selectable beside an unequal one.
 
 <a id="implicit-phillibtitleagreement_iff_unique"></a>
 
@@ -8866,7 +8936,7 @@ The supplied reversal operates inside eligibility through the minimum. A priorit
 
 The field ensuring a viable history prevents vacuous agreement about holders from coexisting with empty existential support. The actual defect plays no role here.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L688) · Without a viable alternative the universal title test and agreement on holders hold vacuously.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L708) · Without a viable alternative the universal title test and agreement on holders hold vacuously.
 
 <a id="implicit-phillibtitleconsent_strict"></a>
 
@@ -8878,7 +8948,7 @@ The field ensuring a viable history prevents vacuous agreement about holders fro
 
 Local licensing is only one component of a valid path. Holding both endpoints and the origin fixed while revoking permission also defeats validity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L675) · Even with a sound origin and a fixed final holder, changing only the license defeats title.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L695) · Even with a sound origin and a fixed final holder, changing only the license defeats title.
 
 <a id="implicit-phillibtitleendpoint_conflict"></a>
 
@@ -8890,7 +8960,7 @@ Local licensing is only one component of a valid path. Holding both endpoints an
 
 The population allows the same final holder under different origins. Even fixing a valid origin leaves the license coordinate free to change validity.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L675) · Even with a sound origin and a fixed final holder, changing only the license defeats title.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L695) · Even with a sound origin and a fixed final holder, changing only the license defeats title.
 
 <a id="implicit-phillibtitleno_cure"></a>
 
@@ -8902,7 +8972,7 @@ The population allows the same final holder under different origins. Even fixing
 
 An appended transfer can only continue an existing title. Fresh acquisition creates a different record and can reach the same endpoint.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L683) · Resetting title by fresh acquisition at the same endpoint escapes the restriction to appends.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L703) · Resetting title by fresh acquisition at the same endpoint escapes the restriction to appends.
 
 <a id="implicit-phillibtitlepath_iff"></a>
 
@@ -8914,7 +8984,7 @@ An appended transfer can only continue an existing title. Fresh acquisition crea
 
 The path test requires a linked sequence with every step licensed as well as a good start. Dropping a license leaves the endpoint calculation unchanged.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L675) · Even with a sound origin and a fixed final holder, changing only the license defeats title.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L695) · Even with a sound origin and a fixed final holder, changing only the license defeats title.
 
 <a id="implicit-phillibtitleresale_no_cure"></a>
 
@@ -8926,7 +8996,7 @@ The path test requires a linked sequence with every step licensed as well as a g
 
 Ordinary sales preserve every earlier step. Replacing the record through an independent acquisition would change the persistence question.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L683) · Resetting title by fresh acquisition at the same endpoint escapes the restriction to appends.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L703) · Resetting title by fresh acquisition at the same endpoint escapes the restriction to appends.
 
 **Dependency path**  `Title.resale_no_cure` → `Title.Valid` → `Title.Entitled`
 
@@ -8940,7 +9010,7 @@ Ordinary sales preserve every earlier step. Replacing the record through an inde
 
 Viability supplies a valid witness for the existential conclusion. Without it the universal premise may be true of everyone while nobody has possible title.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L688) · Without a viable alternative the universal title test and agreement on holders hold vacuously.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L708) · Without a viable alternative the universal title test and agreement on holders hold vacuously.
 
 <a id="implicit-phillibtitlesecure_strict"></a>
 
@@ -8952,7 +9022,7 @@ Viability supplies a valid witness for the existential conclusion. Without it th
 
 The Bool carrier allows two different owners to remain possible. With only one potential owner broadening the set of histories preserves agreement.
 
-- [Lean test](../PhilLibTest/HiddenPractice.lean#L696) · With only one possible holder, broadening an inquiry cannot separate the two tests.
+- [Lean test](../PhilLibTest/HiddenPractice.lean#L716) · With only one possible holder, broadening an inquiry cannot separate the two tests.
 
 <a id="area-religion"></a>
 

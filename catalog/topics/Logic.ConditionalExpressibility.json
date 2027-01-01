@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "kind": "comparison",
+    "scope": "Compare atomic, propositional and unrestricted CK consequents at fixed interpretations. A four-world ranking tests whether nesting reveals disagreement between tied alternatives.",
+    "reviewQuestion": "Which changes to the ranking or the valuation would remove the difference between the two fragments?",
+    "guide": "LogicCompletion.md",
+    "sources": ["olivetti-2004", "lewis-1973"]
+  },
+  "readings": [
+    {
+      "label": "Testing a tie with conditional-free formulas",
+      "topics": ["conditional", "conditional-calculi"],
+      "interpretation": "The selected worlds agree on every formula built from letters, falsity and material implication exactly when they agree on every letter. This gives the same restricted conditional excluded middle for every antecedent.",
+      "limit": "The valuation stays fixed. Reassigning a letter can separate the selected worlds. An empty selection passes either test without witnessing a closest world.",
+      "results": [
+        {"name": "PhilLib.CK.cemFor_propositional_iff", "origin": "local"},
+        {"name": "PhilLib.CK.Formula.ConditionalFree.agree", "origin": "local"}
+      ],
+      "evidence": {
+        "locator": "PhilLib.Logic.ConditionalCalculus, CK.eval and PhilLib.Logic.Counterfactual, cemFor_iff.",
+        "scope": "Induct on a conditional-free formula, then apply the agreement criterion for restricted conditional excluded middle. The reverse direction uses the atom constructor.",
+        "action": "retain",
+        "context": {
+          "source": "olivetti-2004",
+          "locator": "Section 2, pp. 4–5, selection-function semantics as used in the CK reading."
+        },
+        "passage": "The semantics supplies the background for evaluating CK formulas. The restriction of the consequent tests and the agreement argument are local."
+      }
+    },
+    {
+      "label": "A sufficient condition for agreement under nesting",
+      "topics": ["conditional", "lewis"],
+      "interpretation": "With strict centering, two worlds that agree on every atom and assign equal ranks to each world outside the pair agree on every CK formula.",
+      "limit": "The condition uses exact equality of the outside ranks. It is sufficient and leaves open weaker conditions on the relative order of alternatives.",
+      "results": [
+        {"name": "PhilLib.CK.agree_of_center", "origin": "local"}
+      ],
+      "evidence": {
+        "locator": "PhilLib.Logic.Conditionals, true_antecedent_iff and PhilLib.Logic.Counterfactual, closest.",
+        "scope": "By induction the antecedent holds at both points or at neither. In the first case strict centering reduces the conditional to its consequent. In the second case both rows give the same minima on the antecedent.",
+        "action": "retain"
+      }
+    },
+    {
+      "label": "A nested conditional that separates tied worlds",
+      "topics": ["conditional", "conditional-calculi", "lewis"],
+      "interpretation": "At t the two closest p-worlds agree on both letters. Their closest worlds satisfying the negation of p differ on q. Testing the resulting inner conditional defeats both disjuncts of the outer instance of conditional excluded middle.",
+      "limit": "The comparison varies the evaluation point in one strictly centered ranked model. At each step all closest alternatives count. A single resolution applied throughout a nested formula would pose a different question.",
+      "results": [
+        {"name": "PhilLib.CK.FourWorlds.nested_failure", "origin": "local"},
+        {"name": "PhilLib.CK.FourWorlds.centered", "origin": "local"},
+        {"name": "PhilLib.CK.FourWorlds.outer_row", "origin": "local"},
+        {"name": "PhilLib.CK.FourWorlds.inner_rows", "origin": "local"},
+        {"name": "PhilLib.CK.FourWorlds.nested_split", "origin": "local"},
+        {"name": "PhilLib.CK.FourWorlds.nested_strict", "origin": "local"}
+      ],
+      "evidence": {
+        "locator": "PhilLib.Logic.ConditionalExpressibility, FourWorlds.rankAt, valuation and inner.",
+        "scope": "Check all three relevant selections. At t the propositional tests pass by atomic agreement, but the inner test is true at x and false at y. At x strict centering provides a nonempty positive case for the stronger schema.",
+        "action": "retain",
+        "context": {
+          "source": "lewis-1973",
+          "locator": "Section 2.7, p. 58, set selection and the limit assumption as discussed in the model guide."
+        },
+        "passage": "The warning about missing minima motivates checking attainment. The matrix, valuation and comparison of fragments are PhilLib constructions."
+      }
+    }
+  ],
+  "boundary": {
+    "risk": "levels",
+    "term": "PhilLib.CK.Formula.ConditionalFree",
+    "result": "PhilLib.CK.FourWorlds.nested_failure",
+    "assumption": "A fixed valuation interprets both fragments. The propositional grammar excludes every occurrence of the conditional, including one embedded in a material implication.",
+    "probe": "Keep the ranking unchanged and make q true at x as well as at t. Check which fragment first detects the disagreement. Restore the valuation and change only the relative ranks of t and u at y."
+  },
+  "comparisons": [
+    {
+      "theorem": "PhilLib.CK.cemFor_propositional_iff",
+      "term": "PhilLib.CK.propTests",
+      "kind": "definition",
+      "analysis": "All tests use one valuation. The fragment includes every atom and closes under truth-functional operations. Even with no atoms there are formulas, but they have constant truth values.",
+      "probes": ["ck_no_letters", "ck_impossible", "ck_changed_letter"],
+      "lemmas": ["PhilLib.CK.Formula.ConditionalFree.agree"]
+    },
+    {
+      "theorem": "PhilLib.CK.FourWorlds.nested_strict",
+      "term": "PhilLib.CK.FourWorlds.rankAt",
+      "kind": "model",
+      "analysis": "The two p-worlds order the remaining worlds differently. Changing just one of those orders preserves the outer tie and can make all CK tests agree. Changing a letter instead can make the propositional tests disagree already.",
+      "probes": ["ck_no_replacement", "ck_same_preference", "ck_weak_center", "ck_changed_letter"],
+      "lemmas": ["PhilLib.CK.FourWorlds.nested_failure", "PhilLib.CK.agree_of_center"]
+    }
+  ]
+}

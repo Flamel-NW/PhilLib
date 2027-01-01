@@ -1363,7 +1363,7 @@ A common function of the physical state guarantees cross-world determination. In
 
 **primary** · [Oron Shagrir, 2002, Global Supervenience, Coincident Entities and Anti-Individualism](https://openscholar.huji.ac.il/sites/default/files/oronshagrir/files/global_supervenience_coincident_entities_and_anti-individualism.pdf) · Sections 2–3, especially author PDF p. 20 on preservation of every base isomorphism.
 
-**retain** · [`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L186) · [Strict](Graph.html#PhilLib.Supervenience.Profile.invariant_strict_shared) · [Guide](Bridges.md)
+**retain** · [`PhilLib.Supervenience.Profile.invariant_strict_shared`](../PhilLib/Mind/Global.lean#L182) · [Strict](Graph.html#PhilLib.Supervenience.Profile.invariant_strict_shared) · [Guide](Bridges.md)
 
 The strong condition preserves the mental profile along every physical matching. A joint matching only has to exist for the intermediate condition. The strict example uses unary profiles and a fixed finite population.
 
